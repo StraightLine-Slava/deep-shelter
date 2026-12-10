@@ -1,0 +1,19 @@
+{
+  "godot": {
+    "version": "4.7.2.stable.official.ed1daf0bf",
+    "release": "https://github.com/godotengine/godot/releases/tag/4.7.2-stable",
+    "linux_x86_64_archive_sha512": "9aa00f7a605200940bce3027a567b782f49bd8e940dd06ae9e987bd65aee1b1467edd56ed84fcdcbdd44354bf613bdbb4e5d2913e925850368e150c59ed54c65",
+    "linux_x86_64_executable_sha256": "8d106cbe6144c2dc7e881d61d2429c1a8a76e6b22ef48bd5e48dcf934953f71e"
+  },
+  "gut": {
+    "version": "9.7.1",
+    "source": "https://github.com/bitwes/Gut/archive/refs/tags/v9.7.1.tar.gz",
+    "archive_sha256": "6da99c4e9228d9bec3fb4bd1730a487770a989f0f511dac82a2897a964613385",
+    "license": "MIT"
+  },
+  "jetbrains_mono": {
+    "source": "https://github.com/google/fonts/tree/main/ofl/jetbrainsmono",
+    "file_sha256": "48715a42ec242c21e9f02692891e147d022299a52e48d5e413e1a942193ffeda",
+    "license": "SIL OFL 1.1"
+  }
+}

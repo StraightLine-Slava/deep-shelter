@@ -6,6 +6,3 @@ library-files/
 scratch/
 shared/
 *.tmp
-*.translation
-*.import
-!addons/gut/**/*.import

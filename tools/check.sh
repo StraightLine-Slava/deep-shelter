@@ -21,12 +21,13 @@ run_checked() {
   local label="$1"
   shift
   timeout 180 "$@" 2>&1 | tee "$artifact_dir/$label.log"
-  if grep -E '(^|[[:space:]])(SCRIPT ERROR|ERROR|WARNING):' "$artifact_dir/$label.log"; then
+  if grep -E '(^|[[:space:]])(SCRIPT ERROR|ERROR|WARNING):|\[DEPRECATED\]' "$artifact_dir/$label.log"; then
     echo "$label produced engine diagnostics" >&2
     return 1
   fi
 }
 run_checked import "$GODOT_BIN" --headless --path "$PWD" --editor --import
+run_checked scripts "$GODOT_BIN" --headless --path "$PWD" --script tools/validate_scripts.gd
 rm -f "$artifact_dir/junit.xml"
 run_checked tests "$GODOT_BIN" --headless --path "$PWD" --script addons/gut/gut_cmdln.gd \
   -gdir=res://tests -ginclude_subdirs -gexit -glog=1 \

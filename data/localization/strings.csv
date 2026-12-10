@@ -1,0 +1,40 @@
+keys,en,ru
+UI_BRAND,DEEP SHELTER / 1986,DEEP SHELTER / 1986
+UI_MILESTONE,M0 · FOUNDATION,M0 · ОСНОВА
+UI_KICKER,AN ORDERLY BEGINNING,НАЧАЛО ПОРЯДКА
+UI_TAGLINE,A place for everything.,Всему найдётся место.
+UI_DESCRIPTION,"A quiet shelter. A fresh start.
+The foundation is ready for the first room.","Тихое убежище. Новое начало.
+Основа готова к созданию первой комнаты."
+UI_INPUT_CHECK,Check controls,Проверить управление
+UI_HIDE_INPUT,Close input check,Закрыть проверку
+UI_LANGUAGE,English / Русский,English / Русский
+UI_QUIT,Exit shelter,Выйти из убежища
+UI_SYSTEM_CHECK,SYSTEM CHECK,ПРОВЕРКА СИСТЕМ
+UI_READY,FOUNDATION ONLINE,ОСНОВА ГОТОВА
+UI_FAILED,STARTUP NEEDS ATTENTION,ОШИБКА ЗАПУСКА
+UI_SERVICE_EVENTS,Event routing,События
+UI_SERVICE_SETTINGS,Preferences,Настройки
+UI_SERVICE_CATALOG,Content catalog,Каталог объектов
+UI_SERVICE_SESSION,Session state,Состояние сеанса
+UI_SERVICE_SAVES,Save slot registry,Слоты сохранения
+UI_SERVICE_AUDIO,Audio routing,Звуковые шины
+UI_ONLINE,READY,ГОТОВО
+UI_CONTENT_NOTE,"No room loaded. Gameplay arrives in M1.
+World saves arrive in M6.","Комната не загружена. Игровой цикл — в M1.
+Сохранение мира — в M6."
+UI_INPUT_TITLE,LIVE INPUT,ВВОД В РЕАЛЬНОМ ВРЕМЕНИ
+UI_DEVICE_KEYBOARD,Keyboard + mouse,Клавиатура и мышь
+UI_DEVICE_GAMEPAD,Gamepad,Геймпад
+UI_INPUT_VALUES,"MOVE  %+.2f  %+.2f
+LOOK  %+.2f  %+.2f
+RT / LMB  %.2f
+CONTROLLERS  %d","ХОДЬБА  %+.2f  %+.2f
+ОБЗОР   %+.2f  %+.2f
+RT / ЛКМ  %.2f
+ГЕЙМПАДЫ  %d"
+UI_PROMPT_KEYBOARD,↑ ↓ Navigate   Enter Select   F3 Monitor,↑ ↓ Выбор   Enter Открыть   F3 Монитор
+UI_PROMPT_GAMEPAD,D-pad Navigate   A Select   Back Monitor,Крестовина Выбор   A Открыть   Back Монитор
+UI_FOOTER,A COZY ORGANIZING SIM · DEVELOPMENT BUILD,УЮТНЫЙ СИМУЛЯТОР ПОРЯДКА · В РАЗРАБОТКЕ
+UI_ERROR_SETTINGS,Could not save preferences. Check access to the user data folder.,Не удалось сохранить настройки. Проверьте доступ к папке данных.
+UI_MONITOR,%.0f FPS · %.2f ms/frame,%.0f FPS · %.2f мс/кадр
