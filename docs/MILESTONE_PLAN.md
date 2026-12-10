@@ -1,7 +1,7 @@
 # Deep Shelter — Milestone Plan
 
-Status: planning documents prepared; awaiting review before any code.
-Current milestone: M0 Foundation, documentation checkpoint only.
+Status: design approved; M0 implementation and automated verification complete on 2026-12-10.
+Current milestone: M0 Foundation, stopped for handoff. Vulkan hardware and physical-controller acceptance remain pending. M1 has not started.
 
 ## Working agreement
 
@@ -20,11 +20,11 @@ Current milestone: M0 Foundation, documentation checkpoint only.
 - [x] Inspect the workspace for existing project files and instructions.
 - [x] Write `docs/ARCHITECTURE.md`.
 - [x] Write `docs/MILESTONE_PLAN.md`.
-- [ ] User review before coding.
+- [x] User review before coding.
 
-No Godot project or tests exist yet. No import, test, frame-rate or visual acceptance result is claimed at this checkpoint.
+The documentation checkpoint was approved before implementation. Current results are in `docs/M0_REPORT.md`: 26 passing GUT tests, clean headless checks, cold-copy and negative-path verification, and software-rendered UI captures. No target performance result is claimed.
 
-### Implementation sequence after review
+### Implementation sequence (delivered)
 
 **Commit 1: Project and verification harness**
 
@@ -130,11 +130,11 @@ Release dependencies such as Steam credentials/app ID, licensed art/audio and ph
 
 ## Scope decisions and outstanding evidence
 
-- Before coding: user review of these two documents is required by the brief.
+- The user reviewed and approved these two documents before M0 coding.
 - M0 defines all named autoloads but implements only genuine foundation behavior. Save persistence belongs in M6.
 - Placeholder generation starts in M1; bulk import, validation dock and icons are complete by M5.
 - Baseline interaction feedback starts in M1; M3 delivers visual quality, M6 delivers final audio/UI coverage.
 - Runtime restoration uses baked base plus dynamic stages initially; validate in M3.
-- Exact Godot/GUT versions, engine property compatibility and available graphics hardware are not yet verified.
+- Godot 4.7.2 and compatible GUT 9.7.1 are pinned and verified. Engine warning settings and Jolt are tested. The Cloud host has software OpenGL but lacks required Vulkan surface support; target GPU and physical-controller checks remain pending.
 - Performance targets remain acceptance gates until measured on appropriate hardware; headless success cannot establish them.
 - Changes to these decisions are recorded with reasons and affected acceptance criteria before the corresponding milestone is closed.

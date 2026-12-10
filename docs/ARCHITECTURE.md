@@ -1,7 +1,7 @@
 # Deep Shelter — Architecture
 
-Status: proposed design, awaiting the requested review before implementation.
-Scope of this revision: architecture for M0–M7; no game code has been written.
+Status: approved; M0 implemented and headless acceptance verified on 2026-12-10. Hardware checks remain pending in `M0_REPORT.md`.
+Scope of this revision: implemented foundation contracts plus planned M1–M7 architecture.
 
 ## 1. Product and engineering contract
 
@@ -18,7 +18,7 @@ The full target is 150–200 item types, 7,000–9,000 items, 8–10 rooms acros
 
 ## 2. Project layout
 
-The project root will be `/workspace` unless a repository is supplied before implementation.
+The project root is `/workspace`, with a local Git repository and no remote configured.
 
 ```text
 res://
@@ -173,4 +173,6 @@ The whole-bunker <200 item draw-call aspiration is tight with 150–200 types an
 
 ## 11. Current state and review gate
 
-Only `docs/ARCHITECTURE.md` and `docs/MILESTONE_PLAN.md` exist for this project. Engine selection, GUT installation, project configuration and code remain unstarted. After the user reviews these documents, implement M0 only and report its evidence and remaining limitations before requesting M1.
+The user approved the design before coding. M0 now uses Godot 4.7.2 and GUT 9.7.1; exact hashes and provenance are recorded in `tools/dependencies.lock.json` and `docs/DEPENDENCIES.md`. All six autoloads, typed Resources, validated settings persistence, input bindings, localized shell and verification tooling are implemented. The default catalog is empty, world saving explicitly unavailable, and no M1 gameplay has been started.
+
+`tools/check.sh` performs import, explicit loading/validation of every first-party script, GUT tests with a nonempty JUnit result, and a separate startup smoke. `tools/check_failure_paths.sh` verifies a cold copy and two rejection paths. See `docs/M0_REPORT.md` for evidence and the unresolved Vulkan/physical-controller checks. Await approval before M1.

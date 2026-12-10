@@ -1,0 +1,25 @@
+# Dependency provenance
+
+Verified on 2026-12-10. Exact digests are in `tools/dependencies.lock.json`.
+
+| Dependency | Pin | Source | License and handling |
+| --- | --- | --- | --- |
+| Godot, standard Linux x86_64 | 4.7.2.stable.official.ed1daf0bf | https://github.com/godotengine/godot/releases/tag/4.7.2-stable | MIT plus bundled third-party notices; engine is not vendored |
+| GUT | 9.7.1, for Godot 4.7.x | https://github.com/bitwes/Gut/releases/tag/v9.7.1 | MIT; original `addons/gut/LICENSE.md` retained |
+| JetBrains Mono variable font | Exact file SHA256 in lock | https://github.com/google/fonts/tree/main/ofl/jetbrainsmono | SIL OFL 1.1; `assets/ui/fonts/OFL.txt` retained |
+
+Godot's latest-stable release endpoint returned 4.7.2. The official Linux archive's SHA512 was verified against the release's `SHA512-SUMS.txt`, and its executable SHA256 matched the installed executable. Other-platform binaries must be verified against their corresponding official checksums when installed.
+
+GUT's generic latest-release endpoint returned 9.6.1, but its compatibility table and `versions.json` identify 9.7.1 as the Godot 4.7 release. The matching tagged archive was selected, hashed, and its entire `addons/gut` directory compared byte-for-byte with the vendored source. No GUT source modifications were made.
+
+The font is vendored by exact content hash, so future changes to its upstream main branch do not affect this build. Placeholder geometry/art is not yet present; M1 begins that pipeline. There are no purchased assets, external music or SFX in M0.
+
+## Warning policy
+
+All normally enabled first-party GDScript warnings are promoted to errors. Untyped declarations and inferred declarations are also errors, enforcing explicit annotations. Godot 4.7 uses per-warning severity (`2` = error); directory rules do not encode warning severity. The stock `res://addons` warning exclusion is retained for unmodified third-party code. Runtime engine diagnostics are still rejected by the harness even when they originate in an addon.
+
+Dynamic `Variant`/`Dictionary` values are restricted to engine reflection, ConfigFile decoding, GUT APIs and tool entry boundaries. Persisted values are checked against the exported property's expected type before assignment; typed Resources and collections carry application data.
+
+## Updating
+
+Update pins intentionally, verify upstream compatibility and checksums, preserve notices, and run both check scripts on a fresh import. Retain `.gd.uid`, `.import` source metadata and the CSV's generated `.translation` resources. The translations are tracked because project settings reference them before a first editor import. Do not commit `.godot`, tool download archives, or personal settings.
