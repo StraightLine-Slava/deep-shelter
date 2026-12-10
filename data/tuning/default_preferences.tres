@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="UserPreferences" load_steps=2 format=3]
+[ext_resource type="Script" path="res://scripts/data/user_preferences.gd" id="1"]
+[resource]
+script=ExtResource("1")
+fov=85.0
+mouse_sensitivity=0.15
+gamepad_sensitivity=1.0
+invert_y=false
+head_bob=true
+motion_reduction=false
+ui_scale=1.0
+language="en"
+master_volume=0.8
+music_volume=0.65
+ambience_volume=0.7
+sfx_volume=0.8
+ui_volume=0.7

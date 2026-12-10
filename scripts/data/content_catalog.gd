@@ -1,0 +1,51 @@
+class_name ContentCatalog
+extends Resource
+
+@export var categories: Array[CategoryDef] = []
+@export var items: Array[ItemDef] = []
+
+func validate(localization_keys: PackedStringArray) -> PackedStringArray:
+	var issues: PackedStringArray = []
+	var known_categories: Dictionary[StringName, CategoryDef] = {}
+	var known_items: Dictionary[StringName, bool] = {}
+	for category: CategoryDef in categories:
+		if category == null:
+			issues.append("catalog: null category reference")
+			continue
+		var context: String = _context(category, category.id)
+		if category.id.is_empty() or known_categories.has(category.id):
+			issues.append(context + ": empty or duplicate category ID")
+		known_categories[category.id] = category
+		if not localization_keys.has(String(category.name_key)):
+			issues.append(context + ": missing category localization key")
+		if not CategoryDef.IconShape.values().has(category.icon_shape):
+			issues.append(context + ": invalid category icon shape")
+		if category.floor_zone.is_empty():
+			issues.append(context + ": missing floor zone")
+	for item: ItemDef in items:
+		if item == null:
+			issues.append("catalog: null item reference")
+			continue
+		var context: String = _context(item, item.id)
+		if item.id.is_empty() or known_items.has(item.id):
+			issues.append(context + ": empty or duplicate item ID")
+		known_items[item.id] = true
+		if not localization_keys.has(String(item.display_name_key)):
+			issues.append(context + ": missing item localization key")
+		if item.category == null or known_categories.get(item.category.id) != item.category:
+			issues.append(context + ": category must reference a registered definition")
+		if not item.slot_footprint.is_finite() or item.slot_footprint.x <= 0.0 or item.slot_footprint.y <= 0.0 or item.slot_footprint.z <= 0.0:
+			issues.append(context + ": footprint must be finite and positive")
+		if item.max_stack < 1:
+			issues.append(context + ": maximum stack must be positive")
+		if item.scene == null or not item.scene.can_instantiate():
+			issues.append(context + ": missing visual scene")
+		if item.collision_shape == null:
+			issues.append(context + ": missing collision shape")
+		if item.icon == null:
+			issues.append(context + ": missing icon")
+	issues.sort()
+	return issues
+
+func _context(resource: Resource, id: StringName) -> String:
+	return "%s [%s]" % [resource.resource_path if not resource.resource_path.is_empty() else "catalog", id]

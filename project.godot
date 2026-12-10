@@ -8,6 +8,14 @@ config/features=PackedStringArray("4.7", "Forward Plus")
 config/use_custom_user_dir=true
 config/custom_user_dir_name="DeepShelter"
 
+[autoload]
+EventBus="*res://scripts/core/event_bus.gd"
+Settings="*res://scripts/core/settings.gd"
+ItemDB="*res://scripts/core/item_db.gd"
+GameState="*res://scripts/core/game_state.gd"
+SaveManager="*res://scripts/core/save_manager.gd"
+AudioDirector="*res://scripts/core/audio_director.gd"
+
 [display]
 window/size/viewport_width=1280
 window/size/viewport_height=800
