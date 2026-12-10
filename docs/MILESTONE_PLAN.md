@@ -1,0 +1,140 @@
+# Deep Shelter — Milestone Plan
+
+Status: planning documents prepared; awaiting review before any code.
+Current milestone: M0 Foundation, documentation checkpoint only.
+
+## Working agreement
+
+1. Review this plan and `ARCHITECTURE.md` before implementation.
+2. Implement one milestone at a time. Stop after its report; start the next only when the user says so.
+3. Keep architecture, this plan and the backlog current. No unfinished in-scope stubs or hidden deferrals.
+4. Use small logical commits once implementation begins. There is no existing repository in the supplied workspace; initialize a local repository if none is provided. Do not publish or create a remote implicitly.
+5. After every meaningful code/configuration/content change, run headless import and the relevant GUT suite. Fix errors and warnings before reporting completion.
+6. Record exact verification commands, results, engine/dependency versions and honest hardware limits. An unmeasured criterion remains pending.
+
+## M0 — Foundation
+
+### Documentation checkpoint (current)
+
+- [x] Read the complete user brief.
+- [x] Inspect the workspace for existing project files and instructions.
+- [x] Write `docs/ARCHITECTURE.md`.
+- [x] Write `docs/MILESTONE_PLAN.md`.
+- [ ] User review before coding.
+
+No Godot project or tests exist yet. No import, test, frame-rate or visual acceptance result is claimed at this checkpoint.
+
+### Implementation sequence after review
+
+**Commit 1: Project and verification harness**
+
+- Verify and pin latest stable Godot 4.x and compatible GUT; record versions, checksums and licenses.
+- Initialize the project/folder structure, ignore generated caches, retain importable source assets and configure Forward+ and built-in Jolt.
+- Enable first-party warnings as errors, including untyped declarations, using settings verified on that release.
+- Install pinned GUT and implement `tools/check.sh`: headless import → GUT suite → startup smoke, with failure propagation and saved logs.
+- Add a meaningful minimal scene lifecycle test so the first harness run proves code execution, not merely discovery of zero tests.
+- Run import and tests.
+
+**Commit 2: Typed services and data boundary**
+
+- Add EventBus, Settings, ItemDB, GameState, SaveManager and AudioDirector with the bounded M0 responsibilities in the architecture.
+- Add explicit bootstrap sequencing, typed errors/results and a clear startup failure display.
+- Add minimal item/category schemas and deterministic catalog loading/validation. Empty playable content is intentional in M0; fixtures cover valid and rejected entries.
+- Implement settings defaults, validation and basic separate-file round-trip; add audio buses and apply gains.
+- Expose session lifecycle and save capability state without fake persistence methods. Save/load itself remains M6.
+- Test catalog duplicates/references, settings validation/persistence, initialization and clean session reset. Run import and tests.
+
+**Commit 3: Input foundation and runnable shell**
+
+- Configure semantic input actions for movement, look, sprint, crouch, jump, interact, drop, inspect, clipboard, pause, UI navigation and debug display.
+- Include keyboard/mouse, gamepad sticks/buttons and RT trigger, with explicit deadzones and separate look sensitivities. Validate required bindings and action names.
+- Provide a minimal localized foundation screen identifying the build and service readiness, with keyboard/gamepad UI navigation. It is not the M1 graybox or the final 3D main menu.
+- Establish Settings contracts for FOV, head bob, motion reduction and remapping data. Deliver user-facing rebinding editor in M6; do not imply it is usable in M0.
+- Add a diagnostic input view for device detection, analog values and contextual prompt switching.
+- Run import, GUT and startup smoke, then inspect the editor and running shell where graphics are available.
+
+**Commit 4: Handoff documentation**
+
+- Write README run instructions, `docs/BACKLOG.md`, dependency provenance and M0 verification evidence.
+- Update both planning documents to describe what actually shipped.
+- Run final checks and inspect repository status. Commit only intended project files.
+
+### Acceptance
+
+- Project opens without parse/import errors or warnings.
+- All six autoloads initialize in a deliberate order and expose real M0 behavior.
+- Required keyboard and gamepad actions exist; connected-device testing is recorded separately from binding tests.
+- GUT discovers and passes the expected tests headless; deliberate validation failures are asserted cleanly.
+- `tools/check.sh` exits successfully on the good project and demonstrably propagates test failure through a temporary isolated test fixture.
+- Startup smoke completes cleanly. Record any unavailable editor/GPU/controller checks as pending rather than claiming complete acceptance.
+
+### M0 report format
+
+Report what was built, exact run/test commands, manual checks, known issues and the next proposed step. Include commit IDs and concise check results. Stop before M1.
+
+## M1 — Core loop in a graybox room
+
+Deliver a smoothly accelerating CharacterBody3D controller, sprint/crouch/jump/step-up, configurable camera and gamepad aim assistance. Build target queries, hover feedback, pickup/carry/place/drop/inspect, held-stack motion, wrong-category feedback, contextual prompts and section completion. Include generated material SFX and basic motion/particle feedback now, with final polish later.
+
+Create 10 item types across three categories through the placeholder pipeline. Implement three allocator patterns: front-to-back, stacked and leaning books. Full ItemDef fields, label-readable visuals and shared individual/batched asset contracts must be exercised by these examples. Sweep input exists with a data gate for the later upgrade.
+
+Acceptance: allocator tests prove deterministic layout, bounds, nonoverlap, mixed-item grouping and capacity; ownership tests prove no loss/duplication; mouse and gamepad loop feels good; measured 60 FPS in the graybox on documented hardware. Record manual feedback and settings behavior. Stop before M2.
+
+## M2 — Scale technology
+
+Deliver offline PileBaker/PileData, MultiMesh piles and shelf rendering, stable instance maps, spatial hashing, amortized proximity colliders, fake settling and temporary dropped-body recycling. Include pool exhaustion behavior and interruption tests.
+
+Create a 10,000-item stress scene with realistic type/material diversity and dense near-player interactions. Profile rendering, memory and pickup/place paths after warmup and from cold state. Verify picking after removals, cross-pile ownership and deterministic shelf reconstruction.
+
+Acceptance: 10k items, under 200 item draw calls in the defined representative visible workload, pickup/place hitch below 4 ms, and reproducible `docs/PERF.md` evidence including hardware, settings and measurement method. If all-bunker diversity breaks the goal, report the measured limitation and proposed batching change before accepting M2. Stop before M3.
+
+## M3 — Visual vertical slice
+
+Build one pantry from the modular placeholder kit with cream/green walls, warm tungsten and cool teal practicals, stencil signage, readable labels and intentional wear. Deliver baked LightmapGI base, room reflection probe, fog, decals, dust/interaction particles and the specified outline, scanner, compass, CRT, category plate and dust-layer shaders.
+
+Implement all four restoration stages and debug forcing, staged 3–5 second transitions, environment interpolation and quality presets (Low/Medium/High/Ultra/Deck). Implement graphics setting controls needed to assess these presets; complete settings UX remains M6. Record the dynamic-light/baked-base choice and any measured exceptions. Establish `docs/ART_GUIDE.md` and finalize asset replacement standards.
+
+Acceptance: matched-camera screenshots for stages 0–3 under `docs/screens/`, clean visual checks on all presets, MultiMesh hover proof, and Deck preset measurements on actual Steam Deck hardware. Cloud GPU captures may supplement but cannot replace Deck results. Record unavailable hardware as a blocking acceptance item. Stop before M4.
+
+## M4 — Progression
+
+Deliver the data-driven stars economy, discovery/completion idempotence, tier gates at 25%/60%, upgrade terminal, all upgrade mechanics, clipboard and internal achievements. Include the physical sorting chute, cart, and functional late-game comfort/cosmetic unlocks. Use representative placeholder content for radio themes, posters and the cat. Photo-mode unlock integration can be tested here; full camera/photo functionality is explicitly M7.
+
+Create deterministic pacing simulations with documented search/travel/placement assumptions and purchase order, including conservative scenarios. Economy data must be tuned through resources, not special cases in the simulator. Account for completion rewards and the fixed per-100-item trickle.
+
+Acceptance: first purchase under seven minutes (aiming for five to seven), no inter-purchase gap above 15 minutes through 90%, tests for progression math/prerequisites/reward replay, and manual proof that every delivered upgrade works. Report simulator assumptions alongside its results. Stop before M5.
+
+## M5 — Full bunker content
+
+Complete the hub/spoke bunker, all rooms, two floors and the sealed final chamber. Generate at least 150 ItemDefs, author 7,000–9,000 placed/scattered items and bake piles. Keep section sizes within the content budget. Add all 48 distinct placeholder tin robots, cabinet progression, 24 lore entries, optional playback/reading and the daylight ending.
+
+Complete remaining hanging-hook/crate-bin allocator patterns, ItemImporter, ItemValidator dock and IconBaker. Validate purchased-asset replacement through a representative supported model. Expand art/authoring documentation with the process for adding an item in under two minutes.
+
+Acceptance: full start-to-finish playthrough, zero content validator errors, accessible required items, reachable ending without optional lore, representative performance regression checks and reproducible content counts. Stop before M6.
+
+## M6 — Audio, UI, saves, settings and localization
+
+Deliver full ambience/music/SFX and tape ducking; polished HUD/clipboard/upgrade UI; 3D main menu; all settings and key rebinding; full English/Russian localization and glyph coverage.
+
+Implement three save slots, versioned JSON/debug and compressed/release encoding, typed snapshot boundaries, backups, recovery, timed/room/quit autosave, separate settings storage and real v1 migration fixtures. Wire all existing gameplay state into persistence. Do not use migration placeholders as a substitute for tested behavior.
+
+Acceptance: save round-trip/migration/corruption/recovery tests, inventory and world conservation across reload, localized strings, functioning keyboard/gamepad rebinding and restart persistence, safe interrupted audio/UI flows, and measured save-time evidence. Stop before M7.
+
+## M7 — Ship preparation
+
+Integrate version-compatible GodotSteam achievements, cloud saves and rich presence. Add Deck preset detection/override, full photo mode, crash-safe save fault-injection checks, Windows/Linux export presets and build automation. Audit licenses, input glyphs, fonts, optional effects defaults and asset provenance.
+
+Acceptance: clean exports run on fresh target machines; Steam integration works with supplied app configuration; cloud conflict/recovery behavior is tested; a 30-minute representative play session produces zero warnings/errors; desktop and Deck frame budgets, load/save timings and gamepad UX are measured. Deck Verified-quality is a target, not a claim of Valve certification.
+
+Release dependencies such as Steam credentials/app ID, licensed art/audio and physical hardware are recorded explicitly when needed. No publishing or commercial-release action is implied by local build work.
+
+## Scope decisions and outstanding evidence
+
+- Before coding: user review of these two documents is required by the brief.
+- M0 defines all named autoloads but implements only genuine foundation behavior. Save persistence belongs in M6.
+- Placeholder generation starts in M1; bulk import, validation dock and icons are complete by M5.
+- Baseline interaction feedback starts in M1; M3 delivers visual quality, M6 delivers final audio/UI coverage.
+- Runtime restoration uses baked base plus dynamic stages initially; validate in M3.
+- Exact Godot/GUT versions, engine property compatibility and available graphics hardware are not yet verified.
+- Performance targets remain acceptance gates until measured on appropriate hardware; headless success cannot establish them.
+- Changes to these decisions are recorded with reasons and affected acceptance criteria before the corresponding milestone is closed.

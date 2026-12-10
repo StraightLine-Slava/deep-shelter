@@ -1,0 +1,176 @@
+# Deep Shelter — Architecture
+
+Status: proposed design, awaiting the requested review before implementation.
+Scope of this revision: architecture for M0–M7; no game code has been written.
+
+## 1. Product and engineering contract
+
+Deep Shelter is a calm first-person organizing game set in a warm, tactile 1986 bunker. Its central loop is pick up → identify → carry → place. Restoration lighting makes progress visible; progression rewards items, sections, shelves, rooms and discovery without timers or failure penalties.
+
+The full target is 150–200 item types, 7,000–9,000 items, 8–10 rooms across two floors plus a final chamber, 48 collectibles and 24 lore items. M0 establishes infrastructure only. Later systems described here are planned contracts, not claims of implemented functionality.
+
+- Godot latest stable 4.x at implementation time; verify the release, then pin the exact engine version, download checksum and compatible GUT version. Upgrades require rerunning checks.
+- GDScript with typed variables, parameters, return values, collections and signals. First-party warnings are errors, including untyped declarations. Dynamic engine/JSON boundaries are explicitly validated and converted to typed models.
+- Forward+ is the primary renderer; built-in Jolt is selected and smoke-tested on the pinned version. Runtime piles never use continuous rigid-body simulation.
+- No C# without measured evidence and user approval.
+- Tunable content belongs in Resources, scenes or external data. Algorithms and structural constants may live in code; economy values, item definitions, movement tuning and room content may not.
+- Finish and report one milestone at a time. No implementation of the next milestone before approval. Deferred work is tracked in `docs/BACKLOG.md`, not hidden in in-scope stubs.
+
+## 2. Project layout
+
+The project root will be `/workspace` unless a repository is supplied before implementation.
+
+```text
+res://
+  project.godot
+  addons/                   # pinned GUT; GodotSteam in M7
+  assets/
+    placeholder/            # generated geometry, labels and palette materials
+    third_party/            # untouched purchased/imported source assets
+    audio/music/            # licensed or generated placeholder tracks
+    audio/sfx/
+    textures/ decals/ ui/
+  data/
+    categories/ items/ shelves/ upgrades/ rooms/ lore/
+    tuning/                 # movement, interaction, economy, audio, quality
+    localization/           # strings.csv, English and Russian
+  scenes/
+    main/ player/ world/ rooms/ props/ ui/
+  scripts/
+    core/                   # autoloads, bootstrap, persistence boundaries
+    data/                   # typed Resource schemas and validation
+    gameplay/               # interaction, carry, slots, piles, progression
+    rendering/              # quality, restoration, batching, outlines
+    tools/                  # @tool import, bake and validation tooling
+  shaders/
+  tests/
+    unit/ integration/ fixtures/ performance/
+  tools/                    # check, bake, simulation and export entry points
+  docs/
+```
+
+Runtime code does not depend on editor plugins or GUT. Test fixtures are excluded from shipping content discovery. Third-party code retains its license and provenance; project warning policy must not be disabled to accommodate it. A dependency that cannot run cleanly requires a compatible version or a documented, narrowly scoped upstream fix.
+
+## 3. Ownership, startup and dependency direction
+
+Resources → pure domain services → application state → scene adapters → presentation. Domain code must run headless and must not query cameras, UI nodes or the scene tree to calculate results.
+
+Autoload registration order:
+
+| Service | Responsibility | Initial delivery |
+| --- | --- | --- |
+| `EventBus` | Explicit typed signals for committed state changes; never a string-based command bus | M0 |
+| `Settings` | Typed defaults, validated application, separate settings file and change notifications | M0 baseline; full UI/remapping/localization in M6 |
+| `ItemDB` | Load a deterministic content catalog, reject duplicates and malformed definitions, provide ID lookup | M0 minimal item/category schemas and validator; richer tooling M1/M5 |
+| `GameState` | Session lifecycle and authoritative counters; domain transactions added with their milestones | M0 baseline; gameplay M1; economy M4 |
+| `SaveManager` | Own save-path/slot conventions and honest availability reporting | M0 lifecycle only; actual persistence M6 |
+| `AudioDirector` | Own Music, Ambience, SFX and UI buses, bus gains and routing | M0 baseline; interaction SFX M1; full audio/ducking M6 |
+
+A bootstrap scene explicitly initializes these services in dependency order, checks results and then enables the application. Avoid cross-autoload work in field initializers. Startup errors are reported with resource paths and actionable reasons; failed data validation prevents gameplay. Tests can inject catalogs and construct isolated state without depending on global singletons.
+
+M0 deliberately exposes no fake save/load or future upgrade methods. An unavailable save capability is explicit, not a method that returns success without writing. An empty gameplay catalog is valid during M0, and separate fixtures exercise valid and invalid catalog loading. M1 requires populated playable content.
+
+Signals carry stable IDs and typed payloads, such as item ID, section ID and count. A command validates and commits once before emitting an event. UI, animation and audio cannot award currency or mutate ownership independently.
+
+## 4. Data contracts and validation
+
+Definitions are immutable authored Resources. Mutable session state is separate. Stable `StringName` IDs are used in saves and references; file paths are not persistent identity. Catalog manifests list resources explicitly and are sorted before validation, avoiding dependence on directory ordering or editor-only discovery.
+
+- `CategoryDef`: ID, localized name key, color, shape symbol and floor zone. Shape is always visible for color accessibility.
+- `ItemDef`: ID, name key, category, subcategory, visual scene, simple collision shape, size class, footprint, maximum stack, material-sound enum, weight feel, icon, optional lore and collectible flag.
+- `ShelfSectionDef`: stable section identity, category/subcategory acceptance, usable volume, spacing, fill pattern and computed capacity. Authored limits cannot exceed geometric capacity or the approximately 120-unit section content budget.
+- `UpgradeDef` and typed effect/level Resources: ID, tier, cost, prerequisites and effect parameters. Effects are validated types, not executable strings.
+- `RoomDef`: ID, section references, ambient profile and ordered restoration stages.
+- `LoreEntry`, `PileData`, `QualityPreset`, `PlayerTuning`, `InteractionTuning` and `EconomyDef`: introduced when used by their milestone.
+
+Validation rejects empty/duplicate IDs, missing references, missing localization, nonpositive footprints and stacks, invalid enums, unsupported visual structures, unreachable upgrade prerequisites and inconsistent restoration thresholds. Validation severity is explicit; production content must have zero errors. Tests assert expected invalid-data diagnostics without emitting unhandled engine errors.
+
+M0 implements only the schema fields needed for catalog validation and baseline settings. The full ItemDef contract and the ten representative placeholders arrive in M1; full editor diagnostics, import and thumbnail tooling arrive by M5.
+
+## 5. Gameplay transactions and deterministic shelving
+
+The player is a `CharacterBody3D`. A separate interaction query resolves a target to a stable item/section handle, regardless of whether the source is an individual placeholder, pooled collider or MultiMesh instance. Input actions drive commands; keyboard and gamepad share the same command path.
+
+Ownership follows an explicit state machine: pile/loose world → inventory → section, or inventory → loose world. Pickup and placement reserve their source/destination, validate capacity and category, commit ownership once and then animate the result. Interrupted tweens never duplicate or delete an item. Wrong placement preserves state and only triggers gentle item/label/audio feedback.
+
+The slot allocator is a pure service with typed inputs and a deterministic result containing transforms, occupied cells and rejection reasons. Coordinates use a documented section-local convention, quantized dimensions and stable ID ordering. No global random state or unordered dictionary traversal affects placement.
+
+M1 delivers `FRONT_TO_BACK`, `STACKED` and `LEANING_BOOKS`. `HANGING_HOOKS` and `CRATE_BIN` follow before full content validation in M5. Tests cover containment, overlap, exact capacity, rejection, mixed footprints, stable ordering and reproducibility.
+
+Saving only per-type counts requires layout to be a canonical function of the entire count set. Each placement computes this canonical layout; existing items that change slots settle with a short tween. Group order is stable by item ID. Packing is bounded by the section limit and benchmarked in M2. If this cannot meet the interaction budget, any switch to persisted slot assignments must be documented as a save-contract change, not silently introduced.
+
+Placed item visuals become MultiMesh batches per item type, section and mesh/material surface in M2. There are no per-item scene nodes after placement. Section, shelf and room completion are idempotent state transitions, so reloading or replaying an event cannot award stars twice.
+
+## 6. Piles, batching and asset replacement
+
+`PileBaker` runs an isolated editor/offline physics simulation and stores final transforms, stable instance IDs, item IDs, seed and bake schema version in `PileData`. Identical bake seeds are useful for authoring but do not guarantee identical physics across engine versions; the saved transforms are authoritative.
+
+Runtime piles use MultiMesh batches and a spatial hash. An amortized proximity pool binds simple colliders to nearby stable instance IDs. Removing an item updates both renderer indices and reverse maps atomically. Fake settling updates affected transforms and spatial entries without restarting pile physics. The pool must prevent interaction with already removed or obscured instances.
+
+Dropped items use a bounded temporary rigid-body pool, then convert to loose-pile instances on sleep. Pool exhaustion has a defined fallback that preserves inventory ownership and provides feedback; items are never silently discarded. Worst-case drop bursts belong in the M2 stress test.
+
+Purchased assets remain untouched in `assets/third_party/<pack>/`. Our wrapper scenes normalize meters, pivot, facing, scale, bounds and collision. An editor baker extracts supported static mesh surfaces into render descriptors for MultiMesh use. The same descriptor feeds individual held visuals and world batches. Unsupported animated or excessive-surface assets are reported by the validator. A replacement satisfying this contract needs data rebaking, not gameplay code changes.
+
+Readable placeholder labels may be authored with SubViewport rendering, then baked to textures/atlases. Thousands of live per-item SubViewports would violate the batching goal. Shared materials, atlas regions and instance custom data preserve identity without material duplication. IconBaker renders 256×256 transparent thumbnails from a fixed studio rig. ItemImporter measures AABBs and emits editable definitions using an explicit category CSV.
+
+Proposed art standards, finalized in `docs/ART_GUIDE.md`: 1 Godot unit = 1 meter, 0.5 m architectural grid, 512 px/m props, 1024 px/m hero objects, ORM-packed PBR textures and no pure black/white base colors. Modular geometry and UV2 must be bake-ready.
+
+## 7. Rendering and restoration decisions
+
+Use a baked static base with dynamic restoration lights. This preserves LightmapGI bounce and avoids streaming four large lightmap sets per room. Bake only persistent illumination into the base; lights that turn on later cannot leave strong permanent baked illumination in the dark stage. Quality and memory measurements in M3 determine whether a room needs an alternate approach.
+
+Each room has a box-projected reflection probe, practical light rig, local fog and restoration controller. Stage boundaries are data-driven: 0 below 30%, 1 from 30% to below 70%, 2 from 70% to below 100%, 3 at completion. Transitions take 3–5 seconds with staggered relay sounds and no camera shake. A debug menu can force all four stages; forced state is distinct from saved progression.
+
+Renderer constraints and professional alternatives:
+
+- Godot uses a viewport environment; independent overlapping `WorldEnvironment` nodes do not blend room grading automatically. Room volumes feed one environment controller that interpolates exposure, fog and supported adjustments. LUT blending needs a dedicated tested implementation if retained.
+- AgX availability is checked against the pinned release; Filmic is the documented fallback. No unsupported property names are assumed.
+- Hover outlines on MultiMesh need an additional hull pass or a small isolated hover representation. Per-instance custom data gates the effect; a flag alone does not create an outline.
+- One MultiMesh renders one mesh with its surfaces; arbitrary imported scenes and materials cannot be batched as one draw automatically. The asset baker and surface budget enforce this constraint.
+- Forward+ effects such as volumetric fog, SSIL and SSR cannot simply be enabled in Mobile. Low/Deck presets explicitly disable unsupported effects. A renderer change may require restart; the settings UI must say so.
+- SDFGI is an optional measured Ultra alternative, not an additive requirement on top of LightmapGI. Record memory, performance and dynamic-light trade-offs.
+- Lightmap/probe/occluder baking and visual validation require a graphics-capable run. A passing headless test is not evidence of visual quality.
+
+High/Ultra target SSAO, SSIL, SSR, subtle bloom, local volumetric haze and TAA or the supported upscaler. Presets also control shadows, render scale, LOD, particles, visibility and sharpening. Small items fade around 25 m; room occlusion uses baked occluders. CRT, scanner, compass, category plates and top-surface dust each have isolated shaders and representative test scenes in M3.
+
+## 8. Progression, audio and interface
+
+The economy definition stores section +1, shelf +2, room +5, every 100 placements +1, and first category discovery +1 star. Tier gates are 25% and 60% of bunker completion. Gate denominators are explicitly authored valid placements; collectibles and optional lore do not accidentally block the main ending.
+
+A deterministic pacing simulator uses declared travel/search/placement assumptions and purchase policy. It reports first purchase and gaps until 90%, across conservative and typical scenarios. Simulation estimates do not replace playtests. Baseline hold/sweep handling is designed in M1; the M4 Sweep Pickup upgrade controls its availability through data rather than creating another interaction implementation.
+
+AudioDirector routes material-based variants, bounded pitch variation, rhythmic placement feedback and restoration ambience. Lore ducking restores prior gains when interrupted. Placeholder tones and licensed sources include provenance. Settings control independent buses.
+
+HUD observes state and displays placed/total, section count, stars and carry state. Input device changes switch prompts. Settings support separate mouse/stick sensitivity, invert Y, FOV 70–110, head bob and motion reduction; later menus expose quality, UI scale, audio, language and remapping. Shape icons are always present. Localization keys start with M0 UI; M6 verifies full English/Russian coverage and font glyphs.
+
+## 9. Persistence boundary (implemented M6)
+
+Use versioned DTOs independent of live nodes. Debug saves are inspectable JSON; release saves use a documented compressed encoding of the same validated schema. Store pile removal bitsets, section counts, loose transforms, inventory, currency, purchases, discovered/completed IDs, collectibles, lore, restoration, playtime and relevant content version. Settings have their own versioned file. Three save slots have explicit selection; no slot is overwritten by inference.
+
+Snapshot authoritative state on the main thread; encode/compress/write the immutable snapshot on a worker. Serialize write requests and check completion on shutdown. Write a temp file on the same filesystem, flush/close, validate and promote with backup handling appropriate to the platform. Preserve the previous known-good save and recover from interrupted promotion. Atomic rename alone is not a guarantee against power loss; M7 validates crash scenarios.
+
+Autosave every two minutes, on room completion and on graceful quit. The user-facing save time target is <200 ms; record snapshot stall and total completion separately. Failed writes surface an actionable message and retain recovery data.
+
+Migration dispatch accepts known versions only. Deliver actual fixture-backed v1 → current migration with M6; do not create callable empty migrations for hypothetical versions. This resolves the brief's migration-stub wording while retaining its no-in-scope-stubs rule. Round-trip, corrupt file, unknown version, backup recovery and interrupted write tests are mandatory.
+
+## 10. Verification and budgets
+
+`tools/check.sh` will locate the pinned engine, run a headless editor import, run GUT noninteractively, and return nonzero on import, parse, test or first-party warning failure. A startup smoke run follows. Logs and test reports are retained. Run import and tests after every meaningful implementation change; documentation-only preparation cannot run them before a project exists.
+
+Tests are layered: pure Resource/domain GUT tests, scene integration tests, deterministic simulation tests and separate graphics/performance sessions. M0 includes meaningful bootstrap, catalog validation, settings and input-map tests; allocator tests arrive in M1, progression in M4, save/migrations in M6.
+
+| Budget | Measurement and delivery |
+| --- | --- |
+| GTX 1660 / RX 5600 class, 1440p High, 60+ FPS | Representative worst-room capture; document hardware and build |
+| Steam Deck, 1280×800, stable 45–60 FPS | Physical Deck validation; do not substitute cloud/software GPU numbers |
+| Under 2,000 worst-room draw calls | Include architecture, effects, shadows and items |
+| Under 200 item draw calls | Test representative visible diversity and mesh surfaces, not a single repeated mesh |
+| Pickup/place hitch under 4 ms | Record incremental CPU work and total frame time, warm/cold paths and percentiles/max |
+| SSD startup under 10 s; save under 200 ms | Repeatable release-build measurements, with hardware and sample count |
+| 30-minute clean play session | No engine errors/warnings; manual evidence remains separate from headless checks |
+
+The whole-bunker <200 item draw-call aspiration is tight with 150–200 types and multiple sections/surfaces. Preserve the goal by combining spatial batching, room visibility, low surface counts and LOD. M2 must explicitly measure and report any conflict with per-section batching; do not claim the target from a nonrepresentative stress scene.
+
+## 11. Current state and review gate
+
+Only `docs/ARCHITECTURE.md` and `docs/MILESTONE_PLAN.md` exist for this project. Engine selection, GUT installation, project configuration and code remain unstarted. After the user reviews these documents, implement M0 only and report its evidence and remaining limitations before requesting M1.
