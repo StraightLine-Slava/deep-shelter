@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+GODOT_BIN="${GODOT_BIN:-godot}"
+expected_version="$(cat .godot-version)"
+actual_version="$("$GODOT_BIN" --version)"
+if [[ "$actual_version" != "$expected_version" ]]; then
+  echo "Engine mismatch: expected $expected_version, got $actual_version" >&2
+  exit 1
+fi
+artifact_dir="${CHECK_ARTIFACT_DIR:-$PWD/.artifacts/check}"
+mkdir -p "$artifact_dir"
+artifact_dir="$(cd "$artifact_dir" && pwd)"
+test_home="$(mktemp -d)"
+trap 'rm -rf "$test_home"' EXIT
+export XDG_DATA_HOME="$test_home/data"
+export XDG_CONFIG_HOME="$test_home/config"
+export XDG_CACHE_HOME="$test_home/cache"
+mkdir -p "$XDG_DATA_HOME" "$XDG_CONFIG_HOME" "$XDG_CACHE_HOME"
+run_checked() {
+  local label="$1"
+  shift
+  timeout 180 "$@" 2>&1 | tee "$artifact_dir/$label.log"
+  if grep -E '(^|[[:space:]])(SCRIPT ERROR|ERROR|WARNING):' "$artifact_dir/$label.log"; then
+    echo "$label produced engine diagnostics" >&2
+    return 1
+  fi
+}
+run_checked import "$GODOT_BIN" --headless --path "$PWD" --editor --import
+rm -f "$artifact_dir/junit.xml"
+run_checked tests "$GODOT_BIN" --headless --path "$PWD" --script addons/gut/gut_cmdln.gd \
+  -gdir=res://tests -ginclude_subdirs -gexit -glog=1 \
+  "-gjunit_xml_file=$artifact_dir/junit.xml" -gdisable_colors
+python3 - "$artifact_dir/junit.xml" <<'PY'
+import sys
+import xml.etree.ElementTree as ET
+root = ET.parse(sys.argv[1]).getroot()
+cases = list(root.iter('testcase'))
+assert cases, 'GUT must execute at least one test'
+assert not list(root.iter('failure')), 'Test failures found'
+assert not list(root.iter('error')), 'Test errors found'
+assert not list(root.iter('skipped')), 'Pending tests are not acceptance evidence'
+print(f'Validated JUnit report: {len(cases)} executed test cases')
+PY
+run_checked smoke "$GODOT_BIN" --headless --path "$PWD" -- --smoke-test
+grep -qx FOUNDATION_READY "$artifact_dir/smoke.log"
+echo "All checks passed. Reports: $artifact_dir"
