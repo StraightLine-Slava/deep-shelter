@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Deterministic M1 placeholder source builder. Edit data/authoring/m1.json, not this script's content."""
 import csv, io, json, math, struct, wave
+from PIL import Image, ImageDraw, ImageFont
 from pathlib import Path
 from xml.sax.saxutils import escape
 ROOT = Path(__file__).resolve().parents[1]
@@ -18,33 +19,44 @@ for c in DATA['categories']:
     write(f'data/categories/{c["id"]}.tres',resource('CategoryDef','scripts/data/category_def.gd',f'id=&"{c["id"]}"\nname_key=&"{key}"\ncolor={color(c["color"])}\nicon_shape={c["shape"]}\nfloor_zone=&"upper"\n'))
 for item in DATA['items']:
     ident=item['id']; x,y,z=item['size']; kind=item['kind']; key='ITEM_'+ident.upper(); translations[key]=(item['en'],item['ru'])
-    scene='[gd_scene format=3]\n'+ext('FontFile','assets/ui/fonts/JetBrainsMono.ttf','font')
+    # One shared bilingual label texture per type, including held and batched visuals.
+    label_path=f'assets/placeholder/labels/{ident}.png'
+    label=Image.new('RGB',(256,256),(209,201,158)); draw=ImageDraw.Draw(label)
+    lines=[]
+    for language in ('en','ru'):
+        words=item[language].upper().split(); current=''
+        for word in words:
+            candidate=(current+' '+word).strip()
+            if len(candidate)>10 and current: lines.append(current); current=word
+            else: current=candidate
+        lines.append(current)
+    font=ImageFont.truetype(str(ROOT/'assets/ui/fonts/JetBrainsMono.ttf'),min(37,210//len(lines)))
+    line_height=font.size+8; top=(256-len(lines)*line_height)//2
+    for n,line in enumerate(lines): draw.text((128,top+n*line_height),line,font=font,fill=(31,46,36),anchor='mt')
+    (ROOT/label_path).parent.mkdir(parents=True,exist_ok=True); label.save(ROOT/label_path)
+    scene='[gd_scene format=3]\n'+ext('Texture2D',label_path,'labeltexture')
     scene+='[sub_resource type="StandardMaterial3D" id="bodymat"]\nalbedo_color='+color(item['color'])+'\nroughness=0.72\n'
     scene+='[sub_resource type="StandardMaterial3D" id="metal"]\nalbedo_color=Color(0.54,0.57,0.51,1)\nmetallic=0.7\nroughness=0.45\n'
     if kind in ('can','bottle'):
         scene+=f'[sub_resource type="CylinderMesh" id="body"]\ntop_radius={x/2 if kind=="can" else x*.32}\nbottom_radius={x/2}\nheight={y-0.012}\nradial_segments=20\nrings=1\n'
     else: scene+=f'[sub_resource type="BoxMesh" id="body"]\nsize={vec(item["size"])}\n'
     scene+=f'[sub_resource type="CylinderMesh" id="cap"]\ntop_radius={x*.49 if kind=="can" else x*.32}\nbottom_radius={x*.49 if kind=="can" else x*.32}\nheight=0.012\nradial_segments=20\nrings=1\n'
-    # Labels are intentionally rendered through one-shot transparent viewports in M1.
-    # They become baked shared atlas surfaces before the M2 instancing conversion.
     label_width=max(x*.9,0.055); label_height=y*.65
-    scene+='[sub_resource type="ViewportTexture" id="labeltexture"]\nresource_local_to_scene=true\nviewport_path=NodePath("LabelViewport")\n'
-    scene+='[sub_resource type="StandardMaterial3D" id="labelmat"]\nresource_local_to_scene=true\nshading_mode=0\nalbedo_texture=SubResource("labeltexture")\nroughness=1.0\n'
+    scene+='[sub_resource type="StandardMaterial3D" id="labelmat"]\nshading_mode=0\nalbedo_texture=ExtResource("labeltexture")\nroughness=1.0\n'
     scene+=f'[sub_resource type="QuadMesh" id="labelquad"]\nsize=Vector2({label_width},{label_height})\n'
     scene+=f'[node name="{ident}" type="Node3D"]\n[node name="Body" type="MeshInstance3D" parent="."]\nmesh=SubResource("body")\nmaterial_override=SubResource("bodymat")\n'
     if kind in ('can','bottle'):
         scene+=f'[node name="Cap" type="MeshInstance3D" parent="."]\nposition=Vector3(0,{y/2-0.006},0)\nmesh=SubResource("cap")\nmaterial_override=SubResource("metal")\n'
-    scene+='[node name="LabelViewport" type="SubViewport" parent="."]\ntransparent_bg=true\nsize=Vector2i(256,256)\nrender_target_update_mode=1\n'
-    scene+='[node name="Paper" type="ColorRect" parent="LabelViewport"]\noffset_right=256.0\noffset_bottom=256.0\ncolor=Color(0.82,0.79,0.62,1)\n'
-    scene+='[node name="Text" type="Label" parent="LabelViewport"]\noffset_left=10.0\noffset_top=20.0\noffset_right=246.0\noffset_bottom=236.0\ntheme_override_fonts/font=ExtResource("font")\ntheme_override_font_sizes/font_size=64\ntheme_override_colors/font_color=Color(0.12,0.18,0.14,1)\nhorizontal_alignment=1\nvertical_alignment=1\nautowrap_mode=2\ntext="'+key+'"\n'
     scene+=f'[node name="Label" type="MeshInstance3D" parent="."]\nposition=Vector3(0,0,{z/2+.003})\nmesh=SubResource("labelquad")\nmaterial_override=SubResource("labelmat")\n'
     write(f'scenes/props/items/{ident}.tscn',scene)
     rgb='#'+''.join(f'{round(v*255):02x}' for v in item['color'])
     write(f'assets/placeholder/icons/{ident}.svg',f'<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128"><rect x="30" y="12" width="68" height="104" rx="{18 if kind in ("can","bottle") else 3}" fill="{rgb}"/><path d="M34 47h60v44H34z" fill="#d1c99e"/><path d="M43 57h42M43 66h42M43 75h30" stroke="#304236" stroke-width="4"/></svg>')
     visual_path=item.get('scene_override',f'scenes/props/items/{ident}.tscn')
     extras=ext('Resource',f'data/categories/{item["category"]}.tres','cat')+ext('PackedScene',visual_path,'scene')+ext('Texture2D',f'assets/placeholder/icons/{ident}.svg','icon')
+    if (ROOT/f'data/render/{ident}.res').exists(): extras+=ext('Resource',f'data/render/{ident}.res','render')
     extras+='[sub_resource type="BoxShape3D" id="shape"]\nsize='+vec(item['size'])+'\n'
     props=f'id=&"{ident}"\ndisplay_name_key=&"{key}"\ncategory=ExtResource("cat")\nsubcategory=&"{kind}"\nscene=ExtResource("scene")\ncollision_shape=SubResource("shape")\nslot_footprint={vec([x,y,z+0.006])}\nmax_stack=8\nicon=ExtResource("icon")\nmaterial_sound={item["sound"]}\nweight_feel=0.3\n'
+    if (ROOT/f'data/render/{ident}.res').exists(): props+='render_data=ExtResource("render")\n'
     write(f'data/items/{ident}.tres',resource('ItemDef','scripts/data/item_def.gd',props,extras))
 cat_ext=''.join(ext('Resource',f'data/categories/{c["id"]}.tres','c'+str(i)) for i,c in enumerate(DATA['categories']))
 item_ext=''.join(ext('Resource',f'data/items/{v["id"]}.tres','i'+str(i)) for i,v in enumerate(DATA['items']))

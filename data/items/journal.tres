@@ -3,6 +3,7 @@
 [ext_resource type="Resource" path="res://data/categories/books.tres" id="cat"]
 [ext_resource type="PackedScene" path="res://scenes/props/items/journal.tscn" id="scene"]
 [ext_resource type="Texture2D" path="res://assets/placeholder/icons/journal.svg" id="icon"]
+[ext_resource type="Resource" path="res://data/render/journal.res" id="render"]
 [sub_resource type="BoxShape3D" id="shape"]
 size=Vector3(0.055, 0.22, 0.16)
 
@@ -19,3 +20,4 @@ max_stack=8
 icon=ExtResource("icon")
 material_sound=3
 weight_feel=0.3
+render_data=ExtResource("render")

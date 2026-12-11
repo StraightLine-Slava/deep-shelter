@@ -9,6 +9,7 @@ enum MaterialSound { METAL, GLASS, CARDBOARD, PAPER, PLASTIC, CLOTH, WOOD }
 @export var category: CategoryDef
 @export var subcategory: StringName = &""
 @export var scene: PackedScene
+@export var render_data: ItemRenderData
 @export var collision_shape: Shape3D
 @export var slot_footprint: Vector3 = Vector3.ZERO
 @export var max_stack: int = 1
