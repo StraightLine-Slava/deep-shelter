@@ -13,6 +13,11 @@ enum FillPattern { FRONT_TO_BACK, STACKED, LEANING_BOOKS }
 @export var frame_material: Material
 @export var complete_color: Color = Color(0.55, 0.85, 0.35)
 @export var frame_thickness: float = 0.035
+@export var plate_min_width: float = 1.25
+@export var plate_height: float = 0.35
+@export var plate_offset: float = 0.3
+@export var label_font_size: int = 42
+@export var label_pixel_size: float = 0.003
 
 func capacity() -> int:
 	var cells: int = 0

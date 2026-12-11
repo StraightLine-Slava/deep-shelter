@@ -41,7 +41,8 @@ for item in DATA['items']:
     write(f'scenes/props/items/{ident}.tscn',scene)
     rgb='#'+''.join(f'{round(v*255):02x}' for v in item['color'])
     write(f'assets/placeholder/icons/{ident}.svg',f'<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128"><rect x="30" y="12" width="68" height="104" rx="{18 if kind in ("can","bottle") else 3}" fill="{rgb}"/><path d="M34 47h60v44H34z" fill="#d1c99e"/><path d="M43 57h42M43 66h42M43 75h30" stroke="#304236" stroke-width="4"/></svg>')
-    extras=ext('Resource',f'data/categories/{item["category"]}.tres','cat')+ext('PackedScene',f'scenes/props/items/{ident}.tscn','scene')+ext('Texture2D',f'assets/placeholder/icons/{ident}.svg','icon')
+    visual_path=item.get('scene_override',f'scenes/props/items/{ident}.tscn')
+    extras=ext('Resource',f'data/categories/{item["category"]}.tres','cat')+ext('PackedScene',visual_path,'scene')+ext('Texture2D',f'assets/placeholder/icons/{ident}.svg','icon')
     extras+='[sub_resource type="BoxShape3D" id="shape"]\nsize='+vec(item['size'])+'\n'
     props=f'id=&"{ident}"\ndisplay_name_key=&"{key}"\ncategory=ExtResource("cat")\nsubcategory=&"{kind}"\nscene=ExtResource("scene")\ncollision_shape=SubResource("shape")\nslot_footprint={vec([x,y,z+0.006])}\nmax_stack=8\nicon=ExtResource("icon")\nmaterial_sound={item["sound"]}\nweight_feel=0.3\n'
     write(f'data/items/{ident}.tres',resource('ItemDef','scripts/data/item_def.gd',props,extras))

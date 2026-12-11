@@ -19,12 +19,19 @@ func _ready() -> void:
 	for x: float in [-thickness * 0.5, volume.x + thickness * 0.5]:
 		_box(Vector3(thickness, global_position.y + volume.y, thickness), Vector3(x, (volume.y - global_position.y) * 0.5, 0))
 		_box(Vector3(thickness, global_position.y + volume.y, thickness), Vector3(x, (volume.y - global_position.y) * 0.5, -volume.z))
+	var plate_width: float = maxf(volume.x + thickness * 2.0, definition.plate_min_width)
+	_box(Vector3(plate_width, definition.plate_height, thickness), Vector3(volume.x * 0.5, volume.y + definition.plate_offset, -thickness))
+	_box(Vector3(thickness, definition.plate_offset, thickness), Vector3(volume.x * 0.5, volume.y + definition.plate_offset * 0.5, -thickness))
+	var color_strip: MeshInstance3D = _box(Vector3(thickness, definition.plate_height, thickness * 0.2), Vector3(volume.x * 0.5 - plate_width * 0.5 + thickness, volume.y + definition.plate_offset, -thickness * 0.4), false)
+	var category_material: StandardMaterial3D = StandardMaterial3D.new()
+	category_material.albedo_color = definition.accepted_category.color
+	color_strip.material_override = category_material
 	label = Label3D.new()
 	label.font = preload("res://assets/ui/fonts/JetBrainsMono.ttf")
-	label.font_size = 42
-	label.pixel_size = 0.003
-	label.outline_size = 6
-	label.position = Vector3(volume.x * 0.5, volume.y + 0.3, 0.01)
+	label.font_size = definition.label_font_size
+	label.pixel_size = definition.label_pixel_size
+	label.outline_size = 2
+	label.position = Vector3(volume.x * 0.5, volume.y + definition.plate_offset, thickness * 0.3)
 	add_child(label)
 	set_count(0)
 	_strip = _box(Vector3(volume.x, thickness * 0.5, thickness), Vector3(volume.x * 0.5, -thickness, 0.01), false)
@@ -33,9 +40,9 @@ func _ready() -> void:
 	target.collision_mask = 0
 	var collision: CollisionShape3D = CollisionShape3D.new()
 	var shape: BoxShape3D = BoxShape3D.new()
-	shape.size = volume + Vector3(thickness * 2.0, 0.3, thickness * 2.0)
+	shape.size = Vector3(maxf(volume.x, plate_width), volume.y + 0.8, volume.z + thickness * 2.0)
 	collision.shape = shape
-	collision.position = Vector3(volume.x * 0.5, volume.y * 0.5, -volume.z * 0.5)
+	collision.position = Vector3(volume.x * 0.5, volume.y * 0.5 + 0.25, -volume.z * 0.5)
 	target.add_child(collision)
 	add_child(target)
 
