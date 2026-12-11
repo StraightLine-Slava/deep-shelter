@@ -22,9 +22,9 @@ func _aim(point: Vector3) -> void:
 
 func test_real_raycast_pickup_preview_wrong_shelf_and_place() -> void:
 	assert_true(_room.initialized)
-	var item: WorldItem = _room.items[0]
+	var item: PileRecord = _room.items[0]
 	await _aim(item.global_position)
-	assert_same(_room.get("_target"), item)
+	assert_same(_room.piles.record_for(_room.get("_target")), item)
 	_room.interact()
 	assert_eq(_room.model.inventory, [0])
 	await wait_seconds(0.2)
@@ -44,7 +44,7 @@ func test_real_raycast_pickup_preview_wrong_shelf_and_place() -> void:
 func test_complete_authored_room_through_scene_transactions() -> void:
 	var ids: Array[int] = _room.model.instances.keys()
 	for id: int in ids:
-		var item: WorldItem = _room.items[id]
+		var item: PileRecord = _room.items[id]
 		var definition: ItemDef = item.definition
 		await _aim(item.global_position)
 		_room.interact()
@@ -72,7 +72,7 @@ func test_drop_creates_repickable_physics_body_without_changing_identity() -> vo
 	_room.drop_held()
 	assert_true(_room.model.inventory.is_empty())
 	assert_true(_room.items.has(0))
-	assert_false(_room.items[0].freeze)
+	assert_false(_room.items[0].body.freeze)
 	await wait_physics_frames(10)
 	await _aim(_room.items[0].global_position)
 	_room.interact()

@@ -17,7 +17,10 @@ extends Node3D
 
 var model: OrganizingSession
 var initialized: bool = false
-var items: Dictionary[int, WorldItem] = {}
+var piles: PileWorld
+var items: Dictionary[int, PileRecord]:
+	get:
+		return piles.records
 var shelves: Dictionary[StringName, ShelfView] = {}
 var _target: Node3D
 var _ghost: MeshInstance3D
@@ -49,11 +52,21 @@ func _ready() -> void:
 			push_error("Invalid or duplicate section in training room")
 			return
 		shelves[shelf.definition.id] = shelf
+	piles = PileWorld.new()
+	$Items.add_child(piles)
 	for spawn: ItemSpawnDef in definition.spawns:
 		if not model.register_item(spawn.instance_id, spawn.item):
 			push_error("Invalid or duplicate item instance in room definition")
 			return
-		_spawn_world_item(spawn.instance_id, spawn.transform, false)
+		piles.add_static(spawn.instance_id, spawn.item, global_transform * spawn.transform, definition.id)
+	for placement: PilePlacement in definition.piles:
+		if placement.data == null or not piles.add_pile(placement.data, global_transform * placement.transform):
+			push_error("Invalid pile data or overlapping instance identities")
+			return
+		for index: int in range(placement.data.ids.size()):
+			if not model.register_item(placement.data.ids[index], placement.data.items[placement.data.types[index]]):
+				push_error("Invalid or duplicate baked instance in room")
+				return
 	_ghost = MeshInstance3D.new()
 	var ghost_material: StandardMaterial3D = StandardMaterial3D.new()
 	ghost_material.albedo_color = Color(0.5, 0.9, 0.6, 0.25)
@@ -80,13 +93,6 @@ func _exit_tree() -> void:
 	get_tree().paused = false
 	if initialized:
 		GameState.end_session()
-
-func _spawn_world_item(id: int, pose: Transform3D, loose: bool) -> void:
-	var item: WorldItem = WorldItem.new()
-	item.configure(model.definitions[model.instances[id]], id, loose)
-	$Items.add_child(item)
-	item.global_transform = pose
-	items[id] = item
 
 func _input(event: InputEvent) -> void:
 	if not initialized:
@@ -115,6 +121,7 @@ func _physics_process(delta: float) -> void:
 	if not initialized or pause_menu.visible:
 		return
 	_next_action = maxf(0.0, _next_action - delta)
+	piles.focus = player.global_position
 	_update_target(delta)
 	if not Input.is_action_pressed(&"interact"):
 		_sweep_id = &""
@@ -156,30 +163,29 @@ func _ray(from: Vector3, to: Vector3, mask: int = 11) -> Dictionary:
 
 func _update_target(delta: float) -> void:
 	if player.inspecting:
-		if is_instance_valid(_target) and _target is WorldItem:
-			(_target as WorldItem).set_hovered(false)
+		piles.set_hovered(-1)
 		_target = null
 		_ghost.hide()
 		target_text.text = tr("GAME_INSPECT_HINT")
 		return
 	var from: Vector3 = player.camera.global_position
-	var hit: Dictionary = _ray(from, from - player.camera.global_basis.z * tuning.reach)
+	var to: Vector3 = from - player.camera.global_basis.z * tuning.reach
+	var hit: Dictionary = _ray(from, to) if piles.prepare_ray(from, to) else {}
 	var next: Node3D = null
 	if not hit.is_empty():
 		var collider: Node = hit.collider as Node
-		if collider is WorldItem:
-			next = collider as WorldItem
+		if piles.record_for(collider) != null:
+			next = collider as Node3D
 		elif collider is Area3D and collider.get_parent() is ShelfView:
 			next = collider.get_parent() as ShelfView
 	if _tracker.gamepad and next == null and not player.inspecting:
 		_assist(delta)
-	if is_instance_valid(_target) and _target is WorldItem and _target != next:
-		(_target as WorldItem).set_hovered(false)
+
 	_target = next
 	_ghost.hide()
-	if _target is WorldItem:
-		var item: WorldItem = _target as WorldItem
-		item.set_hovered(true)
+	var item: PileRecord = piles.record_for(_target)
+	piles.set_hovered(item.instance_id if item != null else -1)
+	if item != null:
 		target_text.text = "%s %s · %s" % [item.definition.category.symbol(), tr(item.definition.display_name_key), tr(item.definition.category.name_key)]
 	elif _target is ShelfView:
 		var shelf: ShelfView = _target as ShelfView
@@ -202,9 +208,13 @@ func _assist(delta: float) -> void:
 	var best: float = deg_to_rad(tuning.aim_assist_degrees)
 	var best_point: Vector3 = Vector3.INF
 	var candidates: Array[Node3D] = []
-	for item: WorldItem in items.values():
+	for collider: PileCollider in piles.bound.values():
+		var item: PileRecord = items[collider.instance_id]
 		if model.inventory.is_empty() or model.instances[model.inventory[0]] == item.definition.id:
-			candidates.append(item)
+			candidates.append(collider)
+	for body: WorldItem in piles.loose_pool:
+		if body.instance_id >= 0 and (model.inventory.is_empty() or model.instances[model.inventory[0]] == body.definition.id):
+			candidates.append(body)
 	if not model.inventory.is_empty():
 		for shelf: ShelfView in shelves.values():
 			if shelf.definition.accepts(model.definitions[model.instances[model.inventory[0]]]):
@@ -227,8 +237,8 @@ func _assist(delta: float) -> void:
 func interact() -> void:
 	if not is_instance_valid(_target):
 		return
-	if _target is WorldItem:
-		var item: WorldItem = _target as WorldItem
+	var item: PileRecord = piles.record_for(_target)
+	if item != null:
 		if not _sweep_id.is_empty() and item.definition.id != _sweep_id:
 			return
 		var result: InteractionResult = model.pickup(item.instance_id)
@@ -239,8 +249,7 @@ func interact() -> void:
 		_in_flight[item.instance_id] = true
 		AudioDirector.play_item(item.definition.material_sound, false)
 		_puff(item.global_position)
-		var flying: Node3D = item.release_visual(self)
-		items.erase(item.instance_id)
+		var flying: Node3D = piles.take(item.instance_id)
 		_target = null
 		_fly_pickup(flying, result.instance_id)
 		_next_action = tuning.pickup_interval
@@ -250,7 +259,6 @@ func interact() -> void:
 	_refresh_hud()
 
 func place_into(shelf: ShelfView) -> void:
-	var slot: SlotPlacement = model.preview(shelf.definition.id)
 	var result: InteractionResult = model.place_next(shelf.definition.id)
 	if not result.succeeded():
 		shelf.reject()
@@ -263,7 +271,7 @@ func place_into(shelf: ShelfView) -> void:
 	add_child(flying)
 	flying.global_transform = hand.global_transform
 	shelf.refresh(model.sections[shelf.definition.id], model, result.instance_id)
-	var destination: Transform3D = shelf.global_transform * slot.transform
+	var destination: Transform3D = shelf.global_transform * shelf.pose_for(result.instance_id)
 	var tween: Tween = create_tween()
 	tween.tween_property(flying, "global_transform", destination, tuning.flight_seconds).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tween.tween_callback(func() -> void:
@@ -312,6 +320,9 @@ func _rebuild_held() -> void:
 func drop_held() -> void:
 	if model.inventory.is_empty():
 		return
+	if piles.available_loose() < model.inventory.size():
+		_reject(&"DROP_POOL_FULL")
+		return
 	var poses: Array[Transform3D] = []
 	var forward: Vector3 = -player.global_basis.z
 	for index: int in range(model.inventory.size()):
@@ -332,7 +343,7 @@ func drop_held() -> void:
 		poses.append(query.transform)
 	var dropped: Array[int] = model.drop_all()
 	for index: int in range(dropped.size()):
-		_spawn_world_item(dropped[index], poses[index], true)
+		piles.drop(dropped[index], model.definitions[model.instances[dropped[index]]], poses[index])
 	player.inspecting = false
 	_rebuild_held()
 

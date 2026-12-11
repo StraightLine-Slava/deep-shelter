@@ -6,6 +6,7 @@ const OUTLINE: Material = preload("res://assets/placeholder/outline.tres")
 var instance_id: int = -1
 var definition: ItemDef
 var visual: Node3D
+var collider: CollisionShape3D
 
 func configure(item: ItemDef, id: int, loose: bool) -> void:
 	definition = item
@@ -18,9 +19,10 @@ func configure(item: ItemDef, id: int, loose: bool) -> void:
 	continuous_cd = true
 	visual = item.scene.instantiate() as Node3D
 	add_child(visual)
-	var collider: CollisionShape3D = CollisionShape3D.new()
+	if collider == null:
+		collider = CollisionShape3D.new()
+		add_child(collider)
 	collider.shape = item.collision_shape
-	add_child(collider)
 
 func set_hovered(hovered: bool) -> void:
 	if visual is MeshInstance3D:
@@ -35,5 +37,14 @@ func release_visual(parent: Node3D) -> Node3D:
 	visual.reparent(parent, true)
 	var released: Node3D = visual
 	visual = null
-	queue_free()
+	reset()
 	return released
+
+func reset() -> void:
+	freeze = true
+	collision_layer = 0
+	collision_mask = 0
+	instance_id = -1
+	if is_instance_valid(visual):
+		visual.queue_free()
+	visual = null

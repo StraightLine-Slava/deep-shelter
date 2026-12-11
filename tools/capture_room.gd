@@ -26,8 +26,8 @@ func _capture() -> void:
 		return
 	await _frame("room-start.png")
 	var items: Dictionary = _room.get("items")
-	var first: Node3D = items[0] as Node3D
-	await _aim(first.global_position)
+	var first: RefCounted = items[0] as RefCounted
+	await _aim(first.get("global_position"))
 	await _frame("item-hover.png")
 	_room.call("interact")
 	await create_timer(0.25).timeout
@@ -47,7 +47,7 @@ func _capture() -> void:
 		if id == 0:
 			continue
 		items = _room.get("items")
-		await _aim((items[id] as Node3D).global_position)
+		await _aim((items[id] as RefCounted).get("global_position"))
 		_room.call("interact")
 		var definition: ItemDef = model.definitions[model.instances[id]]
 		for candidate: Variant in shelves.values():

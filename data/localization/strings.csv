@@ -80,3 +80,5 @@ INVALID_FOOTPRINT,This item does not fit this section.,Предмет не по�
 UI_PLAY,Enter the sorting room,Войти в комнату порядка
 GAME_STICK_SENSITIVITY,Gamepad sensitivity,Чувствительность геймпада
 GAME_INSPECT_HINT,Mouse / right stick: rotate · F / X: return,Мышь / правый стик: вращать · F / X: вернуться
+DROP_POOL_FULL,Let the dropped items settle first,Подождите пока упавшие предметы улягутся
+ROOM_STRESS,Load test · 10 000 items,Нагрузочный тест · 10 000 предметов

@@ -5,3 +5,4 @@ extends Resource
 @export var name_key: StringName = &""
 @export var spawns: Array[ItemSpawnDef] = []
 @export var sections: Array[ShelfSectionDef] = []
+@export var piles: Array[PilePlacement] = []

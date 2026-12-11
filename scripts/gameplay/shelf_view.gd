@@ -7,7 +7,11 @@ extends Node3D
 var label: Label3D
 var target: Area3D
 var _strip: MeshInstance3D
-var _placed: Dictionary[int, Node3D] = {}
+var _placed: Dictionary[int, ItemBatch] = {}
+var batches: Dictionary[StringName, ItemBatch] = {}
+var _poses: Dictionary[int, Transform3D] = {}
+var _goals: Dictionary[int, Transform3D] = {}
+var _hidden: Dictionary[int, bool] = {}
 var _motion: Dictionary[int, Tween] = {}
 var _flash: Tween
 
@@ -55,25 +59,33 @@ func set_count(count: int) -> void:
 	label.modulate = definition.complete_color if count == definition.capacity() else definition.accepted_category.color
 
 func refresh(state: SectionState, model: OrganizingSession, hidden_instance: int = -1) -> void:
+	var grouped: Dictionary[StringName, Array] = {}
+	for id: int in state.instances:
+		var type: StringName = model.instances[id]
+		if not grouped.has(type):
+			grouped[type] = []
+		grouped[type].append(id)
+	for type: StringName in grouped:
+		grouped[type].sort()
+	if hidden_instance >= 0:
+		_hidden[hidden_instance] = true
 	for slot: SlotPlacement in state.layout.slots:
-		var matching: Array[int] = []
-		for id: int in state.instances:
-			if model.instances[id] == slot.item_id:
-				matching.append(id)
-		matching.sort()
-		var instance_id: int = matching[slot.ordinal]
+		var instance_id: int = grouped[slot.item_id][slot.ordinal]
+		_goals[instance_id] = slot.transform
+		if not batches.has(slot.item_id):
+			var batch: ItemBatch = ItemBatch.new()
+			add_child(batch)
+			batch.configure(model.definitions[slot.item_id].render_data, definition.capacity())
+			batches[slot.item_id] = batch
 		if not _placed.has(instance_id):
-			var visual: Node3D = model.definitions[slot.item_id].scene.instantiate() as Node3D
-			add_child(visual)
-			visual.transform = slot.transform
-			_placed[instance_id] = visual
-		elif _placed[instance_id].transform != slot.transform:
+			_placed[instance_id] = batches[slot.item_id]
+			_placed[instance_id].insert(instance_id, slot.transform)
+			_set_pose(slot.transform, instance_id)
+		elif _poses[instance_id] != slot.transform:
 			if _motion.has(instance_id) and _motion[instance_id].is_valid():
 				_motion[instance_id].kill()
 			_motion[instance_id] = create_tween()
-			_motion[instance_id].tween_property(_placed[instance_id], "transform", slot.transform, tuning.settle_seconds)
-		if instance_id == hidden_instance:
-			_placed[instance_id].hide()
+			_motion[instance_id].tween_method(_set_pose.bind(instance_id), _poses[instance_id], slot.transform, tuning.settle_seconds)
 	set_count(state.layout.occupied_cells)
 	if state.complete:
 		var material: StandardMaterial3D = StandardMaterial3D.new()
@@ -84,14 +96,26 @@ func refresh(state: SectionState, model: OrganizingSession, hidden_instance: int
 		_strip.material_override = material
 		create_tween().tween_property(material, "emission_energy_multiplier", 1.0, tuning.feedback_seconds * 0.5)
 
+func _set_pose(pose: Transform3D, instance_id: int) -> void:
+	_poses[instance_id] = pose
+	_placed[instance_id].set_pose(instance_id, pose, _hidden.has(instance_id))
+
+func pose_for(instance_id: int) -> Transform3D:
+	return _goals[instance_id]
+
 func reveal(instance_id: int, motion_reduced: bool) -> void:
 	if not _placed.has(instance_id):
 		return
-	var visual: Node3D = _placed[instance_id]
-	visual.show()
+	_hidden.erase(instance_id)
+	var pose: Transform3D = _goals[instance_id]
+	_placed[instance_id].set_pose(instance_id, pose)
 	if not motion_reduced:
-		visual.scale = Vector3(1.08, 0.88, 1.08)
-		create_tween().tween_property(visual, "scale", Vector3.ONE, tuning.settle_seconds).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		var squashed: Transform3D = pose
+		squashed.basis = pose.basis.scaled_local(Vector3(1.08, 0.88, 1.08))
+		if _motion.has(instance_id) and _motion[instance_id].is_valid():
+			_motion[instance_id].kill()
+		_motion[instance_id] = create_tween()
+		_motion[instance_id].tween_method(_set_pose.bind(instance_id), squashed, pose, tuning.settle_seconds).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 func reject() -> void:
 	if _flash != null and _flash.is_valid():
