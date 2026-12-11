@@ -12,7 +12,7 @@ Godot's latest-stable release endpoint returned 4.7.2. The official Linux archiv
 
 GUT's generic latest-release endpoint returned 9.6.1, but its compatibility table and `versions.json` identify 9.7.1 as the Godot 4.7 release. The matching tagged archive was selected, hashed, and its entire `addons/gut` directory compared byte-for-byte with the vendored source. No GUT source modifications were made.
 
-The font is vendored by exact content hash, so future changes to its upstream main branch do not affect this build. Placeholder geometry/art is not yet present; M1 begins that pipeline. There are no purchased assets, external music or SFX in M0.
+The font is vendored by exact content hash, so future changes to its upstream main branch do not affect this build. M1 adds original generated primitive geometry, SVG placeholder icons and 56 original generated PCM tones from `tools/generate_m1_assets.py`. These require no external downloads or third-party audio license. There are no purchased assets or external music/SFX.
 
 ## Warning policy
 

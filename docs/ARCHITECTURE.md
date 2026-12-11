@@ -1,9 +1,9 @@
 # Deep Shelter — Architecture
 
-Status: approved; M0 implemented and headless acceptance verified on 2026-12-10. Hardware checks remain pending in `M0_REPORT.md`.
-Scope of this revision: implemented foundation contracts plus planned M1–M7 architecture.
+Status: approved; M0 and M1 implemented, with clean headless verification through 2026-12-11. Manual/controller/GPU acceptance remains pending in `M1_REPORT.md`.
+Scope of this revision: implemented foundation/core loop contracts plus planned M2–M7 architecture.
 
-M1 implementation is authorized on 2026-12-11. Its allocator uses a section-local integer cell grid: multi-cell footprints reserve contiguous cells, stacking tapers by layer, and leaning books reserve their conservative rotated bounds. Visual scenes use center pivots, meters and +Z label-facing direction. An isolated organizing session owns stable integer instance IDs across world, inventory and sections; animation only presents committed transactions. This replaces the earlier provisional bottom-pivot convention before any item art was authored.
+M1 was authorized on 2026-12-11. Its implemented allocator uses a section-local integer cell grid: multi-cell footprints reserve contiguous cells, stacking tapers by layer, and leaning books reserve their conservative rotated bounds. Visual scenes use center pivots, meters and +Z label-facing direction. An isolated organizing session owns stable integer instance IDs across world, inventory and sections; animation only presents committed transactions. GameState exposes the resulting progress counters; the room's OrganizingSession owns item identity and placement state.
 
 ## 1. Product and engineering contract
 
@@ -175,6 +175,6 @@ The whole-bunker <200 item draw-call aspiration is tight with 150–200 types an
 
 ## 11. Current state and review gate
 
-The user approved the design before coding. M0 now uses Godot 4.7.2 and GUT 9.7.1; exact hashes and provenance are recorded in `tools/dependencies.lock.json` and `docs/DEPENDENCIES.md`. All six autoloads, typed Resources, validated settings persistence, input bindings, localized shell and verification tooling are implemented. The default catalog is empty, world saving explicitly unavailable, and no M1 gameplay has been started.
+The user approved the design before coding. The project uses Godot 4.7.2 and GUT 9.7.1; exact hashes and provenance are recorded in `tools/dependencies.lock.json` and `docs/DEPENDENCIES.md`. All six autoloads, typed Resources, settings persistence, input bindings, localized menu and verification tooling are implemented. M1 adds ten ItemDefs, thirty instances, three shelf sections, a first-person controller and the full core loop. World saving remains explicitly unavailable.
 
-`tools/check.sh` performs import, explicit loading/validation of every first-party script, GUT tests with a nonempty JUnit result, and a separate startup smoke. `tools/check_failure_paths.sh` verifies a cold copy and two rejection paths. See `docs/M0_REPORT.md` for evidence and the unresolved Vulkan/physical-controller checks. Await approval before M1.
+`tools/check.sh` performs import, explicit validation of every first-party script, 46 GUT tests, and independent menu/room startup smokes. `tools/check_failure_paths.sh` verifies a cold copy and two rejection paths. See `docs/M1_REPORT.md` for current evidence and unresolved target-hardware/manual checks. M1 uses individual visuals and one-shot label viewports; M2 must convert runtime rendering to instancing/shared baked labels. Await approval before M2.

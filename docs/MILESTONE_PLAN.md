@@ -1,7 +1,7 @@
 # Deep Shelter — Milestone Plan
 
-Status: design approved; M0 implementation and automated verification complete on 2026-12-10.
-Current milestone: M1 core loop, authorized by the user on 2026-12-11 and in progress. M0 Vulkan hardware and physical-controller acceptance remain pending.
+Status: design approved; M0 and M1 implementation and automated verification complete through 2026-12-11.
+Current milestone: M1 core loop, stopped for handoff. The 60 FPS target and physical-controller/manual feel acceptance remain pending; M2 has not started.
 
 ## Working agreement
 
@@ -73,6 +73,8 @@ The documentation checkpoint was approved before implementation. Current results
 Report what was built, exact run/test commands, manual checks, known issues and the next proposed step. Include commit IDs and concise check results. Stop before M1.
 
 ## M1 — Core loop in a graybox room
+
+Delivered: controller, complete interaction loop, three allocator patterns, ten item types/three categories, thirty instances, section completion and feedback, plus pause camera settings. All 46 tests (949 assertions) pass. A graphics-backed scripted run places all items and captures the actual room. See `M1_REPORT.md`, `ART_GUIDE.md`, `screens/m1/` and `verification/m1-junit.xml`. The cloud software-renderer measurement does not meet or establish the target-hardware 60 FPS criterion; manual comfort/controller acceptance is unverified.
 
 Implementation sequence: (1) typed item/shelf resources, deterministic three-pattern allocator and ownership transactions with tests; (2) data-authored room, ten item types, controller and interaction presentation; (3) integration/input/visual checks and milestone report. The room uses individual nodes at this scale; MultiMesh and pile technology remain M2. Section capacity is derived from the authored cell grid, with footprints consuming whole cells. Stacked rows taper to form a can pyramid. A canonical ID ordering rebuilds layouts independently of pickup order.
 

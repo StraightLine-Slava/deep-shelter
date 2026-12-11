@@ -1,29 +1,43 @@
 # Deep Shelter
 
-A cozy first-person organizing game set in a 1986 bunker. **M0 foundation is implemented.** The current runnable screen checks service readiness, input and language switching. The player, room and organizing loop begin in M1, which has not been started.
+A cozy first-person organizing game in a 1986 bunker. **M1 core loop is implemented:** one graybox room, ten item types, thirty objects and three shelf sections. M2 scale technology has not started.
 
-## Run
+## Play
 
-Use **Godot 4.7.2 stable**, standard edition. The exact build is pinned in `.godot-version`; GUT 9.7.1 is vendored under `addons/gut`. No C# or package-manager install is required.
-
-Open `project.godot` in Godot and press **F6** with `scenes/main/foundation.tscn` open, or **F5** to run the project. From this workspace:
+Use **Godot 4.7.2 stable**, standard edition. Open `project.godot`, press **F5**, then select **Enter the sorting room**. Choose **English / Русский** before entering to change language.
 
 ```sh
 godot --editor --path /workspace
 godot --path /workspace
 ```
 
-The project defaults to Forward+ and Jolt. For inspecting only the M0 UI on a machine without Vulkan:
+For UI/gameplay inspection on a machine without Vulkan:
 
 ```sh
 godot --path /workspace --rendering-method gl_compatibility
 ```
 
-Compatibility is a UI inspection fallback; it does not establish support for later Forward+ graphics. Cloud graphics limitations are recorded in `docs/M0_REPORT.md`.
+The project default remains Forward+ with Jolt. Compatibility on the Cloud software renderer is an inspection fallback, not the shipping Low/Deck preset or target performance evidence.
+
+| Action | Keyboard/mouse | Gamepad |
+| --- | --- | --- |
+| Move / look | WASD / mouse | Left / right stick |
+| Pick up / place | LMB; hold to repeat | RT; hold to repeat |
+| Drop stack | Q | B |
+| Inspect / return | F; mouse rotates item | X; right stick rotates item |
+| Sprint | Hold Shift | Hold L3 |
+| Crouch | Hold C | Hold R3 |
+| Jump | Space | A |
+| Pause/settings | Esc | Start |
+| Frame-time monitor | F3 | Back |
+
+Carry identical items, aim at the matching labeled section, and hold to place the stack. A ghost marks the next slot. Wrong-category placement preserves the item and flashes amber. The pantry stacks cans in a pyramid, supplies fill front-to-back, and books stand with a leaning end book. Complete all 30 placements to finish the room. There is no timer or penalty.
+
+Pause exposes FOV, separate mouse/gamepad sensitivity, invert Y, head bob and reduced motion. Preferences persist; **room progress resets when leaving/restarting**. World saves are scheduled for M6. Full rebinding UI is also M6; input actions already live in editable project data.
 
 ## Verify
 
-On Linux, or a shell with Bash, Python 3 and GNU `timeout`:
+Linux, Bash, Python 3 and GNU `timeout`:
 
 ```sh
 cd /workspace
@@ -31,26 +45,32 @@ cd /workspace
 ./tools/check_failure_paths.sh
 ```
 
-Set `GODOT_BIN` to another path to the exact pinned engine if necessary. The check performs import, first-party script validation, GUT tests and startup smoke. It isolates user preferences in a temporary data directory, rejects engine warnings/errors and GUT deprecations, requires a nonempty successful JUnit report, and retains logs under `.artifacts/check/`. The failure-path check uses a fresh temporary project copy and proves that test failures and untyped declarations produce nonzero results. It never injects broken files into the working project.
+Set `GODOT_BIN` if the exact pinned engine is elsewhere. The harness runs headless import, all first-party scripts, GUT, menu startup and room startup. It isolates user preferences, rejects engine errors/warnings and deprecated GUT calls, and requires a nonempty successful JUnit report. Reports go to `.artifacts/check/`.
 
-On Windows, import the project in the pinned editor, then run GUT from the enabled bottom panel or invoke the Godot console executable with `--headless --path <project-folder> --script addons/gut/gut_cmdln.gd -gdir=res://tests -ginclude_subdirs -gexit`. The full Bash harness has been verified on Linux only.
+The failure-path check uses a fresh project copy, then injects an intentional failing assertion and untyped script into that copy to prove both fail the build. It never modifies working project scripts.
 
-## Manual M0 checks
+On Windows, import in the pinned editor and run the GUT bottom panel, or use the Godot console executable with `--headless --path <project-folder> --script addons/gut/gut_cmdln.gd -gdir=res://tests -ginclude_subdirs -gexit`. The complete Bash harness has been verified on Linux only.
 
-1. Launch the project; verify six ready services and no project diagnostics in the Godot output.
-2. Use arrow keys/Tab and Enter to select **Check controls**. WASD and IJKL should update move/look values; LMB should update the interaction value.
-3. Connect a gamepad. D-pad/left stick navigates buttons, A activates, and either stick/RT updates the live panel. Prompts should switch to gamepad after intentional input and return with keyboard/mouse use. Small stick drift should not switch them. Bindings accept any controller slot.
-4. Switch **English / Русский**; inspect text and restart to confirm the preference persists. Press F3/Back to toggle the FPS monitor.
-5. Exit normally. World saves and gameplay are explicitly unavailable at M0; do not expect a playable room.
+## Authoring
 
-Authored defaults live in `data/tuning/default_preferences.tres`; input actions are in `project.godot`, with device-switch policy in `data/tuning/input_policy.tres`. Settings are stored separately at `user://settings.cfg` (Linux default: `~/.local/share/DeepShelter/settings.cfg`). Invalid settings cause an explanatory startup failure and are preserved; rename the invalid file to keep a backup and relaunch to use defaults.
+- Item/category/shelf definitions: `data/items/`, `data/categories/`, `data/shelves/`.
+- Spawn identities and room references: `data/rooms/training.tres`.
+- Player/interaction/audio tuning: `data/tuning/`.
+- Reproducible placeholder source: `data/authoring/m1.json`.
+- Editable room scene: `scenes/rooms/training_room.tscn`.
 
-## Project references
+```sh
+python3 tools/generate_m1_assets.py
+python3 tools/build_graybox.py
+./tools/check.sh
+```
 
-- `docs/ARCHITECTURE.md`: ownership, contracts, renderer choices and future systems.
-- `docs/MILESTONE_PLAN.md`: approved milestone boundaries and acceptance gates.
-- `docs/M0_REPORT.md`: current evidence, limitations and next step.
-- `docs/BACKLOG.md`: explicitly deferred work.
-- `docs/DEPENDENCIES.md` and `tools/dependencies.lock.json`: versions, hashes and licenses.
+Generators overwrite their generated assets/scenes. Edit the JSON source for repeatable changes, or preserve manual scene edits separately. Purchased models remain untouched in `assets/third_party/`; our wrapper scene is selected with the item's `scene_override` JSON field. See `docs/ART_GUIDE.md` for dimensions, pivots, labels and replacement requirements.
 
-Only M0 is authorized and implemented. Stop before M1 until the user approves the next milestone.
+Settings live at `user://settings.cfg` (Linux default `~/.local/share/DeepShelter/settings.cfg`). Invalid settings are preserved and reported; rename the invalid file as a backup and restart for defaults.
+
+## Status
+
+Read `docs/M1_REPORT.md` for delivered behavior, verification and manual checks. Software-rendered screenshots are in `docs/screens/m1/`. The Cloud host cannot verify Forward+ or the required 60 FPS on target hardware; a physical gamepad and a 30-minute manual session are also still pending.
+
+Architecture, milestone boundaries, deferred work and dependency provenance are in `docs/ARCHITECTURE.md`, `docs/MILESTONE_PLAN.md`, `docs/BACKLOG.md` and `docs/DEPENDENCIES.md`. Stop before M2 until the user authorizes it.

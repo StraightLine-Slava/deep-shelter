@@ -1,0 +1,11 @@
+{
+	"device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+	"draw_calls": 57.0,
+	"max_ms": 200.137,
+	"median_ms": 79.862,
+	"p95_ms": 109.048,
+	"placed": 30,
+	"renderer": "gl_compatibility",
+	"samples": 120,
+	"viewport": "1280x800"
+}
