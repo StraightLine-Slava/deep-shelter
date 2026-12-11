@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+[ext_resource type="Script" path="res://scripts/data/item_def.gd" id="script"]
+[ext_resource type="Resource" path="res://data/categories/food.tres" id="cat"]
+[ext_resource type="PackedScene" path="res://scenes/props/items/peas.tscn" id="scene"]
+[ext_resource type="Texture2D" path="res://assets/placeholder/icons/peas.svg" id="icon"]
+[sub_resource type="BoxShape3D" id="shape"]
+size=Vector3(0.14, 0.2, 0.14)
+
+[resource]
+script=ExtResource("script")
+id=&"peas"
+display_name_key=&"ITEM_PEAS"
+category=ExtResource("cat")
+subcategory=&"can"
+scene=ExtResource("scene")
+collision_shape=SubResource("shape")
+slot_footprint=Vector3(0.14, 0.2, 0.14)
+max_stack=8
+icon=ExtResource("icon")
+material_sound=0
+weight_feel=0.3

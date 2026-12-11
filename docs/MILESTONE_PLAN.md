@@ -1,7 +1,7 @@
 # Deep Shelter — Milestone Plan
 
 Status: design approved; M0 implementation and automated verification complete on 2026-12-10.
-Current milestone: M0 Foundation, stopped for handoff. Vulkan hardware and physical-controller acceptance remain pending. M1 has not started.
+Current milestone: M1 core loop, authorized by the user on 2026-12-11 and in progress. M0 Vulkan hardware and physical-controller acceptance remain pending.
 
 ## Working agreement
 
@@ -73,6 +73,8 @@ The documentation checkpoint was approved before implementation. Current results
 Report what was built, exact run/test commands, manual checks, known issues and the next proposed step. Include commit IDs and concise check results. Stop before M1.
 
 ## M1 — Core loop in a graybox room
+
+Implementation sequence: (1) typed item/shelf resources, deterministic three-pattern allocator and ownership transactions with tests; (2) data-authored room, ten item types, controller and interaction presentation; (3) integration/input/visual checks and milestone report. The room uses individual nodes at this scale; MultiMesh and pile technology remain M2. Section capacity is derived from the authored cell grid, with footprints consuming whole cells. Stacked rows taper to form a can pyramid. A canonical ID ordering rebuilds layouts independently of pickup order.
 
 Deliver a smoothly accelerating CharacterBody3D controller, sprint/crouch/jump/step-up, configurable camera and gamepad aim assistance. Build target queries, hover feedback, pickup/carry/place/drop/inspect, held-stack motion, wrong-category feedback, contextual prompts and section completion. Include generated material SFX and basic motion/particle feedback now, with final polish later.
 

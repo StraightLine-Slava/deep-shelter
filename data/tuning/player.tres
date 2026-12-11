@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="PlayerTuning" load_steps=2 format=3]
+[ext_resource type="Script" path="res://scripts/data/player_tuning.gd" id="1"]
+[resource]
+script=ExtResource("1")
+walk_speed=3.0
+sprint_speed=4.5
+crouch_speed=1.5
+acceleration=12.0
+gravity=16.0
+jump_velocity=5.0
+standing_height=1.75
+crouch_height=1.1
+radius=0.28
+eye_offset=0.12
+step_height=0.25
+step_probe_distance=0.25
+floor_normal_min=0.7
+stick_degrees_per_second=130.0
+head_bob_height=0.018
+head_bob_frequency=9.0
+camera_smoothing=12.0
+maximum_pitch_degrees=85.0

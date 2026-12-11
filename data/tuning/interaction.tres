@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="InteractionTuning" load_steps=2 format=3]
+[ext_resource type="Script" path="res://scripts/data/interaction_tuning.gd" id="1"]
+[resource]
+script=ExtResource("1")
+reach=2.7
+carry_capacity=4
+sweep_enabled=true
+pickup_interval=0.18
+place_interval=0.075
+flight_seconds=0.15
+settle_seconds=0.16
+aim_assist_degrees=9.0
+aim_assist_speed=4.0
+carry_offset=Vector3(0.32, -0.32, -0.65)
+carry_spacing=0.09
+inspect_offset=Vector3(0, -0.05, -0.58)
+inspect_degrees_per_second=90.0
+sway_strength=0.025
+sway_speed=8.0
+drop_distance=0.8
+drop_spacing=0.3
+feedback_seconds=1.4

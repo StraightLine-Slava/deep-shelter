@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ShelfSectionDef" format=3]
+[ext_resource type="Script" path="res://scripts/data/shelf_section_def.gd" id="script"]
+[ext_resource type="Resource" path="res://data/categories/food.tres" id="category"]
+[ext_resource type="Material" path="res://assets/placeholder/shelf_material.tres" id="frame"]
+
+[resource]
+script=ExtResource("script")
+id=&"pantry"
+accepted_category=ExtResource("category")
+grid_size=Vector3i(4,3,1)
+cell_size=Vector3(0.15, 0.2, 0.16)
+fill_pattern=1
+frame_material=ExtResource("frame")

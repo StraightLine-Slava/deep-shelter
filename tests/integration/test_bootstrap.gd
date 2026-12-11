@@ -10,7 +10,7 @@ func test_all_services_initialize_before_ready_event() -> void:
 	assert_true(AudioDirector.initialized)
 	assert_signal_emitted(EventBus, "foundation_ready")
 	assert_false(GameState.session.active)
-	assert_true(ItemDB.item_ids().is_empty())
+	assert_eq(ItemDB.item_ids().size(), FoundationBootstrap.CATALOG.items.size())
 
 func test_jolt_is_configured_and_advances_a_body() -> void:
 	assert_eq(ProjectSettings.get_setting("physics/3d/physics_engine"), "Jolt Physics")

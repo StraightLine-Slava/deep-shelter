@@ -3,6 +3,8 @@
 Status: approved; M0 implemented and headless acceptance verified on 2026-12-10. Hardware checks remain pending in `M0_REPORT.md`.
 Scope of this revision: implemented foundation contracts plus planned M1–M7 architecture.
 
+M1 implementation is authorized on 2026-12-11. Its allocator uses a section-local integer cell grid: multi-cell footprints reserve contiguous cells, stacking tapers by layer, and leaning books reserve their conservative rotated bounds. Visual scenes use center pivots, meters and +Z label-facing direction. An isolated organizing session owns stable integer instance IDs across world, inventory and sections; animation only presents committed transactions. This replaces the earlier provisional bottom-pivot convention before any item art was authored.
+
 ## 1. Product and engineering contract
 
 Deep Shelter is a calm first-person organizing game set in a warm, tactile 1986 bunker. Its central loop is pick up → identify → carry → place. Restoration lighting makes progress visible; progression rewards items, sections, shelves, rooms and discovery without timers or failure penalties.

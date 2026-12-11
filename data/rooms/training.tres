@@ -1,0 +1,174 @@
+[gd_resource type="Resource" script_class="RoomDef" format=3]
+[ext_resource type="Script" path="res://scripts/data/room_def.gd" id="script"]
+[ext_resource type="Resource" path="res://data/items/peas.tres" id="i0"]
+[ext_resource type="Resource" path="res://data/items/beans.tres" id="i1"]
+[ext_resource type="Resource" path="res://data/items/peaches.tres" id="i2"]
+[ext_resource type="Resource" path="res://data/items/soap.tres" id="i3"]
+[ext_resource type="Resource" path="res://data/items/bandage.tres" id="i4"]
+[ext_resource type="Resource" path="res://data/items/batteries.tres" id="i5"]
+[ext_resource type="Resource" path="res://data/items/antiseptic.tres" id="i6"]
+[ext_resource type="Resource" path="res://data/items/manual.tres" id="i7"]
+[ext_resource type="Resource" path="res://data/items/atlas.tres" id="i8"]
+[ext_resource type="Resource" path="res://data/items/journal.tres" id="i9"]
+[ext_resource type="Script" path="res://scripts/data/item_spawn_def.gd" id="spawn_type"]
+[ext_resource type="Script" path="res://scripts/data/shelf_section_def.gd" id="section_type"]
+[ext_resource type="Resource" path="res://data/shelves/pantry.tres" id="s0"]
+[ext_resource type="Resource" path="res://data/shelves/stores.tres" id="s1"]
+[ext_resource type="Resource" path="res://data/shelves/library.tres" id="s2"]
+[sub_resource type="Resource" id="spawn0"]
+script=ExtResource("spawn_type")
+instance_id=0
+item=ExtResource("i0")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,-2.0,0.7999999999999999,-0.3)
+[sub_resource type="Resource" id="spawn1"]
+script=ExtResource("spawn_type")
+instance_id=1
+item=ExtResource("i1")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,-1.05,0.7999999999999999,-0.3)
+[sub_resource type="Resource" id="spawn2"]
+script=ExtResource("spawn_type")
+instance_id=2
+item=ExtResource("i2")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,-0.10000000000000009,0.7999999999999999,-0.3)
+[sub_resource type="Resource" id="spawn3"]
+script=ExtResource("spawn_type")
+instance_id=3
+item=ExtResource("i3")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,0.8499999999999996,0.7649999999999999,-0.3)
+[sub_resource type="Resource" id="spawn4"]
+script=ExtResource("spawn_type")
+instance_id=4
+item=ExtResource("i4")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,1.7999999999999998,0.7999999999999999,-0.3)
+[sub_resource type="Resource" id="spawn5"]
+script=ExtResource("spawn_type")
+instance_id=5
+item=ExtResource("i5")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,-2.0,0.7799999999999999,0.25000000000000006)
+[sub_resource type="Resource" id="spawn6"]
+script=ExtResource("spawn_type")
+instance_id=6
+item=ExtResource("i6")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,-1.05,0.815,0.25000000000000006)
+[sub_resource type="Resource" id="spawn7"]
+script=ExtResource("spawn_type")
+instance_id=7
+item=ExtResource("i7")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,-0.10000000000000009,0.82,0.25000000000000006)
+[sub_resource type="Resource" id="spawn8"]
+script=ExtResource("spawn_type")
+instance_id=8
+item=ExtResource("i8")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,0.8499999999999996,0.8225,0.25000000000000006)
+[sub_resource type="Resource" id="spawn9"]
+script=ExtResource("spawn_type")
+instance_id=9
+item=ExtResource("i9")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,1.7999999999999998,0.8099999999999999,0.25000000000000006)
+[sub_resource type="Resource" id="spawn10"]
+script=ExtResource("spawn_type")
+instance_id=10
+item=ExtResource("i0")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,-2.0,0.7999999999999999,0.8)
+[sub_resource type="Resource" id="spawn11"]
+script=ExtResource("spawn_type")
+instance_id=11
+item=ExtResource("i1")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,-1.05,0.7999999999999999,0.8)
+[sub_resource type="Resource" id="spawn12"]
+script=ExtResource("spawn_type")
+instance_id=12
+item=ExtResource("i2")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,-0.10000000000000009,0.7999999999999999,0.8)
+[sub_resource type="Resource" id="spawn13"]
+script=ExtResource("spawn_type")
+instance_id=13
+item=ExtResource("i3")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,0.8499999999999996,0.7649999999999999,0.8)
+[sub_resource type="Resource" id="spawn14"]
+script=ExtResource("spawn_type")
+instance_id=14
+item=ExtResource("i4")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,1.7999999999999998,0.7999999999999999,0.8)
+[sub_resource type="Resource" id="spawn15"]
+script=ExtResource("spawn_type")
+instance_id=15
+item=ExtResource("i5")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,-2.0,0.7799999999999999,1.35)
+[sub_resource type="Resource" id="spawn16"]
+script=ExtResource("spawn_type")
+instance_id=16
+item=ExtResource("i6")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,-1.05,0.815,1.35)
+[sub_resource type="Resource" id="spawn17"]
+script=ExtResource("spawn_type")
+instance_id=17
+item=ExtResource("i7")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,-0.10000000000000009,0.82,1.35)
+[sub_resource type="Resource" id="spawn18"]
+script=ExtResource("spawn_type")
+instance_id=18
+item=ExtResource("i8")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,0.8499999999999996,0.8225,1.35)
+[sub_resource type="Resource" id="spawn19"]
+script=ExtResource("spawn_type")
+instance_id=19
+item=ExtResource("i9")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,1.7999999999999998,0.8099999999999999,1.35)
+[sub_resource type="Resource" id="spawn20"]
+script=ExtResource("spawn_type")
+instance_id=20
+item=ExtResource("i0")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,-2.0,0.7999999999999999,1.9000000000000001)
+[sub_resource type="Resource" id="spawn21"]
+script=ExtResource("spawn_type")
+instance_id=21
+item=ExtResource("i1")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,-1.05,0.7999999999999999,1.9000000000000001)
+[sub_resource type="Resource" id="spawn22"]
+script=ExtResource("spawn_type")
+instance_id=22
+item=ExtResource("i2")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,-0.10000000000000009,0.7999999999999999,1.9000000000000001)
+[sub_resource type="Resource" id="spawn23"]
+script=ExtResource("spawn_type")
+instance_id=23
+item=ExtResource("i3")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,0.8499999999999996,0.7649999999999999,1.9000000000000001)
+[sub_resource type="Resource" id="spawn24"]
+script=ExtResource("spawn_type")
+instance_id=24
+item=ExtResource("i4")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,1.7999999999999998,0.7999999999999999,1.9000000000000001)
+[sub_resource type="Resource" id="spawn25"]
+script=ExtResource("spawn_type")
+instance_id=25
+item=ExtResource("i5")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,-2.0,0.7799999999999999,2.45)
+[sub_resource type="Resource" id="spawn26"]
+script=ExtResource("spawn_type")
+instance_id=26
+item=ExtResource("i6")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,-1.05,0.815,2.45)
+[sub_resource type="Resource" id="spawn27"]
+script=ExtResource("spawn_type")
+instance_id=27
+item=ExtResource("i7")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,-0.10000000000000009,0.82,2.45)
+[sub_resource type="Resource" id="spawn28"]
+script=ExtResource("spawn_type")
+instance_id=28
+item=ExtResource("i8")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,0.8499999999999996,0.8225,2.45)
+[sub_resource type="Resource" id="spawn29"]
+script=ExtResource("spawn_type")
+instance_id=29
+item=ExtResource("i9")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,1.7999999999999998,0.8099999999999999,2.45)
+
+[resource]
+script=ExtResource("script")
+id=&"training"
+name_key=&"ROOM_TRAINING"
+spawns=Array[ExtResource("spawn_type")]([SubResource("spawn0"), SubResource("spawn1"), SubResource("spawn2"), SubResource("spawn3"), SubResource("spawn4"), SubResource("spawn5"), SubResource("spawn6"), SubResource("spawn7"), SubResource("spawn8"), SubResource("spawn9"), SubResource("spawn10"), SubResource("spawn11"), SubResource("spawn12"), SubResource("spawn13"), SubResource("spawn14"), SubResource("spawn15"), SubResource("spawn16"), SubResource("spawn17"), SubResource("spawn18"), SubResource("spawn19"), SubResource("spawn20"), SubResource("spawn21"), SubResource("spawn22"), SubResource("spawn23"), SubResource("spawn24"), SubResource("spawn25"), SubResource("spawn26"), SubResource("spawn27"), SubResource("spawn28"), SubResource("spawn29")])
+sections=Array[ExtResource("section_type")]([ExtResource("s0"), ExtResource("s1"), ExtResource("s2")])

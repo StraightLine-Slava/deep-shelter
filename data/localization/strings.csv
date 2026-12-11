@@ -1,11 +1,11 @@
 keys,en,ru
 UI_BRAND,DEEP SHELTER / 1986,DEEP SHELTER / 1986
-UI_MILESTONE,M0 · FOUNDATION,M0 · ОСНОВА
+UI_MILESTONE,M1 · CORE LOOP,M1 · ИГРОВОЙ ЦИКЛ
 UI_KICKER,AN ORDERLY BEGINNING,НАЧАЛО ПОРЯДКА
 UI_TAGLINE,A place for everything.,Всему найдётся место.
 UI_DESCRIPTION,"A quiet shelter. A fresh start.
-The foundation is ready for the first room.","Тихое убежище. Новое начало.
-Основа готова к созданию первой комнаты."
+Thirty supplies are waiting for a place.","Тихое убежище. Новое начало.
+Тридцать предметов ждут своего места."
 UI_INPUT_CHECK,Check controls,Проверить управление
 UI_HIDE_INPUT,Close input check,Закрыть проверку
 UI_LANGUAGE,English / Русский,English / Русский
@@ -20,9 +20,9 @@ UI_SERVICE_SESSION,Session state,Состояние сеанса
 UI_SERVICE_SAVES,Save slot registry,Слоты сохранения
 UI_SERVICE_AUDIO,Audio routing,Звуковые шины
 UI_ONLINE,READY,ГОТОВО
-UI_CONTENT_NOTE,"No room loaded. Gameplay arrives in M1.
-World saves arrive in M6.","Комната не загружена. Игровой цикл — в M1.
-Сохранение мира — в M6."
+UI_CONTENT_NOTE,"Three categories. Thirty supplies. No rush.
+Room progress resets when you leave.","Три категории. Тридцать предметов. Не спешите.
+При выходе прогресс комнаты сбрасывается."
 UI_INPUT_TITLE,LIVE INPUT,ВВОД В РЕАЛЬНОМ ВРЕМЕНИ
 UI_DEVICE_KEYBOARD,Keyboard + mouse,Клавиатура и мышь
 UI_DEVICE_GAMEPAD,Gamepad,Геймпад
@@ -38,3 +38,43 @@ UI_PROMPT_GAMEPAD,D-pad Navigate   A Select   Back Monitor,Крестовина 
 UI_FOOTER,A COZY ORGANIZING SIM · DEVELOPMENT BUILD,УЮТНЫЙ СИМУЛЯТОР ПОРЯДКА · В РАЗРАБОТКЕ
 UI_ERROR_SETTINGS,Could not save preferences. Check access to the user data folder.,Не удалось сохранить настройки. Проверьте доступ к папке данных.
 UI_MONITOR,%.0f FPS · %.2f ms/frame,%.0f FPS · %.2f мс/кадр
+CAT_FOOD,CANNED FOOD,КОНСЕРВЫ
+CAT_SUPPLIES,SUPPLIES,ПРИПАСЫ
+CAT_BOOKS,LIBRARY,БИБЛИОТЕКА
+ITEM_PEAS,PEAS,ГОРОШЕК
+ITEM_BEANS,BEANS,ФАСОЛЬ
+ITEM_PEACHES,PEACHES,ПЕРСИКИ
+ITEM_SOAP,SOAP,МЫЛО
+ITEM_BANDAGE,FIRST AID,БИНТЫ
+ITEM_BATTERIES,BATTERIES,БАТАРЕЙКИ
+ITEM_ANTISEPTIC,ANTISEPTIC,АНТИСЕПТИК
+ITEM_MANUAL,FIELD GUIDE,СПРАВОЧНИК
+ITEM_ATLAS,ATLAS 1986,АТЛАС 1986
+ITEM_JOURNAL,JOURNAL,ДНЕВНИК
+ROOM_TRAINING,SORTING ROOM / 01,КОМНАТА ПОРЯДКА / 01
+GAME_COUNTER,%d / %d ITEMS   %d / %d SECTIONS   ★ %d,%d / %d ПРЕДМЕТОВ   %d / %d СЕКЦИЙ   ★ %d
+GAME_EMPTY,Hands free,Руки свободны
+GAME_AIM_HINT,Find an item. Give it a home.,Найдите предмет и его место на полке.
+GAME_KEY_PROMPT,WASD Move · LMB Pick / place (hold) · Q Drop · F Inspect · Shift Sprint · C Crouch · Space Jump · Esc Pause,WASD Ходьба · ЛКМ Взять / поставить · Q Бросить · F Осмотр · Shift Бег · C Присесть · Пробел Прыжок · Esc Пауза
+GAME_PAD_PROMPT,LS Move · RS Look · RT Pick / place · B Drop · X Inspect · L3 Sprint · R3 Crouch · A Jump · Start Pause,LS Ходьба · RS Обзор · RT Взять / поставить · B Бросить · X Осмотр · L3 Бег · R3 Присесть · A Прыжок · Start Пауза
+GAME_SECTION_COMPLETE,Section complete!  +1 ★,Секция заполнена!  +1 ★
+GAME_ROOM_COMPLETE,Everything has a place. Room complete!,Всё на своих местах. Комната готова!
+GAME_PAUSED,TAKE YOUR TIME,НИКУДА НЕ СПЕШИТЕ
+GAME_RESUME,Return to the room,Вернуться в комнату
+GAME_RETURN,Menu (room progress resets),Меню (сброс прогресса комнаты)
+GAME_FOV,Field of view · 70–110,Поле зрения · 70–110
+GAME_SENSITIVITY,Mouse sensitivity,Чувствительность мыши
+GAME_HEAD_BOB,Subtle head bob,Покачивание камеры
+GAME_REDUCE_MOTION,Reduce motion,Уменьшить движение
+GAME_INVERT_Y,Invert vertical look,Инвертировать ось Y
+ITEM_UNAVAILABLE,This item is already in your hands.,Предмет уже взят.
+HANDS_FULL,Your hands are full. Find the matching shelf.,Руки заняты. Найдите подходящую полку.
+IDENTICAL_ONLY,Carry one kind at a time.,Переносите предметы одного типа.
+EMPTY_HANDS,Pick up an item first.,Сначала возьмите предмет.
+INVALID_SECTION,This section is unavailable.,Эта секция недоступна.
+WRONG_CATEGORY,A different shelf is waiting for this.,Для этого предмета нужна другая полка.
+SHELF_FULL,This section is already full.,Эта секция уже заполнена.
+DROP_BLOCKED,Make a little room before dropping.,Найдите свободное место для предметов.
+INVALID_CONTENT,This item cannot be placed here.,Этот предмет нельзя поставить сюда.
+INVALID_FOOTPRINT,This item does not fit this section.,Предмет не помещается в секции.
+UI_PLAY,Enter the sorting room,Войти в комнату порядка

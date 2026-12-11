@@ -1,0 +1,100 @@
+[gd_resource type="Resource" script_class="AudioPalette" format=3]
+[ext_resource type="Script" path="res://scripts/data/audio_palette.gd" id="script"]
+[ext_resource type="Script" path="res://scripts/data/material_sound_bank.gd" id="bank_type"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/0_pickup_0.wav" id="a0pickup0"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/0_pickup_1.wav" id="a0pickup1"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/0_pickup_2.wav" id="a0pickup2"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/0_pickup_3.wav" id="a0pickup3"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/0_place_0.wav" id="a0place0"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/0_place_1.wav" id="a0place1"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/0_place_2.wav" id="a0place2"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/0_place_3.wav" id="a0place3"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/1_pickup_0.wav" id="a1pickup0"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/1_pickup_1.wav" id="a1pickup1"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/1_pickup_2.wav" id="a1pickup2"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/1_pickup_3.wav" id="a1pickup3"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/1_place_0.wav" id="a1place0"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/1_place_1.wav" id="a1place1"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/1_place_2.wav" id="a1place2"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/1_place_3.wav" id="a1place3"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/2_pickup_0.wav" id="a2pickup0"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/2_pickup_1.wav" id="a2pickup1"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/2_pickup_2.wav" id="a2pickup2"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/2_pickup_3.wav" id="a2pickup3"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/2_place_0.wav" id="a2place0"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/2_place_1.wav" id="a2place1"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/2_place_2.wav" id="a2place2"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/2_place_3.wav" id="a2place3"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/3_pickup_0.wav" id="a3pickup0"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/3_pickup_1.wav" id="a3pickup1"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/3_pickup_2.wav" id="a3pickup2"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/3_pickup_3.wav" id="a3pickup3"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/3_place_0.wav" id="a3place0"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/3_place_1.wav" id="a3place1"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/3_place_2.wav" id="a3place2"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/3_place_3.wav" id="a3place3"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/4_pickup_0.wav" id="a4pickup0"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/4_pickup_1.wav" id="a4pickup1"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/4_pickup_2.wav" id="a4pickup2"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/4_pickup_3.wav" id="a4pickup3"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/4_place_0.wav" id="a4place0"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/4_place_1.wav" id="a4place1"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/4_place_2.wav" id="a4place2"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/4_place_3.wav" id="a4place3"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/5_pickup_0.wav" id="a5pickup0"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/5_pickup_1.wav" id="a5pickup1"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/5_pickup_2.wav" id="a5pickup2"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/5_pickup_3.wav" id="a5pickup3"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/5_place_0.wav" id="a5place0"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/5_place_1.wav" id="a5place1"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/5_place_2.wav" id="a5place2"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/5_place_3.wav" id="a5place3"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/6_pickup_0.wav" id="a6pickup0"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/6_pickup_1.wav" id="a6pickup1"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/6_pickup_2.wav" id="a6pickup2"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/6_pickup_3.wav" id="a6pickup3"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/6_place_0.wav" id="a6place0"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/6_place_1.wav" id="a6place1"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/6_place_2.wav" id="a6place2"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/6_place_3.wav" id="a6place3"]
+[sub_resource type="Resource" id="bank0"]
+script=ExtResource("bank_type")
+material_sound=0
+pickup=Array[AudioStream]([ExtResource("a0pickup0"), ExtResource("a0pickup1"), ExtResource("a0pickup2"), ExtResource("a0pickup3")])
+place=Array[AudioStream]([ExtResource("a0place0"), ExtResource("a0place1"), ExtResource("a0place2"), ExtResource("a0place3")])
+[sub_resource type="Resource" id="bank1"]
+script=ExtResource("bank_type")
+material_sound=1
+pickup=Array[AudioStream]([ExtResource("a1pickup0"), ExtResource("a1pickup1"), ExtResource("a1pickup2"), ExtResource("a1pickup3")])
+place=Array[AudioStream]([ExtResource("a1place0"), ExtResource("a1place1"), ExtResource("a1place2"), ExtResource("a1place3")])
+[sub_resource type="Resource" id="bank2"]
+script=ExtResource("bank_type")
+material_sound=2
+pickup=Array[AudioStream]([ExtResource("a2pickup0"), ExtResource("a2pickup1"), ExtResource("a2pickup2"), ExtResource("a2pickup3")])
+place=Array[AudioStream]([ExtResource("a2place0"), ExtResource("a2place1"), ExtResource("a2place2"), ExtResource("a2place3")])
+[sub_resource type="Resource" id="bank3"]
+script=ExtResource("bank_type")
+material_sound=3
+pickup=Array[AudioStream]([ExtResource("a3pickup0"), ExtResource("a3pickup1"), ExtResource("a3pickup2"), ExtResource("a3pickup3")])
+place=Array[AudioStream]([ExtResource("a3place0"), ExtResource("a3place1"), ExtResource("a3place2"), ExtResource("a3place3")])
+[sub_resource type="Resource" id="bank4"]
+script=ExtResource("bank_type")
+material_sound=4
+pickup=Array[AudioStream]([ExtResource("a4pickup0"), ExtResource("a4pickup1"), ExtResource("a4pickup2"), ExtResource("a4pickup3")])
+place=Array[AudioStream]([ExtResource("a4place0"), ExtResource("a4place1"), ExtResource("a4place2"), ExtResource("a4place3")])
+[sub_resource type="Resource" id="bank5"]
+script=ExtResource("bank_type")
+material_sound=5
+pickup=Array[AudioStream]([ExtResource("a5pickup0"), ExtResource("a5pickup1"), ExtResource("a5pickup2"), ExtResource("a5pickup3")])
+place=Array[AudioStream]([ExtResource("a5place0"), ExtResource("a5place1"), ExtResource("a5place2"), ExtResource("a5place3")])
+[sub_resource type="Resource" id="bank6"]
+script=ExtResource("bank_type")
+material_sound=6
+pickup=Array[AudioStream]([ExtResource("a6pickup0"), ExtResource("a6pickup1"), ExtResource("a6pickup2"), ExtResource("a6pickup3")])
+place=Array[AudioStream]([ExtResource("a6place0"), ExtResource("a6place1"), ExtResource("a6place2"), ExtResource("a6place3")])
+
+[resource]
+script=ExtResource("script")
+banks=Array[ExtResource("bank_type")]([SubResource("bank0"), SubResource("bank1"), SubResource("bank2"), SubResource("bank3"), SubResource("bank4"), SubResource("bank5"), SubResource("bank6")])
+rejection=ExtResource("a5place0")
+completion=ExtResource("a1pickup3")

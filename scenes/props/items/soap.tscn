@@ -1,0 +1,55 @@
+[gd_scene format=3]
+[ext_resource type="FontFile" path="res://assets/ui/fonts/JetBrainsMono.ttf" id="font"]
+[sub_resource type="StandardMaterial3D" id="bodymat"]
+albedo_color=Color(0.57, 0.71, 0.62, 1)
+roughness=0.72
+[sub_resource type="StandardMaterial3D" id="metal"]
+albedo_color=Color(0.54,0.57,0.51,1)
+metallic=0.7
+roughness=0.45
+[sub_resource type="BoxMesh" id="body"]
+size=Vector3(0.2, 0.13, 0.13)
+[sub_resource type="CylinderMesh" id="cap"]
+top_radius=0.064
+bottom_radius=0.064
+height=0.012
+radial_segments=20
+rings=1
+[sub_resource type="ViewportTexture" id="labeltexture"]
+resource_local_to_scene=true
+viewport_path=NodePath("LabelViewport")
+[sub_resource type="StandardMaterial3D" id="labelmat"]
+resource_local_to_scene=true
+shading_mode=0
+albedo_texture=SubResource("labeltexture")
+roughness=1.0
+[sub_resource type="QuadMesh" id="labelquad"]
+size=Vector2(0.18000000000000002,0.0845)
+[node name="soap" type="Node3D"]
+[node name="Body" type="MeshInstance3D" parent="."]
+mesh=SubResource("body")
+material_override=SubResource("bodymat")
+[node name="LabelViewport" type="SubViewport" parent="."]
+transparent_bg=true
+size=Vector2i(256,256)
+render_target_update_mode=1
+[node name="Paper" type="ColorRect" parent="LabelViewport"]
+offset_right=256.0
+offset_bottom=256.0
+color=Color(0.82,0.79,0.62,1)
+[node name="Text" type="Label" parent="LabelViewport"]
+offset_left=10.0
+offset_top=20.0
+offset_right=246.0
+offset_bottom=236.0
+theme_override_fonts/font=ExtResource("font")
+theme_override_font_sizes/font_size=34
+theme_override_colors/font_color=Color(0.12,0.18,0.14,1)
+horizontal_alignment=1
+vertical_alignment=1
+autowrap_mode=2
+text="ITEM_SOAP"
+[node name="Label" type="MeshInstance3D" parent="."]
+position=Vector3(0,0,0.068)
+mesh=SubResource("labelquad")
+material_override=SubResource("labelmat")

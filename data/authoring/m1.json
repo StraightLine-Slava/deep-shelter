@@ -1,0 +1,27 @@
+{
+  "categories": [
+    {"id":"food","en":"CANNED FOOD","ru":"КОНСЕРВЫ","color":[0.78,0.57,0.27],"shape":0,"symbol":"●"},
+    {"id":"supplies","en":"SUPPLIES","ru":"ПРИПАСЫ","color":[0.39,0.65,0.58],"shape":1,"symbol":"▲"},
+    {"id":"books","en":"LIBRARY","ru":"БИБЛИОТЕКА","color":[0.57,0.61,0.78],"shape":2,"symbol":"■"}
+  ],
+  "items": [
+    {"id":"peas","category":"food","en":"PEAS","ru":"ГОРОШЕК","kind":"can","size":[0.14,0.2,0.14],"color":[0.45,0.57,0.32],"sound":0},
+    {"id":"beans","category":"food","en":"BEANS","ru":"ФАСОЛЬ","kind":"can","size":[0.14,0.2,0.14],"color":[0.66,0.34,0.24],"sound":0},
+    {"id":"peaches","category":"food","en":"PEACHES","ru":"ПЕРСИКИ","kind":"can","size":[0.14,0.2,0.14],"color":[0.82,0.63,0.3],"sound":0},
+    {"id":"soap","category":"supplies","en":"SOAP","ru":"МЫЛО","kind":"box","size":[0.2,0.13,0.13],"color":[0.57,0.71,0.62],"sound":2},
+    {"id":"bandage","category":"supplies","en":"FIRST AID","ru":"БИНТЫ","kind":"box","size":[0.19,0.2,0.15],"color":[0.78,0.76,0.63],"sound":2},
+    {"id":"batteries","category":"supplies","en":"BATTERIES","ru":"БАТАРЕЙКИ","kind":"box","size":[0.18,0.16,0.12],"color":[0.66,0.52,0.27],"sound":2},
+    {"id":"antiseptic","category":"supplies","en":"ANTISEPTIC","ru":"АНТИСЕПТИК","kind":"bottle","size":[0.12,0.23,0.12],"color":[0.29,0.49,0.43],"sound":1},
+    {"id":"manual","category":"books","en":"FIELD GUIDE","ru":"СПРАВОЧНИК","kind":"book","size":[0.06,0.24,0.17],"color":[0.39,0.5,0.47],"sound":3},
+    {"id":"atlas","category":"books","en":"ATLAS 1986","ru":"АТЛАС 1986","kind":"book","size":[0.065,0.245,0.18],"color":[0.5,0.56,0.68],"sound":3},
+    {"id":"journal","category":"books","en":"JOURNAL","ru":"ДНЕВНИК","kind":"book","size":[0.055,0.22,0.16],"color":[0.65,0.48,0.32],"sound":3}
+  ],
+  "copies_per_type":3,
+  "sections":[
+    {"id":"pantry","category":"food","grid":[4,3,1],"cell":[0.15,0.2,0.16],"pattern":1,"position":[-2.7,1.0,-2.6]},
+    {"id":"stores","category":"supplies","grid":[4,1,3],"cell":[0.24,0.26,0.2],"pattern":0,"position":[0,1.0,-2.6]},
+    {"id":"library","category":"books","grid":[3,1,3],"cell":[0.13,0.27,0.2],"pattern":2,"position":[2.7,1.0,-2.6]}
+  ],
+  "room":{"size":[10,3.4,9],"player":[0,0,3.4],"scatter_origin":[-2.0,0.7,-0.3],"scatter_columns":5,"scatter_spacing":[0.95,0.55]},
+  "audio":{"sample_rate":22050,"duration":0.11,"variants":4,"material_frequencies":[520,840,140,220,330,100,180]}
+}
