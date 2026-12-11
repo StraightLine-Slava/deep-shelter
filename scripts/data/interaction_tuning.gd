@@ -19,3 +19,4 @@ extends Resource
 @export var drop_distance: float = 0.8
 @export var drop_spacing: float = 0.3
 @export var feedback_seconds: float = 1.4
+@export var section_star_reward: int = 1

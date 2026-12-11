@@ -20,3 +20,4 @@ sway_speed=8.0
 drop_distance=0.8
 drop_spacing=0.3
 feedback_seconds=1.4
+section_star_reward=1

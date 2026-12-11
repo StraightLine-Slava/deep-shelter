@@ -15,7 +15,7 @@ func after_each() -> void:
 	Settings.persist()
 
 func test_navigation_has_initial_focus_and_input_panel_toggles() -> void:
-	assert_true(_shell.input_button.has_focus())
+	assert_true((_shell.get_node("%PlayButton") as Button).has_focus())
 	assert_false(_shell.diagnostics.visible)
 	_shell.input_button.pressed.emit()
 	assert_true(_shell.diagnostics.visible)
@@ -32,10 +32,11 @@ func test_controller_navigation_moves_focus_and_updates_prompts() -> void:
 	button.pressed = false
 	Input.parse_input_event(button)
 	Input.flush_buffered_events()
-	assert_true((_shell.get_node("%LanguageButton") as Button).has_focus())
+	assert_true(_shell.input_button.has_focus())
 	assert_eq(_shell.device_label.text, _shell.tr("UI_DEVICE_GAMEPAD"))
 
 func test_controller_accept_activates_focused_button() -> void:
+	_shell.input_button.grab_focus()
 	var button: InputEventJoypadButton = InputEventJoypadButton.new()
 	button.button_index = JOY_BUTTON_A
 	button.pressed = true

@@ -38,8 +38,19 @@ func validate(localization_keys: PackedStringArray) -> PackedStringArray:
 			issues.append(context + ": footprint must be finite and positive")
 		if item.max_stack < 1:
 			issues.append(context + ": maximum stack must be positive")
+		if item.subcategory.is_empty():
+			issues.append(context + ": missing subcategory")
+		if not ItemDef.SizeClass.values().has(item.size_class) or not ItemDef.MaterialSound.values().has(item.material_sound):
+			issues.append(context + ": invalid item enum")
+		if not is_finite(item.weight_feel) or item.weight_feel <= 0.0:
+			issues.append(context + ": weight feel must be finite and positive")
 		if item.scene == null or not item.scene.can_instantiate():
 			issues.append(context + ": missing visual scene")
+		else:
+			var visual: Node = item.scene.instantiate()
+			if not visual is Node3D or (not visual is MeshInstance3D and visual.find_children("*", "MeshInstance3D", true, false).is_empty()):
+				issues.append(context + ": visual must contain a 3D mesh")
+			visual.free()
 		if item.collision_shape == null:
 			issues.append(context + ": missing collision shape")
 		if item.icon == null:

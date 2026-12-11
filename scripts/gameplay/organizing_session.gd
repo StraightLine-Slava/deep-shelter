@@ -17,6 +17,8 @@ func _init(capacity: int) -> void:
 func register_item(instance_id: int, item: ItemDef) -> bool:
 	if instance_id < 0 or item == null or instances.has(instance_id):
 		return false
+	if definitions.has(item.id) and definitions[item.id] != item:
+		return false
 	definitions[item.id] = item
 	instances[instance_id] = item.id
 	world[instance_id] = true

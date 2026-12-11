@@ -10,7 +10,7 @@ roughness=0.45
 [sub_resource type="CylinderMesh" id="body"]
 top_radius=0.07
 bottom_radius=0.07
-height=0.2
+height=0.188
 radial_segments=20
 rings=1
 [sub_resource type="CylinderMesh" id="cap"]
@@ -34,7 +34,7 @@ size=Vector2(0.12600000000000003,0.13)
 mesh=SubResource("body")
 material_override=SubResource("bodymat")
 [node name="Cap" type="MeshInstance3D" parent="."]
-position=Vector3(0,0.1,0)
+position=Vector3(0,0.094,0)
 mesh=SubResource("cap")
 material_override=SubResource("metal")
 [node name="LabelViewport" type="SubViewport" parent="."]
@@ -51,7 +51,7 @@ offset_top=20.0
 offset_right=246.0
 offset_bottom=236.0
 theme_override_fonts/font=ExtResource("font")
-theme_override_font_sizes/font_size=34
+theme_override_font_sizes/font_size=64
 theme_override_colors/font_color=Color(0.12,0.18,0.14,1)
 horizontal_alignment=1
 vertical_alignment=1

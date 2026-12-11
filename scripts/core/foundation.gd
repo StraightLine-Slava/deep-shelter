@@ -19,6 +19,7 @@ func _ready() -> void:
 	input_button.pressed.connect(toggle_diagnostics)
 	(%LanguageButton as Button).pressed.connect(toggle_language)
 	(%QuitButton as Button).pressed.connect(_quit)
+	(%PlayButton as Button).pressed.connect(_play)
 	if initialized:
 		_refresh_labels()
 	else:
@@ -30,7 +31,8 @@ func _ready() -> void:
 		error_label.show()
 		input_button.disabled = true
 		(%LanguageButton as Button).disabled = true
-	input_button.grab_focus()
+		(%PlayButton as Button).disabled = true
+	(%PlayButton as Button).grab_focus()
 	if "--smoke-test" in OS.get_cmdline_user_args():
 		if initialized:
 			print("FOUNDATION_READY")
@@ -85,3 +87,6 @@ func _quit() -> void:
 		error_label.show()
 		return
 	get_tree().quit()
+
+func _play() -> void:
+	get_tree().change_scene_to_file("res://scenes/rooms/training_room.tscn")

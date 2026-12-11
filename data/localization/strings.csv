@@ -57,7 +57,7 @@ GAME_EMPTY,Hands free,Руки свободны
 GAME_AIM_HINT,Find an item. Give it a home.,Найдите предмет и его место на полке.
 GAME_KEY_PROMPT,WASD Move · LMB Pick / place (hold) · Q Drop · F Inspect · Shift Sprint · C Crouch · Space Jump · Esc Pause,WASD Ходьба · ЛКМ Взять / поставить · Q Бросить · F Осмотр · Shift Бег · C Присесть · Пробел Прыжок · Esc Пауза
 GAME_PAD_PROMPT,LS Move · RS Look · RT Pick / place · B Drop · X Inspect · L3 Sprint · R3 Crouch · A Jump · Start Pause,LS Ходьба · RS Обзор · RT Взять / поставить · B Бросить · X Осмотр · L3 Бег · R3 Присесть · A Прыжок · Start Пауза
-GAME_SECTION_COMPLETE,Section complete!  +1 ★,Секция заполнена!  +1 ★
+GAME_SECTION_COMPLETE,Section complete!  +%d ★,Секция заполнена!  +%d ★
 GAME_ROOM_COMPLETE,Everything has a place. Room complete!,Всё на своих местах. Комната готова!
 GAME_PAUSED,TAKE YOUR TIME,НИКУДА НЕ СПЕШИТЕ
 GAME_RESUME,Return to the room,Вернуться в комнату
@@ -78,3 +78,5 @@ DROP_BLOCKED,Make a little room before dropping.,Найдите свободно
 INVALID_CONTENT,This item cannot be placed here.,Этот предмет нельзя поставить сюда.
 INVALID_FOOTPRINT,This item does not fit this section.,Предмет не помещается в секции.
 UI_PLAY,Enter the sorting room,Войти в комнату порядка
+GAME_STICK_SENSITIVITY,Gamepad sensitivity,Чувствительность геймпада
+GAME_INSPECT_HINT,Mouse / right stick: rotate · F / X: return,Мышь / правый стик: вращать · F / X: вернуться

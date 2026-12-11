@@ -29,6 +29,10 @@ static func plan(section: ShelfSectionDef, counts: Dictionary[StringName, int], 
 			if not conservative.is_finite() or conservative.x <= 0.0 or conservative.y <= 0.0 or conservative.z <= 0.0:
 				result.error = &"INVALID_FOOTPRINT"
 				return result
+			var section_size: Vector3 = Vector3(section.grid_size) * section.cell_size
+			if conservative.x > section_size.x + 0.00001 or conservative.y > section_size.y + 0.00001 or conservative.z > section_size.z + 0.00001:
+				result.error = &"SHELF_FULL"
+				return result
 			var span: Vector3i = Vector3i(ceili(conservative.x / section.cell_size.x - 0.00001), ceili(conservative.y / section.cell_size.y - 0.00001), ceili(conservative.z / section.cell_size.z - 0.00001))
 			span = span.max(Vector3i.ONE)
 			var cell: Vector3i = _find_cell(section, span, occupied)

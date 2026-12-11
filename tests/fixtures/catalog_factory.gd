@@ -12,6 +12,7 @@ static func valid_catalog() -> ContentCatalog:
 	item.id = &"can"
 	item.display_name_key = &"ITEM_CAN"
 	item.category = category
+	item.subcategory = &"can"
 	item.slot_footprint = Vector3(0.1, 0.15, 0.1)
 	item.max_stack = 4
 	item.collision_shape = BoxShape3D.new()

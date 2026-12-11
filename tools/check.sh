@@ -45,4 +45,6 @@ print(f'Validated JUnit report: {len(cases)} executed test cases')
 PY
 run_checked smoke "$GODOT_BIN" --headless --path "$PWD" -- --smoke-test
 grep -qx FOUNDATION_READY "$artifact_dir/smoke.log"
+run_checked room "$GODOT_BIN" --headless --path "$PWD" res://scenes/rooms/training_room.tscn -- --room-smoke
+grep -q '^ROOM_READY items=' "$artifact_dir/room.log"
 echo "All checks passed. Reports: $artifact_dir"

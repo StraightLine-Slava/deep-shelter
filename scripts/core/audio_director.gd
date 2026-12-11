@@ -6,6 +6,10 @@ const BUS_FIELDS: Dictionary[StringName, StringName] = {
 }
 
 var initialized: bool = false
+var _palette: AudioPalette
+var _voices: Array[AudioStreamPlayer] = []
+var _next_voice: int = 0
+var _random: RandomNumberGenerator = RandomNumberGenerator.new()
 
 func initialize() -> PackedStringArray:
 	initialized = false
@@ -15,8 +19,37 @@ func initialize() -> PackedStringArray:
 	if not EventBus.settings_changed.is_connected(_apply_preferences):
 		EventBus.settings_changed.connect(_apply_preferences)
 	_apply_preferences()
+	if _palette == null:
+		_palette = load("res://data/tuning/audio_palette.tres") as AudioPalette
+		_random.randomize()
+		for index: int in range(_palette.voices):
+			var voice: AudioStreamPlayer = AudioStreamPlayer.new()
+			voice.bus = &"SFX"
+			add_child(voice)
+			_voices.append(voice)
 	initialized = true
 	return []
+
+func play_item(material: ItemDef.MaterialSound, placing: bool, streak: int = 0) -> void:
+	if not initialized:
+		return
+	for bank: MaterialSoundBank in _palette.banks:
+		if bank.material_sound == material:
+			var streams: Array[AudioStream] = bank.place if placing else bank.pickup
+			if not streams.is_empty():
+				_play(streams[_random.randi_range(0, streams.size() - 1)], minf(1.0 + float(streak) * _palette.place_pitch_step, _palette.place_pitch_limit))
+			return
+
+func play_feedback(completed: bool) -> void:
+	if initialized:
+		_play(_palette.completion if completed else _palette.rejection, 1.0)
+
+func _play(stream: AudioStream, pitch: float) -> void:
+	var voice: AudioStreamPlayer = _voices[_next_voice]
+	_next_voice = (_next_voice + 1) % _voices.size()
+	voice.stream = stream
+	voice.pitch_scale = pitch * _random.randf_range(1.0 - _palette.pitch_variation, 1.0 + _palette.pitch_variation)
+	voice.play()
 
 func _apply_preferences() -> void:
 	var preferences: UserPreferences = Settings.snapshot()

@@ -22,7 +22,7 @@ for item in DATA['items']:
     scene+='[sub_resource type="StandardMaterial3D" id="bodymat"]\nalbedo_color='+color(item['color'])+'\nroughness=0.72\n'
     scene+='[sub_resource type="StandardMaterial3D" id="metal"]\nalbedo_color=Color(0.54,0.57,0.51,1)\nmetallic=0.7\nroughness=0.45\n'
     if kind in ('can','bottle'):
-        scene+=f'[sub_resource type="CylinderMesh" id="body"]\ntop_radius={x/2 if kind=="can" else x*.32}\nbottom_radius={x/2}\nheight={y}\nradial_segments=20\nrings=1\n'
+        scene+=f'[sub_resource type="CylinderMesh" id="body"]\ntop_radius={x/2 if kind=="can" else x*.32}\nbottom_radius={x/2}\nheight={y-0.012}\nradial_segments=20\nrings=1\n'
     else: scene+=f'[sub_resource type="BoxMesh" id="body"]\nsize={vec(item["size"])}\n'
     scene+=f'[sub_resource type="CylinderMesh" id="cap"]\ntop_radius={x*.49 if kind=="can" else x*.32}\nbottom_radius={x*.49 if kind=="can" else x*.32}\nheight=0.012\nradial_segments=20\nrings=1\n'
     # Labels are intentionally rendered through one-shot transparent viewports in M1.
@@ -33,17 +33,17 @@ for item in DATA['items']:
     scene+=f'[sub_resource type="QuadMesh" id="labelquad"]\nsize=Vector2({label_width},{label_height})\n'
     scene+=f'[node name="{ident}" type="Node3D"]\n[node name="Body" type="MeshInstance3D" parent="."]\nmesh=SubResource("body")\nmaterial_override=SubResource("bodymat")\n'
     if kind in ('can','bottle'):
-        scene+=f'[node name="Cap" type="MeshInstance3D" parent="."]\nposition=Vector3(0,{y/2},0)\nmesh=SubResource("cap")\nmaterial_override=SubResource("metal")\n'
+        scene+=f'[node name="Cap" type="MeshInstance3D" parent="."]\nposition=Vector3(0,{y/2-0.006},0)\nmesh=SubResource("cap")\nmaterial_override=SubResource("metal")\n'
     scene+='[node name="LabelViewport" type="SubViewport" parent="."]\ntransparent_bg=true\nsize=Vector2i(256,256)\nrender_target_update_mode=1\n'
     scene+='[node name="Paper" type="ColorRect" parent="LabelViewport"]\noffset_right=256.0\noffset_bottom=256.0\ncolor=Color(0.82,0.79,0.62,1)\n'
-    scene+='[node name="Text" type="Label" parent="LabelViewport"]\noffset_left=10.0\noffset_top=20.0\noffset_right=246.0\noffset_bottom=236.0\ntheme_override_fonts/font=ExtResource("font")\ntheme_override_font_sizes/font_size=34\ntheme_override_colors/font_color=Color(0.12,0.18,0.14,1)\nhorizontal_alignment=1\nvertical_alignment=1\nautowrap_mode=2\ntext="'+key+'"\n'
+    scene+='[node name="Text" type="Label" parent="LabelViewport"]\noffset_left=10.0\noffset_top=20.0\noffset_right=246.0\noffset_bottom=236.0\ntheme_override_fonts/font=ExtResource("font")\ntheme_override_font_sizes/font_size=64\ntheme_override_colors/font_color=Color(0.12,0.18,0.14,1)\nhorizontal_alignment=1\nvertical_alignment=1\nautowrap_mode=2\ntext="'+key+'"\n'
     scene+=f'[node name="Label" type="MeshInstance3D" parent="."]\nposition=Vector3(0,0,{z/2+.003})\nmesh=SubResource("labelquad")\nmaterial_override=SubResource("labelmat")\n'
     write(f'scenes/props/items/{ident}.tscn',scene)
     rgb='#'+''.join(f'{round(v*255):02x}' for v in item['color'])
     write(f'assets/placeholder/icons/{ident}.svg',f'<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128"><rect x="30" y="12" width="68" height="104" rx="{18 if kind in ("can","bottle") else 3}" fill="{rgb}"/><path d="M34 47h60v44H34z" fill="#d1c99e"/><path d="M43 57h42M43 66h42M43 75h30" stroke="#304236" stroke-width="4"/></svg>')
     extras=ext('Resource',f'data/categories/{item["category"]}.tres','cat')+ext('PackedScene',f'scenes/props/items/{ident}.tscn','scene')+ext('Texture2D',f'assets/placeholder/icons/{ident}.svg','icon')
     extras+='[sub_resource type="BoxShape3D" id="shape"]\nsize='+vec(item['size'])+'\n'
-    props=f'id=&"{ident}"\ndisplay_name_key=&"{key}"\ncategory=ExtResource("cat")\nsubcategory=&"{kind}"\nscene=ExtResource("scene")\ncollision_shape=SubResource("shape")\nslot_footprint={vec(item["size"])}\nmax_stack=8\nicon=ExtResource("icon")\nmaterial_sound={item["sound"]}\nweight_feel=0.3\n'
+    props=f'id=&"{ident}"\ndisplay_name_key=&"{key}"\ncategory=ExtResource("cat")\nsubcategory=&"{kind}"\nscene=ExtResource("scene")\ncollision_shape=SubResource("shape")\nslot_footprint={vec([x,y,z+0.006])}\nmax_stack=8\nicon=ExtResource("icon")\nmaterial_sound={item["sound"]}\nweight_feel=0.3\n'
     write(f'data/items/{ident}.tres',resource('ItemDef','scripts/data/item_def.gd',props,extras))
 cat_ext=''.join(ext('Resource',f'data/categories/{c["id"]}.tres','c'+str(i)) for i,c in enumerate(DATA['categories']))
 item_ext=''.join(ext('Resource',f'data/items/{v["id"]}.tres','i'+str(i)) for i,v in enumerate(DATA['items']))
@@ -88,7 +88,8 @@ extra=ext('Script','scripts/data/material_sound_bank.gd','bank_type')+sound_ext+
 props='banks=Array[ExtResource("bank_type")](['+', '.join(f'SubResource("bank{i}")' for i in range(len(banks)))+'])\nrejection=ExtResource("a5place0")\ncompletion=ExtResource("a1pickup3")\n'
 write('data/tuning/audio_palette.tres',resource('AudioPalette','scripts/data/audio_palette.gd',props,extra))
 p=ROOT/'data/localization/strings.csv';rows=list(csv.reader(io.StringIO(p.read_text())));seen={r[0] for r in rows}
+rows=[([r[0],*translations[r[0]]] if r[0] in translations else r) for r in rows]
 for k,v in translations.items():
     if k not in seen: rows.append([k,*v])
-with p.open('w',newline='') as f:csv.writer(f).writerows(rows)
+with p.open('w',newline='') as f:csv.writer(f, lineterminator='\n').writerows(rows)
 print(f'Generated {len(DATA["items"])} types, {len(spawns)} instances, {len(DATA["sections"])} sections and {len(banks)*8} original tones.')

@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3]
+[ext_resource type="Script" path="res://scripts/gameplay/player_controller.gd" id="1"]
+[ext_resource type="Resource" path="res://data/tuning/player.tres" id="2"]
+[sub_resource type="CapsuleShape3D" id="Capsule"]
+radius=0.28
+height=1.75
+[node name="Player" type="CharacterBody3D"]
+collision_layer=4
+collision_mask=3
+floor_snap_length=0.3
+script=ExtResource("1")
+tuning=ExtResource("2")
+[node name="Collision" type="CollisionShape3D" parent="."]
+position=Vector3(0,0.875,0)
+shape=SubResource("Capsule")
+[node name="Camera" type="Camera3D" parent="."]
+position=Vector3(0,1.63,0)
+rotation=Vector3(-0.24,0,0)
+near=0.03
+current=true
+fov=85.0
