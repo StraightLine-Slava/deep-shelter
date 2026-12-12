@@ -1,0 +1,1 @@
+Fresh-project checks passed; failing tests and untyped declarations were rejected.

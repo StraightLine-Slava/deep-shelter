@@ -1,0 +1,12 @@
+{
+	"batch_nodes": 160,
+	"budget_under_200": false,
+	"device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+	"distinct_authored_recipes": 10,
+	"instances": 10000,
+	"item_draw_calls": 384.0,
+	"passes": "one directional light, no shadows",
+	"renderer": "gl_compatibility",
+	"surfaces": 384,
+	"synthetic_types": 160
+}

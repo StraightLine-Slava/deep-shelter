@@ -1,6 +1,6 @@
 # Deep Shelter
 
-A cozy first-person organizing game in a 1986 bunker. **M1 core loop is implemented:** one graybox room, ten item types, thirty objects and three shelf sections. M2 scale technology has not started.
+A cozy first-person organizing game in a 1986 bunker. **M2 scale technology is implemented:** a playable sorting room plus a 10,000-item load-test scene, offline pile baking, MultiMesh rendering and bounded physics pools. Performance acceptance remains open; see `docs/PERF.md`.
 
 ## Play
 
@@ -35,6 +35,16 @@ Carry identical items, aim at the matching labeled section, and hold to place th
 
 Pause exposes FOV, separate mouse/gamepad sensitivity, invert Y, head bob and reduced motion. Preferences persist; **room progress resets when leaving/restarting**. World saves are scheduled for M6. Full rebinding UI is also M6; input actions already live in editable project data.
 
+## Load-test scene
+
+Open `scenes/rooms/stress_room.tscn` and press **F6**, or run:
+
+```sh
+godot --path /workspace res://scenes/rooms/stress_room.tscn
+```
+
+This fixture contains four genuinely baked 2,500-item piles and three 120-cell test sections. It exercises the same movement, picking, carry, drop and placement code as the sorting room. Its 360 available shelf slots intentionally do not constitute a full 10,000-item game level. Walk along the central aisles, pick from the edges and drop a stack to watch it settle. Restart to reset the fixture. This is a technical load test; the decorated pantry belongs to M3.
+
 ## Verify
 
 Linux, Bash, Python 3 and GNU `timeout`:
@@ -45,7 +55,7 @@ cd /workspace
 ./tools/check_failure_paths.sh
 ```
 
-Set `GODOT_BIN` if the exact pinned engine is elsewhere. The harness runs headless import, all first-party scripts, GUT, menu startup and room startup. It isolates user preferences, rejects engine errors/warnings and deprecated GUT calls, and requires a nonempty successful JUnit report. Reports go to `.artifacts/check/`.
+Set `GODOT_BIN` if the exact pinned engine is elsewhere. The harness runs headless import, all first-party scripts, GUT, menu startup, sorting-room startup and 10,000-item stress startup. It isolates user preferences, rejects engine errors/warnings and deprecated GUT calls, and requires a nonempty successful JUnit report. Reports go to `.artifacts/check/`.
 
 The failure-path check uses a fresh project copy, then injects an intentional failing assertion and untyped script into that copy to prove both fail the build. It never modifies working project scripts.
 
@@ -61,7 +71,11 @@ On Windows, import in the pinned editor and run the GUT bottom panel, or use the
 
 ```sh
 python3 tools/generate_m1_assets.py
+godot --headless --editor --import
+godot --headless --script tools/bake_item_render_data.gd
+python3 tools/generate_m1_assets.py
 python3 tools/build_graybox.py
+python3 tools/build_stress_scene.py
 ./tools/check.sh
 ```
 
@@ -71,6 +85,6 @@ Settings live at `user://settings.cfg` (Linux default `~/.local/share/DeepShelte
 
 ## Status
 
-Read `docs/M1_REPORT.md` for delivered behavior, verification and manual checks. Software-rendered screenshots are in `docs/screens/m1/`. The Cloud host cannot verify Forward+ or the required 60 FPS on target hardware; a physical gamepad and a 30-minute manual session are also still pending.
+Read `docs/M2_REPORT.md` for current behavior and `docs/PERF.md` for measurements and budget failures. M1 history remains in `docs/M1_REPORT.md`. Screenshots are in `docs/screens/m2/`. The Cloud host cannot verify Forward+ or the required 60 FPS on target hardware; a physical gamepad and a 30-minute manual session are also still pending.
 
-Architecture, milestone boundaries, deferred work and dependency provenance are in `docs/ARCHITECTURE.md`, `docs/MILESTONE_PLAN.md`, `docs/BACKLOG.md` and `docs/DEPENDENCIES.md`. Stop before M2 until the user authorizes it.
+Architecture, milestone boundaries, deferred work and dependency provenance are in `docs/ARCHITECTURE.md`, `docs/MILESTONE_PLAN.md`, `docs/BACKLOG.md` and `docs/DEPENDENCIES.md`. M2 is stopped for review; M3 has not started.

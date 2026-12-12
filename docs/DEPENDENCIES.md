@@ -23,3 +23,5 @@ Dynamic `Variant`/`Dictionary` values are restricted to engine reflection, Confi
 ## Updating
 
 Update pins intentionally, verify upstream compatibility and checksums, preserve notices, and run both check scripts on a fresh import. Retain `.gd.uid`, `.import` source metadata and the CSV's generated `.translation` resources. The translations are tracked because project settings reference them before a first editor import. Do not commit `.godot`, tool download archives, or personal settings.
+
+M2 label generation uses the preinstalled **Pillow 13.0.0** Python package (HPND and bundled notices), solely as an offline authoring dependency. It is not shipped inside the game. Shared PNG labels are original generated output using the bundled OFL font. Reproduction environment: Python 3 with `Pillow==13.0.0`; the rest of the Python generators use the standard library.

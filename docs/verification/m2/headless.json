@@ -1,0 +1,88 @@
+{
+	"baseline_frames_ms": {
+		"first_ms": 5.073,
+		"max_ms": 25.428,
+		"median_ms": 6.902,
+		"p95_ms": 7.135,
+		"samples": 120
+	},
+	"collider_capacity": 256,
+	"conserved": 10000,
+	"cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+	"device": "",
+	"display": "headless",
+	"engine": "4.7.2-stable (official)",
+	"fill_to_120_cpu_ms": {
+		"first_ms": 0.619,
+		"max_ms": 13.465,
+		"median_ms": 1.237,
+		"p95_ms": 3.775,
+		"samples": 89
+	},
+	"final_conserved": 10000,
+	"final_food_count": 120,
+	"final_item_surfaces": 120,
+	"final_total_draw_calls": 0.0,
+	"initial_item_surfaces": 96,
+	"initial_items": 10000,
+	"initial_total_draw_calls": 0.0,
+	"interaction_frames_ms": {
+		"first_ms": 5.066,
+		"max_ms": 72.584,
+		"median_ms": 4.673,
+		"p95_ms": 8.659,
+		"samples": 120
+	},
+	"item_types": 10,
+	"loose_capacity": 16,
+	"measured_item_draw_calls": 0.0,
+	"memory_static_bytes": 95016361.0,
+	"memory_static_max_bytes": 95025577.0,
+	"non_item_draw_calls": 0.0,
+	"peak_pool_update_ms": 27.393,
+	"pickup_cpu_ms": {
+		"first_ms": 1.16,
+		"max_ms": 1.16,
+		"median_ms": 0.272,
+		"p95_ms": 0.484,
+		"samples": 120
+	},
+	"place_cpu_ms": {
+		"first_ms": 0.742,
+		"max_ms": 5.051,
+		"median_ms": 0.7,
+		"p95_ms": 1.719,
+		"samples": 120
+	},
+	"placed": 120,
+	"pool_phase_peak_usec": {
+		"bind": 26979,
+		"loose": 417,
+		"release": 4408,
+		"scan": 13441
+	},
+	"pool_update_cpu_ms": {
+		"first_ms": 0.003,
+		"max_ms": 27.393,
+		"median_ms": 0.913,
+		"p95_ms": 1.819,
+		"samples": 2546
+	},
+	"renderer": "forward_plus",
+	"resolution": "1280x800",
+	"scene_nodes": 800,
+	"sections": {
+		"stress_books": 36,
+		"stress_food": 31,
+		"stress_supplies": 53
+	},
+	"startup_ms": 766.646,
+	"target_query_cpu_ms": {
+		"first_ms": 0.406,
+		"max_ms": 0.817,
+		"median_ms": 0.349,
+		"p95_ms": 0.516,
+		"samples": 120
+	},
+	"unavailable_targets": 0
+}

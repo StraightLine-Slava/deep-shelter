@@ -1,0 +1,17 @@
+{
+	"cold_pickup_cpu_ms": 2.065,
+	"cold_place_cpu_ms": 0.463,
+	"conserved": 10000,
+	"device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+	"display": "X11",
+	"following_frames_ms": {
+		"first_ms": 217.38,
+		"max_ms": 217.38,
+		"median_ms": 79.464,
+		"p95_ms": 217.38,
+		"samples": 10
+	},
+	"method": "Fresh process; three physics frames for binding, first pickup and first place, no explicit warmup",
+	"renderer": "gl_compatibility",
+	"startup_ms": 831.483
+}

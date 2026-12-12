@@ -1,7 +1,7 @@
 # Deep Shelter — Milestone Plan
 
-Status: design approved; M0 and M1 implementation and automated verification complete through 2026-12-11.
-Current milestone: M1 core loop, stopped for handoff. The 60 FPS target and physical-controller/manual feel acceptance remain pending; M2 has not started.
+Status: design approved; M0–M2 systems implemented and automated functional verification complete through 2026-12-12.
+Current milestone: M2 handoff. Performance acceptance remains open: current hardware cannot establish target FPS or the strict <4 ms hitch bound, and the full-diversity draw-call audit exceeds the whole-bunker budget. M3 has not started.
 
 ## Working agreement
 
@@ -76,7 +76,7 @@ Report what was built, exact run/test commands, manual checks, known issues and 
 
 Delivered: controller, complete interaction loop, three allocator patterns, ten item types/three categories, thirty instances, section completion and feedback, plus pause camera settings. All 46 tests (949 assertions) pass. A graphics-backed scripted run places all items and captures the actual room. See `M1_REPORT.md`, `ART_GUIDE.md`, `screens/m1/` and `verification/m1-junit.xml`. The cloud software-renderer measurement does not meet or establish the target-hardware 60 FPS criterion; manual comfort/controller acceptance is unverified.
 
-Implementation sequence: (1) typed item/shelf resources, deterministic three-pattern allocator and ownership transactions with tests; (2) data-authored room, ten item types, controller and interaction presentation; (3) integration/input/visual checks and milestone report. The room uses individual nodes at this scale; MultiMesh and pile technology remain M2. Section capacity is derived from the authored cell grid, with footprints consuming whole cells. Stacked rows taper to form a can pyramid. A canonical ID ordering rebuilds layouts independently of pickup order.
+Implementation sequence: (1) typed item/shelf resources, deterministic three-pattern allocator and ownership transactions with tests; (2) data-authored room, ten item types, controller and interaction presentation; (3) integration/input/visual checks and milestone report. The original M1 delivery used individual nodes; M2 has now replaced the world and shelf representations with MultiMesh. Section capacity is derived from the authored cell grid, with footprints consuming whole cells. Stacked rows taper to form a can pyramid. A canonical ID ordering rebuilds layouts independently of pickup order.
 
 Deliver a smoothly accelerating CharacterBody3D controller, sprint/crouch/jump/step-up, configurable camera and gamepad aim assistance. Build target queries, hover feedback, pickup/carry/place/drop/inspect, held-stack motion, wrong-category feedback, contextual prompts and section completion. Include generated material SFX and basic motion/particle feedback now, with final polish later.
 
@@ -85,6 +85,10 @@ Create 10 item types across three categories through the placeholder pipeline. I
 Acceptance: allocator tests prove deterministic layout, bounds, nonoverlap, mixed-item grouping and capacity; ownership tests prove no loss/duplication; mouse and gamepad loop feels good; measured 60 FPS in the graybox on documented hardware. Record manual feedback and settings behavior. Stop before M2.
 
 ## M2 — Scale technology
+
+Implemented: offline Jolt baking with cancellation/timeout and atomic output, four genuinely sleeping 2,500-body bakes, shared label/render resources, MultiMesh world/shelves, stable swap mappings, spatial hash and incremental nearest-K collider allocation, bounded fake settling, 16 reusable loose bodies and a playable 10,000-item stress scene. The suite now contains 61 tests, including natural sleep/recycling, saturation safety, interruption and cross-pile conservation. Detailed results and run instructions: `M2_REPORT.md`, `PERF.md`, `ART_GUIDE.md`.
+
+**Acceptance is not closed.** The ten-type stress fixture demonstrates batching, but the 160-type draw audit exposes the conflict between the whole-bunker draw budget and per-type/per-section surfaces. Main-thread command percentiles improve after allocator/query optimization, but observed maxima and the absent reference GPU/Deck prevent claiming the <4 ms hitch target. Resolve the rendering-budget choice and validate target hardware before marking M2 accepted. Stopped before M3.
 
 Deliver offline PileBaker/PileData, MultiMesh piles and shelf rendering, stable instance maps, spatial hashing, amortized proximity colliders, fake settling and temporary dropped-body recycling. Include pool exhaustion behavior and interruption tests.
 

@@ -1,0 +1,89 @@
+{
+	"baseline_frames_ms": {
+		"first_ms": 2.357,
+		"max_ms": 378.233,
+		"median_ms": 205.523,
+		"p95_ms": 322.866,
+		"samples": 120
+	},
+	"collider_capacity": 256,
+	"conserved": 10000,
+	"cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+	"device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+	"display": "X11",
+	"engine": "4.7.2-stable (official)",
+	"fill_to_120_cpu_ms": {
+		"first_ms": 0.717,
+		"max_ms": 16.561,
+		"median_ms": 1.358,
+		"p95_ms": 2.282,
+		"samples": 89
+	},
+	"final_conserved": 10000,
+	"final_food_count": 120,
+	"final_item_surfaces": 120,
+	"final_total_draw_calls": 169.0,
+	"gpu_buffer_checked": true,
+	"initial_item_surfaces": 96,
+	"initial_items": 10000,
+	"initial_total_draw_calls": 142.0,
+	"interaction_frames_ms": {
+		"first_ms": 88.656,
+		"max_ms": 332.199,
+		"median_ms": 87.104,
+		"p95_ms": 206.875,
+		"samples": 120
+	},
+	"item_types": 10,
+	"loose_capacity": 16,
+	"measured_item_draw_calls": 96.0,
+	"memory_static_bytes": 107709773.0,
+	"memory_static_max_bytes": 108027766.0,
+	"non_item_draw_calls": 46.0,
+	"peak_pool_update_ms": 114.66,
+	"pickup_cpu_ms": {
+		"first_ms": 3.795,
+		"max_ms": 6.135,
+		"median_ms": 0.629,
+		"p95_ms": 1.699,
+		"samples": 120
+	},
+	"place_cpu_ms": {
+		"first_ms": 0.936,
+		"max_ms": 3.908,
+		"median_ms": 0.721,
+		"p95_ms": 2.045,
+		"samples": 120
+	},
+	"placed": 120,
+	"pool_phase_peak_usec": {
+		"bind": 42464,
+		"loose": 157,
+		"release": 6049,
+		"scan": 112810
+	},
+	"pool_update_cpu_ms": {
+		"first_ms": 0.004,
+		"max_ms": 114.66,
+		"median_ms": 0.803,
+		"p95_ms": 1.992,
+		"samples": 4282
+	},
+	"renderer": "gl_compatibility",
+	"resolution": "1280x800",
+	"scene_nodes": 800,
+	"sections": {
+		"stress_books": 36,
+		"stress_food": 31,
+		"stress_supplies": 53
+	},
+	"startup_ms": 821.654,
+	"target_query_cpu_ms": {
+		"first_ms": 0.374,
+		"max_ms": 4.59,
+		"median_ms": 0.295,
+		"p95_ms": 0.944,
+		"samples": 120
+	},
+	"unavailable_targets": 0
+}
