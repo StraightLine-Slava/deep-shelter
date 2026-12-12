@@ -1,0 +1,39 @@
+class_name RestorationProfile
+extends Resource
+
+@export var stages: Array[RestorationStage] = []
+@export var transition_seconds: float = 4.0
+@export var relay_spacing: float = 0.3
+@export var flicker_light: int = 1
+@export var flicker_amount: float = 0.045
+@export var fog_size: Vector3 = Vector3(7, 2, 7)
+@export var fog_position: Vector3 = Vector3(0, 2.3, 0)
+@export var fan_speed: float = 2.5
+@export var radio_position: Vector3 = Vector3.ZERO
+@export var ambience_position: Vector3 = Vector3.ZERO
+@export var relay_position: Vector3 = Vector3.ZERO
+@export var audio_distance: float = 15.0
+@export var surface_dust: float = 0.5
+@export var relay_sound: AudioStream
+@export var ambience: AudioStream
+@export var radio: AudioStream
+
+func stage_for(completion: float) -> int:
+	var result: int = 0
+	for index: int in range(stages.size()):
+		if completion >= stages[index].threshold or (stages[index].threshold < 1.0 and is_equal_approx(completion, stages[index].threshold)):
+			result = index
+	return result
+
+func validate() -> PackedStringArray:
+	if stages.size() != 4 or transition_seconds < 3.0 or transition_seconds > 5.0:
+		return ["Restoration requires four stages and a 3–5 second transition"]
+	var previous: float = -1.0
+	var lights: int = stages[0].light_energy.size()
+	for stage: RestorationStage in stages:
+		if stage.threshold <= previous or stage.threshold > 1.0 or stage.light_energy.size() != lights or lights == 0:
+			return ["Restoration thresholds and light channels must be consistent"]
+		previous = stage.threshold
+	if not is_zero_approx(stages[0].threshold) or not is_equal_approx(stages[-1].threshold, 1.0):
+		return ["Restoration must cover zero through full completion"]
+	return []

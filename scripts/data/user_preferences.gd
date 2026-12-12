@@ -15,6 +15,12 @@ extends Resource
 @export_range(0.0, 1.0) var sfx_volume: float = 0.8
 @export_range(0.0, 1.0) var ui_volume: float = 0.7
 
+@export_enum("low", "medium", "high", "ultra", "deck") var quality: String = "high"
+@export var graphics_effects: bool = true
+@export var msaa: bool = false
+@export_range(0.0, 1.0) var sharpness: float = 0.2
+@export var experimental_sdfgi: bool = false
+
 func fields() -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
 	for property: Dictionary in get_property_list():

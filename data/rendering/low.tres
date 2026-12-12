@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="QualityProfile" format=3]
+[ext_resource type="Script" path="res://scripts/data/quality_profile.gd" id="s"]
+[resource]
+script=ExtResource("s")
+id="low"
+name_key=&"QUALITY_LOW"
+ssao=false
+ssil=false
+ssr=false
+volumetric_fog=false
+glow=false
+shadow_atlas=512
+fog_size=32
+fog_depth=32
+render_scale=0.75
+taa=false
+fsr=false
+lod_threshold=3
+particle_ratio=0.2
+item_distance=20
