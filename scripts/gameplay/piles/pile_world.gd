@@ -84,7 +84,7 @@ func _batch(pile: StringName, item: ItemDef, reserve: int = 16) -> ItemBatch:
 	if not batches.has(key):
 		var batch: ItemBatch = ItemBatch.new()
 		add_child(batch)
-		batch.configure(item.render_data, reserve, _pool(pile))
+		batch.configure(item.render_data, reserve, _pool(pile) if item.atlas_enabled else null)
 		batches[key] = batch
 	return batches[key]
 

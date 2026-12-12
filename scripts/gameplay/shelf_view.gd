@@ -79,7 +79,8 @@ func refresh(state: SectionState, model: OrganizingSession, hidden_instance: int
 		if not batches.has(slot.item_id):
 			var batch: ItemBatch = ItemBatch.new()
 			add_child(batch)
-			batch.configure(model.definitions[slot.item_id].render_data, definition.capacity(), render_pool)
+			var item: ItemDef = model.definitions[slot.item_id]
+			batch.configure(item.render_data, definition.capacity(), render_pool if item.atlas_enabled else null)
 			batches[slot.item_id] = batch
 		if not _placed.has(instance_id):
 			_placed[instance_id] = batches[slot.item_id]

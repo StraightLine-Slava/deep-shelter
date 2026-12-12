@@ -68,3 +68,21 @@ func test_catalog_requires_explicit_choice_of_legacy_rendering() -> void:
 	assert_string_contains("\n".join(catalog.validate(CatalogFixtureFactory.KEYS)), "atlas rendering requested but not baked")
 	catalog.items[0].atlas_enabled = false
 	assert_true(catalog.validate(CatalogFixtureFactory.KEYS).is_empty())
+
+func test_compiler_limits_bucket_count_and_minimizes_catalog_padding() -> void:
+	var descriptors: Array[ItemRenderData] = []
+	for subdivisions: int in range(3):
+		var mesh: BoxMesh = BoxMesh.new()
+		mesh.subdivide_width = subdivisions
+		mesh.subdivide_height = subdivisions
+		mesh.subdivide_depth = subdivisions
+		var data: ItemRenderData = ItemRenderData.new()
+		data.meshes = [mesh]
+		data.transforms = [Transform3D.IDENTITY]
+		data.materials = [null]
+		descriptors.append(data)
+	var baker: ItemAtlasBaker = ItemAtlasBaker.new()
+	var atlas: ItemAtlas = baker.bake(descriptors)
+	assert_not_null(atlas)
+	assert_eq(atlas.vertex_counts, PackedInt32Array([36, 144, 324]))
+	assert_eq(atlas.budgets, PackedInt32Array([192, 192, 384]), "minimum-cost two-group split; no third draw group")

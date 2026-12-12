@@ -26,6 +26,12 @@ func _run() -> void:
 			_samples = argument.trim_prefix("--samples=").to_int()
 	DirAccess.make_dir_recursive_absolute(_output)
 	root.size = Vector2i(1280, 800)
+	var legacy: bool = "--legacy" in OS.get_cmdline_user_args()
+	if legacy:
+		var catalog: ContentCatalog = load("res://data/catalog.tres") as ContentCatalog
+		for item: ItemDef in catalog.items:
+			item.atlas_enabled = false
+	_report.backend = "legacy" if legacy else "atlas"
 	var started: int = Time.get_ticks_usec()
 	var scene: PackedScene = load("res://scenes/rooms/stress_room.tscn")
 	_room = scene.instantiate() as Node3D
@@ -66,14 +72,12 @@ func _run() -> void:
 	_report.initial_total_draw_calls = Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)
 	# Toggle only item batch visibility for a measured pass delta. No shadow lights
 	# in this fixture; both states use the same camera, architecture and HUD.
-	for batch: Variant in (world.get("batches") as Dictionary).values():
-		(batch as Node3D).hide()
+	world.call("set_items_visible", false)
 	for frame: int in range(4):
 		await process_frame
 	_report.non_item_draw_calls = Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)
 	_report.measured_item_draw_calls = float(_report.initial_total_draw_calls) - float(_report.non_item_draw_calls)
-	for batch: Variant in (world.get("batches") as Dictionary).values():
-		(batch as Node3D).show()
+	world.call("set_items_visible", true)
 	var pickup_times: Array[float] = []
 	var place_times: Array[float] = []
 	var query_times: Array[float] = []
@@ -143,11 +147,19 @@ func _run() -> void:
 				continue
 			var id: int = ids_in_batch[0]
 			var pose: Transform3D = ((batch as Node3D).get("poses") as Array)[0]
-			var part: MultiMeshInstance3D = ((batch as Node3D).get("parts") as Array)[0] as MultiMeshInstance3D
+			var physical: Node3D = batch as Node3D
+			var pool: Node3D = physical.get("shared_pool") as Node3D
+			if pool != null:
+				physical = (pool.get("memberships") as Dictionary)[id] as Node3D
+			var gpu_index: int = (physical.get("indices") as Dictionary)[id]
+			var part: MultiMeshInstance3D = (physical.get("parts") as Array)[0] as MultiMeshInstance3D
 			(batch as Node3D).call("set_flag", id, 1.0)
 			(batch as Node3D).call("set_pose", id, pose, true)
-			assert(is_zero_approx(part.multimesh.get_instance_transform(0).basis.determinant()))
-			assert(is_equal_approx(part.multimesh.get_instance_custom_data(0).r, 1.0))
+			assert(is_zero_approx(part.multimesh.get_instance_transform(gpu_index).basis.determinant()))
+			var custom: Color = part.multimesh.get_instance_custom_data(gpu_index)
+			assert(is_equal_approx(custom.g if pool != null else custom.r, 1.0))
+			if pool != null:
+				assert(is_equal_approx(custom.r, float(((batch as Node3D).get("descriptor") as ItemRenderData).atlas_row)))
 			(batch as Node3D).call("set_pose", id, pose)
 			(batch as Node3D).call("set_flag", id, 0.0)
 			checked = true
@@ -183,8 +195,7 @@ func _run() -> void:
 	_report.final_total_draw_calls = Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)
 	_report.final_item_surfaces = world.call("item_surface_count")
 	for shelf: Variant in shelves.values():
-		for batch: Variant in ((shelf as Node3D).get("batches") as Dictionary).values():
-			_report.final_item_surfaces += ((batch as Node3D).get("descriptor") as ItemRenderData).surface_count()
+		_report.final_item_surfaces += (shelf as Node3D).call("item_surface_count")
 	var file: FileAccess = FileAccess.open(_output.path_join("report.json"), FileAccess.WRITE)
 	file.store_string(JSON.stringify(_report, "\t"))
 	file.close()

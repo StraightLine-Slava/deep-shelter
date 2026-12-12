@@ -36,6 +36,20 @@ func bake(descriptors: Array[ItemRenderData]) -> ItemAtlas:
 		for point: Vector3 in vertices:
 			bounds = bounds.expand(point)
 		result.bounds.append(bounds)
+	# At most two physical batches per pile/section, independent of the number
+	# of different type budgets. Choose the split with least padded vertex work
+	# for the catalog's equally weighted types; retain both costs in profiling.
+	var best_split: int = largest
+	var best_cost: int = largest * result.budgets.size()
+	for split: int in result.budgets:
+		var cost: int = 0
+		for budget: int in result.budgets:
+			cost += split if budget <= split else largest
+		if cost < best_cost or (cost == best_cost and split < best_split):
+			best_cost = cost
+			best_split = split
+	for index: int in range(result.budgets.size()):
+		result.budgets[index] = best_split if result.budgets[index] <= best_split else largest
 	if largest > 8192 or rows.size() * 3 > 8192:
 		error = "Geometry table exceeds 8192 texture limit; simplify or split catalog"
 		return null

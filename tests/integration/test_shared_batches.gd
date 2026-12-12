@@ -47,3 +47,15 @@ func test_explicit_legacy_material_still_works_without_atlas() -> void:
 	assert_eq(batch.parts.size(), 3)
 	assert_true(batch.insert(1, Transform3D.IDENTITY))
 	assert_eq(pool.draw_count(), 0)
+
+func test_room_can_opt_out_of_atlas_without_rebaking_assets() -> void:
+	var catalog: ContentCatalog = load("res://data/catalog.tres") as ContentCatalog
+	for item: ItemDef in catalog.items:
+		item.atlas_enabled = false
+	var room: TrainingRoom = (load("res://scenes/rooms/training_room.tscn") as PackedScene).instantiate() as TrainingRoom
+	add_child_autofree(room)
+	for item: ItemDef in catalog.items:
+		item.atlas_enabled = true
+	assert_true(room.initialized)
+	assert_eq(room.piles.item_surface_count(), 24)
+	assert_null(room.piles.batches["training/peas"].shared_pool)
