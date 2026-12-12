@@ -6,6 +6,7 @@ extends Node3D
 var records: Dictionary[int, PileRecord] = {}
 var spatial: SpatialHash
 var batches: Dictionary[String, ItemBatch] = {}
+var render_pools: Dictionary[StringName, AtlasBatchPool] = {}
 var colliders: Array[PileCollider] = []
 var bound: Dictionary[int, PileCollider] = {}
 var loose_pool: Array[WorldItem] = []
@@ -51,6 +52,7 @@ func add_pile(data: PileData, placement: Transform3D = Transform3D.IDENTITY) -> 
 		if records.has(id):
 			return false
 	var counts: Dictionary[StringName, int] = {}
+	_pool(data.pile_id).reserve = data.ids.size()
 	for type: int in data.types:
 		var key: StringName = data.items[type].id
 		counts[key] = counts.get(key, 0) + 1
@@ -82,9 +84,16 @@ func _batch(pile: StringName, item: ItemDef, reserve: int = 16) -> ItemBatch:
 	if not batches.has(key):
 		var batch: ItemBatch = ItemBatch.new()
 		add_child(batch)
-		batch.configure(item.render_data, reserve)
+		batch.configure(item.render_data, reserve, _pool(pile))
 		batches[key] = batch
 	return batches[key]
+
+func _pool(pile: StringName) -> AtlasBatchPool:
+	if not render_pools.has(pile):
+		var pool: AtlasBatchPool = AtlasBatchPool.new()
+		add_child(pool)
+		render_pools[pile] = pool
+	return render_pools[pile]
 
 func _physics_process(delta: float) -> void:
 	var started: int = Time.get_ticks_usec()
@@ -328,7 +337,15 @@ func _move(pose: Transform3D, id: int) -> void:
 
 func item_surface_count() -> int:
 	var count: int = 0
+	for pool: AtlasBatchPool in render_pools.values():
+		count += pool.draw_count()
 	for batch: ItemBatch in batches.values():
-		if not batch.ids.is_empty():
+		if batch.shared_pool == null and not batch.ids.is_empty():
 			count += batch.descriptor.surface_count()
 	return count
+
+func set_items_visible(value: bool) -> void:
+	for pool: AtlasBatchPool in render_pools.values():
+		pool.visible = value
+	for batch: ItemBatch in batches.values():
+		batch.visible = value

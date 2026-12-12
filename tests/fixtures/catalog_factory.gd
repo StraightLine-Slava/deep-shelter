@@ -24,6 +24,7 @@ static func valid_catalog() -> ContentCatalog:
 	visual.free()
 	assert(error == OK)
 	item.render_data = ItemRenderBaker.extract(item.scene)
+	item.atlas_enabled = false
 	var catalog: ContentCatalog = ContentCatalog.new()
 	catalog.categories = [category]
 	catalog.items = [item]

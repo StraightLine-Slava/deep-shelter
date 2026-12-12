@@ -6,8 +6,12 @@ extends Resource
 @export var transforms: Array[Transform3D] = []
 @export var materials: Array[Material] = []
 @export var source_scene: String = ""
+@export var atlas: ItemAtlas
+@export var atlas_row: int = -1
 
 func valid() -> bool:
+	if atlas != null and (not atlas.valid() or atlas_row < 0 or atlas_row >= atlas.row_count):
+		return false
 	if meshes.is_empty() or meshes.size() != transforms.size() or meshes.size() != materials.size():
 		return false
 	for index: int in range(meshes.size()):

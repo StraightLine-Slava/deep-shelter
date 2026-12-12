@@ -9,6 +9,7 @@ var target: Area3D
 var _strip: MeshInstance3D
 var _placed: Dictionary[int, ItemBatch] = {}
 var batches: Dictionary[StringName, ItemBatch] = {}
+var render_pool: AtlasBatchPool
 var _poses: Dictionary[int, Transform3D] = {}
 var _goals: Dictionary[int, Transform3D] = {}
 var _hidden: Dictionary[int, bool] = {}
@@ -16,6 +17,9 @@ var _motion: Dictionary[int, Tween] = {}
 var _flash: Tween
 
 func _ready() -> void:
+	render_pool = AtlasBatchPool.new()
+	render_pool.reserve = definition.capacity()
+	add_child(render_pool)
 	var volume: Vector3 = Vector3(definition.grid_size) * definition.cell_size
 	var thickness: float = definition.frame_thickness
 	_box(Vector3(volume.x + thickness * 2.0, thickness, volume.z + thickness * 2.0), Vector3(volume.x * 0.5, -thickness * 0.5, -volume.z * 0.5))
@@ -75,7 +79,7 @@ func refresh(state: SectionState, model: OrganizingSession, hidden_instance: int
 		if not batches.has(slot.item_id):
 			var batch: ItemBatch = ItemBatch.new()
 			add_child(batch)
-			batch.configure(model.definitions[slot.item_id].render_data, definition.capacity())
+			batch.configure(model.definitions[slot.item_id].render_data, definition.capacity(), render_pool)
 			batches[slot.item_id] = batch
 		if not _placed.has(instance_id):
 			_placed[instance_id] = batches[slot.item_id]
@@ -102,6 +106,13 @@ func _set_pose(pose: Transform3D, instance_id: int) -> void:
 
 func pose_for(instance_id: int) -> Transform3D:
 	return _goals[instance_id]
+
+func item_surface_count() -> int:
+	var count: int = render_pool.draw_count()
+	for batch: ItemBatch in batches.values():
+		if batch.shared_pool == null and not batch.ids.is_empty():
+			count += batch.descriptor.surface_count()
+	return count
 
 func reveal(instance_id: int, motion_reduced: bool) -> void:
 	if not _placed.has(instance_id):

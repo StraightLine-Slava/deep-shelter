@@ -55,6 +55,8 @@ func validate(localization_keys: PackedStringArray) -> PackedStringArray:
 			issues.append(context + ": missing collision shape")
 		if item.render_data == null or not item.render_data.valid():
 			issues.append(context + ": missing or invalid baked render data; run item render baker")
+		elif item.atlas_enabled and item.render_data.atlas == null:
+			issues.append(context + ": atlas rendering requested but not baked; rebake or explicitly disable atlas")
 		if item.icon == null:
 			issues.append(context + ": missing icon")
 	issues.sort()

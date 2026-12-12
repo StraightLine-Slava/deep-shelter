@@ -56,6 +56,7 @@ for item in DATA['items']:
     if (ROOT/f'data/render/{ident}.res').exists(): extras+=ext('Resource',f'data/render/{ident}.res','render')
     extras+='[sub_resource type="BoxShape3D" id="shape"]\nsize='+vec(item['size'])+'\n'
     props=f'id=&"{ident}"\ndisplay_name_key=&"{key}"\ncategory=ExtResource("cat")\nsubcategory=&"{kind}"\nscene=ExtResource("scene")\ncollision_shape=SubResource("shape")\nslot_footprint={vec([x,y,z+0.006])}\nmax_stack=8\nicon=ExtResource("icon")\nmaterial_sound={item["sound"]}\nweight_feel=0.3\n'
+    if not item.get('atlas', True): props+='atlas_enabled=false\n'
     if (ROOT/f'data/render/{ident}.res').exists(): props+='render_data=ExtResource("render")\n'
     write(f'data/items/{ident}.tres',resource('ItemDef','scripts/data/item_def.gd',props,extras))
 cat_ext=''.join(ext('Resource',f'data/categories/{c["id"]}.tres','c'+str(i)) for i,c in enumerate(DATA['categories']))
