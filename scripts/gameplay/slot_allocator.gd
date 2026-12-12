@@ -22,6 +22,9 @@ static func plan(section: ShelfSectionDef, counts: Dictionary[StringName, int], 
 		if not section.accepts(item):
 			result.error = &"WRONG_CATEGORY"
 			return result
+		# Within one type the span is constant and occupancy only grows. Earlier
+		# rejected cells cannot become valid, so resume after the previous slot.
+		var previous: Vector3i = Vector3i(-1, 0, 0)
 		for ordinal: int in range(counts[id]):
 			var angle: float = deg_to_rad(section.lean_degrees) if section.fill_pattern == ShelfSectionDef.FillPattern.LEANING_BOOKS and ordinal == counts[id] - 1 else 0.0
 			var rotation: Basis = Basis(Vector3.FORWARD, angle)
@@ -35,10 +38,11 @@ static func plan(section: ShelfSectionDef, counts: Dictionary[StringName, int], 
 				return result
 			var span: Vector3i = Vector3i(ceili(conservative.x / section.cell_size.x - 0.00001), ceili(conservative.y / section.cell_size.y - 0.00001), ceili(conservative.z / section.cell_size.z - 0.00001))
 			span = span.max(Vector3i.ONE)
-			var cell: Vector3i = _find_cell(section, span, occupied)
+			var cell: Vector3i = _find_cell(section, span, occupied, previous)
 			if cell.x < 0:
 				result.error = &"SHELF_FULL"
 				return result
+			previous = cell
 			var slot: SlotPlacement = SlotPlacement.new()
 			slot.item_id = id
 			slot.ordinal = ordinal
@@ -60,10 +64,12 @@ static func plan(section: ShelfSectionDef, counts: Dictionary[StringName, int], 
 static func _rotated_size(size: Vector3, angle: float) -> Vector3:
 	return Vector3(absf(cos(angle)) * size.x + absf(sin(angle)) * size.y, absf(sin(angle)) * size.x + absf(cos(angle)) * size.y, size.z)
 
-static func _find_cell(section: ShelfSectionDef, span: Vector3i, occupied: Dictionary[Vector3i, bool]) -> Vector3i:
-	for y: int in range(section.grid_size.y - span.y + 1):
-		for z: int in range(section.grid_size.z - span.z + 1):
-			for x: int in range(section.row_width(y + span.y - 1) - span.x + 1):
+static func _find_cell(section: ShelfSectionDef, span: Vector3i, occupied: Dictionary[Vector3i, bool], previous: Vector3i) -> Vector3i:
+	for y: int in range(previous.y, section.grid_size.y - span.y + 1):
+		var start_z: int = previous.z if y == previous.y else 0
+		for z: int in range(start_z, section.grid_size.z - span.z + 1):
+			var start_x: int = previous.x + 1 if y == previous.y and z == previous.z else 0
+			for x: int in range(start_x, section.row_width(y + span.y - 1) - span.x + 1):
 				var free: bool = true
 				for dx: int in range(span.x):
 					for dy: int in range(span.y):

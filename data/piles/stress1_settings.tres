@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="PileBakeSettings" format=3]
+[ext_resource type="Script" path="res://scripts/data/pile_bake_settings.gd" id="script"]
+[ext_resource type="Script" path="res://scripts/data/item_def.gd" id="item"]
+[ext_resource type="Resource" path="res://data/items/peas.tres" id="i0"]
+[ext_resource type="Resource" path="res://data/items/beans.tres" id="i1"]
+[ext_resource type="Resource" path="res://data/items/peaches.tres" id="i2"]
+[ext_resource type="Resource" path="res://data/items/soap.tres" id="i3"]
+[ext_resource type="Resource" path="res://data/items/bandage.tres" id="i4"]
+[ext_resource type="Resource" path="res://data/items/batteries.tres" id="i5"]
+[ext_resource type="Resource" path="res://data/items/antiseptic.tres" id="i6"]
+[ext_resource type="Resource" path="res://data/items/manual.tres" id="i7"]
+[ext_resource type="Resource" path="res://data/items/atlas.tres" id="i8"]
+[ext_resource type="Resource" path="res://data/items/journal.tres" id="i9"]
+[resource]
+script=ExtResource("script")
+pile_id=&"stress1"
+count=2500
+first_instance_id=2500
+seed_value=1987
+area=Vector3(7,4,7)
+items=Array[ExtResource("item")]([ExtResource("i0"), ExtResource("i1"), ExtResource("i2"), ExtResource("i3"), ExtResource("i4"), ExtResource("i5"), ExtResource("i6"), ExtResource("i7"), ExtResource("i8"), ExtResource("i9")])

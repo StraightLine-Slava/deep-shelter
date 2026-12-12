@@ -8,6 +8,8 @@ var error: String = ""
 var last_frames: int = 0
 
 func bake(parent: Node, settings: PileBakeSettings) -> PileData:
+	error = ""
+	last_frames = 0
 	var issues: PackedStringArray = settings.validate()
 	if not issues.is_empty():
 		error = "\n".join(issues)

@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="RoomDef" format=3]
+[ext_resource type="Script" path="res://scripts/data/room_def.gd" id="script"]
+[ext_resource type="Script" path="res://scripts/data/pile_placement.gd" id="placement"]
+[ext_resource type="Script" path="res://scripts/data/shelf_section_def.gd" id="section"]
+[ext_resource type="Resource" path="res://data/piles/stress0.tres" id="stress0"]
+[ext_resource type="Resource" path="res://data/piles/stress1.tres" id="stress1"]
+[ext_resource type="Resource" path="res://data/piles/stress2.tres" id="stress2"]
+[ext_resource type="Resource" path="res://data/piles/stress3.tres" id="stress3"]
+[ext_resource type="Resource" path="res://data/shelves/stress_food.tres" id="stress_food"]
+[ext_resource type="Resource" path="res://data/shelves/stress_supplies.tres" id="stress_supplies"]
+[ext_resource type="Resource" path="res://data/shelves/stress_books.tres" id="stress_books"]
+[sub_resource type="Resource" id="place_stress0"]
+script=ExtResource("placement")
+data=ExtResource("stress0")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,-4.5,0,-4.5)
+[sub_resource type="Resource" id="place_stress1"]
+script=ExtResource("placement")
+data=ExtResource("stress1")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,4.5,0,-4.5)
+[sub_resource type="Resource" id="place_stress2"]
+script=ExtResource("placement")
+data=ExtResource("stress2")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,-4.5,0,4.5)
+[sub_resource type="Resource" id="place_stress3"]
+script=ExtResource("placement")
+data=ExtResource("stress3")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,4.5,0,4.5)
+[resource]
+script=ExtResource("script")
+id=&"stress"
+name_key=&"ROOM_STRESS"
+piles=Array[ExtResource("placement")]([SubResource("place_stress0"), SubResource("place_stress1"), SubResource("place_stress2"), SubResource("place_stress3")])
+sections=Array[ExtResource("section")]([ExtResource("stress_food"), ExtResource("stress_supplies"), ExtResource("stress_books")])

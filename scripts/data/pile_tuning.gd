@@ -12,3 +12,12 @@ extends Resource
 @export var settle_distance: float = 0.06
 @export var settle_limit: int = 12
 @export var loose_timeout: float = 12.0
+
+func validate() -> PackedStringArray:
+	var issues: PackedStringArray = []
+	for value: float in [cell_size, collider_radius, scan_interval, settle_seconds, settle_distance, loose_timeout]:
+		if not is_finite(value) or value <= 0:
+			issues.append("Pile distances and times must be finite and positive")
+	if collider_capacity < 1 or binds_per_frame < 2 or scan_entries_per_frame < 1 or loose_capacity < 1 or settle_limit < 1:
+		issues.append("Pile pool and update budgets must be positive; bind budget >= 2")
+	return issues

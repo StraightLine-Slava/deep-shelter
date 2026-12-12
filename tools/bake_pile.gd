@@ -24,7 +24,9 @@ func _run() -> void:
 	var data: PileData = await baker.bake(root, settings)
 	var result: Dictionary = {"ok": data != null, "error": baker.error, "frames": baker.last_frames, "elapsed_ms": float(Time.get_ticks_usec() - started) / 1000.0}
 	if data != null:
-		var temporary: String = output.get_basename() + ".pending.tres"
+		# A hidden sibling keeps an interrupted partial Resource out of Godot's
+		# importer while preserving same-filesystem atomic rename semantics.
+		var temporary: String = output.get_base_dir().path_join("." + output.get_file() + ".pending.tres")
 		var saved: Error = ResourceSaver.save(data, temporary)
 		if saved == OK:
 			saved = DirAccess.rename_absolute(temporary, output)

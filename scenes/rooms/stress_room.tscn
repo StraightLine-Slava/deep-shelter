@@ -1,0 +1,337 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://scripts/gameplay/training_room.gd" id="game"]
+[ext_resource type="Resource" path="res://data/rooms/stress.tres" id="room"]
+[ext_resource type="Resource" path="res://data/tuning/interaction.tres" id="tuning"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="player"]
+[ext_resource type="Script" path="res://scripts/gameplay/shelf_view.gd" id="shelfscript"]
+[ext_resource type="Theme" path="res://assets/ui/foundation_theme.tres" id="theme"]
+[ext_resource type="FontFile" path="res://assets/ui/fonts/JetBrainsMono.ttf" id="font"]
+[ext_resource type="Script" path="res://scripts/tools/pile_spawner.gd" id="spawner"]
+[ext_resource type="Resource" path="res://data/shelves/stress_food.tres" id="stress_food"]
+[ext_resource type="Resource" path="res://data/shelves/stress_supplies.tres" id="stress_supplies"]
+[ext_resource type="Resource" path="res://data/shelves/stress_books.tres" id="stress_books"]
+[ext_resource type="Resource" path="res://data/piles/stress0_settings.tres" id="stress0"]
+[ext_resource type="Resource" path="res://data/piles/stress1_settings.tres" id="stress1"]
+[ext_resource type="Resource" path="res://data/piles/stress2_settings.tres" id="stress2"]
+[ext_resource type="Resource" path="res://data/piles/stress3_settings.tres" id="stress3"]
+[sub_resource type="Environment" id="env"]
+background_mode=1
+background_color=Color(0.12,0.18,0.15,1)
+ambient_light_source=3
+ambient_light_color=Color(0.68,0.74,0.63,1)
+ambient_light_energy=0.7
+[sub_resource type="StandardMaterial3D" id="floor_mat"]
+albedo_color=Color(0.32,0.38,0.3,1)
+roughness=0.9
+[sub_resource type="BoxMesh" id="floor"]
+size=Vector3(22,0.2,22)
+[sub_resource type="BoxShape3D" id="floor_shape"]
+size=Vector3(22,0.2,22)
+[node name="StressRoom" type="Node3D"]
+process_mode=3
+script=ExtResource("game")
+definition=ExtResource("room")
+tuning=ExtResource("tuning")
+[node name="Environment" type="WorldEnvironment" parent="."]
+environment=SubResource("env")
+[node name="Key" type="DirectionalLight3D" parent="."]
+rotation_degrees=Vector3(-60,-25,0)
+light_color=Color(1,0.85,0.67,1)
+light_energy=1.1
+shadow_enabled=false
+[node name="Floor" type="MeshInstance3D" parent="."]
+position=Vector3(0,-0.1,0)
+mesh=SubResource("floor")
+material_override=SubResource("floor_mat")
+[node name="Body" type="StaticBody3D" parent="Floor"]
+[node name="Shape" type="CollisionShape3D" parent="Floor/Body"]
+shape=SubResource("floor_shape")
+[node name="Items" type="Node3D" parent="."]
+[node name="Shelves" type="Node3D" parent="."]
+[node name="stress_food" type="Node3D" parent="Shelves"]
+script=ExtResource("shelfscript")
+definition=ExtResource("stress_food")
+tuning=ExtResource("tuning")
+position=Vector3(-5.5,0.7,-9)
+[node name="stress_supplies" type="Node3D" parent="Shelves"]
+script=ExtResource("shelfscript")
+definition=ExtResource("stress_supplies")
+tuning=ExtResource("tuning")
+position=Vector3(-1.25,0.7,-9)
+[node name="stress_books" type="Node3D" parent="Shelves"]
+script=ExtResource("shelfscript")
+definition=ExtResource("stress_books")
+tuning=ExtResource("tuning")
+position=Vector3(3,0.7,-9)
+[node name="Bakers" type="Node3D" parent="."]
+[node name="stress0" type="Node3D" parent="Bakers"]
+script=ExtResource("spawner")
+settings=ExtResource("stress0")
+output_path="res://data/piles/stress0.tres"
+position=Vector3(-4.5,0,-4.5)
+[node name="stress1" type="Node3D" parent="Bakers"]
+script=ExtResource("spawner")
+settings=ExtResource("stress1")
+output_path="res://data/piles/stress1.tres"
+position=Vector3(4.5,0,-4.5)
+[node name="stress2" type="Node3D" parent="Bakers"]
+script=ExtResource("spawner")
+settings=ExtResource("stress2")
+output_path="res://data/piles/stress2.tres"
+position=Vector3(-4.5,0,4.5)
+[node name="stress3" type="Node3D" parent="Bakers"]
+script=ExtResource("spawner")
+settings=ExtResource("stress3")
+output_path="res://data/piles/stress3.tres"
+position=Vector3(4.5,0,4.5)
+[node name="Player" parent="." instance=ExtResource("player")]
+position=Vector3(0,0.05,9)
+[node name="Hand" type="Node3D" parent="Player/Camera"]
+position=Vector3(0.32,-0.32,-0.65)
+[node name="HUD" type="CanvasLayer" parent="."]
+
+
+[node name="Layout" type="Control" parent="HUD"]
+layout_mode=3
+anchors_preset=15
+anchor_right=1.0
+anchor_bottom=1.0
+grow_horizontal=2
+grow_vertical=2
+mouse_filter=2
+theme=ExtResource("theme")
+
+[node name="TopShade" type="ColorRect" parent="HUD/Layout"]
+mouse_filter=2
+anchor_right=1.0
+offset_bottom=92.0
+color=Color(0.035,0.06,0.045,0.78)
+
+[node name="BottomShade" type="ColorRect" parent="HUD/Layout"]
+mouse_filter=2
+anchor_top=1.0
+anchor_bottom=1.0
+anchor_right=1.0
+offset_top=-130.0
+color=Color(0.035,0.06,0.045,0.78)
+
+[node name="TargetShade" type="ColorRect" parent="HUD/Layout"]
+mouse_filter=2
+anchor_left=0.5
+anchor_right=0.5
+anchor_top=1.0
+anchor_bottom=1.0
+offset_left=-380.0
+offset_right=380.0
+offset_top=-200.0
+offset_bottom=-156.0
+color=Color(0.035,0.06,0.045,0.8)
+
+[node name="RoomTitle" type="Label" parent="HUD/Layout"]
+unique_name_in_owner=true
+mouse_filter=2
+text="ROOM_STRESS"
+offset_left=32.0
+offset_top=24.0
+offset_right=550.0
+offset_bottom=55.0
+theme_override_font_sizes/font_size=20
+
+[node name="Counter" type="Label" parent="HUD/Layout"]
+unique_name_in_owner=true
+mouse_filter=2
+text=""
+anchor_left=1.0
+anchor_right=1.0
+offset_left=-600.0
+offset_right=-32.0
+offset_top=24.0
+offset_bottom=55.0
+horizontal_alignment=2
+
+[node name="Crosshair" type="Label" parent="HUD/Layout"]
+unique_name_in_owner=true
+mouse_filter=2
+text="·"
+anchor_left=0.5
+anchor_right=0.5
+anchor_top=0.5
+anchor_bottom=0.5
+offset_left=-10.0
+offset_right=10.0
+offset_top=-15.0
+offset_bottom=15.0
+horizontal_alignment=1
+theme_override_font_sizes/font_size=30
+
+[node name="TargetText" type="Label" parent="HUD/Layout"]
+unique_name_in_owner=true
+mouse_filter=2
+text=""
+anchor_left=0.5
+anchor_right=0.5
+anchor_top=1.0
+anchor_bottom=1.0
+offset_left=-370.0
+offset_right=370.0
+offset_top=-192.0
+offset_bottom=-162.0
+horizontal_alignment=1
+theme_override_font_sizes/font_size=18
+
+[node name="Feedback" type="Label" parent="HUD/Layout"]
+unique_name_in_owner=true
+mouse_filter=2
+text=""
+anchor_left=0.5
+anchor_right=0.5
+anchor_top=0.5
+anchor_bottom=0.5
+offset_left=-480.0
+offset_right=480.0
+offset_top=80.0
+offset_bottom=120.0
+horizontal_alignment=1
+theme_override_colors/font_color=Color(1,0.8,0.43,1)
+
+[node name="CarryText" type="Label" parent="HUD/Layout"]
+unique_name_in_owner=true
+mouse_filter=2
+text=""
+anchor_top=1.0
+anchor_bottom=1.0
+offset_left=90.0
+offset_right=700.0
+offset_top=-110.0
+offset_bottom=-75.0
+
+[node name="CarryIcon" type="TextureRect" parent="HUD/Layout"]
+unique_name_in_owner=true
+mouse_filter=2
+anchor_top=1.0
+anchor_bottom=1.0
+offset_left=32.0
+offset_right=80.0
+offset_top=-116.0
+offset_bottom=-68.0
+expand_mode=1
+stretch_mode=5
+
+[node name="Prompt" type="Label" parent="HUD/Layout"]
+unique_name_in_owner=true
+mouse_filter=2
+text="GAME_KEY_PROMPT"
+anchor_top=1.0
+anchor_bottom=1.0
+offset_left=32.0
+offset_right=1248.0
+offset_top=-56.0
+offset_bottom=-24.0
+theme_override_font_sizes/font_size=13
+
+[node name="Monitor" type="Label" parent="HUD/Layout"]
+unique_name_in_owner=true
+mouse_filter=2
+text=""
+visible=false
+anchor_left=1.0
+anchor_right=1.0
+offset_left=-400.0
+offset_right=-32.0
+offset_top=60.0
+offset_bottom=90.0
+horizontal_alignment=2
+
+[node name="PauseMenu" type="PanelContainer" parent="HUD/Layout"]
+unique_name_in_owner=true
+visible=false
+anchor_left=0.5
+anchor_right=0.5
+anchor_top=0.5
+anchor_bottom=0.5
+offset_left=-250.0
+offset_right=250.0
+offset_top=-325.0
+offset_bottom=325.0
+
+[node name="Options" type="VBoxContainer" parent="HUD/Layout/PauseMenu"]
+layout_mode=2
+theme_override_constants/separation=12
+
+[node name="Title" type="Label" parent="HUD/Layout/PauseMenu/Options"]
+unique_name_in_owner=true
+layout_mode=2
+text="GAME_PAUSED"
+
+
+[node name="Resume" type="Button" parent="HUD/Layout/PauseMenu/Options"]
+unique_name_in_owner=true
+layout_mode=2
+text="GAME_RESUME"
+
+
+[node name="FovLabel" type="Label" parent="HUD/Layout/PauseMenu/Options"]
+unique_name_in_owner=true
+layout_mode=2
+text="GAME_FOV"
+
+
+[node name="Fov" type="HSlider" parent="HUD/Layout/PauseMenu/Options"]
+unique_name_in_owner=true
+layout_mode=2
+min_value=70.0
+max_value=110.0
+step=1.0
+value=85.0
+
+[node name="SensitivityLabel" type="Label" parent="HUD/Layout/PauseMenu/Options"]
+unique_name_in_owner=true
+layout_mode=2
+text="GAME_SENSITIVITY"
+
+
+[node name="Sensitivity" type="HSlider" parent="HUD/Layout/PauseMenu/Options"]
+unique_name_in_owner=true
+layout_mode=2
+min_value=0.01
+max_value=2.0
+step=0.01
+value=0.15
+
+[node name="StickSensitivityLabel" type="Label" parent="HUD/Layout/PauseMenu/Options"]
+unique_name_in_owner=true
+layout_mode=2
+text="GAME_STICK_SENSITIVITY"
+
+
+[node name="StickSensitivity" type="HSlider" parent="HUD/Layout/PauseMenu/Options"]
+unique_name_in_owner=true
+layout_mode=2
+min_value=0.1
+max_value=5.0
+step=0.1
+value=1.0
+
+[node name="HeadBob" type="CheckButton" parent="HUD/Layout/PauseMenu/Options"]
+unique_name_in_owner=true
+layout_mode=2
+text="GAME_HEAD_BOB"
+
+
+[node name="ReduceMotion" type="CheckButton" parent="HUD/Layout/PauseMenu/Options"]
+unique_name_in_owner=true
+layout_mode=2
+text="GAME_REDUCE_MOTION"
+
+
+[node name="InvertY" type="CheckButton" parent="HUD/Layout/PauseMenu/Options"]
+unique_name_in_owner=true
+layout_mode=2
+text="GAME_INVERT_Y"
+
+
+[node name="Return" type="Button" parent="HUD/Layout/PauseMenu/Options"]
+unique_name_in_owner=true
+layout_mode=2
+text="GAME_RETURN"
+

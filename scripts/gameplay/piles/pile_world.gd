@@ -15,6 +15,8 @@ var saturated: bool = false
 var maximum_radius: float = 0.0
 var last_update_usec: int = 0
 var peak_update_usec: int = 0
+var profiling: bool = false
+var last_phases_usec: Dictionary[String, int] = {}
 var _scan_left: float = 0.0
 var _desired: Array[int] = []
 var _settles: Dictionary[int, Tween] = {}
@@ -25,6 +27,10 @@ var _scan: ProximityScan = ProximityScan.new()
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_PAUSABLE
+	if tuning == null or not tuning.validate().is_empty():
+		push_error("Invalid PileTuning resource")
+		set_physics_process(false)
+		return
 	spatial = SpatialHash.new(tuning.cell_size)
 	for index: int in range(tuning.collider_capacity):
 		var collider: PileCollider = PileCollider.new()
@@ -94,17 +100,20 @@ func _physics_process(delta: float) -> void:
 			saturated = _scan.matched > tuning.collider_capacity
 	elif _scan.matched == 0:
 		_desired.clear()
+	var scan_done: int = Time.get_ticks_usec()
 	for id: int in _desired:
 		# Keep half of the bind allowance for same-frame ray occluders.
 		if _budget <= tuning.binds_per_frame >> 1:
 			break
 		if records.has(id) and records[id].body == null and not bound.has(id):
 			_bind(id)
+	var binds_done: int = Time.get_ticks_usec()
 	# Inactive/distant proxies must not block dropped bodies or retain stale query
 	# targets outside the proximity sphere. Releases are bounded by the pool size.
 	for id: int in bound.keys():
 		if bound[id].global_position.distance_squared_to(focus) > pow(tuning.collider_radius + maximum_radius, 2):
 			_release_collider(id)
+	var releases_done: int = Time.get_ticks_usec()
 	for id: int in loose_age.keys():
 		if not records.has(id):
 			continue
@@ -113,8 +122,12 @@ func _physics_process(delta: float) -> void:
 		if record.body.sleeping or loose_age[id] >= tuning.loose_timeout:
 			# Timeout is a bounded safety fallback for persistent contact jitter.
 			_recycle(record)
+		elif _hover_id == id and is_instance_valid(_hover_visual):
+			_hover_visual.global_transform = record.body.global_transform
 	last_update_usec = Time.get_ticks_usec() - started
 	peak_update_usec = maxi(peak_update_usec, last_update_usec)
+	if profiling:
+		last_phases_usec = {"scan": scan_done - started, "bind": binds_done - scan_done, "release": releases_done - binds_done, "loose": Time.get_ticks_usec() - releases_done}
 
 func _bind(id: int, protected_ids: Array[int] = []) -> void:
 	if bound.has(id) or _budget <= 0:
@@ -210,6 +223,8 @@ func set_hovered(id: int) -> void:
 	_hover_visual = record.definition.scene.instantiate() as Node3D
 	add_child(_hover_visual)
 	_hover_visual.global_transform = record.body.global_transform if record.body != null else record.pose
+	if _hover_visual is MeshInstance3D:
+		(_hover_visual as MeshInstance3D).material_override = WorldItem.OUTLINE
 	for child: Node in _hover_visual.find_children("*", "MeshInstance3D", true, false):
 		(child as MeshInstance3D).material_override = WorldItem.OUTLINE
 
@@ -262,6 +277,21 @@ func _settle_above(removed: PileRecord) -> void:
 			continue
 		var destination: Transform3D = record.pose
 		destination.origin.y -= minf(tuning.settle_distance, offset.y * 0.25)
+		# Include unbound static instances as supports: collider saturation must
+		# never make fake settling sink through an unseen neighboring item.
+		var footprint: AABB = AABB(-record.definition.slot_footprint * 0.5, record.definition.slot_footprint)
+		var bounds: AABB = record.pose * footprint
+		var drop_distance: float = record.pose.origin.y - destination.origin.y
+		for support_id: int in spatial.query(record.pose.origin, maximum_radius * 2.0 + tuning.settle_distance):
+			if support_id == id:
+				continue
+			var support: PileRecord = records[support_id]
+			var support_bounds: AABB = support.pose * AABB(-support.definition.slot_footprint * 0.5, support.definition.slot_footprint)
+			if support_bounds.get_center().y >= bounds.get_center().y:
+				continue
+			if bounds.position.x < support_bounds.end.x and bounds.end.x > support_bounds.position.x and bounds.position.z < support_bounds.end.z and bounds.end.z > support_bounds.position.z:
+				drop_distance = minf(drop_distance, maxf(0.0, bounds.position.y - support_bounds.end.y))
+		destination.origin.y = record.pose.origin.y - drop_distance
 		# Conservative shape sweep keeps the visual nudge out of architecture/other
 		# bound objects. Only a small neighborhood animates; no pile simulation.
 		var query: PhysicsShapeQueryParameters3D = PhysicsShapeQueryParameters3D.new()

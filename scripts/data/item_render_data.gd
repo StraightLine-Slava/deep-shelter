@@ -8,7 +8,12 @@ extends Resource
 @export var source_scene: String = ""
 
 func valid() -> bool:
-	return not meshes.is_empty() and meshes.size() == transforms.size() and meshes.size() == materials.size()
+	if meshes.is_empty() or meshes.size() != transforms.size() or meshes.size() != materials.size():
+		return false
+	for index: int in range(meshes.size()):
+		if meshes[index] == null or not transforms[index].is_finite() or is_zero_approx(transforms[index].basis.determinant()):
+			return false
+	return true
 
 func surface_count() -> int:
 	var count: int = 0

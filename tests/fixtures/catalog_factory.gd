@@ -23,6 +23,7 @@ static func valid_catalog() -> ContentCatalog:
 	var error: Error = item.scene.pack(visual)
 	visual.free()
 	assert(error == OK)
+	item.render_data = ItemRenderBaker.extract(item.scene)
 	var catalog: ContentCatalog = ContentCatalog.new()
 	catalog.categories = [category]
 	catalog.items = [item]

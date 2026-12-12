@@ -50,3 +50,30 @@ func test_static_render_baker_preserves_parts_and_rejects_dynamic_nodes() -> voi
 	assert_eq(scene.pack(root), OK)
 	root.free()
 	assert_null(ItemRenderBaker.extract(scene))
+
+func test_incremental_nearest_scan_is_bounded_and_handles_changes_between_steps() -> void:
+	var indexer: SpatialHash = SpatialHash.new(1.0)
+	for id: int in range(200):
+		indexer.put(id, Vector3(float(id) * 0.025, 0, 0))
+	var scan: ProximityScan = ProximityScan.new()
+	scan.begin(indexer, Vector3.ZERO, 5.0, 8)
+	scan.step(10)
+	assert_false(scan.complete)
+	assert_eq(scan.matched, 10)
+	indexer.put(0, Vector3(4, 0, 0))
+	indexer.remove(50)
+	var steps: int = 1
+	while not scan.complete:
+		scan.step(10)
+		steps += 1
+	assert_gte(steps, 19)
+	var found: Array[int] = scan.nearest_ids()
+	found.sort()
+	assert_eq(found, [0, 1, 2, 3, 4, 5, 6, 7], "snapshot tolerates motion; next revision refreshes distances")
+	assert_eq(scan.matched, 199)
+	scan.begin(indexer, Vector3.ZERO, 5.0, 8)
+	while not scan.complete:
+		scan.step(10)
+	found = scan.nearest_ids()
+	found.sort()
+	assert_eq(found, [1, 2, 3, 4, 5, 6, 7, 8])

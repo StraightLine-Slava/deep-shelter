@@ -15,6 +15,7 @@ var _entry_cursor: int = 0
 var _ids: Array[int] = []
 var _distances: Array[float] = []
 var matched: int = 0
+var _seen: Dictionary[int, bool] = {}
 
 func begin(spatial: SpatialHash, point: Vector3, radius: float, capacity: int) -> void:
 	_spatial = spatial
@@ -29,6 +30,7 @@ func begin(spatial: SpatialHash, point: Vector3, radius: float, capacity: int) -
 	_cell_cursor = 0
 	_entry_cursor = 0
 	matched = 0
+	_seen.clear()
 	# Cell count scales with occupied space, not the item count or empty volume.
 	for key: Vector3i in spatial.cells:
 		var low: Vector3 = Vector3(key) * spatial.cell_size
@@ -58,8 +60,9 @@ func step(entry_budget: int, cell_budget: int = 32) -> void:
 		var id: int = _entries[_entry_cursor]
 		_entry_cursor += 1
 		visited += 1
-		if not _spatial.positions.has(id):
+		if not _spatial.positions.has(id) or _seen.has(id):
 			continue
+		_seen[id] = true
 		var distance: float = _spatial.positions[id].distance_squared_to(center)
 		if distance <= _radius_squared:
 			matched += 1

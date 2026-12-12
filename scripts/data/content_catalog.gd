@@ -53,6 +53,8 @@ func validate(localization_keys: PackedStringArray) -> PackedStringArray:
 			visual.free()
 		if item.collision_shape == null:
 			issues.append(context + ": missing collision shape")
+		if item.render_data == null or not item.render_data.valid():
+			issues.append(context + ": missing or invalid baked render data; run item render baker")
 		if item.icon == null:
 			issues.append(context + ": missing icon")
 	issues.sort()

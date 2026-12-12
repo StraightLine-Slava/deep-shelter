@@ -47,4 +47,6 @@ run_checked smoke "$GODOT_BIN" --headless --path "$PWD" -- --smoke-test
 grep -qx FOUNDATION_READY "$artifact_dir/smoke.log"
 run_checked room "$GODOT_BIN" --headless --path "$PWD" res://scenes/rooms/training_room.tscn -- --room-smoke
 grep -q '^ROOM_READY items=' "$artifact_dir/room.log"
+run_checked stress "$GODOT_BIN" --headless --path "$PWD" res://scenes/rooms/stress_room.tscn -- --room-smoke
+grep -qx 'ROOM_READY items=10000 sections=3' "$artifact_dir/stress.log"
 echo "All checks passed. Reports: $artifact_dir"
