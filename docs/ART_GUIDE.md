@@ -1,4 +1,4 @@
-# Placeholder asset pipeline — M2
+# Placeholder asset pipeline — M2 atlas follow-up
 
 These are intentional primitive placeholders, not final art. The room uses pale green/cream concrete, muted painted steel, wood and warm practical lights. M3 owns the final visual slice, baked lighting, decals and advanced materials.
 
@@ -31,7 +31,7 @@ Four visual families are supported now: can, bottle, box and book. Each uses a *
 
 `ItemRenderBaker` extracts static mesh parts, transformed relative to the visual root, with their surface materials. `ItemDef.render_data` points to the baked `.res` descriptor. Unsupported scripts, viewports, collision bodies, skeletons and skinned nodes are rejected. Held/flying visuals use the same static source scene; piles and shelves use its baked mesh/material resources. After editing any source scene, **rebake and regenerate the ItemDef reference** with the command sequence above. Imported animated models require a static wrapper; the baker does not silently discard animation.
 
-The current catalog has 24 surfaces across ten types: cans/bottle have body, cap and label; boxes/books have body and label. Surface count is a real draw-call multiplier. See `PERF.md` before increasing type diversity. Per-type/per-section MultiMeshes do not make multiple materials a single draw.
+The source catalog has 24 surfaces across ten types. The atlas compiler now expands their triangles into a shared floating-point geometry table and bakes diffuse colors/textures into a shared atlas. A MultiMesh vertex shader selects the type using instance custom data. Physical draws share at most two vertex-budget groups per pile/section; logical IDs and per-type ownership remain separate. The ten-type room uses 48- and 768-vertex templates. Different catalogs choose the minimum-padding split into at most two power-of-two triangle budgets. This reduces draw calls while increasing vertex fetch/padding work; see `PERF_ATLAS.md`.
 
 Shelf labels are physical plates with a color strip, a category shape and text/count. Plate dimensions/font sizing and frame thickness are exported Resource fields. Completion colors the label and fades the under-shelf emission on. The editor dock label generator remains part of the later tooling pass.
 
@@ -44,7 +44,7 @@ Shelf labels are physical plates with a color strip, a category shape and text/c
 
 For purchased models, put originals under `assets/third_party/<pack>/`, never modify those files, and create a normalized wrapper under `scenes/props/`. Set the item's JSON `scene_override` to a project-relative wrapper path such as `scenes/props/purchased/can.tscn`, then regenerate. Adjust declared dimensions/collision as data and rerun validation. Alternatively change the `ItemDef.scene` Resource directly for an experiment, but the next generator run overwrites that generated definition.
 
-No gameplay code changes are needed for a wrapper meeting the contract. Multiple static mesh surfaces are extracted by the M2 rendering baker and validated before gameplay. The surface budget is measured by `tools/profile_diversity.gd`; full-content acceptance remains blocked by the 160-type audit. Automatic imported AABB measurement, import mapping and the validation dock are explicitly deferred to M5.
+No gameplay code changes are needed for a wrapper meeting the contract. Multiple static mesh surfaces are extracted by the M2 rendering baker and validated before gameplay. The budget is measured by `tools/profile_diversity.gd`, including an optional 84-pool distributed audit. Legacy material fallbacks are included in actual item draw counters. Automatic imported AABB measurement, import mapping and the validation dock are explicitly deferred to M5.
 
 ## Audio provenance
 
@@ -69,3 +69,13 @@ Repeat for stress1–3, then `python3 tools/build_stress_scene.py` and `tools/ch
 The seed reproduces initial conditions, **not guaranteed bit-identical physics across engine/hardware versions**. Committed transforms are authoritative. Bake metadata records engine, seed and frame count. The stress room's four piles use IDs 0–2499, 2500–4999, 5000–7499 and 7500–9999.
 
 `data/authoring/m2.json` controls stress-room placements and section geometry. `data/tuning/piles.tres` controls the 5 m collider radius, 256 proxies, 24 binds per physics frame, 192 scan entries per frame, 16 temporary dropped bodies and bounded settling. Exhaustion preserves carried ownership and asks the player to let dropped items settle. Runtime piles have no active rigid-body simulation.
+
+## Shared geometry/material compiler
+
+`tools/bake_item_render_data.gd` now writes `data/render/catalog_atlas.res` once and makes each descriptor reference its row. It preserves positions, transformed normals, roughness, metallic values and unlit labels. The material atlas uses 256 px tiles, eight-pixel edge gutters and mipmaps; the geometry table uses unfiltered RGBA float texels. The physical dummy meshes have conservative custom AABBs covering all type geometry in their budget group. Hidden instances retain their row/flag through growth and swap removal.
+
+The atlas path supports opaque, back-face-culled static triangle geometry, vertex normals, normalized 0–1 UVs, diffuse textures no larger than 256 px, scalar metallic/roughness, and standard per-pixel or unlit shading. It rejects custom shaders, transparency, normal/roughness/metallic maps, emission/detail/triplanar/displacement/fading and special lighting modes instead of silently stripping them. Source scenes are still used directly for held/flying visuals.
+
+For a replacement requiring those material features, set **`atlas: false` in its authoring JSON** (or `ItemDef.atlas_enabled = false` before a manual bake). The normal renderer preserves its materials and contributes its original surfaces to draw-call accounting. This is an explicit data choice; unsupported materials do not quietly change appearance. Regenerate after changing the JSON choice. Disabling atlas rendering on an existing descriptor takes effect on scene instantiation without rebaking, because its original meshes/materials are retained. Enabling it requires a valid atlas bake. The catalog validator rejects an atlas-enabled item without a valid baked atlas reference.
+
+`tools/compare_item_renderers.gd` compares the original and pooled paths from exactly the same camera and lighting, checks silhouette coverage and color error, and saves both images. It is a graphics test; headless buffer mocks cannot replace it. Large atlases increase memory use, and padded geometry increases vertex work. Future assets and final M3 materials must be profiled again; a low draw count is not proof of a faster GPU frame.

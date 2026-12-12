@@ -1,6 +1,6 @@
 # Deep Shelter
 
-A cozy first-person organizing game in a 1986 bunker. **M2 scale technology is implemented:** a playable sorting room plus a 10,000-item load-test scene, offline pile baking, MultiMesh rendering and bounded physics pools. Performance acceptance remains open; see `docs/PERF.md`.
+A cozy first-person organizing game in a 1986 bunker. **M2 scale technology and heterogeneous instancing are implemented:** a playable sorting room plus a 10,000-item load-test scene, offline pile baking, MultiMesh rendering and bounded physics pools. Strict frame/hitch and target-hardware acceptance remain open; see `docs/PERF_ATLAS.md`.
 
 ## Play
 
@@ -85,6 +85,6 @@ Settings live at `user://settings.cfg` (Linux default `~/.local/share/DeepShelte
 
 ## Status
 
-Read `docs/M2_REPORT.md` for current behavior and `docs/PERF.md` for measurements and budget failures. M1 history remains in `docs/M1_REPORT.md`. Screenshots are in `docs/screens/m2/`. The Cloud host cannot verify Forward+ or the required 60 FPS on target hardware; a physical gamepad and a 30-minute manual session are also still pending.
+Read `docs/M2_ATLAS_REPORT.md` for the latest changes and `docs/PERF_ATLAS.md` for current measurements. The original M2 measurements remain in `docs/M2_REPORT.md` and `docs/PERF.md`. M1 history remains in `docs/M1_REPORT.md`. Current screenshots are in `docs/screens/m2-atlas/`. The Cloud host cannot verify Forward+ or the required 60 FPS on target hardware; a physical gamepad and a 30-minute manual session are also still pending.
 
 Architecture, milestone boundaries, deferred work and dependency provenance are in `docs/ARCHITECTURE.md`, `docs/MILESTONE_PLAN.md`, `docs/BACKLOG.md` and `docs/DEPENDENCIES.md`. M2 is stopped for review; M3 has not started.

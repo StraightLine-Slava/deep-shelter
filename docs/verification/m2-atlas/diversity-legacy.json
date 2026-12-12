@@ -1,0 +1,29 @@
+{
+	"atlas_size": [
+		4896,
+		4896
+	],
+	"base_authored_recipes": 10,
+	"budget_under_200": false,
+	"device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+	"distributed": false,
+	"geometry_rows": 160,
+	"instances": 10000,
+	"item_draw_calls": 384.0,
+	"legacy": true,
+	"logical_types": 160,
+	"passes": "one directional light, no shadows",
+	"physical_batches": 160,
+	"pools": 1,
+	"renderer": "gl_compatibility",
+	"source_surfaces": 384,
+	"synthetic_types": 160,
+	"table_size": [
+		3072,
+		480
+	],
+	"variation": "16 geometry subdivision, dimension and material-tint variants per recipe",
+	"vertex_work": {
+		"source_triangle_vertices": 6123432
+	}
+}

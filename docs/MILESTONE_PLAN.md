@@ -1,7 +1,7 @@
 # Deep Shelter — Milestone Plan
 
 Status: design approved; M0–M2 systems implemented and automated functional verification complete through 2026-12-12.
-Current milestone: M2 handoff. Performance acceptance remains open: current hardware cannot establish target FPS or the strict <4 ms hitch bound, and the full-diversity draw-call audit exceeds the whole-bunker budget. M3 has not started.
+Current milestone: M2 handoff. The atlas follow-up passes the strengthened draw-call audit; target FPS and the strict <4 ms hitch bound remain unverified or exceeded on this host. M3 has not started.
 
 ## Working agreement
 
@@ -86,9 +86,9 @@ Acceptance: allocator tests prove deterministic layout, bounds, nonoverlap, mixe
 
 ## M2 — Scale technology
 
-Implemented: offline Jolt baking with cancellation/timeout and atomic output, four genuinely sleeping 2,500-body bakes, shared label/render resources, MultiMesh world/shelves, stable swap mappings, spatial hash and incremental nearest-K collider allocation, bounded fake settling, 16 reusable loose bodies and a playable 10,000-item stress scene. The suite now contains 61 tests, including natural sleep/recycling, saturation safety, interruption and cross-pile conservation. Detailed results and run instructions: `M2_REPORT.md`, `PERF.md`, `ART_GUIDE.md`.
+Implemented: offline Jolt baking with cancellation/timeout and atomic output, four genuinely sleeping 2,500-body bakes, shared label/render resources, MultiMesh world/shelves, stable swap mappings, spatial hash and incremental nearest-K collider allocation, bounded fake settling, 16 reusable loose bodies and a playable 10,000-item stress scene. The suite now contains 69 tests, including natural sleep/recycling, saturation safety, interruption and cross-pile conservation. Detailed results and run instructions: `M2_ATLAS_REPORT.md`, `PERF_ATLAS.md`, `ART_GUIDE.md`.
 
-**Acceptance is not closed.** The ten-type stress fixture demonstrates batching, but the 160-type draw audit exposes the conflict between the whole-bunker draw budget and per-type/per-section surfaces. Main-thread command percentiles improve after allocator/query optimization, but observed maxima and the absent reference GPU/Deck prevent claiming the <4 ms hitch target. Resolve the rendering-budget choice and validate target hardware before marking M2 accepted. Stopped before M3.
+**Atlas follow-up implemented.** Physical batches now share a geometry table/material atlas and use at most two triangle budgets per pile/section. The ten-type scene measures eight item draws; the strengthened 160-variant, four-pile/80-section audit measures 168. The original per-type/per-surface limitation is addressed in these workloads. `M2_ATLAS_REPORT.md` and `PERF_ATLAS.md` retain the measured increase in software-rendered frame time and all timing maxima. **Overall performance acceptance is still open:** reference GPU/Deck and strict <4 ms hitch validation are pending. Stopped before M3.
 
 Deliver offline PileBaker/PileData, MultiMesh piles and shelf rendering, stable instance maps, spatial hashing, amortized proximity colliders, fake settling and temporary dropped-body recycling. Include pool exhaustion behavior and interruption tests.
 

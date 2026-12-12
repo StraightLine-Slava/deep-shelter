@@ -1,5 +1,7 @@
 # M2 performance evidence
 
+Historical M2 baseline. The subsequent atlas follow-up and current status are in [PERF_ATLAS.md](PERF_ATLAS.md).
+
 Measured 2026-12-11–12 with Godot **4.7.2.stable.official.ed1daf0bf**, Jolt, development/editor executable. **M2 performance acceptance is open.** The ten-type fixture passes the item draw-call budget; the 160-type audit fails it. Observed command maxima exceed 4 ms. No reference GPU or Steam Deck result is claimed.
 
 ## Machine and method

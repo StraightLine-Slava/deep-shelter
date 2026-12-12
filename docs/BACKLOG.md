@@ -13,7 +13,7 @@ M0–M2 systems are implemented and automated functional checks pass. M2 perform
 
 | Milestone | Work |
 | --- | --- |
-| M2 acceptance | Resolve full-diversity draw-call contract and verify strict hitch/FPS budgets on target hardware; inspect editor bake buttons manually |
+| M2 acceptance | Verify strict hitch/FPS budgets and geometry-table vertex cost on target hardware; inspect editor bake buttons manually |
 | M3 | Pantry visual slice, lightmaps, restoration, shaders, quality presets and actual Deck measurements |
 | M4 | Economy, upgrades, pacing simulator, clipboard, achievements and comfort unlocks |
 | M5 | Complete bunker content, remaining allocator patterns, import/thumbnail/validator tools, collectibles/lore/ending |
@@ -22,6 +22,6 @@ M0–M2 systems are implemented and automated functional checks pass. M2 perform
 
 `SaveManager` owns valid slot paths and explicitly reports persistence unavailable. `InputBinding` is a typed data contract for future remapping; there is no rebinding screen yet. The catalog now contains ten playable item types. Settings persistence is implemented separately from world saves; returning to the menu resets the room.
 
-M2 replaced per-item viewports with shared PNG labels and descriptors, converted world/shelf rendering to MultiMesh, and recycles sleeping dropped bodies. Stable IDs and transactional ownership remain tested. See `PERF.md` for the measured full-diversity failure and proposed room/material merging or visible-room budget alternative. This design decision precedes accepting M2; it is not deferred invisibly to M5.
+M2 replaced per-item viewports with shared PNG labels and descriptors, converted world/shelf rendering to MultiMesh, and recycles sleeping dropped bodies. Stable IDs and transactional ownership remain tested. The geometry-table/material-atlas follow-up now passes the strengthened draw-count audit; see `PERF_ATLAS.md`. Full target-hardware performance remains open. The simpler legacy renderer is retained for materials outside the atlas contract and controlled GPU comparisons.
 
-The stress scene deliberately has only three 120-cell sections for profiling; it cannot be sorted to 100%. The complete 7,000–9,000-item bunker is M5. The M2 synthetic 160-type audit reuses ten visual recipes and is not a claim that 160 finished items exist.
+The stress scene deliberately has only three 120-cell sections for profiling; it cannot be sorted to 100%. The complete 7,000–9,000-item bunker is M5. The strengthened 160-type audit generates subdivision, dimension and material-tint variants of ten base recipes. It stresses separate geometry rows and a large material atlas, but is not a claim that 160 finished game items exist.

@@ -1,0 +1,8 @@
+{
+	"device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+	"foreground_pixels": 27268,
+	"foreground_rgb_mae": 0.0118978312915308,
+	"physical_draw_batches": 2,
+	"renderer": "gl_compatibility",
+	"silhouette_mismatch_fraction": 0.0
+}

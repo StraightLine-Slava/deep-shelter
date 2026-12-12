@@ -1,5 +1,7 @@
 # M2 — Scale technology
 
+Historical M2 baseline. The subsequent atlas follow-up and current status are in [M2_ATLAS_REPORT.md](M2_ATLAS_REPORT.md).
+
 Handoff date: **2026-12-12**. Systems are implemented and automated functional checks pass. **Performance acceptance remains open**: the full-diversity draw-call audit exceeds the budget, observed timing maxima exceed 4 ms, and target GPU/Steam Deck validation is unavailable. M3 has not started.
 
 ## Delivered
