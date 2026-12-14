@@ -119,7 +119,7 @@ func _input(event: InputEvent) -> void:
 		drop_held()
 
 func _physics_process(delta: float) -> void:
-	if not initialized or pause_menu.visible:
+	if not initialized or get_tree().paused:
 		return
 	_next_action = maxf(0.0, _next_action - delta)
 	piles.focus = player.global_position
@@ -132,7 +132,7 @@ func _physics_process(delta: float) -> void:
 		interact()
 
 func _process(delta: float) -> void:
-	if not initialized or pause_menu.visible:
+	if not initialized or get_tree().paused:
 		return
 	_feedback_left = maxf(0.0, _feedback_left - delta)
 	feedback.visible = _feedback_left > 0.0
@@ -242,22 +242,26 @@ func interact() -> void:
 	if item != null:
 		if not _sweep_id.is_empty() and item.definition.id != _sweep_id:
 			return
-		var result: InteractionResult = model.pickup(item.instance_id)
-		if not result.succeeded():
-			_reject(result.error)
-			return
-		_sweep_id = item.definition.id
-		_in_flight[item.instance_id] = true
-		AudioDirector.play_item(item.definition.material_sound, false)
-		_puff(item.global_position)
-		var flying: Node3D = piles.take(item.instance_id)
-		_target = null
-		_fly_pickup(flying, result.instance_id)
-		_next_action = tuning.pickup_interval
-		_repeat_blocked = not tuning.sweep_enabled
+		_pickup_record(item)
 	elif _target is ShelfView:
 		place_into(_target as ShelfView)
 	_refresh_hud()
+
+func _pickup_record(item: PileRecord) -> bool:
+	var result: InteractionResult = model.pickup(item.instance_id)
+	if not result.succeeded():
+		_reject(result.error)
+		return false
+	_sweep_id = item.definition.id
+	_in_flight[item.instance_id] = true
+	AudioDirector.play_item(item.definition.material_sound, false)
+	_puff(item.global_position)
+	var flying: Node3D = piles.take(item.instance_id)
+	_target = null
+	_fly_pickup(flying, result.instance_id)
+	_next_action = tuning.pickup_interval
+	_repeat_blocked = not tuning.sweep_enabled
+	return true
 
 func place_into(shelf: ShelfView) -> void:
 	var result: InteractionResult = model.place_next(shelf.definition.id)
@@ -265,21 +269,18 @@ func place_into(shelf: ShelfView) -> void:
 		shelf.reject()
 		_reject(result.error)
 		return
+	_complete_placement(result, shelf, hand.global_transform)
+
+func _complete_placement(result: InteractionResult, shelf: ShelfView, origin: Transform3D) -> void:
 	var item: ItemDef = model.definitions[model.instances[result.instance_id]]
 	AudioDirector.play_item(item.material_sound, true, _streak)
 	_streak += 1
 	var flying: Node3D = item.scene.instantiate() as Node3D
 	add_child(flying)
-	flying.global_transform = hand.global_transform
+	flying.global_transform = origin
 	shelf.refresh(model.sections[shelf.definition.id], model, result.instance_id)
 	var destination: Transform3D = shelf.global_transform * shelf.pose_for(result.instance_id)
-	var tween: Tween = create_tween()
-	tween.tween_property(flying, "global_transform", destination, tuning.flight_seconds).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	tween.tween_callback(func() -> void:
-		flying.queue_free()
-		shelf.reveal(result.instance_id, _preferences.motion_reduction)
-		_puff(destination.origin)
-	)
+	_animate_placement(flying, destination, shelf, result.instance_id)
 	_next_action = tuning.place_interval
 	if model.inventory.is_empty():
 		player.inspecting = false
@@ -292,6 +293,15 @@ func place_into(shelf: ShelfView) -> void:
 	GameState.session.completed_sections = model.completed_sections
 	GameState.session.stars = model.completed_sections * tuning.section_star_reward
 	_refresh_hud()
+
+func _animate_placement(flying: Node3D, destination: Transform3D, shelf: ShelfView, id: int) -> void:
+	var tween: Tween = create_tween()
+	tween.tween_property(flying, "global_transform", destination, tuning.flight_seconds).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tween.tween_callback(func() -> void:
+		flying.queue_free()
+		shelf.reveal(id, _preferences.motion_reduction)
+		_puff(destination.origin)
+	)
 
 func _fly_pickup(visual: Node3D, id: int) -> void:
 	var tween: Tween = create_tween()
@@ -314,7 +324,7 @@ func _rebuild_held() -> void:
 		hand.add_child(visual)
 		visual.position.y = float(index) * tuning.carry_spacing
 		index += 1
-		if player.inspecting:
+		if player.inspecting or index >= tuning.visible_stack_limit:
 			break
 	_refresh_hud()
 

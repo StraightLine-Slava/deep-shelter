@@ -3,6 +3,7 @@ extends Resource
 
 @export var reach: float = 2.7
 @export var carry_capacity: int = 4
+@export var visible_stack_limit: int = 6
 @export var sweep_enabled: bool = true
 @export var pickup_interval: float = 0.18
 @export var place_interval: float = 0.075

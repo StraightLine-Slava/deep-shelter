@@ -34,9 +34,10 @@ func test_pantry_stage_interruption_and_debug_return_to_progress() -> void:
 	assert_eq(physical.custom[index].b, 1.0, "hover preserves scanner channel")
 	assert_not_null(physical.parts[0].material_overlay)
 	room.piles.set_hovered(-1)
-	assert_null(physical.parts[0].material_overlay, "no extra outline pass without selection")
+	assert_not_null(physical.parts[0].material_overlay, "active scanner retains its through-wall hull")
 	room.set_scanner_preview(false)
 	assert_eq(physical.custom[index].b, 0.0)
+	assert_null(physical.parts[0].material_overlay, "no extra pass when hover and scanner are both off")
 
 func test_pantry_completes_via_real_rays_and_reaches_restored_stage() -> void:
 	var room: PantryRoom = (load("res://scenes/rooms/pantry_room.tscn") as PackedScene).instantiate() as PantryRoom

@@ -34,11 +34,11 @@ func _ready() -> void:
 		(%LanguageButton as Button).disabled = true
 		(%PlayButton as Button).disabled = true
 	pantry_button = Button.new()
-	pantry_button.text = "PLAY_PANTRY"
+	pantry_button.text = "PLAY_PROGRESSION"
 	pantry_button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	(%PlayButton as Button).get_parent().add_child(pantry_button)
 	(%PlayButton as Button).get_parent().move_child(pantry_button, (%PlayButton as Button).get_index() + 1)
-	pantry_button.pressed.connect(func() -> void: get_tree().change_scene_to_file("res://scenes/rooms/pantry_room.tscn"))
+	pantry_button.pressed.connect(func() -> void: get_tree().change_scene_to_file("res://scenes/rooms/progression_room.tscn"))
 	pantry_button.disabled = not initialized
 	(%PlayButton as Button).grab_focus()
 	if "--smoke-test" in OS.get_cmdline_user_args():

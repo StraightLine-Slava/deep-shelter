@@ -11,6 +11,8 @@ var spent: int = 0
 var test_grant: int = 0
 var levels: Dictionary[StringName, int] = {}
 var discovered: Dictionary[StringName, bool] = {}
+var collectibles: Dictionary[StringName, ItemDef] = {}
+var lore: Dictionary[StringName, LoreEntry] = {}
 var completed_categories: Dictionary[StringName, bool] = {}
 var receipts: Dictionary[String, int] = {}
 var placements: Dictionary[String, bool] = {}
@@ -49,7 +51,12 @@ func record_pickup(room_id: StringName, id: int) -> bool:
 		return false
 	_sealed = true
 	var model: OrganizingSession = rooms[room_id]
-	var category: StringName = model.definitions[model.instances[id]].category.id
+	var item: ItemDef = model.definitions[model.instances[id]]
+	if item.is_collectible:
+		collectibles[item.id] = item
+	if item.lore != null:
+		lore[item.lore.id] = item.lore
+	var category: StringName = item.category.id
 	if not discovered.has(category):
 		discovered[category] = true
 		_add_stat(&"categories")
@@ -153,3 +160,6 @@ func grant_test_budget(amount: int) -> void:
 	if test_grant == 0 and amount > 0:
 		test_grant = amount
 		stars += amount
+
+func upgrade_definition(id: StringName) -> UpgradeDef:
+	return _upgrades.get(id)

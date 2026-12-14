@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode unshaded, blend_add, shadows_disabled;
+render_mode unshaded, blend_add, shadows_disabled, depth_test_disabled;
 uniform vec4 color : source_color = vec4(0.3, 0.8, 0.65, 1.0);
 uniform float strength = 0.0;
 void fragment() {

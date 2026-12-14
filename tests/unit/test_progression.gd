@@ -169,3 +169,42 @@ func test_pacing_meets_targets_with_real_rewards_in_both_scenarios() -> void:
 		assert_true(bool(report.all_purchases), id)
 		assert_eq(int(report.earned), 290, "80 sections + 40 shelves + 8 rooms + 80 trickles + 10 discoveries")
 		assert_eq(int(report.remaining) + int(report.spent), int(report.earned))
+
+func test_mixed_placement_selects_matching_type_without_reordering_failure() -> void:
+	var model: OrganizingSession = _room()
+	model.mixed_carry = true
+	assert_true(model.pickup(0).succeeded())
+	assert_true(model.pickup(7).succeeded())
+	var target: StringName = &""
+	for section: ShelfSectionDef in ROOM.sections:
+		if section.accepts(model.definitions[model.instances[7]]):
+			target = section.id
+	assert_eq(model.next_for_section(target), 7)
+	assert_not_null(model.preview(target))
+	assert_eq(model.place_next(target).instance_id, 7)
+	assert_eq(model.inventory, [0])
+	assert_eq(model.conserved_count(), 30)
+
+func test_clipboard_archives_discovered_collectible_and_lore_only_once() -> void:
+	var model: OrganizingSession = _room()
+	var item: ItemDef = model.definitions[model.instances[0]].duplicate() as ItemDef
+	item.is_collectible = true
+	item.lore = LoreEntry.new()
+	item.lore.id = &"test_note"
+	model.definitions[item.id] = item
+	var state: ProgressionState = _state(model)
+	assert_true(model.pickup(0).succeeded())
+	state.record_pickup(ROOM.id, 0)
+	state.record_pickup(ROOM.id, 0)
+	assert_eq(state.collectibles.size(), 1)
+	assert_eq(state.lore.size(), 1)
+	assert_eq(state.earned, 1)
+
+func test_playable_tuning_rejects_invalid_cooldown_and_missing_radio() -> void:
+	var tuning: ProgressionTuning = (load("res://data/tuning/progression.tres") as ProgressionTuning).duplicate_deep(Resource.DEEP_DUPLICATE_ALL) as ProgressionTuning
+	assert_eq(tuning.validate().size(), 0)
+	tuning.scanner_cooldown = tuning.scanner_duration - 1.0
+	assert_gt(tuning.validate().size(), 0)
+	tuning.scanner_cooldown = 10.0
+	tuning.radio_tracks.clear()
+	assert_gt(tuning.validate().size(), 0)

@@ -22,14 +22,16 @@ static func run(catalog: ProgressionCatalog, scenario: PacingScenario) -> Dictio
 			section.id = StringName("section_%d" % section_index)
 			section.accepted_category = definitions[section_index % definitions.size()].category
 			section.grid_size = Vector3i(scenario.items_per_section, 1, 1)
-			assert(model.register_section(section))
+			if not model.register_section(section):
+				return {"error": "Invalid pacing transaction"}
 			var shelf: String = "shelf_%d" % floori(float(section_index) / float(scenario.sections_per_shelf))
 			var members: PackedStringArray = groups.get(shelf, PackedStringArray())
 			members.append(String(section.id))
 			groups[shelf] = members
 			for local_id: int in range(scenario.items_per_section):
 				model.register_item(section_index * scenario.items_per_section + local_id, definitions[section_index % definitions.size()])
-		assert(state.register_room(StringName("room_%d" % room_index), model, groups))
+		if not state.register_room(StringName("room_%d" % room_index), model, groups):
+			return {"error": "Invalid pacing transaction"}
 	var seconds: float = scenario.onboarding_seconds
 	var at_ninety: float = 0.0
 	var purchases: Array[Dictionary] = []
@@ -48,16 +50,19 @@ static func run(catalog: ProgressionCatalog, scenario: PacingScenario) -> Dictio
 			var speed: float = 1.0 if state.effect(&"speed") == null else state.effect(&"speed").amount
 			var trip_capacity: float = capacity if state.effect(&"cart") == null else state.effect(&"cart").amount
 			seconds += search + scenario.pickup_seconds + scenario.place_seconds + scenario.round_trip_seconds / (speed * trip_capacity)
-			assert(model.pickup(id).succeeded())
+			if not model.pickup(id).succeeded():
+				return {"error": "Invalid pacing transaction"}
 			state.record_pickup(room_id, id)
 			var section: StringName = StringName("section_%d" % floori(float(id) / float(scenario.items_per_section)))
-			assert(model.place_next(section).succeeded())
+			if not model.place_next(section).succeeded():
+				return {"error": "Invalid pacing transaction"}
 			state.record_placement(room_id, section, id)
 			while order < scenario.purchase_order.size():
 				var upgrade_id: StringName = scenario.purchase_order[order]
 				if not state.purchase_error(upgrade_id, state.level(upgrade_id)).is_empty():
 					break
-				assert(state.purchase(upgrade_id, state.level(upgrade_id)).is_empty())
+				if not state.purchase(upgrade_id, state.level(upgrade_id)).is_empty():
+					return {"error": "Invalid pacing transaction"}
 				seconds += scenario.terminal_seconds
 				purchases.append({"upgrade": upgrade_id, "level": state.level(upgrade_id), "minute": seconds / 60.0, "placed": state.placements.size(), "completion": state.completion()})
 				order += 1

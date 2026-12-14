@@ -58,7 +58,12 @@ func place_next(section_id: StringName) -> InteractionResult:
 	if not sections.has(section_id):
 		result.error = &"INVALID_SECTION"
 		return result
-	return _place_id(inventory, section_id)
+	var chosen: int = next_for_section(section_id)
+	var source: Array[int] = [chosen]
+	result = _place_id(source, section_id)
+	if result.succeeded():
+		inventory.erase(chosen)
+	return result
 
 func _place_id(source: Array[int], section_id: StringName) -> InteractionResult:
 	var result: InteractionResult = InteractionResult.new()
@@ -87,7 +92,7 @@ func preview(section_id: StringName) -> SlotPlacement:
 	if inventory.is_empty() or not sections.has(section_id):
 		return null
 	var state: SectionState = sections[section_id]
-	var id: StringName = instances[inventory[0]]
+	var id: StringName = instances[next_for_section(section_id)]
 	var candidate: Dictionary[StringName, int] = state.counts.duplicate()
 	var ordinal: int = candidate.get(id, 0)
 	candidate[id] = ordinal + 1
@@ -164,3 +169,12 @@ func _carried_type_count(item_id: StringName) -> int:
 		if instances[instance_id] == item_id:
 			count += 1
 	return count
+
+func next_for_section(section_id: StringName) -> int:
+	if inventory.is_empty() or not sections.has(section_id):
+		return -1
+	if mixed_carry:
+		for id: int in inventory:
+			if sections[section_id].definition.accepts(definitions[instances[id]]):
+				return id
+	return inventory[0]

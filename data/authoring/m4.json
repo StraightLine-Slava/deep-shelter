@@ -583,5 +583,102 @@
         "Нашлось"
       ]
     }
-  ]
+  ],
+  "layout": {
+    "items": 60,
+    "columns": 10,
+    "origin": [
+      -1.215,
+      0.795,
+      0.1
+    ],
+    "spacing": [
+      0.27,
+      0.24
+    ],
+    "sections": [
+      [
+        -1.85,
+        0.4,
+        -3.06
+      ],
+      [
+        -0.43,
+        0.4,
+        -3.06
+      ],
+      [
+        1.7,
+        0.4,
+        -3.06
+      ],
+      [
+        -1.85,
+        1.8,
+        -3.06
+      ],
+      [
+        -0.43,
+        1.8,
+        -3.06
+      ],
+      [
+        1.7,
+        1.8,
+        -3.06
+      ]
+    ]
+  },
+  "radio_tracks": [
+    [
+      110,
+      138.59,
+      164.81
+    ],
+    [
+      130.81,
+      164.81,
+      196
+    ]
+  ],
+  "tuning": {
+    "terminal_position": [
+      3.22,
+      1.22,
+      -2.14
+    ],
+    "cart_position": [
+      -2.7,
+      0.0,
+      2.0
+    ],
+    "chute_position": [
+      2.5,
+      0.0,
+      2.2
+    ],
+    "cat_position": [
+      -2.7,
+      0.0,
+      -1.0
+    ],
+    "poster_position": [
+      -3.87,
+      1.8,
+      0.0
+    ],
+    "cart_speed": 3.5,
+    "cart_follow_distance": 1.25,
+    "cat_speed": 1.5,
+    "cat_stop_distance": 1.0,
+    "scanner_duration": 3.0,
+    "scanner_cooldown": 10.0,
+    "scanner_max_extent": 0.65,
+    "magnet_interval": 0.18,
+    "chute_interval": 0.35,
+    "chute_flight_seconds": 1.0,
+    "chute_capacity": 80,
+    "pipe_height": 2.9,
+    "test_budget": 500
+  }
 }

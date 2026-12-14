@@ -8,7 +8,7 @@ var rows: Dictionary[int, int] = {}
 var source_vertices: Dictionary[int, int] = {}
 var reserve: int = 16
 var _outlines: Dictionary[int, ShaderMaterial] = {}
-var _highlighted: Dictionary[int, bool] = {}
+var _overlay_counts: Dictionary[ItemBatch, int] = {}
 
 func insert(id: int, data: ItemRenderData, pose: Transform3D) -> bool:
 	if memberships.has(id):
@@ -35,6 +35,7 @@ func insert(id: int, data: ItemRenderData, pose: Transform3D) -> bool:
 func remove(id: int) -> void:
 	if memberships.has(id):
 		set_flag(id, 0.0)
+		set_scan(id, 0.0)
 		_outlines.erase(id)
 		memberships[id].remove(id)
 		memberships.erase(id)
@@ -48,24 +49,26 @@ func set_pose(id: int, pose: Transform3D, hidden: bool) -> void:
 func set_flag(id: int, flag: float) -> void:
 	if memberships.has(id):
 		var value: Color = memberships[id].custom[memberships[id].indices[id]]
+		var was_active: bool = value.g > 0.5 or value.b > 0.0
 		value.g = flag
-		memberships[id].set_custom(id, value)
-		if flag > 0.5:
-			_highlighted[id] = true
-		else:
-			_highlighted.erase(id)
-		var active: bool = false
-		for selected: int in _highlighted:
-			if memberships[selected] == memberships[id]:
-				active = true
-		for part: MultiMeshInstance3D in memberships[id].parts:
-			part.material_overlay = _outlines[id] if active else null
+		_update_overlay(id, value, was_active)
 
 func set_scan(id: int, strength: float) -> void:
 	if memberships.has(id):
 		var value: Color = memberships[id].custom[memberships[id].indices[id]]
+		var was_active: bool = value.g > 0.5 or value.b > 0.0
 		value.b = strength
-		memberships[id].set_custom(id, value)
+		_update_overlay(id, value, was_active)
+
+func _update_overlay(id: int, value: Color, was_active: bool) -> void:
+	var group: ItemBatch = memberships[id]
+	group.set_custom(id, value)
+	var active: bool = value.g > 0.5 or value.b > 0.0
+	var count: int = _overlay_counts.get(group, 0) + int(active) - int(was_active)
+	_overlay_counts[group] = count
+	for part: MultiMeshInstance3D in group.parts:
+		part.material_overlay = _outlines[id] if count > 0 else null
+		part.ignore_occlusion_culling = count > 0
 
 func draw_count() -> int:
 	var result: int = 0

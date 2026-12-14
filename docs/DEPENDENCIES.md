@@ -12,7 +12,7 @@ Godot's latest-stable release endpoint returned 4.7.2. The official Linux archiv
 
 GUT's generic latest-release endpoint returned 9.6.1, but its compatibility table and `versions.json` identify 9.7.1 as the Godot 4.7 release. The matching tagged archive was selected, hashed, and its entire `addons/gut` directory compared byte-for-byte with the vendored source. No GUT source modifications were made.
 
-The font is vendored by exact content hash, so future changes to its upstream main branch do not affect this build. M1 adds original generated primitive geometry, SVG placeholder icons and 56 original generated PCM tones from `tools/generate_m1_assets.py`. These require no external downloads or third-party audio license. There are no purchased assets or external music/SFX.
+The font is vendored by exact content hash, so future changes to its upstream main branch do not affect this build. M1 adds original generated primitive geometry, SVG placeholder icons and 56 original generated PCM tones from `tools/generate_m1_assets.py`. These require no external downloads or third-party audio license. M4 adds two original eight-second PCM radio loops generated from frequency arrays in `data/authoring/m4.json` by `tools/build_progression.py`. There are no purchased assets or external music/SFX.
 
 ## Warning policy
 
@@ -27,3 +27,5 @@ Update pins intentionally, verify upstream compatibility and checksums, preserve
 M2 label generation uses the preinstalled **Pillow 13.0.0** Python package (HPND and bundled notices), solely as an offline authoring dependency. It is not shipped inside the game. Shared PNG labels are original generated output using the bundled OFL font. Reproduction environment: Python 3 with `Pillow==13.0.0`; the rest of the Python generators use the standard library.
 
 M3 adds original generated pantry textures, geometry and hum/radio/relay audio from `tools/build_pantry.py` and `data/authoring/m3.json`, using the same Pillow/font toolchain. Cloud graphics verification used an isolated unpack of Debian `mesa-vulkan-drivers` 25.0.7-2+deb13u1 (llvmpipe, LLVM 19.1.7). This temporary driver is not vendored or a game runtime requirement; target users need their normal Vulkan GPU driver.
+
+Headless checks seed only their temporary GUT update cache from the vendored `versions.json`, with a fresh timestamp, to prevent editor import from depending on GitHub availability. Addon source and compatibility validation are retained; engine diagnostics still fail the check. Normal editor sessions keep the upstream update behavior.

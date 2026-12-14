@@ -1,11 +1,11 @@
 keys,en,ru
 UI_BRAND,DEEP SHELTER / 1986,DEEP SHELTER / 1986
-UI_MILESTONE,M3 · PANTRY,M3 · КЛАДОВАЯ
+UI_MILESTONE,M4 · PROGRESSION,M4 · ПРОГРЕССИЯ
 UI_KICKER,AN ORDERLY BEGINNING,НАЧАЛО ПОРЯДКА
 UI_TAGLINE,A place for everything.,Всему найдётся место.
 UI_DESCRIPTION,"A quiet shelter. A fresh start.
-Thirty supplies are waiting for a place.","Тихое убежище. Новое начало.
-Тридцать предметов ждут своего места."
+Sixty supplies are waiting for a place.","Тихое убежище. Новое начало.
+Шестьдесят предметов ждут своего места."
 UI_INPUT_CHECK,Check controls,Проверить управление
 UI_HIDE_INPUT,Close input check,Закрыть проверку
 UI_LANGUAGE,English / Русский,English / Русский
@@ -20,8 +20,8 @@ UI_SERVICE_SESSION,Session state,Состояние сеанса
 UI_SERVICE_SAVES,Save slot registry,Слоты сохранения
 UI_SERVICE_AUDIO,Audio routing,Звуковые шины
 UI_ONLINE,READY,ГОТОВО
-UI_CONTENT_NOTE,"Three categories. Thirty supplies. No rush.
-Room progress resets when you leave.","Три категории. Тридцать предметов. Не спешите.
+UI_CONTENT_NOTE,"Three categories. Sixty supplies. No rush.
+Room progress resets when you leave.","Три категории. Шестьдесят предметов. Не спешите.
 При выходе прогресс комнаты сбрасывается."
 UI_INPUT_TITLE,LIVE INPUT,ВВОД В РЕАЛЬНОМ ВРЕМЕНИ
 UI_DEVICE_KEYBOARD,Keyboard + mouse,Клавиатура и мышь
@@ -156,3 +156,46 @@ ACH_SUPPLIES,Ready for tomorrow,Готовы к завтрашнему дню
 ACH_CHUTE,Pneumatic rhythm,Пневматический ритм
 ACH_CART,A useful journey,Полезная поездка
 ACH_SCANNER,Found it,Нашлось
+PROGRESSION_HEADER,SHELTER · %d ★ · TIER %d · %d%%,УБЕЖИЩЕ · %d ★ · УРОВЕНЬ %d · %d%%
+TEST_BUDGET_ACTIVE,TEST STARS ACTIVE — prototype session,ТЕСТОВЫЕ ЗВЁЗДЫ — сессия прототипа
+TEST_BUDGET,Developer: grant test stars once,Разработчик: выдать тестовые звёзды
+UPGRADE_UNKNOWN,Unknown upgrade,Неизвестное улучшение
+UPGRADE_CHANGED,Purchase state changed; reopen the list,Состояние изменилось; откройте список снова
+UPGRADE_MAXED,Owned,Куплено
+UPGRADE_TIER,Requires a higher completion tier,Нужен следующий уровень завершения
+UPGRADE_PREREQUISITE,Purchase the prerequisite first,Сначала купите предыдущее улучшение
+UPGRADE_FUNDS,Not enough stars yet,Пока недостаточно звёзд
+CART_STATUS,CART · %d ITEMS,ТЕЛЕЖКА · %d ПРЕДМЕТОВ
+CHUTE_STATUS,CHUTE · %d WAITING,ШЛЮЗ · ОЖИДАЕТ: %d
+STORE_HANDS,Deposit carried items,Положить предметы из рук
+RETRIEVE_ITEMS,Take items into hands,Взять предметы в руки
+CART_PUSH,Start pushing · close to return,Толкать тележку · вернуться в комнату
+CART_STOP,Stop pushing,Оставить тележку
+CHUTE_KNOWLEDGE,Routes only categories with a previously completed section. Unknown or full destinations stay queued and can be retrieved.,Отправляет только категории с уже завершённой секцией. Неизвестные категории и предметы без места остаются внутри — их можно забрать.
+BUILD_CHUTE,Build sorting chute at the entrance,Установить сортировочный шлюз у входа
+TOGGLE_RADIO,Next radio station,Следующая радиостанция
+TOGGLE_LAMPS,Next lamp theme,Следующая палитра ламп
+TOGGLE_POSTER,Show / hide poster,Показать / убрать плакат
+TOGGLE_CAT,Call / rest the cat,Позвать / отпустить кота
+TOGGLE_FLASHLIGHT,Toggle flashlight,Включить / выключить фонарик
+PHOTO_ENTITLEMENT,Photo camera access unlocked,Доступ к фотокамере открыт
+CLIPBOARD_ROOMS,ROOMS,КОМНАТЫ
+CLIPBOARD_CATEGORIES,DISCOVERED CATEGORIES,ОТКРЫТЫЕ КАТЕГОРИИ
+CLIPBOARD_COLLECTIBLES,TIN ROBOTS · %d / 48,ЖЕСТЯНЫЕ РОБОТЫ · %d / 48
+CLIPBOARD_LORE_EMPTY,LORE ARCHIVE · Nothing found yet,АРХИВ · Пока ничего не найдено
+CLIPBOARD_ACHIEVEMENTS,ACHIEVEMENTS · %d / %d,ДОСТИЖЕНИЯ · %d / %d
+UNDISCOVERED,Undiscovered,Не открыто
+ROOM_PROGRESSION_PANTRY,Pantry workshop,Мастерская кладовой
+USE_TERMINAL,Use upgrade terminal · LMB / RT,Терминал улучшений · ЛКМ / RT
+USE_CART,Use cart · LMB / RT,Тележка · ЛКМ / RT
+USE_CHUTE,Use sorting chute · LMB / RT,Сортировочный шлюз · ЛКМ / RT
+M4_KEY_PROMPT,WASD Move · LMB Pick / place · Q Drop · F Inspect · Tab Clipboard · R Scan · L Light · Esc Pause,WASD Ходьба · ЛКМ Взять / положить · Q Бросить · F Осмотр · Tab Планшет · R Сканер · L Свет · Esc Пауза
+M4_PAD_PROMPT,LS Move · RT Pick / place · B Drop · X Inspect · Y Clipboard · RB Scan · LB Light · Start Pause,LS Ходьба · RT Взять / положить · B Бросить · X Осмотр · Y Планшет · RB Сканер · LB Свет · Start Пауза
+POSTER_TEXT,"TAKE YOUR TIME
+
+1986","НЕ СПЕШИТЕ
+
+1986"
+PLAY_PROGRESSION,Enter the pantry — upgrades,Войти в кладовую — улучшения
+BUILD_BLOCKED,Move away from the chute installation point.,Освободите место для установки шлюза.
+MIXED_STATUS,Satchel · %d / %d · %d types,Сумка · %d / %d · типов: %d

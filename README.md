@@ -1,10 +1,10 @@
 # Deep Shelter
 
-A cozy first-person organizing game in a 1986 bunker. **M3 pantry visual slice is implemented:** a playable 30-item room, four restoration stages, baked base lighting, practical lights, shaders and five graphics profiles. The M1 training room and M2 10,000-item stress fixture remain available. Target GPU/Steam Deck acceptance and renderer shutdown diagnostics remain open; see [M3 report](docs/M3_REPORT.md).
+A cozy first-person organizing game in a 1986 bunker. **M4 progression is implemented:** a 60-item pantry workshop with a physical upgrade terminal, stars, 17 upgrade families, scanner, compass, cart, sorting chute, clipboard and 20 internal achievements. The separate M1 training, M2 10,000-item stress and M3 visual fixtures remain available. See [M4 report](docs/M4_REPORT.md) for evidence and open manual/hardware acceptance gates.
 
 ## Play
 
-Use **Godot 4.7.2 stable**, standard edition. Open `project.godot`, press **F5**, then select **Enter the pantry — visual slice**. Choose **English / Русский** before entering to change language.
+Use **Godot 4.7.2 stable**, standard edition. Open `project.godot`, press **F5**, then select **Enter the pantry — upgrades**. Choose **English / Русский** before entering to change language.
 
 ```sh
 godot --editor --path /workspace
@@ -28,18 +28,29 @@ The project default remains Forward+ with Jolt. Compatibility on the Cloud softw
 | Sprint | Hold Shift | Hold L3 |
 | Crouch | Hold C | Hold R3 |
 | Jump | Space | A |
+| Clipboard | Tab | Y |
+| Scanner (purchased) | R | RB |
+| Flashlight | L | LB |
 | Pause/settings | Esc | Start |
 | Frame-time monitor | F3 | Back |
 
-Carry identical items, aim at the matching labeled section, and hold to place the stack. A ghost marks the next slot. Wrong-category placement preserves the item and flashes amber. The pantry stacks cans in a pyramid, supplies fill front-to-back, and books stand with a leaning end book. Complete all 30 placements to finish the room. There is no timer or penalty.
+Carry identical items, aim at the matching labeled section, and hold to place the stack. A ghost marks the next slot. Wrong-category placement preserves the item and flashes amber. The pantry stacks cans in a pyramid, supplies fill front-to-back, and books stand with a leaning end book. Complete all 60 placements to finish the workshop. Sweep pickup and mixed carrying become available after purchase. There is no timer or penalty.
 
 Pause exposes FOV, separate mouse/gamepad sensitivity, invert Y, head bob and reduced motion. Preferences persist; **room progress resets when leaving/restarting**. World saves are scheduled for M6. Full rebinding UI is also M6; input actions already live in editable project data.
+
+## Progression workshop
+
+Aim at the CRT terminal on the right of the shelves and press LMB/RT. Discover categories and finish sections/shelves to earn stars; upgrade tiers open at 25% and 60%. The terminal shows costs and unavailable prerequisites. Tab/Y opens rooms, categories, the 48-slot collectible tracker, lore and achievements. The full collectible/lore content arrives in M5.
+
+The workshop earns 20 stars, so it cannot fund the entire 274-star catalog. To inspect every upgrade, use **Esc → Graphics / restoration → Developer: grant test stars once** once, then sort at least 36 items to open tier 3. The UI marks this grant as test currency. Full economy pacing is a separate eight-room/8000-item simulation, not playable bunker content.
+
+After purchasing the cart, interact with it to deposit/retrieve held items and start/stop pushing. After purchasing the chute, build it from the terminal; deposit items into its tray. It routes only categories whose section you have already completed, retaining unknown/full-category items for later retrieval. Radio/lamp themes, poster, cat and flashlight choices are in the terminal after purchase. Radio follows the restored room’s audio stage. Photo unlock records entitlement only; the full photo camera is M7.
 
 ## Pantry graphics and restoration
 
 Press **Esc → Graphics / restoration** to select Low, Medium, High, Ultra or Deck; toggle screen effects, MSAA 2×, experimental SDFGI and sharpening. Graphics preferences persist. Deck is selected automatically when the SteamDeck environment or Valve Jupiter/Galileo DMI identifies the device; this detection has unit tests but has not been tested on a physical Deck.
 
-Placing items drives restoration at 30%, 70% and 100%, with four-second staged light transitions. The same panel can force stages or preview scanner/compass shaders. **Automatic** returns to actual progress; debug controls do not grant M4 upgrades. Reduced motion disables the fluorescent flicker and CRT animation. The default uses baked LightmapGI; SDFGI is experimental.
+Placing items drives restoration at 30%, 70% and 100%, with four-second staged light transitions. The same panel can force stages or preview scanner/compass shaders. **Automatic** returns to actual progress; stage/shader debug controls do not grant upgrades; the separately labeled M4 test-budget button grants test stars only. Reduced motion disables the fluorescent flicker and CRT animation. The default uses baked LightmapGI; SDFGI is experimental.
 
 Compare the four actual renderer captures in [the stage gallery](docs/screens/m3/index.html). [ART_GUIDE](docs/ART_GUIDE.md) describes kit regeneration and baking. [PERF_M3](docs/PERF_M3.md) distinguishes software-renderer measurements from hardware acceptance.
 
@@ -51,7 +62,7 @@ Open `scenes/rooms/stress_room.tscn` and press **F6**, or run:
 godot --path /workspace res://scenes/rooms/stress_room.tscn
 ```
 
-This fixture contains four genuinely baked 2,500-item piles and three 120-cell test sections. It exercises the same movement, picking, carry, drop and placement code as the sorting room. Its 360 available shelf slots intentionally do not constitute a full 10,000-item game level. Walk along the central aisles, pick from the edges and drop a stack to watch it settle. Restart to reset the fixture. This remains a technical load test; select the pantry from the main menu for the M3 visual slice.
+This fixture contains four genuinely baked 2,500-item piles and three 120-cell test sections. It exercises the same movement, picking, carry, drop and placement code as the sorting room. Its 360 available shelf slots intentionally do not constitute a full 10,000-item game level. Walk along the central aisles, pick from the edges and drop a stack to watch it settle. Restart to reset the fixture. This remains a technical load test. The unchanged M3 slice can be opened directly as `scenes/rooms/pantry_room.tscn`; M1 is `training_room.tscn`.
 
 ## Verify
 
@@ -63,7 +74,7 @@ cd /workspace
 ./tools/check_failure_paths.sh
 ```
 
-Set `GODOT_BIN` if the exact pinned engine is elsewhere. The harness runs headless import, all first-party scripts, GUT, menu startup, sorting-room startup, 10,000-item stress startup, pantry startup and lightmap resource linkage. It isolates user preferences, rejects engine errors/warnings and deprecated GUT calls, and requires a nonempty successful JUnit report. Reports go to `.artifacts/check/`.
+Set `GODOT_BIN` if the exact pinned engine is elsewhere. The harness runs headless import, all first-party scripts, GUT, menu startup, sorting-room startup, 10,000-item stress startup, pantry/workshop startups and lightmap resource linkage. It isolates user preferences, rejects engine errors/warnings and deprecated GUT calls, and requires a nonempty successful JUnit report. Reports go to `.artifacts/check/`.
 
 The failure-path check uses a fresh project copy, then injects an intentional failing assertion and untyped script into that copy to prove both fail the build. It never modifies working project scripts.
 
@@ -75,6 +86,8 @@ On Windows, import in the pinned editor and run the GUT bottom panel, or use the
 - Spawn identities and room references: `data/rooms/training.tres`.
 - Player/interaction/audio tuning: `data/tuning/`.
 - Reproducible placeholder source: `data/authoring/m1.json`.
+- M4 economy, costs, fixtures and original radio themes: `data/authoring/m4.json` → `python3 tools/build_progression.py`.
+- M4 pacing assumptions: `data/progression/pacing_*.tres`; run `godot --headless --path . --script tools/simulate_pacing.gd`.
 - Editable room scene: `scenes/rooms/training_room.tscn`.
 
 ```sh
@@ -93,6 +106,6 @@ Settings live at `user://settings.cfg` (Linux default `~/.local/share/DeepShelte
 
 ## Status
 
-Read [M3_REPORT](docs/M3_REPORT.md) for the delivered slice, self-audit and remaining acceptance gaps, and [PERF_M3](docs/PERF_M3.md) for measurements. Historical M2 results remain in `docs/M2_ATLAS_REPORT.md` / `docs/PERF_ATLAS.md`; original M1/M2 reports are retained. M3 evidence is under `docs/screens/m3/` and `docs/verification/m3/`.
+Read [M4_REPORT](docs/M4_REPORT.md) for progression and [M3_REPORT](docs/M3_REPORT.md) for the earlier visual slice, self-audit and remaining acceptance gaps, and [PERF_M3](docs/PERF_M3.md) for measurements. Historical M2 results remain in `docs/M2_ATLAS_REPORT.md` / `docs/PERF_ATLAS.md`; original M1/M2 reports are retained. M3 evidence is under `docs/screens/m3/` and `docs/verification/m3/`.
 
-Architecture, milestone boundaries, deferred work and dependency provenance are in `docs/ARCHITECTURE.md`, `docs/MILESTONE_PLAN.md`, `docs/BACKLOG.md` and `docs/DEPENDENCIES.md`. M3 stops for review; M4 has not started. World saves, full rebinding and final audio/UI remain later milestones.
+Architecture, milestone boundaries, deferred work and dependency provenance are in `docs/ARCHITECTURE.md`, `docs/MILESTONE_PLAN.md`, `docs/BACKLOG.md` and `docs/DEPENDENCIES.md`. M4 stops for review; M5 has not started. World saves, full rebinding and final audio/UI remain later milestones.

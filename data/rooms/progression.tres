@@ -1,0 +1,328 @@
+[gd_resource type="Resource" script_class="RoomDef" format=3]
+[ext_resource type="Script" path="res://scripts/data/room_def.gd" id="def"]
+[ext_resource type="Script" path="res://scripts/data/item_spawn_def.gd" id="spawn"]
+[ext_resource type="Script" path="res://scripts/data/shelf_section_def.gd" id="section"]
+[ext_resource type="Resource" path="res://data/restoration/pantry.tres" id="restoration"]
+[ext_resource type="Resource" path="res://data/items/peas.tres" id="i0"]
+[ext_resource type="Resource" path="res://data/items/beans.tres" id="i1"]
+[ext_resource type="Resource" path="res://data/items/peaches.tres" id="i2"]
+[ext_resource type="Resource" path="res://data/items/soap.tres" id="i3"]
+[ext_resource type="Resource" path="res://data/items/bandage.tres" id="i4"]
+[ext_resource type="Resource" path="res://data/items/batteries.tres" id="i5"]
+[ext_resource type="Resource" path="res://data/items/antiseptic.tres" id="i6"]
+[ext_resource type="Resource" path="res://data/items/manual.tres" id="i7"]
+[ext_resource type="Resource" path="res://data/items/atlas.tres" id="i8"]
+[ext_resource type="Resource" path="res://data/items/journal.tres" id="i9"]
+[ext_resource type="Resource" path="res://data/shelves/pantry.tres" id="s0"]
+[ext_resource type="Resource" path="res://data/shelves/stores.tres" id="s1"]
+[ext_resource type="Resource" path="res://data/shelves/library.tres" id="s2"]
+[ext_resource type="Resource" path="res://data/shelves/progression_pantry_upper.tres" id="s3"]
+[ext_resource type="Resource" path="res://data/shelves/progression_stores_upper.tres" id="s4"]
+[ext_resource type="Resource" path="res://data/shelves/progression_library_upper.tres" id="s5"]
+[sub_resource type="Resource" id="spawn0"]
+script=ExtResource("spawn")
+instance_id=0
+item=ExtResource("i0")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,-1.215,0.895,0.1)
+[sub_resource type="Resource" id="spawn1"]
+script=ExtResource("spawn")
+instance_id=1
+item=ExtResource("i1")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,-0.9450000000000001,0.895,0.1)
+[sub_resource type="Resource" id="spawn2"]
+script=ExtResource("spawn")
+instance_id=2
+item=ExtResource("i2")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,-0.675,0.895,0.1)
+[sub_resource type="Resource" id="spawn3"]
+script=ExtResource("spawn")
+instance_id=3
+item=ExtResource("i3")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,-0.405,0.8600000000000001,0.1)
+[sub_resource type="Resource" id="spawn4"]
+script=ExtResource("spawn")
+instance_id=4
+item=ExtResource("i4")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,-0.135,0.895,0.1)
+[sub_resource type="Resource" id="spawn5"]
+script=ExtResource("spawn")
+instance_id=5
+item=ExtResource("i5")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,0.135,0.875,0.1)
+[sub_resource type="Resource" id="spawn6"]
+script=ExtResource("spawn")
+instance_id=6
+item=ExtResource("i6")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,0.405,0.91,0.1)
+[sub_resource type="Resource" id="spawn7"]
+script=ExtResource("spawn")
+instance_id=7
+item=ExtResource("i7")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,0.675,0.915,0.1)
+[sub_resource type="Resource" id="spawn8"]
+script=ExtResource("spawn")
+instance_id=8
+item=ExtResource("i8")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,0.9450000000000001,0.9175,0.1)
+[sub_resource type="Resource" id="spawn9"]
+script=ExtResource("spawn")
+instance_id=9
+item=ExtResource("i9")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,1.215,0.905,0.1)
+[sub_resource type="Resource" id="spawn10"]
+script=ExtResource("spawn")
+instance_id=10
+item=ExtResource("i0")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,-1.215,0.895,0.33999999999999997)
+[sub_resource type="Resource" id="spawn11"]
+script=ExtResource("spawn")
+instance_id=11
+item=ExtResource("i1")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,-0.9450000000000001,0.895,0.33999999999999997)
+[sub_resource type="Resource" id="spawn12"]
+script=ExtResource("spawn")
+instance_id=12
+item=ExtResource("i2")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,-0.675,0.895,0.33999999999999997)
+[sub_resource type="Resource" id="spawn13"]
+script=ExtResource("spawn")
+instance_id=13
+item=ExtResource("i3")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,-0.405,0.8600000000000001,0.33999999999999997)
+[sub_resource type="Resource" id="spawn14"]
+script=ExtResource("spawn")
+instance_id=14
+item=ExtResource("i4")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,-0.135,0.895,0.33999999999999997)
+[sub_resource type="Resource" id="spawn15"]
+script=ExtResource("spawn")
+instance_id=15
+item=ExtResource("i5")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,0.135,0.875,0.33999999999999997)
+[sub_resource type="Resource" id="spawn16"]
+script=ExtResource("spawn")
+instance_id=16
+item=ExtResource("i6")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,0.405,0.91,0.33999999999999997)
+[sub_resource type="Resource" id="spawn17"]
+script=ExtResource("spawn")
+instance_id=17
+item=ExtResource("i7")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,0.675,0.915,0.33999999999999997)
+[sub_resource type="Resource" id="spawn18"]
+script=ExtResource("spawn")
+instance_id=18
+item=ExtResource("i8")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,0.9450000000000001,0.9175,0.33999999999999997)
+[sub_resource type="Resource" id="spawn19"]
+script=ExtResource("spawn")
+instance_id=19
+item=ExtResource("i9")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,1.215,0.905,0.33999999999999997)
+[sub_resource type="Resource" id="spawn20"]
+script=ExtResource("spawn")
+instance_id=20
+item=ExtResource("i0")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,-1.215,0.895,0.58)
+[sub_resource type="Resource" id="spawn21"]
+script=ExtResource("spawn")
+instance_id=21
+item=ExtResource("i1")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,-0.9450000000000001,0.895,0.58)
+[sub_resource type="Resource" id="spawn22"]
+script=ExtResource("spawn")
+instance_id=22
+item=ExtResource("i2")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,-0.675,0.895,0.58)
+[sub_resource type="Resource" id="spawn23"]
+script=ExtResource("spawn")
+instance_id=23
+item=ExtResource("i3")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,-0.405,0.8600000000000001,0.58)
+[sub_resource type="Resource" id="spawn24"]
+script=ExtResource("spawn")
+instance_id=24
+item=ExtResource("i4")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,-0.135,0.895,0.58)
+[sub_resource type="Resource" id="spawn25"]
+script=ExtResource("spawn")
+instance_id=25
+item=ExtResource("i5")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,0.135,0.875,0.58)
+[sub_resource type="Resource" id="spawn26"]
+script=ExtResource("spawn")
+instance_id=26
+item=ExtResource("i6")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,0.405,0.91,0.58)
+[sub_resource type="Resource" id="spawn27"]
+script=ExtResource("spawn")
+instance_id=27
+item=ExtResource("i7")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,0.675,0.915,0.58)
+[sub_resource type="Resource" id="spawn28"]
+script=ExtResource("spawn")
+instance_id=28
+item=ExtResource("i8")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,0.9450000000000001,0.9175,0.58)
+[sub_resource type="Resource" id="spawn29"]
+script=ExtResource("spawn")
+instance_id=29
+item=ExtResource("i9")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,1.215,0.905,0.58)
+[sub_resource type="Resource" id="spawn30"]
+script=ExtResource("spawn")
+instance_id=30
+item=ExtResource("i0")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,-1.215,0.895,0.82)
+[sub_resource type="Resource" id="spawn31"]
+script=ExtResource("spawn")
+instance_id=31
+item=ExtResource("i1")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,-0.9450000000000001,0.895,0.82)
+[sub_resource type="Resource" id="spawn32"]
+script=ExtResource("spawn")
+instance_id=32
+item=ExtResource("i2")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,-0.675,0.895,0.82)
+[sub_resource type="Resource" id="spawn33"]
+script=ExtResource("spawn")
+instance_id=33
+item=ExtResource("i3")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,-0.405,0.8600000000000001,0.82)
+[sub_resource type="Resource" id="spawn34"]
+script=ExtResource("spawn")
+instance_id=34
+item=ExtResource("i4")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,-0.135,0.895,0.82)
+[sub_resource type="Resource" id="spawn35"]
+script=ExtResource("spawn")
+instance_id=35
+item=ExtResource("i5")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,0.135,0.875,0.82)
+[sub_resource type="Resource" id="spawn36"]
+script=ExtResource("spawn")
+instance_id=36
+item=ExtResource("i6")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,0.405,0.91,0.82)
+[sub_resource type="Resource" id="spawn37"]
+script=ExtResource("spawn")
+instance_id=37
+item=ExtResource("i7")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,0.675,0.915,0.82)
+[sub_resource type="Resource" id="spawn38"]
+script=ExtResource("spawn")
+instance_id=38
+item=ExtResource("i8")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,0.9450000000000001,0.9175,0.82)
+[sub_resource type="Resource" id="spawn39"]
+script=ExtResource("spawn")
+instance_id=39
+item=ExtResource("i9")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,1.215,0.905,0.82)
+[sub_resource type="Resource" id="spawn40"]
+script=ExtResource("spawn")
+instance_id=40
+item=ExtResource("i0")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,-1.215,0.895,1.06)
+[sub_resource type="Resource" id="spawn41"]
+script=ExtResource("spawn")
+instance_id=41
+item=ExtResource("i1")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,-0.9450000000000001,0.895,1.06)
+[sub_resource type="Resource" id="spawn42"]
+script=ExtResource("spawn")
+instance_id=42
+item=ExtResource("i2")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,-0.675,0.895,1.06)
+[sub_resource type="Resource" id="spawn43"]
+script=ExtResource("spawn")
+instance_id=43
+item=ExtResource("i3")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,-0.405,0.8600000000000001,1.06)
+[sub_resource type="Resource" id="spawn44"]
+script=ExtResource("spawn")
+instance_id=44
+item=ExtResource("i4")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,-0.135,0.895,1.06)
+[sub_resource type="Resource" id="spawn45"]
+script=ExtResource("spawn")
+instance_id=45
+item=ExtResource("i5")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,0.135,0.875,1.06)
+[sub_resource type="Resource" id="spawn46"]
+script=ExtResource("spawn")
+instance_id=46
+item=ExtResource("i6")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,0.405,0.91,1.06)
+[sub_resource type="Resource" id="spawn47"]
+script=ExtResource("spawn")
+instance_id=47
+item=ExtResource("i7")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,0.675,0.915,1.06)
+[sub_resource type="Resource" id="spawn48"]
+script=ExtResource("spawn")
+instance_id=48
+item=ExtResource("i8")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,0.9450000000000001,0.9175,1.06)
+[sub_resource type="Resource" id="spawn49"]
+script=ExtResource("spawn")
+instance_id=49
+item=ExtResource("i9")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,1.215,0.905,1.06)
+[sub_resource type="Resource" id="spawn50"]
+script=ExtResource("spawn")
+instance_id=50
+item=ExtResource("i0")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,-1.215,0.895,1.3)
+[sub_resource type="Resource" id="spawn51"]
+script=ExtResource("spawn")
+instance_id=51
+item=ExtResource("i1")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,-0.9450000000000001,0.895,1.3)
+[sub_resource type="Resource" id="spawn52"]
+script=ExtResource("spawn")
+instance_id=52
+item=ExtResource("i2")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,-0.675,0.895,1.3)
+[sub_resource type="Resource" id="spawn53"]
+script=ExtResource("spawn")
+instance_id=53
+item=ExtResource("i3")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,-0.405,0.8600000000000001,1.3)
+[sub_resource type="Resource" id="spawn54"]
+script=ExtResource("spawn")
+instance_id=54
+item=ExtResource("i4")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,-0.135,0.895,1.3)
+[sub_resource type="Resource" id="spawn55"]
+script=ExtResource("spawn")
+instance_id=55
+item=ExtResource("i5")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,0.135,0.875,1.3)
+[sub_resource type="Resource" id="spawn56"]
+script=ExtResource("spawn")
+instance_id=56
+item=ExtResource("i6")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,0.405,0.91,1.3)
+[sub_resource type="Resource" id="spawn57"]
+script=ExtResource("spawn")
+instance_id=57
+item=ExtResource("i7")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,0.675,0.915,1.3)
+[sub_resource type="Resource" id="spawn58"]
+script=ExtResource("spawn")
+instance_id=58
+item=ExtResource("i8")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,0.9450000000000001,0.9175,1.3)
+[sub_resource type="Resource" id="spawn59"]
+script=ExtResource("spawn")
+instance_id=59
+item=ExtResource("i9")
+transform=Transform3D(1,0,0,0,1,0,0,0,1,1.215,0.905,1.3)
+[resource]
+script=ExtResource("def")
+id=&"progression_pantry"
+name_key=&"ROOM_PROGRESSION_PANTRY"
+restoration=ExtResource("restoration")
+spawns=Array[ExtResource("spawn")]([SubResource("spawn0"),SubResource("spawn1"),SubResource("spawn2"),SubResource("spawn3"),SubResource("spawn4"),SubResource("spawn5"),SubResource("spawn6"),SubResource("spawn7"),SubResource("spawn8"),SubResource("spawn9"),SubResource("spawn10"),SubResource("spawn11"),SubResource("spawn12"),SubResource("spawn13"),SubResource("spawn14"),SubResource("spawn15"),SubResource("spawn16"),SubResource("spawn17"),SubResource("spawn18"),SubResource("spawn19"),SubResource("spawn20"),SubResource("spawn21"),SubResource("spawn22"),SubResource("spawn23"),SubResource("spawn24"),SubResource("spawn25"),SubResource("spawn26"),SubResource("spawn27"),SubResource("spawn28"),SubResource("spawn29"),SubResource("spawn30"),SubResource("spawn31"),SubResource("spawn32"),SubResource("spawn33"),SubResource("spawn34"),SubResource("spawn35"),SubResource("spawn36"),SubResource("spawn37"),SubResource("spawn38"),SubResource("spawn39"),SubResource("spawn40"),SubResource("spawn41"),SubResource("spawn42"),SubResource("spawn43"),SubResource("spawn44"),SubResource("spawn45"),SubResource("spawn46"),SubResource("spawn47"),SubResource("spawn48"),SubResource("spawn49"),SubResource("spawn50"),SubResource("spawn51"),SubResource("spawn52"),SubResource("spawn53"),SubResource("spawn54"),SubResource("spawn55"),SubResource("spawn56"),SubResource("spawn57"),SubResource("spawn58"),SubResource("spawn59")])
+sections=Array[ExtResource("section")]([ExtResource("s0"),ExtResource("s1"),ExtResource("s2"),ExtResource("s3"),ExtResource("s4"),ExtResource("s5")])

@@ -17,6 +17,20 @@ export XDG_DATA_HOME="$test_home/data"
 export XDG_CONFIG_HOME="$test_home/config"
 export XDG_CACHE_HOME="$test_home/cache"
 mkdir -p "$XDG_DATA_HOME" "$XDG_CONFIG_HOME" "$XDG_CACHE_HOME"
+# Seed GUT's isolated update cache from its pinned vendored compatibility table.
+# Editor import must not depend on GitHub availability or a changing release list.
+# This does not modify the addon or suppress engine diagnostics.
+python3 - "$XDG_DATA_HOME/DeepShelter/gut_temp_directory/versions.json" <<'PY'
+import json
+import pathlib
+import sys
+import time
+versions = json.loads(pathlib.Path('addons/gut/versions.json').read_text())
+versions['fetch_timestamp'] = time.time()
+destination = pathlib.Path(sys.argv[1])
+destination.parent.mkdir(parents=True, exist_ok=True)
+destination.write_text(json.dumps(versions))
+PY
 run_checked() {
   local label="$1"
   shift
@@ -51,5 +65,7 @@ run_checked stress "$GODOT_BIN" --headless --path "$PWD" res://scenes/rooms/stre
 grep -qx 'ROOM_READY items=10000 sections=3' "$artifact_dir/stress.log"
 run_checked pantry "$GODOT_BIN" --headless --path "$PWD" res://scenes/rooms/pantry_room.tscn -- --room-smoke
 grep -qx 'ROOM_READY items=30 sections=3' "$artifact_dir/pantry.log"
+run_checked progression "$GODOT_BIN" --headless --path "$PWD" res://scenes/rooms/progression_room.tscn -- --room-smoke
+grep -qx 'ROOM_READY items=60 sections=6' "$artifact_dir/progression.log"
 run_checked lightmap "$GODOT_BIN" --headless --path "$PWD" --script tools/verify_pantry_bake.gd
 echo "All checks passed. Reports: $artifact_dir"
