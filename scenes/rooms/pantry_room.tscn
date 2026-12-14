@@ -1,0 +1,502 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://scripts/gameplay/pantry_room.gd" id="game"]
+
+[ext_resource type="Resource" path="res://data/rooms/pantry.tres" id="room"]
+
+[ext_resource type="Resource" path="res://data/tuning/interaction.tres" id="tuning"]
+
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="player"]
+
+[ext_resource type="Script" path="res://scripts/gameplay/shelf_view.gd" id="shelfscript"]
+
+[ext_resource type="Theme" path="res://assets/ui/foundation_theme.tres" id="theme"]
+
+[ext_resource type="FontFile" path="res://assets/ui/fonts/JetBrainsMono.ttf" id="font"]
+
+[ext_resource type="Resource" path="res://data/shelves/pantry.tres" id="section0"]
+
+[ext_resource type="Resource" path="res://data/shelves/stores.tres" id="section1"]
+
+[ext_resource type="Resource" path="res://data/shelves/library.tres" id="section2"]
+
+[ext_resource type="PackedScene" path="res://scenes/props/kit/pantry_kit.tscn" id="kit"]
+[ext_resource type="Script" path="res://scripts/rendering/room_atmosphere.gd" id="atmosphere"]
+[ext_resource type="Resource" path="res://data/restoration/pantry.tres" id="restoration"]
+[sub_resource type="StandardMaterial3D" id="Concrete"]
+albedo_color=Color(0.55,0.58,0.48,1)
+roughness=0.85
+
+[sub_resource type="StandardMaterial3D" id="Cream"]
+albedo_color=Color(0.73,0.72,0.59,1)
+roughness=0.85
+
+[sub_resource type="StandardMaterial3D" id="Green"]
+albedo_color=Color(0.29,0.43,0.35,1)
+roughness=0.85
+
+[sub_resource type="StandardMaterial3D" id="Wood"]
+albedo_color=Color(0.38,0.29,0.18,1)
+roughness=0.85
+
+[sub_resource type="StandardMaterial3D" id="Metal"]
+albedo_color=Color(0.22,0.29,0.24,1)
+roughness=0.85
+
+[sub_resource type="StandardMaterial3D" id="Yellow"]
+albedo_color=Color(0.73,0.56,0.24,1)
+roughness=0.85
+
+[sub_resource type="Environment" id="Environment"]
+background_mode=1
+background_color=Color(0.12,0.18,0.15,1)
+ambient_light_source=3
+ambient_light_color=Color(0.68,0.74,0.63,1)
+ambient_light_energy=0.7
+tonemap_mode=2
+
+[sub_resource type="BoxMesh" id="FloorMesh"]
+size=Vector3(10,0.2,9)
+
+[sub_resource type="BoxShape3D" id="FloorShape"]
+size=Vector3(10,0.2,9)
+
+[sub_resource type="BoxMesh" id="CeilingMesh"]
+size=Vector3(10,0.15,9)
+
+[sub_resource type="BoxShape3D" id="CeilingShape"]
+size=Vector3(10,0.15,9)
+
+[sub_resource type="BoxMesh" id="BackLowerMesh"]
+size=Vector3(10,1.4,0.2)
+
+[sub_resource type="BoxShape3D" id="BackLowerShape"]
+size=Vector3(10,1.4,0.2)
+
+[sub_resource type="BoxMesh" id="BackUpperMesh"]
+size=Vector3(10,2.0,0.2)
+
+[sub_resource type="BoxShape3D" id="BackUpperShape"]
+size=Vector3(10,2.0,0.2)
+
+[sub_resource type="BoxMesh" id="FrontLowerMesh"]
+size=Vector3(10,1.4,0.2)
+
+[sub_resource type="BoxShape3D" id="FrontLowerShape"]
+size=Vector3(10,1.4,0.2)
+
+[sub_resource type="BoxMesh" id="FrontUpperMesh"]
+size=Vector3(10,2.0,0.2)
+
+[sub_resource type="BoxShape3D" id="FrontUpperShape"]
+size=Vector3(10,2.0,0.2)
+
+[sub_resource type="BoxMesh" id="LeftLowerMesh"]
+size=Vector3(0.2,1.4,9)
+
+[sub_resource type="BoxShape3D" id="LeftLowerShape"]
+size=Vector3(0.2,1.4,9)
+
+[sub_resource type="BoxMesh" id="LeftUpperMesh"]
+size=Vector3(0.2,2.0,9)
+
+[sub_resource type="BoxShape3D" id="LeftUpperShape"]
+size=Vector3(0.2,2.0,9)
+
+[sub_resource type="BoxMesh" id="RightLowerMesh"]
+size=Vector3(0.2,1.4,9)
+
+[sub_resource type="BoxShape3D" id="RightLowerShape"]
+size=Vector3(0.2,1.4,9)
+
+[sub_resource type="BoxMesh" id="RightUpperMesh"]
+size=Vector3(0.2,2.0,9)
+
+[sub_resource type="BoxShape3D" id="RightUpperShape"]
+size=Vector3(0.2,2.0,9)
+
+[sub_resource type="BoxMesh" id="WorktopMesh"]
+size=Vector3(5.2,0.12,3.65)
+
+[sub_resource type="BoxShape3D" id="WorktopShape"]
+size=Vector3(5.2,0.12,3.65)
+
+[sub_resource type="BoxMesh" id="TableLeg00Mesh"]
+size=Vector3(0.1,0.6,0.1)
+
+[sub_resource type="BoxShape3D" id="TableLeg00Shape"]
+size=Vector3(0.1,0.6,0.1)
+
+[sub_resource type="BoxMesh" id="TableLeg01Mesh"]
+size=Vector3(0.1,0.6,0.1)
+
+[sub_resource type="BoxShape3D" id="TableLeg01Shape"]
+size=Vector3(0.1,0.6,0.1)
+
+[sub_resource type="BoxMesh" id="TableLeg10Mesh"]
+size=Vector3(0.1,0.6,0.1)
+
+[sub_resource type="BoxShape3D" id="TableLeg10Shape"]
+size=Vector3(0.1,0.6,0.1)
+
+[sub_resource type="BoxMesh" id="TableLeg11Mesh"]
+size=Vector3(0.1,0.6,0.1)
+
+[sub_resource type="BoxShape3D" id="TableLeg11Shape"]
+size=Vector3(0.1,0.6,0.1)
+
+[sub_resource type="BoxMesh" id="LowCrateMesh"]
+size=Vector3(1,0.2,0.7)
+
+[sub_resource type="BoxShape3D" id="LowCrateShape"]
+size=Vector3(1,0.2,0.7)
+
+[sub_resource type="BoxMesh" id="LowBeamMesh"]
+size=Vector3(1.3,0.2,0.7)
+
+[sub_resource type="BoxShape3D" id="LowBeamShape"]
+size=Vector3(1.3,0.2,0.7)
+
+[sub_resource type="BoxMesh" id="BeamPostMesh"]
+size=Vector3(0.1,1.25,0.7)
+
+[sub_resource type="BoxShape3D" id="BeamPostShape"]
+size=Vector3(0.1,1.25,0.7)
+
+[sub_resource type="BoxMesh" id="LightFixture0Mesh"]
+size=Vector3(1.5,0.06,0.12)
+
+[sub_resource type="BoxMesh" id="LightFixture1Mesh"]
+size=Vector3(1.5,0.06,0.12)
+
+[sub_resource type="BoxMesh" id="LightFixture2Mesh"]
+size=Vector3(1.5,0.06,0.12)
+
+
+[node name="PantryRoom" type="Node3D"]
+process_mode=3
+script=ExtResource("game")
+definition=ExtResource("room")
+tuning=ExtResource("tuning")
+
+
+[node name="Items" type="Node3D" parent="."]
+
+
+
+[node name="Shelves" type="Node3D" parent="."]
+
+
+
+[node name="Shelf0" type="Node3D" parent="Shelves"]
+position=Vector3(-1.85,0.91,-3.06)
+script=ExtResource("shelfscript")
+definition=ExtResource("section0")
+tuning=ExtResource("tuning")
+
+
+[node name="Shelf1" type="Node3D" parent="Shelves"]
+position=Vector3(-0.43,0.91,-3.06)
+script=ExtResource("shelfscript")
+definition=ExtResource("section1")
+tuning=ExtResource("tuning")
+
+
+[node name="Shelf2" type="Node3D" parent="Shelves"]
+position=Vector3(1.7,0.91,-3.06)
+script=ExtResource("shelfscript")
+definition=ExtResource("section2")
+tuning=ExtResource("tuning")
+
+
+[node name="Player" parent="." instance=ExtResource("player")]
+position=Vector3(0,0,3.25)
+
+
+[node name="Hand" type="Node3D" parent="Player/Camera"]
+position=Vector3(0.32,-0.32,-0.65)
+
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+
+
+[node name="Layout" type="Control" parent="HUD"]
+layout_mode=3
+anchors_preset=15
+anchor_right=1.0
+anchor_bottom=1.0
+grow_horizontal=2
+grow_vertical=2
+mouse_filter=2
+theme=ExtResource("theme")
+
+
+[node name="TopShade" type="ColorRect" parent="HUD/Layout"]
+mouse_filter=2
+anchor_right=1.0
+offset_bottom=92.0
+color=Color(0.035,0.06,0.045,0.78)
+
+
+[node name="BottomShade" type="ColorRect" parent="HUD/Layout"]
+mouse_filter=2
+anchor_top=1.0
+anchor_bottom=1.0
+anchor_right=1.0
+offset_top=-130.0
+color=Color(0.035,0.06,0.045,0.78)
+
+
+[node name="TargetShade" type="ColorRect" parent="HUD/Layout"]
+mouse_filter=2
+anchor_left=0.5
+anchor_right=0.5
+anchor_top=1.0
+anchor_bottom=1.0
+offset_left=-380.0
+offset_right=380.0
+offset_top=-200.0
+offset_bottom=-156.0
+color=Color(0.035,0.06,0.045,0.8)
+
+
+[node name="RoomTitle" type="Label" parent="HUD/Layout"]
+unique_name_in_owner=true
+mouse_filter=2
+text="ROOM_PANTRY"
+offset_left=32.0
+offset_top=24.0
+offset_right=550.0
+offset_bottom=55.0
+theme_override_font_sizes/font_size=20
+
+
+[node name="Counter" type="Label" parent="HUD/Layout"]
+unique_name_in_owner=true
+mouse_filter=2
+text=""
+anchor_left=1.0
+anchor_right=1.0
+offset_left=-600.0
+offset_right=-32.0
+offset_top=24.0
+offset_bottom=55.0
+horizontal_alignment=2
+
+
+[node name="Crosshair" type="Label" parent="HUD/Layout"]
+unique_name_in_owner=true
+mouse_filter=2
+text="·"
+anchor_left=0.5
+anchor_right=0.5
+anchor_top=0.5
+anchor_bottom=0.5
+offset_left=-10.0
+offset_right=10.0
+offset_top=-15.0
+offset_bottom=15.0
+horizontal_alignment=1
+theme_override_font_sizes/font_size=30
+
+
+[node name="TargetText" type="Label" parent="HUD/Layout"]
+unique_name_in_owner=true
+mouse_filter=2
+text=""
+anchor_left=0.5
+anchor_right=0.5
+anchor_top=1.0
+anchor_bottom=1.0
+offset_left=-370.0
+offset_right=370.0
+offset_top=-192.0
+offset_bottom=-162.0
+horizontal_alignment=1
+theme_override_font_sizes/font_size=18
+
+
+[node name="Feedback" type="Label" parent="HUD/Layout"]
+unique_name_in_owner=true
+mouse_filter=2
+text=""
+anchor_left=0.5
+anchor_right=0.5
+anchor_top=0.5
+anchor_bottom=0.5
+offset_left=-480.0
+offset_right=480.0
+offset_top=80.0
+offset_bottom=120.0
+horizontal_alignment=1
+theme_override_colors/font_color=Color(1,0.8,0.43,1)
+
+
+[node name="CarryText" type="Label" parent="HUD/Layout"]
+unique_name_in_owner=true
+mouse_filter=2
+text=""
+anchor_top=1.0
+anchor_bottom=1.0
+offset_left=90.0
+offset_right=700.0
+offset_top=-110.0
+offset_bottom=-75.0
+
+
+[node name="CarryIcon" type="TextureRect" parent="HUD/Layout"]
+unique_name_in_owner=true
+mouse_filter=2
+anchor_top=1.0
+anchor_bottom=1.0
+offset_left=32.0
+offset_right=80.0
+offset_top=-116.0
+offset_bottom=-68.0
+expand_mode=1
+stretch_mode=5
+
+
+[node name="Prompt" type="Label" parent="HUD/Layout"]
+unique_name_in_owner=true
+mouse_filter=2
+text="GAME_KEY_PROMPT"
+anchor_top=1.0
+anchor_bottom=1.0
+offset_left=32.0
+offset_right=1248.0
+offset_top=-56.0
+offset_bottom=-24.0
+theme_override_font_sizes/font_size=13
+
+
+[node name="Monitor" type="Label" parent="HUD/Layout"]
+unique_name_in_owner=true
+mouse_filter=2
+text=""
+visible=false
+anchor_left=1.0
+anchor_right=1.0
+offset_left=-400.0
+offset_right=-32.0
+offset_top=60.0
+offset_bottom=90.0
+horizontal_alignment=2
+
+
+[node name="PauseMenu" type="PanelContainer" parent="HUD/Layout"]
+unique_name_in_owner=true
+visible=false
+anchor_left=0.5
+anchor_right=0.5
+anchor_top=0.5
+anchor_bottom=0.5
+offset_left=-250.0
+offset_right=250.0
+offset_top=-325.0
+offset_bottom=325.0
+
+
+[node name="Options" type="VBoxContainer" parent="HUD/Layout/PauseMenu"]
+layout_mode=2
+theme_override_constants/separation=12
+
+
+[node name="Title" type="Label" parent="HUD/Layout/PauseMenu/Options"]
+unique_name_in_owner=true
+layout_mode=2
+text="GAME_PAUSED"
+
+
+
+[node name="Resume" type="Button" parent="HUD/Layout/PauseMenu/Options"]
+unique_name_in_owner=true
+layout_mode=2
+text="GAME_RESUME"
+
+
+
+[node name="FovLabel" type="Label" parent="HUD/Layout/PauseMenu/Options"]
+unique_name_in_owner=true
+layout_mode=2
+text="GAME_FOV"
+
+
+
+[node name="Fov" type="HSlider" parent="HUD/Layout/PauseMenu/Options"]
+unique_name_in_owner=true
+layout_mode=2
+min_value=70.0
+max_value=110.0
+step=1.0
+value=85.0
+
+
+[node name="SensitivityLabel" type="Label" parent="HUD/Layout/PauseMenu/Options"]
+unique_name_in_owner=true
+layout_mode=2
+text="GAME_SENSITIVITY"
+
+
+
+[node name="Sensitivity" type="HSlider" parent="HUD/Layout/PauseMenu/Options"]
+unique_name_in_owner=true
+layout_mode=2
+min_value=0.01
+max_value=2.0
+step=0.01
+value=0.15
+
+
+[node name="StickSensitivityLabel" type="Label" parent="HUD/Layout/PauseMenu/Options"]
+unique_name_in_owner=true
+layout_mode=2
+text="GAME_STICK_SENSITIVITY"
+
+
+
+[node name="StickSensitivity" type="HSlider" parent="HUD/Layout/PauseMenu/Options"]
+unique_name_in_owner=true
+layout_mode=2
+min_value=0.1
+max_value=5.0
+step=0.1
+value=1.0
+
+
+[node name="HeadBob" type="CheckButton" parent="HUD/Layout/PauseMenu/Options"]
+unique_name_in_owner=true
+layout_mode=2
+text="GAME_HEAD_BOB"
+
+
+
+[node name="ReduceMotion" type="CheckButton" parent="HUD/Layout/PauseMenu/Options"]
+unique_name_in_owner=true
+layout_mode=2
+text="GAME_REDUCE_MOTION"
+
+
+
+[node name="InvertY" type="CheckButton" parent="HUD/Layout/PauseMenu/Options"]
+unique_name_in_owner=true
+layout_mode=2
+text="GAME_INVERT_Y"
+
+
+
+[node name="Return" type="Button" parent="HUD/Layout/PauseMenu/Options"]
+unique_name_in_owner=true
+layout_mode=2
+text="GAME_RETURN"
+
+
+[node name="Kit" parent="." instance=ExtResource("kit")]
+
+[node name="Atmosphere" type="Node3D" parent="." node_paths=PackedStringArray("lights", "bulbs", "dust", "fan")]
+script=ExtResource("atmosphere")
+profile=ExtResource("restoration")
+lights=Array[NodePath]([NodePath("../Kit/Practical0"),NodePath("../Kit/Practical1"),NodePath("../Kit/Practical2"),NodePath("../Kit/Practical3"),NodePath("../Kit/Practical4")])
+bulbs=Array[NodePath]([NodePath("../Kit/Bulb0"),NodePath("../Kit/Bulb1"),NodePath("../Kit/Bulb2"),NodePath("../Kit/Bulb3"),NodePath("../Kit/Bulb4")])
+dust=NodePath("../Kit/Dust")
+fan=NodePath("../Kit/Fan")

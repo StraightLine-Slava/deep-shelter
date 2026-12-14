@@ -27,6 +27,7 @@ func configure(data: ItemRenderData, reserve: int, pool: AtlasBatchPool = null) 
 		multi.mesh = data.meshes[index]
 		multi.instance_count = capacity
 		multi.visible_instance_count = 0
+		part.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
 		part.multimesh = multi
 		part.material_override = data.materials[index]
 		add_child(part)

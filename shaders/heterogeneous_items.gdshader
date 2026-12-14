@@ -6,6 +6,7 @@ uniform sampler2D albedo_atlas : source_color, filter_linear_mipmap_anisotropic,
 varying float item_roughness;
 varying float item_metallic;
 varying float item_unlit;
+varying float scan_strength;
 
 void vertex() {
 	int row = int(INSTANCE_CUSTOM.r + 0.5) * 3;
@@ -18,12 +19,13 @@ void vertex() {
 	item_roughness = position_data.w;
 	item_metallic = normal_data.w;
 	item_unlit = uv_data.z;
+	scan_strength = INSTANCE_CUSTOM.b;
 }
 
 void fragment() {
 	vec3 color = texture(albedo_atlas, UV).rgb;
 	ALBEDO = color * (1.0 - item_unlit);
-	EMISSION = color * item_unlit;
+	EMISSION = color * item_unlit + vec3(0.2,0.7,0.5) * scan_strength * (0.4 + 0.3 * sin(TIME * 5.0));
 	ROUGHNESS = item_roughness;
 	METALLIC = item_metallic;
 }

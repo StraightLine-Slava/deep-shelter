@@ -44,10 +44,10 @@ for item in DATA['items']:
     label_width=max(x*.9,0.055); label_height=y*.65
     scene+='[sub_resource type="StandardMaterial3D" id="labelmat"]\nshading_mode=0\nalbedo_texture=ExtResource("labeltexture")\nroughness=1.0\n'
     scene+=f'[sub_resource type="QuadMesh" id="labelquad"]\nsize=Vector2({label_width},{label_height})\n'
-    scene+=f'[node name="{ident}" type="Node3D"]\n[node name="Body" type="MeshInstance3D" parent="."]\nmesh=SubResource("body")\nmaterial_override=SubResource("bodymat")\n'
+    scene+=f'[node name="{ident}" type="Node3D"]\n[node name="Body" type="MeshInstance3D" parent="."]\ngi_mode=2\nmesh=SubResource("body")\nmaterial_override=SubResource("bodymat")\n'
     if kind in ('can','bottle'):
-        scene+=f'[node name="Cap" type="MeshInstance3D" parent="."]\nposition=Vector3(0,{y/2-0.006},0)\nmesh=SubResource("cap")\nmaterial_override=SubResource("metal")\n'
-    scene+=f'[node name="Label" type="MeshInstance3D" parent="."]\nposition=Vector3(0,0,{z/2+.003})\nmesh=SubResource("labelquad")\nmaterial_override=SubResource("labelmat")\n'
+        scene+=f'[node name="Cap" type="MeshInstance3D" parent="."]\ngi_mode=2\nposition=Vector3(0,{y/2-0.006},0)\nmesh=SubResource("cap")\nmaterial_override=SubResource("metal")\n'
+    scene+=f'[node name="Label" type="MeshInstance3D" parent="."]\ngi_mode=2\nposition=Vector3(0,0,{z/2+.003})\nmesh=SubResource("labelquad")\nmaterial_override=SubResource("labelmat")\n'
     write(f'scenes/props/items/{ident}.tscn',scene)
     rgb='#'+''.join(f'{round(v*255):02x}' for v in item['color'])
     write(f'assets/placeholder/icons/{ident}.svg',f'<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128"><rect x="30" y="12" width="68" height="104" rx="{18 if kind in ("can","bottle") else 3}" fill="{rgb}"/><path d="M34 47h60v44H34z" fill="#d1c99e"/><path d="M43 57h42M43 66h42M43 75h30" stroke="#304236" stroke-width="4"/></svg>')

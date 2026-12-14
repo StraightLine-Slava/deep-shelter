@@ -82,7 +82,8 @@ func _ready() -> void:
 	EventBus.settings_changed.connect(_settings_changed)
 	initialized = true
 	player.controls_enabled = true
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	if not get_tree().root.has_meta("automated_capture"):
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	_refresh_hud()
 	if "--room-smoke" in OS.get_cmdline_user_args():
 		print("ROOM_READY items=%d sections=%d" % [items.size(), shelves.size()])

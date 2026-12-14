@@ -229,6 +229,8 @@ func set_hovered(id: int) -> void:
 	if record.batch != null:
 		record.batch.set_flag(id, 1.0)
 	# One bounded hull representation, never one node per pile item.
+	if record.batch != null and record.batch.shared_pool != null:
+		return
 	_hover_visual = record.definition.scene.instantiate() as Node3D
 	add_child(_hover_visual)
 	_hover_visual.global_transform = record.body.global_transform if record.body != null else record.pose

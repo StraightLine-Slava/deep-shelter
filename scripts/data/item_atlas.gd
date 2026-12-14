@@ -10,6 +10,7 @@ extends Resource
 @export var bounds: Array[AABB] = []
 var _meshes: Dictionary[int, ArrayMesh] = {}
 var _material: ShaderMaterial
+var _outline: ShaderMaterial
 
 func valid() -> bool:
 	return geometry != null and albedo != null and row_count > 0 and geometry.get_height() == row_count * 3 and vertex_counts.size() == row_count and budgets.size() == row_count and bounds.size() == row_count
@@ -20,7 +21,15 @@ func material() -> ShaderMaterial:
 		_material.shader = preload("res://shaders/heterogeneous_items.gdshader")
 		_material.set_shader_parameter("geometry_table", geometry)
 		_material.set_shader_parameter("albedo_atlas", albedo)
+
 	return _material
+
+func outline_material() -> ShaderMaterial:
+	if _outline == null:
+		_outline = ShaderMaterial.new()
+		_outline.shader = preload("res://shaders/atlas_outline.gdshader")
+		_outline.set_shader_parameter("geometry_table", geometry)
+	return _outline
 
 func mesh_for(budget: int) -> ArrayMesh:
 	if not _meshes.has(budget):
@@ -40,7 +49,7 @@ func mesh_for(budget: int) -> ArrayMesh:
 			if budgets[index] == budget:
 				combined = combined.merge(bounds[index])
 		# Vertex-fetch meshes otherwise have zero CPU bounds and are culled wrongly.
-		mesh.custom_aabb = combined.grow(0.001)
+		mesh.custom_aabb = combined.grow(0.006)
 		mesh.surface_set_material(0, material())
 		_meshes[budget] = mesh
 	return _meshes[budget]

@@ -74,13 +74,15 @@ func set_stage(value: int, immediate: bool = false) -> void:
 
 func _process(delta: float) -> void:
 	if not get_tree().paused:
-		advance(delta)
+		if elapsed < profile.transition_seconds:
+			advance(delta)
+		else:
+			_animate(delta)
 
 func advance(delta: float) -> void:
 	if stage < 0:
 		return
 	elapsed = minf(elapsed + delta, profile.transition_seconds)
-	_phase += delta
 	var target: RestorationStage = profile.stages[stage]
 	var blend: float = smoothstep(0.0, profile.transition_seconds, elapsed)
 	_current.light_energy.resize(lights.size())
@@ -89,10 +91,7 @@ func advance(delta: float) -> void:
 		var amount: float = smoothstep(start, profile.transition_seconds, elapsed)
 		var energy: float = lerpf(_from.light_energy[index], target.light_energy[index], amount)
 		_current.light_energy[index] = energy
-		var flicker: float = 1.0
-		if index == profile.flicker_light and stage < 2 and not reduced_motion:
-			flicker -= profile.flicker_amount * (0.5 + 0.5 * sin(_phase * 39.0) * sin(_phase * 13.0))
-		lights[index].light_energy = energy * flicker
+		lights[index].light_energy = energy
 		if index < bulbs.size():
 			var material: StandardMaterial3D = bulbs[index].material_override as StandardMaterial3D
 			material.emission_energy_multiplier = energy
@@ -123,7 +122,17 @@ func advance(delta: float) -> void:
 	if crt_material != null:
 		crt_material.set_shader_parameter("power", _current.crt)
 		crt_material.set_shader_parameter("motion", 0.0 if reduced_motion else 1.0)
-	if fan != null:
-		fan.rotate_z(profile.fan_speed * _current.life * delta)
 	_radio.volume_db = linear_to_db(maxf(0.00001, _current.life * 0.22))
 	_hum.volume_db = linear_to_db(0.12 + (1.0 - _current.life) * 0.08)
+
+	_animate(delta)
+
+func _animate(delta: float) -> void:
+	_phase += delta
+	if stage < 2 and profile.flicker_light >= 0:
+		var flicker: float = 1.0
+		if not reduced_motion:
+			flicker -= profile.flicker_amount * (0.5 + 0.5 * sin(_phase * 39.0) * sin(_phase * 13.0))
+		lights[profile.flicker_light].light_energy = _current.light_energy[profile.flicker_light] * flicker
+	if fan != null:
+		fan.rotate_z(profile.fan_speed * _current.life * delta)

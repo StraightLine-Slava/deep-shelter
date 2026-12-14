@@ -23,9 +23,11 @@ roughness=1.0
 size=Vector2(0.171,0.13)
 [node name="bandage" type="Node3D"]
 [node name="Body" type="MeshInstance3D" parent="."]
+gi_mode=2
 mesh=SubResource("body")
 material_override=SubResource("bodymat")
 [node name="Label" type="MeshInstance3D" parent="."]
+gi_mode=2
 position=Vector3(0,0,0.078)
 mesh=SubResource("labelquad")
 material_override=SubResource("labelmat")

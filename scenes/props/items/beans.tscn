@@ -27,13 +27,16 @@ roughness=1.0
 size=Vector2(0.12600000000000003,0.13)
 [node name="beans" type="Node3D"]
 [node name="Body" type="MeshInstance3D" parent="."]
+gi_mode=2
 mesh=SubResource("body")
 material_override=SubResource("bodymat")
 [node name="Cap" type="MeshInstance3D" parent="."]
+gi_mode=2
 position=Vector3(0,0.094,0)
 mesh=SubResource("cap")
 material_override=SubResource("metal")
 [node name="Label" type="MeshInstance3D" parent="."]
+gi_mode=2
 position=Vector3(0,0,0.07300000000000001)
 mesh=SubResource("labelquad")
 material_override=SubResource("labelmat")

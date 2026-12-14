@@ -49,4 +49,7 @@ run_checked room "$GODOT_BIN" --headless --path "$PWD" res://scenes/rooms/traini
 grep -q '^ROOM_READY items=' "$artifact_dir/room.log"
 run_checked stress "$GODOT_BIN" --headless --path "$PWD" res://scenes/rooms/stress_room.tscn -- --room-smoke
 grep -qx 'ROOM_READY items=10000 sections=3' "$artifact_dir/stress.log"
+run_checked pantry "$GODOT_BIN" --headless --path "$PWD" res://scenes/rooms/pantry_room.tscn -- --room-smoke
+grep -qx 'ROOM_READY items=30 sections=3' "$artifact_dir/pantry.log"
+run_checked lightmap "$GODOT_BIN" --headless --path "$PWD" --script tools/verify_pantry_bake.gd
 echo "All checks passed. Reports: $artifact_dir"

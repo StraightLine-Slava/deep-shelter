@@ -1,0 +1,2653 @@
+{
+  "size": [
+    8,
+    3.5,
+    8
+  ],
+  "player": [
+    0,
+    0,
+    3.25
+  ],
+  "materials": {
+    "cream": [
+      0.66,
+      0.65,
+      0.51
+    ],
+    "green": [
+      0.24,
+      0.36,
+      0.29
+    ],
+    "floor": [
+      0.34,
+      0.36,
+      0.29
+    ],
+    "steel": [
+      0.17,
+      0.23,
+      0.2
+    ],
+    "wood": [
+      0.34,
+      0.22,
+      0.12
+    ],
+    "yellow": [
+      0.71,
+      0.49,
+      0.16
+    ],
+    "dark": [
+      0.08,
+      0.12,
+      0.105
+    ],
+    "pipe": [
+      0.36,
+      0.41,
+      0.35
+    ]
+  },
+  "parts": [
+    {
+      "name": "Floor",
+      "kind": "box",
+      "size": [
+        8,
+        0.2,
+        8
+      ],
+      "position": [
+        0,
+        -0.1,
+        0
+      ],
+      "material": "floor",
+      "solid": true
+    },
+    {
+      "name": "Ceiling",
+      "kind": "box",
+      "size": [
+        8,
+        0.18,
+        8
+      ],
+      "position": [
+        0,
+        3.55,
+        0
+      ],
+      "material": "cream",
+      "solid": true
+    },
+    {
+      "name": "Back0Lower",
+      "kind": "box",
+      "size": [
+        2,
+        1.4,
+        0.2
+      ],
+      "position": [
+        -3,
+        0.7,
+        -4
+      ],
+      "material": "green",
+      "solid": true
+    },
+    {
+      "name": "Back0Upper",
+      "kind": "box",
+      "size": [
+        2,
+        2.1,
+        0.2
+      ],
+      "position": [
+        -3,
+        2.45,
+        -4
+      ],
+      "material": "cream",
+      "solid": true
+    },
+    {
+      "name": "Back0Trim",
+      "kind": "box",
+      "size": [
+        2,
+        0.07,
+        0.22
+      ],
+      "position": [
+        -3,
+        1.43,
+        -4
+      ],
+      "material": "steel",
+      "solid": false
+    },
+    {
+      "name": "Left0Lower",
+      "kind": "box",
+      "size": [
+        0.2,
+        1.4,
+        2
+      ],
+      "position": [
+        -4,
+        0.7,
+        -3
+      ],
+      "material": "green",
+      "solid": true
+    },
+    {
+      "name": "Left0Upper",
+      "kind": "box",
+      "size": [
+        0.2,
+        2.1,
+        2
+      ],
+      "position": [
+        -4,
+        2.45,
+        -3
+      ],
+      "material": "cream",
+      "solid": true
+    },
+    {
+      "name": "Left0Trim",
+      "kind": "box",
+      "size": [
+        0.22,
+        0.07,
+        2
+      ],
+      "position": [
+        -4,
+        1.43,
+        -3
+      ],
+      "material": "steel",
+      "solid": false
+    },
+    {
+      "name": "Right0Lower",
+      "kind": "box",
+      "size": [
+        0.2,
+        1.4,
+        2
+      ],
+      "position": [
+        4,
+        0.7,
+        -3
+      ],
+      "material": "green",
+      "solid": true
+    },
+    {
+      "name": "Right0Upper",
+      "kind": "box",
+      "size": [
+        0.2,
+        2.1,
+        2
+      ],
+      "position": [
+        4,
+        2.45,
+        -3
+      ],
+      "material": "cream",
+      "solid": true
+    },
+    {
+      "name": "Right0Trim",
+      "kind": "box",
+      "size": [
+        0.22,
+        0.07,
+        2
+      ],
+      "position": [
+        4,
+        1.43,
+        -3
+      ],
+      "material": "steel",
+      "solid": false
+    },
+    {
+      "name": "Front0Lower",
+      "kind": "box",
+      "size": [
+        2,
+        1.4,
+        0.2
+      ],
+      "position": [
+        -3,
+        0.7,
+        4
+      ],
+      "material": "green",
+      "solid": true
+    },
+    {
+      "name": "Front0Upper",
+      "kind": "box",
+      "size": [
+        2,
+        2.1,
+        0.2
+      ],
+      "position": [
+        -3,
+        2.45,
+        4
+      ],
+      "material": "cream",
+      "solid": true
+    },
+    {
+      "name": "Front0Trim",
+      "kind": "box",
+      "size": [
+        2,
+        0.07,
+        0.22
+      ],
+      "position": [
+        -3,
+        1.43,
+        4
+      ],
+      "material": "steel",
+      "solid": false
+    },
+    {
+      "name": "Back1Lower",
+      "kind": "box",
+      "size": [
+        2,
+        1.4,
+        0.2
+      ],
+      "position": [
+        -1,
+        0.7,
+        -4
+      ],
+      "material": "green",
+      "solid": true
+    },
+    {
+      "name": "Back1Upper",
+      "kind": "box",
+      "size": [
+        2,
+        2.1,
+        0.2
+      ],
+      "position": [
+        -1,
+        2.45,
+        -4
+      ],
+      "material": "cream",
+      "solid": true
+    },
+    {
+      "name": "Back1Trim",
+      "kind": "box",
+      "size": [
+        2,
+        0.07,
+        0.22
+      ],
+      "position": [
+        -1,
+        1.43,
+        -4
+      ],
+      "material": "steel",
+      "solid": false
+    },
+    {
+      "name": "Left1Lower",
+      "kind": "box",
+      "size": [
+        0.2,
+        1.4,
+        2
+      ],
+      "position": [
+        -4,
+        0.7,
+        -1
+      ],
+      "material": "green",
+      "solid": true
+    },
+    {
+      "name": "Left1Upper",
+      "kind": "box",
+      "size": [
+        0.2,
+        2.1,
+        2
+      ],
+      "position": [
+        -4,
+        2.45,
+        -1
+      ],
+      "material": "cream",
+      "solid": true
+    },
+    {
+      "name": "Left1Trim",
+      "kind": "box",
+      "size": [
+        0.22,
+        0.07,
+        2
+      ],
+      "position": [
+        -4,
+        1.43,
+        -1
+      ],
+      "material": "steel",
+      "solid": false
+    },
+    {
+      "name": "Right1Lower",
+      "kind": "box",
+      "size": [
+        0.2,
+        1.4,
+        2
+      ],
+      "position": [
+        4,
+        0.7,
+        -1
+      ],
+      "material": "green",
+      "solid": true
+    },
+    {
+      "name": "Right1Upper",
+      "kind": "box",
+      "size": [
+        0.2,
+        2.1,
+        2
+      ],
+      "position": [
+        4,
+        2.45,
+        -1
+      ],
+      "material": "cream",
+      "solid": true
+    },
+    {
+      "name": "Right1Trim",
+      "kind": "box",
+      "size": [
+        0.22,
+        0.07,
+        2
+      ],
+      "position": [
+        4,
+        1.43,
+        -1
+      ],
+      "material": "steel",
+      "solid": false
+    },
+    {
+      "name": "Front1Lower",
+      "kind": "box",
+      "size": [
+        2,
+        1.4,
+        0.2
+      ],
+      "position": [
+        -1,
+        0.7,
+        4
+      ],
+      "material": "green",
+      "solid": true
+    },
+    {
+      "name": "Front1Upper",
+      "kind": "box",
+      "size": [
+        2,
+        2.1,
+        0.2
+      ],
+      "position": [
+        -1,
+        2.45,
+        4
+      ],
+      "material": "cream",
+      "solid": true
+    },
+    {
+      "name": "Front1Trim",
+      "kind": "box",
+      "size": [
+        2,
+        0.07,
+        0.22
+      ],
+      "position": [
+        -1,
+        1.43,
+        4
+      ],
+      "material": "steel",
+      "solid": false
+    },
+    {
+      "name": "Back2Lower",
+      "kind": "box",
+      "size": [
+        2,
+        1.4,
+        0.2
+      ],
+      "position": [
+        1,
+        0.7,
+        -4
+      ],
+      "material": "green",
+      "solid": true
+    },
+    {
+      "name": "Back2Upper",
+      "kind": "box",
+      "size": [
+        2,
+        2.1,
+        0.2
+      ],
+      "position": [
+        1,
+        2.45,
+        -4
+      ],
+      "material": "cream",
+      "solid": true
+    },
+    {
+      "name": "Back2Trim",
+      "kind": "box",
+      "size": [
+        2,
+        0.07,
+        0.22
+      ],
+      "position": [
+        1,
+        1.43,
+        -4
+      ],
+      "material": "steel",
+      "solid": false
+    },
+    {
+      "name": "Left2Lower",
+      "kind": "box",
+      "size": [
+        0.2,
+        1.4,
+        2
+      ],
+      "position": [
+        -4,
+        0.7,
+        1
+      ],
+      "material": "green",
+      "solid": true
+    },
+    {
+      "name": "Left2Upper",
+      "kind": "box",
+      "size": [
+        0.2,
+        2.1,
+        2
+      ],
+      "position": [
+        -4,
+        2.45,
+        1
+      ],
+      "material": "cream",
+      "solid": true
+    },
+    {
+      "name": "Left2Trim",
+      "kind": "box",
+      "size": [
+        0.22,
+        0.07,
+        2
+      ],
+      "position": [
+        -4,
+        1.43,
+        1
+      ],
+      "material": "steel",
+      "solid": false
+    },
+    {
+      "name": "Right2Lower",
+      "kind": "box",
+      "size": [
+        0.2,
+        1.4,
+        2
+      ],
+      "position": [
+        4,
+        0.7,
+        1
+      ],
+      "material": "green",
+      "solid": true
+    },
+    {
+      "name": "Right2Upper",
+      "kind": "box",
+      "size": [
+        0.2,
+        2.1,
+        2
+      ],
+      "position": [
+        4,
+        2.45,
+        1
+      ],
+      "material": "cream",
+      "solid": true
+    },
+    {
+      "name": "Right2Trim",
+      "kind": "box",
+      "size": [
+        0.22,
+        0.07,
+        2
+      ],
+      "position": [
+        4,
+        1.43,
+        1
+      ],
+      "material": "steel",
+      "solid": false
+    },
+    {
+      "name": "Front2Lower",
+      "kind": "box",
+      "size": [
+        2,
+        1.4,
+        0.2
+      ],
+      "position": [
+        1,
+        0.7,
+        4
+      ],
+      "material": "green",
+      "solid": true
+    },
+    {
+      "name": "Front2Upper",
+      "kind": "box",
+      "size": [
+        2,
+        2.1,
+        0.2
+      ],
+      "position": [
+        1,
+        2.45,
+        4
+      ],
+      "material": "cream",
+      "solid": true
+    },
+    {
+      "name": "Front2Trim",
+      "kind": "box",
+      "size": [
+        2,
+        0.07,
+        0.22
+      ],
+      "position": [
+        1,
+        1.43,
+        4
+      ],
+      "material": "steel",
+      "solid": false
+    },
+    {
+      "name": "Back3Lower",
+      "kind": "box",
+      "size": [
+        2,
+        1.4,
+        0.2
+      ],
+      "position": [
+        3,
+        0.7,
+        -4
+      ],
+      "material": "green",
+      "solid": true
+    },
+    {
+      "name": "Back3Upper",
+      "kind": "box",
+      "size": [
+        2,
+        2.1,
+        0.2
+      ],
+      "position": [
+        3,
+        2.45,
+        -4
+      ],
+      "material": "cream",
+      "solid": true
+    },
+    {
+      "name": "Back3Trim",
+      "kind": "box",
+      "size": [
+        2,
+        0.07,
+        0.22
+      ],
+      "position": [
+        3,
+        1.43,
+        -4
+      ],
+      "material": "steel",
+      "solid": false
+    },
+    {
+      "name": "Left3Lower",
+      "kind": "box",
+      "size": [
+        0.2,
+        1.4,
+        2
+      ],
+      "position": [
+        -4,
+        0.7,
+        3
+      ],
+      "material": "green",
+      "solid": true
+    },
+    {
+      "name": "Left3Upper",
+      "kind": "box",
+      "size": [
+        0.2,
+        2.1,
+        2
+      ],
+      "position": [
+        -4,
+        2.45,
+        3
+      ],
+      "material": "cream",
+      "solid": true
+    },
+    {
+      "name": "Left3Trim",
+      "kind": "box",
+      "size": [
+        0.22,
+        0.07,
+        2
+      ],
+      "position": [
+        -4,
+        1.43,
+        3
+      ],
+      "material": "steel",
+      "solid": false
+    },
+    {
+      "name": "Right3Lower",
+      "kind": "box",
+      "size": [
+        0.2,
+        1.4,
+        2
+      ],
+      "position": [
+        4,
+        0.7,
+        3
+      ],
+      "material": "green",
+      "solid": true
+    },
+    {
+      "name": "Right3Upper",
+      "kind": "box",
+      "size": [
+        0.2,
+        2.1,
+        2
+      ],
+      "position": [
+        4,
+        2.45,
+        3
+      ],
+      "material": "cream",
+      "solid": true
+    },
+    {
+      "name": "Right3Trim",
+      "kind": "box",
+      "size": [
+        0.22,
+        0.07,
+        2
+      ],
+      "position": [
+        4,
+        1.43,
+        3
+      ],
+      "material": "steel",
+      "solid": false
+    },
+    {
+      "name": "Front3Lower",
+      "kind": "box",
+      "size": [
+        2,
+        1.4,
+        0.2
+      ],
+      "position": [
+        3,
+        0.7,
+        4
+      ],
+      "material": "green",
+      "solid": true
+    },
+    {
+      "name": "Front3Upper",
+      "kind": "box",
+      "size": [
+        2,
+        2.1,
+        0.2
+      ],
+      "position": [
+        3,
+        2.45,
+        4
+      ],
+      "material": "cream",
+      "solid": true
+    },
+    {
+      "name": "Front3Trim",
+      "kind": "box",
+      "size": [
+        2,
+        0.07,
+        0.22
+      ],
+      "position": [
+        3,
+        1.43,
+        4
+      ],
+      "material": "steel",
+      "solid": false
+    },
+    {
+      "name": "Beam0",
+      "kind": "box",
+      "size": [
+        8,
+        0.2,
+        0.2
+      ],
+      "position": [
+        0,
+        3.3,
+        -3.8
+      ],
+      "material": "steel",
+      "solid": false
+    },
+    {
+      "name": "Rib0-3.85",
+      "kind": "box",
+      "size": [
+        0.15,
+        3.3,
+        0.2
+      ],
+      "position": [
+        -3.85,
+        1.65,
+        -3.8
+      ],
+      "material": "steel",
+      "solid": false
+    },
+    {
+      "name": "Rib03.85",
+      "kind": "box",
+      "size": [
+        0.15,
+        3.3,
+        0.2
+      ],
+      "position": [
+        3.85,
+        1.65,
+        -3.8
+      ],
+      "material": "steel",
+      "solid": false
+    },
+    {
+      "name": "Beam1",
+      "kind": "box",
+      "size": [
+        8,
+        0.2,
+        0.2
+      ],
+      "position": [
+        0,
+        3.3,
+        0
+      ],
+      "material": "steel",
+      "solid": false
+    },
+    {
+      "name": "Rib1-3.85",
+      "kind": "box",
+      "size": [
+        0.15,
+        3.3,
+        0.2
+      ],
+      "position": [
+        -3.85,
+        1.65,
+        0
+      ],
+      "material": "steel",
+      "solid": false
+    },
+    {
+      "name": "Rib13.85",
+      "kind": "box",
+      "size": [
+        0.15,
+        3.3,
+        0.2
+      ],
+      "position": [
+        3.85,
+        1.65,
+        0
+      ],
+      "material": "steel",
+      "solid": false
+    },
+    {
+      "name": "Beam2",
+      "kind": "box",
+      "size": [
+        8,
+        0.2,
+        0.2
+      ],
+      "position": [
+        0,
+        3.3,
+        3.8
+      ],
+      "material": "steel",
+      "solid": false
+    },
+    {
+      "name": "Rib2-3.85",
+      "kind": "box",
+      "size": [
+        0.15,
+        3.3,
+        0.2
+      ],
+      "position": [
+        -3.85,
+        1.65,
+        3.8
+      ],
+      "material": "steel",
+      "solid": false
+    },
+    {
+      "name": "Rib23.85",
+      "kind": "box",
+      "size": [
+        0.15,
+        3.3,
+        0.2
+      ],
+      "position": [
+        3.85,
+        1.65,
+        3.8
+      ],
+      "material": "steel",
+      "solid": false
+    },
+    {
+      "name": "Pipe0",
+      "kind": "cylinder",
+      "radius": 0.055,
+      "height": 7.7,
+      "position": [
+        -3.4,
+        2.85,
+        0
+      ],
+      "material": "pipe",
+      "solid": false,
+      "rotation": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Coupling00",
+      "kind": "cylinder",
+      "radius": 0.08,
+      "height": 0.12,
+      "position": [
+        -3.4,
+        2.85,
+        -3
+      ],
+      "material": "steel",
+      "solid": false,
+      "rotation": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Coupling01",
+      "kind": "cylinder",
+      "radius": 0.08,
+      "height": 0.12,
+      "position": [
+        -3.4,
+        2.85,
+        0
+      ],
+      "material": "steel",
+      "solid": false,
+      "rotation": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Coupling02",
+      "kind": "cylinder",
+      "radius": 0.08,
+      "height": 0.12,
+      "position": [
+        -3.4,
+        2.85,
+        3
+      ],
+      "material": "steel",
+      "solid": false,
+      "rotation": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Pipe1",
+      "kind": "cylinder",
+      "radius": 0.055,
+      "height": 7.7,
+      "position": [
+        -3.1,
+        2.85,
+        0
+      ],
+      "material": "pipe",
+      "solid": false,
+      "rotation": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Coupling10",
+      "kind": "cylinder",
+      "radius": 0.08,
+      "height": 0.12,
+      "position": [
+        -3.1,
+        2.85,
+        -3
+      ],
+      "material": "steel",
+      "solid": false,
+      "rotation": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Coupling11",
+      "kind": "cylinder",
+      "radius": 0.08,
+      "height": 0.12,
+      "position": [
+        -3.1,
+        2.85,
+        0
+      ],
+      "material": "steel",
+      "solid": false,
+      "rotation": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Coupling12",
+      "kind": "cylinder",
+      "radius": 0.08,
+      "height": 0.12,
+      "position": [
+        -3.1,
+        2.85,
+        3
+      ],
+      "material": "steel",
+      "solid": false,
+      "rotation": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Door",
+      "kind": "box",
+      "size": [
+        1.1,
+        2.4,
+        0.12
+      ],
+      "position": [
+        -3.15,
+        1.2,
+        -3.82
+      ],
+      "material": "steel",
+      "solid": true
+    },
+    {
+      "name": "DoorJamb-3.75",
+      "kind": "box",
+      "size": [
+        0.12,
+        2.55,
+        0.18
+      ],
+      "position": [
+        -3.75,
+        1.275,
+        -3.72
+      ],
+      "material": "yellow",
+      "solid": false
+    },
+    {
+      "name": "DoorJamb-2.55",
+      "kind": "box",
+      "size": [
+        0.12,
+        2.55,
+        0.18
+      ],
+      "position": [
+        -2.55,
+        1.275,
+        -3.72
+      ],
+      "material": "yellow",
+      "solid": false
+    },
+    {
+      "name": "DoorLintel",
+      "kind": "box",
+      "size": [
+        1.32,
+        0.12,
+        0.18
+      ],
+      "position": [
+        -3.15,
+        2.55,
+        -3.72
+      ],
+      "material": "yellow",
+      "solid": false
+    },
+    {
+      "name": "DoorWheel",
+      "kind": "cylinder",
+      "radius": 0.18,
+      "height": 0.07,
+      "position": [
+        -3.0,
+        1.2,
+        -3.68
+      ],
+      "material": "pipe",
+      "solid": false,
+      "rotation": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Rivet0-3.65",
+      "kind": "cylinder",
+      "radius": 0.025,
+      "height": 0.04,
+      "position": [
+        -3.65,
+        0.3,
+        -3.73
+      ],
+      "material": "pipe",
+      "solid": false,
+      "rotation": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Rivet0-2.65",
+      "kind": "cylinder",
+      "radius": 0.025,
+      "height": 0.04,
+      "position": [
+        -2.65,
+        0.3,
+        -3.73
+      ],
+      "material": "pipe",
+      "solid": false,
+      "rotation": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Rivet1-3.65",
+      "kind": "cylinder",
+      "radius": 0.025,
+      "height": 0.04,
+      "position": [
+        -3.65,
+        0.8500000000000001,
+        -3.73
+      ],
+      "material": "pipe",
+      "solid": false,
+      "rotation": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Rivet1-2.65",
+      "kind": "cylinder",
+      "radius": 0.025,
+      "height": 0.04,
+      "position": [
+        -2.65,
+        0.8500000000000001,
+        -3.73
+      ],
+      "material": "pipe",
+      "solid": false,
+      "rotation": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Rivet2-3.65",
+      "kind": "cylinder",
+      "radius": 0.025,
+      "height": 0.04,
+      "position": [
+        -3.65,
+        1.4000000000000001,
+        -3.73
+      ],
+      "material": "pipe",
+      "solid": false,
+      "rotation": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Rivet2-2.65",
+      "kind": "cylinder",
+      "radius": 0.025,
+      "height": 0.04,
+      "position": [
+        -2.65,
+        1.4000000000000001,
+        -3.73
+      ],
+      "material": "pipe",
+      "solid": false,
+      "rotation": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Rivet3-3.65",
+      "kind": "cylinder",
+      "radius": 0.025,
+      "height": 0.04,
+      "position": [
+        -3.65,
+        1.9500000000000002,
+        -3.73
+      ],
+      "material": "pipe",
+      "solid": false,
+      "rotation": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Rivet3-2.65",
+      "kind": "cylinder",
+      "radius": 0.025,
+      "height": 0.04,
+      "position": [
+        -2.65,
+        1.9500000000000002,
+        -3.73
+      ],
+      "material": "pipe",
+      "solid": false,
+      "rotation": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Worktop",
+      "kind": "box",
+      "size": [
+        2.9,
+        0.13,
+        1.65
+      ],
+      "position": [
+        0,
+        0.73,
+        0.7
+      ],
+      "material": "wood",
+      "solid": true
+    },
+    {
+      "name": "Leg-1.30",
+      "kind": "box",
+      "size": [
+        0.09,
+        0.67,
+        0.09
+      ],
+      "position": [
+        -1.3,
+        0.335,
+        0
+      ],
+      "material": "steel",
+      "solid": true
+    },
+    {
+      "name": "Leg-1.31.4",
+      "kind": "box",
+      "size": [
+        0.09,
+        0.67,
+        0.09
+      ],
+      "position": [
+        -1.3,
+        0.335,
+        1.4
+      ],
+      "material": "steel",
+      "solid": true
+    },
+    {
+      "name": "Leg1.30",
+      "kind": "box",
+      "size": [
+        0.09,
+        0.67,
+        0.09
+      ],
+      "position": [
+        1.3,
+        0.335,
+        0
+      ],
+      "material": "steel",
+      "solid": true
+    },
+    {
+      "name": "Leg1.31.4",
+      "kind": "box",
+      "size": [
+        0.09,
+        0.67,
+        0.09
+      ],
+      "position": [
+        1.3,
+        0.335,
+        1.4
+      ],
+      "material": "steel",
+      "solid": true
+    },
+    {
+      "name": "LowerTable",
+      "kind": "box",
+      "size": [
+        2.7,
+        0.07,
+        1.5
+      ],
+      "position": [
+        0,
+        0.22,
+        0.7
+      ],
+      "material": "wood",
+      "solid": true
+    },
+    {
+      "name": "Rack00.3",
+      "kind": "box",
+      "size": [
+        1.45,
+        0.06,
+        0.62
+      ],
+      "position": [
+        -1.55,
+        0.3,
+        -3.35
+      ],
+      "material": "steel",
+      "solid": true
+    },
+    {
+      "name": "Rack00.85",
+      "kind": "box",
+      "size": [
+        1.45,
+        0.06,
+        0.62
+      ],
+      "position": [
+        -1.55,
+        0.85,
+        -3.35
+      ],
+      "material": "steel",
+      "solid": true
+    },
+    {
+      "name": "Rack01.65",
+      "kind": "box",
+      "size": [
+        1.45,
+        0.06,
+        0.62
+      ],
+      "position": [
+        -1.55,
+        1.65,
+        -3.35
+      ],
+      "material": "steel",
+      "solid": true
+    },
+    {
+      "name": "Rack02.35",
+      "kind": "box",
+      "size": [
+        1.45,
+        0.06,
+        0.62
+      ],
+      "position": [
+        -1.55,
+        2.35,
+        -3.35
+      ],
+      "material": "steel",
+      "solid": true
+    },
+    {
+      "name": "RackPost0-0.7",
+      "kind": "box",
+      "size": [
+        0.045,
+        2.5,
+        0.05
+      ],
+      "position": [
+        -2.25,
+        1.25,
+        -3.05
+      ],
+      "material": "steel",
+      "solid": true
+    },
+    {
+      "name": "RackPost00.7",
+      "kind": "box",
+      "size": [
+        0.045,
+        2.5,
+        0.05
+      ],
+      "position": [
+        -0.8500000000000001,
+        1.25,
+        -3.05
+      ],
+      "material": "steel",
+      "solid": true
+    },
+    {
+      "name": "Rack10.3",
+      "kind": "box",
+      "size": [
+        1.45,
+        0.06,
+        0.62
+      ],
+      "position": [
+        0.05,
+        0.3,
+        -3.35
+      ],
+      "material": "steel",
+      "solid": true
+    },
+    {
+      "name": "Rack10.85",
+      "kind": "box",
+      "size": [
+        1.45,
+        0.06,
+        0.62
+      ],
+      "position": [
+        0.05,
+        0.85,
+        -3.35
+      ],
+      "material": "steel",
+      "solid": true
+    },
+    {
+      "name": "Rack11.65",
+      "kind": "box",
+      "size": [
+        1.45,
+        0.06,
+        0.62
+      ],
+      "position": [
+        0.05,
+        1.65,
+        -3.35
+      ],
+      "material": "steel",
+      "solid": true
+    },
+    {
+      "name": "Rack12.35",
+      "kind": "box",
+      "size": [
+        1.45,
+        0.06,
+        0.62
+      ],
+      "position": [
+        0.05,
+        2.35,
+        -3.35
+      ],
+      "material": "steel",
+      "solid": true
+    },
+    {
+      "name": "RackPost1-0.7",
+      "kind": "box",
+      "size": [
+        0.045,
+        2.5,
+        0.05
+      ],
+      "position": [
+        -0.6499999999999999,
+        1.25,
+        -3.05
+      ],
+      "material": "steel",
+      "solid": true
+    },
+    {
+      "name": "RackPost10.7",
+      "kind": "box",
+      "size": [
+        0.045,
+        2.5,
+        0.05
+      ],
+      "position": [
+        0.75,
+        1.25,
+        -3.05
+      ],
+      "material": "steel",
+      "solid": true
+    },
+    {
+      "name": "Rack20.3",
+      "kind": "box",
+      "size": [
+        1.45,
+        0.06,
+        0.62
+      ],
+      "position": [
+        1.9,
+        0.3,
+        -3.35
+      ],
+      "material": "steel",
+      "solid": true
+    },
+    {
+      "name": "Rack20.85",
+      "kind": "box",
+      "size": [
+        1.45,
+        0.06,
+        0.62
+      ],
+      "position": [
+        1.9,
+        0.85,
+        -3.35
+      ],
+      "material": "steel",
+      "solid": true
+    },
+    {
+      "name": "Rack21.65",
+      "kind": "box",
+      "size": [
+        1.45,
+        0.06,
+        0.62
+      ],
+      "position": [
+        1.9,
+        1.65,
+        -3.35
+      ],
+      "material": "steel",
+      "solid": true
+    },
+    {
+      "name": "Rack22.35",
+      "kind": "box",
+      "size": [
+        1.45,
+        0.06,
+        0.62
+      ],
+      "position": [
+        1.9,
+        2.35,
+        -3.35
+      ],
+      "material": "steel",
+      "solid": true
+    },
+    {
+      "name": "RackPost2-0.7",
+      "kind": "box",
+      "size": [
+        0.045,
+        2.5,
+        0.05
+      ],
+      "position": [
+        1.2,
+        1.25,
+        -3.05
+      ],
+      "material": "steel",
+      "solid": true
+    },
+    {
+      "name": "RackPost20.7",
+      "kind": "box",
+      "size": [
+        0.045,
+        2.5,
+        0.05
+      ],
+      "position": [
+        2.5999999999999996,
+        1.25,
+        -3.05
+      ],
+      "material": "steel",
+      "solid": true
+    },
+    {
+      "name": "Crate0",
+      "kind": "box",
+      "size": [
+        0.7,
+        0.5,
+        0.6
+      ],
+      "position": [
+        -2.9,
+        0.25,
+        0.9
+      ],
+      "material": "wood",
+      "solid": true
+    },
+    {
+      "name": "Batten0-0.28",
+      "kind": "box",
+      "size": [
+        0.065,
+        0.52,
+        0.64
+      ],
+      "position": [
+        -3.1799999999999997,
+        0.26,
+        0.9
+      ],
+      "material": "yellow",
+      "solid": false
+    },
+    {
+      "name": "Batten00.28",
+      "kind": "box",
+      "size": [
+        0.065,
+        0.52,
+        0.64
+      ],
+      "position": [
+        -2.62,
+        0.26,
+        0.9
+      ],
+      "material": "yellow",
+      "solid": false
+    },
+    {
+      "name": "Crate1",
+      "kind": "box",
+      "size": [
+        0.7,
+        0.5,
+        0.6
+      ],
+      "position": [
+        -2.9,
+        0.25,
+        1.8
+      ],
+      "material": "wood",
+      "solid": true
+    },
+    {
+      "name": "Batten1-0.28",
+      "kind": "box",
+      "size": [
+        0.065,
+        0.52,
+        0.64
+      ],
+      "position": [
+        -3.1799999999999997,
+        0.26,
+        1.8
+      ],
+      "material": "yellow",
+      "solid": false
+    },
+    {
+      "name": "Batten10.28",
+      "kind": "box",
+      "size": [
+        0.065,
+        0.52,
+        0.64
+      ],
+      "position": [
+        -2.62,
+        0.26,
+        1.8
+      ],
+      "material": "yellow",
+      "solid": false
+    },
+    {
+      "name": "Crate2",
+      "kind": "box",
+      "size": [
+        0.7,
+        0.5,
+        0.6
+      ],
+      "position": [
+        2.9,
+        0.25,
+        0.9
+      ],
+      "material": "wood",
+      "solid": true
+    },
+    {
+      "name": "Batten2-0.28",
+      "kind": "box",
+      "size": [
+        0.065,
+        0.52,
+        0.64
+      ],
+      "position": [
+        2.62,
+        0.26,
+        0.9
+      ],
+      "material": "yellow",
+      "solid": false
+    },
+    {
+      "name": "Batten20.28",
+      "kind": "box",
+      "size": [
+        0.065,
+        0.52,
+        0.64
+      ],
+      "position": [
+        3.1799999999999997,
+        0.26,
+        0.9
+      ],
+      "material": "yellow",
+      "solid": false
+    },
+    {
+      "name": "Desk",
+      "kind": "box",
+      "size": [
+        1.2,
+        0.9,
+        0.6
+      ],
+      "position": [
+        3.28,
+        0.45,
+        -2.3
+      ],
+      "material": "wood",
+      "solid": true
+    },
+    {
+      "name": "CRTHousing",
+      "kind": "box",
+      "size": [
+        0.7,
+        0.52,
+        0.4
+      ],
+      "position": [
+        3.22,
+        1.2,
+        -2.35
+      ],
+      "material": "dark",
+      "solid": false
+    },
+    {
+      "name": "Radio",
+      "kind": "box",
+      "size": [
+        0.42,
+        0.25,
+        0.2
+      ],
+      "position": [
+        2.72,
+        1.07,
+        -2.12
+      ],
+      "material": "wood",
+      "solid": false
+    },
+    {
+      "name": "RadioGrill0",
+      "kind": "box",
+      "size": [
+        0.015,
+        0.17,
+        0.01
+      ],
+      "position": [
+        2.57,
+        1.07,
+        -2.012
+      ],
+      "material": "dark",
+      "solid": false
+    },
+    {
+      "name": "RadioGrill1",
+      "kind": "box",
+      "size": [
+        0.015,
+        0.17,
+        0.01
+      ],
+      "position": [
+        2.602,
+        1.07,
+        -2.012
+      ],
+      "material": "dark",
+      "solid": false
+    },
+    {
+      "name": "RadioGrill2",
+      "kind": "box",
+      "size": [
+        0.015,
+        0.17,
+        0.01
+      ],
+      "position": [
+        2.634,
+        1.07,
+        -2.012
+      ],
+      "material": "dark",
+      "solid": false
+    },
+    {
+      "name": "RadioGrill3",
+      "kind": "box",
+      "size": [
+        0.015,
+        0.17,
+        0.01
+      ],
+      "position": [
+        2.666,
+        1.07,
+        -2.012
+      ],
+      "material": "dark",
+      "solid": false
+    },
+    {
+      "name": "RadioGrill4",
+      "kind": "box",
+      "size": [
+        0.015,
+        0.17,
+        0.01
+      ],
+      "position": [
+        2.698,
+        1.07,
+        -2.012
+      ],
+      "material": "dark",
+      "solid": false
+    },
+    {
+      "name": "RadioGrill5",
+      "kind": "box",
+      "size": [
+        0.015,
+        0.17,
+        0.01
+      ],
+      "position": [
+        2.73,
+        1.07,
+        -2.012
+      ],
+      "material": "dark",
+      "solid": false
+    },
+    {
+      "name": "RadioGrill6",
+      "kind": "box",
+      "size": [
+        0.015,
+        0.17,
+        0.01
+      ],
+      "position": [
+        2.762,
+        1.07,
+        -2.012
+      ],
+      "material": "dark",
+      "solid": false
+    },
+    {
+      "name": "RadioKnob",
+      "kind": "cylinder",
+      "radius": 0.035,
+      "height": 0.025,
+      "position": [
+        2.86,
+        1.06,
+        -2.0
+      ],
+      "material": "pipe",
+      "solid": false,
+      "rotation": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Housing0",
+      "kind": "box",
+      "size": [
+        0.25,
+        0.08,
+        0.18
+      ],
+      "position": [
+        -3.2,
+        2.85,
+        -3.5
+      ],
+      "material": "steel",
+      "solid": false
+    },
+    {
+      "name": "Housing1",
+      "kind": "box",
+      "size": [
+        1.1,
+        0.08,
+        0.18
+      ],
+      "position": [
+        -1.7,
+        3.27,
+        -0.6
+      ],
+      "material": "steel",
+      "solid": false
+    },
+    {
+      "name": "Housing2",
+      "kind": "box",
+      "size": [
+        1.1,
+        0.08,
+        0.18
+      ],
+      "position": [
+        1.7,
+        3.27,
+        -0.6
+      ],
+      "material": "steel",
+      "solid": false
+    },
+    {
+      "name": "Housing3",
+      "kind": "box",
+      "size": [
+        0.25,
+        0.08,
+        0.18
+      ],
+      "position": [
+        3.15,
+        2.4,
+        -2.2
+      ],
+      "material": "steel",
+      "solid": false
+    },
+    {
+      "name": "Housing4",
+      "kind": "box",
+      "size": [
+        0.25,
+        0.08,
+        0.18
+      ],
+      "position": [
+        -2.9,
+        2.25,
+        2.4
+      ],
+      "material": "steel",
+      "solid": false
+    },
+    {
+      "name": "Lane-1.8",
+      "kind": "box",
+      "size": [
+        0.035,
+        0.008,
+        4.4
+      ],
+      "position": [
+        -1.8,
+        0.006,
+        0.5
+      ],
+      "material": "yellow",
+      "solid": false
+    },
+    {
+      "name": "Lane1.8",
+      "kind": "box",
+      "size": [
+        0.035,
+        0.008,
+        4.4
+      ],
+      "position": [
+        1.8,
+        0.006,
+        0.5
+      ],
+      "material": "yellow",
+      "solid": false
+    },
+    {
+      "name": "Hazard0",
+      "kind": "box",
+      "size": [
+        0.09,
+        0.009,
+        0.4
+      ],
+      "position": [
+        -3.65,
+        0.007,
+        -3.4
+      ],
+      "material": "yellow",
+      "solid": false,
+      "rotation": [
+        0,
+        -35,
+        0
+      ]
+    },
+    {
+      "name": "Hazard1",
+      "kind": "box",
+      "size": [
+        0.09,
+        0.009,
+        0.4
+      ],
+      "position": [
+        -3.52,
+        0.007,
+        -3.4
+      ],
+      "material": "yellow",
+      "solid": false,
+      "rotation": [
+        0,
+        -35,
+        0
+      ]
+    },
+    {
+      "name": "Hazard2",
+      "kind": "box",
+      "size": [
+        0.09,
+        0.009,
+        0.4
+      ],
+      "position": [
+        -3.3899999999999997,
+        0.007,
+        -3.4
+      ],
+      "material": "yellow",
+      "solid": false,
+      "rotation": [
+        0,
+        -35,
+        0
+      ]
+    },
+    {
+      "name": "Hazard3",
+      "kind": "box",
+      "size": [
+        0.09,
+        0.009,
+        0.4
+      ],
+      "position": [
+        -3.26,
+        0.007,
+        -3.4
+      ],
+      "material": "yellow",
+      "solid": false,
+      "rotation": [
+        0,
+        -35,
+        0
+      ]
+    },
+    {
+      "name": "Hazard4",
+      "kind": "box",
+      "size": [
+        0.09,
+        0.009,
+        0.4
+      ],
+      "position": [
+        -3.13,
+        0.007,
+        -3.4
+      ],
+      "material": "yellow",
+      "solid": false,
+      "rotation": [
+        0,
+        -35,
+        0
+      ]
+    },
+    {
+      "name": "Hazard5",
+      "kind": "box",
+      "size": [
+        0.09,
+        0.009,
+        0.4
+      ],
+      "position": [
+        -3.0,
+        0.007,
+        -3.4
+      ],
+      "material": "yellow",
+      "solid": false,
+      "rotation": [
+        0,
+        -35,
+        0
+      ]
+    },
+    {
+      "name": "Hazard6",
+      "kind": "box",
+      "size": [
+        0.09,
+        0.009,
+        0.4
+      ],
+      "position": [
+        -2.87,
+        0.007,
+        -3.4
+      ],
+      "material": "yellow",
+      "solid": false,
+      "rotation": [
+        0,
+        -35,
+        0
+      ]
+    },
+    {
+      "name": "Hazard7",
+      "kind": "box",
+      "size": [
+        0.09,
+        0.009,
+        0.4
+      ],
+      "position": [
+        -2.7399999999999998,
+        0.007,
+        -3.4
+      ],
+      "material": "yellow",
+      "solid": false,
+      "rotation": [
+        0,
+        -35,
+        0
+      ]
+    },
+    {
+      "name": "Hazard8",
+      "kind": "box",
+      "size": [
+        0.09,
+        0.009,
+        0.4
+      ],
+      "position": [
+        -2.61,
+        0.007,
+        -3.4
+      ],
+      "material": "yellow",
+      "solid": false,
+      "rotation": [
+        0,
+        -35,
+        0
+      ]
+    }
+  ],
+  "lights": [
+    {
+      "position": [
+        -3.2,
+        2.7,
+        -3.5
+      ],
+      "color": [
+        1,
+        0.23,
+        0.12
+      ],
+      "range": 5,
+      "shadow": false
+    },
+    {
+      "position": [
+        -1.7,
+        3.12,
+        -0.6
+      ],
+      "color": [
+        0.63,
+        0.89,
+        0.8
+      ],
+      "range": 6,
+      "shadow": true
+    },
+    {
+      "position": [
+        1.7,
+        3.12,
+        -0.6
+      ],
+      "color": [
+        0.63,
+        0.89,
+        0.8
+      ],
+      "range": 6,
+      "shadow": false
+    },
+    {
+      "position": [
+        3.15,
+        2.25,
+        -2.2
+      ],
+      "color": [
+        1,
+        0.65,
+        0.32
+      ],
+      "range": 5,
+      "shadow": false
+    },
+    {
+      "position": [
+        -2.9,
+        2.1,
+        2.4
+      ],
+      "color": [
+        1,
+        0.65,
+        0.32
+      ],
+      "range": 4,
+      "shadow": false
+    }
+  ],
+  "stages": [
+    {
+      "threshold": 0,
+      "light_energy": [
+        1.2,
+        0.5,
+        0.18,
+        0,
+        0
+      ],
+      "ambient_color": [
+        0.43,
+        0.55,
+        0.62
+      ],
+      "ambient_energy": 0.24,
+      "fog_color": [
+        0.19,
+        0.24,
+        0.25
+      ],
+      "fog_density": 0.025,
+      "saturation": 0.72,
+      "exposure": 1,
+      "dust": 1,
+      "crt": 0,
+      "life": 0
+    },
+    {
+      "threshold": 0.3,
+      "light_energy": [
+        0.3,
+        0.85,
+        0,
+        0,
+        0
+      ],
+      "ambient_color": [
+        0.61,
+        0.69,
+        0.65
+      ],
+      "ambient_energy": 0.24,
+      "fog_color": [
+        0.29,
+        0.34,
+        0.3
+      ],
+      "fog_density": 0.013,
+      "saturation": 0.9,
+      "exposure": 1,
+      "dust": 0.6,
+      "crt": 0,
+      "life": 0
+    },
+    {
+      "threshold": 0.7,
+      "light_energy": [
+        0.08,
+        1.05,
+        1.05,
+        0.9,
+        0.55
+      ],
+      "ambient_color": [
+        0.72,
+        0.72,
+        0.59
+      ],
+      "ambient_energy": 0.3,
+      "fog_color": [
+        0.41,
+        0.38,
+        0.27
+      ],
+      "fog_density": 0.005,
+      "saturation": 1,
+      "exposure": 1,
+      "dust": 0.22,
+      "crt": 1,
+      "life": 0
+    },
+    {
+      "threshold": 1,
+      "light_energy": [
+        0,
+        1.15,
+        1.15,
+        1.25,
+        0.85
+      ],
+      "ambient_color": [
+        0.79,
+        0.75,
+        0.6
+      ],
+      "ambient_energy": 0.34,
+      "fog_color": [
+        0.46,
+        0.4,
+        0.29
+      ],
+      "fog_density": 0.001,
+      "saturation": 1.04,
+      "exposure": 1,
+      "dust": 0,
+      "crt": 1,
+      "life": 1
+    }
+  ],
+  "signs": [
+    {
+      "name": "Title",
+      "texture": "title",
+      "size": [
+        3.4,
+        0.55
+      ],
+      "position": [
+        0.25,
+        2.92,
+        -3.87
+      ]
+    },
+    {
+      "name": "Warning",
+      "texture": "warning",
+      "size": [
+        0.6,
+        0.8
+      ],
+      "position": [
+        -3.16,
+        1.85,
+        -3.74
+      ]
+    },
+    {
+      "name": "Manifest",
+      "texture": "manifest",
+      "size": [
+        0.48,
+        0.62
+      ],
+      "position": [
+        3.85,
+        1.65,
+        0.1
+      ],
+      "rotation": [
+        0,
+        -90,
+        0
+      ]
+    },
+    {
+      "name": "CRT",
+      "texture": "crt",
+      "size": [
+        0.58,
+        0.36
+      ],
+      "position": [
+        3.22,
+        1.22,
+        -2.14
+      ]
+    }
+  ],
+  "shelves": [
+    [
+      -1.85,
+      0.91,
+      -3.06
+    ],
+    [
+      -0.43,
+      0.91,
+      -3.06
+    ],
+    [
+      1.7,
+      0.91,
+      -3.06
+    ]
+  ],
+  "scatter": {
+    "seed": 1986,
+    "columns": 6,
+    "origin": [
+      -1.08,
+      0.795,
+      0.08
+    ],
+    "spacing": [
+      0.42,
+      0.29
+    ],
+    "jitter": [
+      0.045,
+      0.025
+    ],
+    "yaw_degrees": 30
+  }
+}

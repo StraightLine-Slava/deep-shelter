@@ -14,6 +14,7 @@ var _poses: Dictionary[int, Transform3D] = {}
 var _goals: Dictionary[int, Transform3D] = {}
 var _hidden: Dictionary[int, bool] = {}
 var _motion: Dictionary[int, Tween] = {}
+var _plate_material: ShaderMaterial
 var _flash: Tween
 
 func _ready() -> void:
@@ -31,9 +32,10 @@ func _ready() -> void:
 	_box(Vector3(plate_width, definition.plate_height, thickness), Vector3(volume.x * 0.5, volume.y + definition.plate_offset, -thickness))
 	_box(Vector3(thickness, definition.plate_offset, thickness), Vector3(volume.x * 0.5, volume.y + definition.plate_offset * 0.5, -thickness))
 	var color_strip: MeshInstance3D = _box(Vector3(thickness, definition.plate_height, thickness * 0.2), Vector3(volume.x * 0.5 - plate_width * 0.5 + thickness, volume.y + definition.plate_offset, -thickness * 0.4), false)
-	var category_material: StandardMaterial3D = StandardMaterial3D.new()
-	category_material.albedo_color = definition.accepted_category.color
-	color_strip.material_override = category_material
+	_plate_material = ShaderMaterial.new()
+	_plate_material.shader = preload("res://shaders/category_plate.gdshader")
+	_plate_material.set_shader_parameter("category_color", definition.accepted_category.color)
+	color_strip.material_override = _plate_material
 	label = Label3D.new()
 	label.font = preload("res://assets/ui/fonts/JetBrainsMono.ttf")
 	label.font_size = definition.label_font_size
@@ -59,6 +61,8 @@ func target_point() -> Vector3:
 	return to_global(Vector3(volume.x * 0.5, volume.y * 0.5, 0.0))
 
 func set_count(count: int) -> void:
+	if _plate_material != null:
+		_plate_material.set_shader_parameter("complete", 1.0 if count == definition.capacity() else 0.0)
 	label.text = "%s %s\n%d / %d" % [definition.accepted_category.symbol(), tr(definition.accepted_category.name_key), count, definition.capacity()]
 	label.modulate = definition.complete_color if count == definition.capacity() else definition.accepted_category.color
 

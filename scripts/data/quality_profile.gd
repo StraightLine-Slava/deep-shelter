@@ -8,6 +8,7 @@ extends Resource
 @export var ssr: bool = true
 @export var volumetric_fog: bool = true
 @export var glow: bool = true
+@export var practical_shadows: bool = true
 @export var shadow_atlas: int = 2048
 @export var fog_size: int = 64
 @export var fog_depth: int = 64

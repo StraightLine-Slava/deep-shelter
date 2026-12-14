@@ -8,9 +8,9 @@
 script=ExtResource("stage")
 name_key=&"RESTORE_0"
 threshold=0
-light_energy=PackedFloat32Array(0.9,0.12,0,0,0)
+light_energy=PackedFloat32Array(1.2,0.5,0.18,0,0)
 ambient_color=Color(0.43,0.55,0.62,1)
-ambient_energy=0.14
+ambient_energy=0.24
 fog_color=Color(0.19,0.24,0.25,1)
 fog_density=0.025
 saturation=0.72

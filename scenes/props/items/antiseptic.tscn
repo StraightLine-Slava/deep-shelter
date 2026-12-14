@@ -27,13 +27,16 @@ roughness=1.0
 size=Vector2(0.108,0.14950000000000002)
 [node name="antiseptic" type="Node3D"]
 [node name="Body" type="MeshInstance3D" parent="."]
+gi_mode=2
 mesh=SubResource("body")
 material_override=SubResource("bodymat")
 [node name="Cap" type="MeshInstance3D" parent="."]
+gi_mode=2
 position=Vector3(0,0.109,0)
 mesh=SubResource("cap")
 material_override=SubResource("metal")
 [node name="Label" type="MeshInstance3D" parent="."]
+gi_mode=2
 position=Vector3(0,0,0.063)
 mesh=SubResource("labelquad")
 material_override=SubResource("labelmat")

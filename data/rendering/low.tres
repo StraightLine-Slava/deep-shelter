@@ -18,3 +18,4 @@ fsr=false
 lod_threshold=3
 particle_ratio=0.2
 item_distance=20
+practical_shadows=false

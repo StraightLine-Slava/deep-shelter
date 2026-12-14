@@ -23,16 +23,17 @@ func test_navigation_has_initial_focus_and_input_panel_toggles() -> void:
 	assert_false(_shell.diagnostics.visible)
 
 func test_controller_navigation_moves_focus_and_updates_prompts() -> void:
-	var button: InputEventJoypadButton = InputEventJoypadButton.new()
-	button.button_index = JOY_BUTTON_DPAD_DOWN
-	button.pressed = true
-	Input.parse_input_event(button)
-	Input.flush_buffered_events()
-	button = button.duplicate() as InputEventJoypadButton
-	button.pressed = false
-	Input.parse_input_event(button)
-	Input.flush_buffered_events()
-	assert_true(_shell.input_button.has_focus())
+	for expected: Button in [_shell.pantry_button, _shell.input_button]:
+		var button: InputEventJoypadButton = InputEventJoypadButton.new()
+		button.button_index = JOY_BUTTON_DPAD_DOWN
+		button.pressed = true
+		Input.parse_input_event(button)
+		Input.flush_buffered_events()
+		button = button.duplicate() as InputEventJoypadButton
+		button.pressed = false
+		Input.parse_input_event(button)
+		Input.flush_buffered_events()
+		assert_true(expected.has_focus(), "D-pad follows visible menu order")
 	assert_eq(_shell.device_label.text, _shell.tr("UI_DEVICE_GAMEPAD"))
 
 func test_controller_accept_activates_focused_button() -> void:

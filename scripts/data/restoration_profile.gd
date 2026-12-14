@@ -26,14 +26,25 @@ func stage_for(completion: float) -> int:
 	return result
 
 func validate() -> PackedStringArray:
-	if stages.size() != 4 or transition_seconds < 3.0 or transition_seconds > 5.0:
+	if stages.size() != 4 or not is_finite(transition_seconds) or transition_seconds < 3.0 or transition_seconds > 5.0:
 		return ["Restoration requires four stages and a 3–5 second transition"]
+	for stage: RestorationStage in stages:
+		if stage == null:
+			return ["Restoration stage cannot be null"]
 	var previous: float = -1.0
 	var lights: int = stages[0].light_energy.size()
 	for stage: RestorationStage in stages:
-		if stage.threshold <= previous or stage.threshold > 1.0 or stage.light_energy.size() != lights or lights == 0:
+		if not is_finite(stage.threshold) or stage.threshold < 0.0 or stage.threshold <= previous or stage.threshold > 1.0 or stage.light_energy.size() != lights or lights == 0:
 			return ["Restoration thresholds and light channels must be consistent"]
+		for energy: float in stage.light_energy:
+			if not is_finite(energy) or energy < 0.0:
+				return ["Restoration light energy must be finite and nonnegative"]
+		for field: String in ["ambient_energy", "fog_density", "saturation", "exposure", "dust", "crt", "life"]:
+			if not is_finite(float(stage.get(field))) or float(stage.get(field)) < 0.0:
+				return ["Invalid restoration field: " + field]
 		previous = stage.threshold
+	if flicker_light < -1 or flicker_light >= lights or relay_spacing < 0.0 or relay_spacing * float(lights - 1) >= transition_seconds:
+		return ["Invalid restoration light sequencing"]
 	if not is_zero_approx(stages[0].threshold) or not is_equal_approx(stages[-1].threshold, 1.0):
 		return ["Restoration must cover zero through full completion"]
 	return []

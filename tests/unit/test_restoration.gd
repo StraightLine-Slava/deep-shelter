@@ -41,3 +41,11 @@ func test_deck_detection_does_not_misclassify_other_handhelds() -> void:
 	assert_eq(QualityProfile.detected_default("", "Valve\n", "Galileo\n"), "deck")
 	assert_eq(QualityProfile.detected_default("", "Other", "Jupiter"), "high")
 	assert_eq(QualityProfile.detected_default("0", "", ""), "high")
+
+func test_restoration_rejects_null_and_nonfinite_content() -> void:
+	var profile: RestorationProfile = (load("res://data/restoration/pantry.tres") as RestorationProfile).duplicate(true) as RestorationProfile
+	profile.stages[1] = null
+	assert_false(profile.validate().is_empty())
+	profile = (load("res://data/restoration/pantry.tres") as RestorationProfile).duplicate(true) as RestorationProfile
+	profile.stages[1].light_energy[0] = NAN
+	assert_false(profile.validate().is_empty())

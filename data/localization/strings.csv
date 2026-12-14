@@ -1,6 +1,6 @@
 keys,en,ru
 UI_BRAND,DEEP SHELTER / 1986,DEEP SHELTER / 1986
-UI_MILESTONE,M1 · CORE LOOP,M1 · ИГРОВОЙ ЦИКЛ
+UI_MILESTONE,M3 · PANTRY,M3 · КЛАДОВАЯ
 UI_KICKER,AN ORDERLY BEGINNING,НАЧАЛО ПОРЯДКА
 UI_TAGLINE,A place for everything.,Всему найдётся место.
 UI_DESCRIPTION,"A quiet shelter. A fresh start.
@@ -82,3 +82,24 @@ GAME_STICK_SENSITIVITY,Gamepad sensitivity,Чувствительность ге
 GAME_INSPECT_HINT,Mouse / right stick: rotate · F / X: return,Мышь / правый стик: вращать · F / X: вернуться
 DROP_POOL_FULL,Let the dropped items settle first,Подождите пока упавшие предметы улягутся
 ROOM_STRESS,Load test · 10 000 items,Нагрузочный тест · 10 000 предметов
+
+PLAY_PANTRY,Enter the pantry — visual slice,Войти в кладовую — визуальный срез
+ROOM_PANTRY,02 / Pantry · Deep Shelter,02 / Кладовая · Deep Shelter
+VISUAL_OPTIONS,Graphics / restoration,Графика / восстановление
+GRAPHICS_EFFECTS,Screen effects and volumetric fog,Экранные эффекты и объёмный туман
+GRAPHICS_MSAA,MSAA 2× (replaces TAA),MSAA 2× (вместо TAA)
+GRAPHICS_SDFGI,Experimental SDFGI (Forward+),Экспериментальный SDFGI (Forward+)
+GRAPHICS_SHARPEN,FSR sharpening,Резкость FSR
+RESTORE_DEBUG,Stage preview — resumes on closing,Стадия — переход после закрытия
+RESTORE_AUTO,Automatic / room progress,Автоматически / прогресс комнаты
+RESTORE_0,0 · Emergency power,0 · Аварийное питание
+RESTORE_1,1 · Fluorescents restored,1 · Первые лампы
+RESTORE_2,2 · Warmth returns,2 · Возвращение тепла
+RESTORE_3,3 · Welcome home,3 · С возвращением
+SCANNER_PREVIEW,Debug: scanner pulse,Отладка: импульс сканера
+COMPASS_PREVIEW,Debug: shelf compass,Отладка: компас полок
+QUALITY_LOW,Low,Низкое
+QUALITY_MEDIUM,Medium,Среднее
+QUALITY_HIGH,High,Высокое
+QUALITY_ULTRA,Ultra,Ультра
+QUALITY_DECK,Steam Deck,Steam Deck
