@@ -1,14 +1,14 @@
 # Deep Shelter — Milestone Plan
 
-Status: design approved; M0–M3 systems implemented and audited through 2026-12-14. Current verification and remaining acceptance gaps are recorded in `M3_REPORT.md`.
-Current milestone: M4 implementation, authorized 2026-12-14 after M3 handoff. Economy/storage/pacing domain is being implemented first, then playable upgrade adapters and UI. M2 timing and M3 hardware/graphics acceptance gates remain open. M5 has not started.
+Status: design approved; M0–M4 systems implemented and audited through 2026-12-14. Current progression evidence and remaining acceptance gaps are recorded in `M4_REPORT.md`.
+Current milestone: M4 handoff. Economy, all upgrade adapters, utilities, terminal/clipboard and deterministic pacing scenarios are implemented. Manual M4 acceptance, M2 timing and M3 hardware/graphics gates remain open. M5 has not started.
 
 ## Working agreement
 
 1. Review this plan and `ARCHITECTURE.md` before implementation.
 2. Implement one milestone at a time. Stop after its report; start the next only when the user says so.
 3. Keep architecture, this plan and the backlog current. No unfinished in-scope stubs or hidden deferrals.
-4. Use small logical commits once implementation begins. There is no existing repository in the supplied workspace; initialize a local repository if none is provided. Do not publish or create a remote implicitly.
+4. Use small logical commits after verification. The user supplied and authorized `StraightLine-Slava/deep-shelter`; push there when requested. Do not create other remotes, force-push or rewrite shared history implicitly.
 5. After every meaningful code/configuration/content change, run headless import and the relevant GUT suite. Fix errors and warnings before reporting completion.
 6. Record exact verification commands, results, engine/dependency versions and honest hardware limits. An unmeasured criterion remains pending.
 
@@ -107,6 +107,8 @@ Implement all four restoration stages and debug forcing, staged 3–5 second tra
 Acceptance: matched-camera screenshots for stages 0–3 under `docs/screens/`, clean visual checks on all presets, MultiMesh hover proof, and Deck preset measurements on actual Steam Deck hardware. Cloud GPU captures may supplement but cannot replace Deck results. Record unavailable hardware as a blocking acceptance item. Stop before M4.
 
 ## M4 — Progression
+
+Implemented: a separate 60-item/six-section workshop, 17 upgrade families/23 levels, transactional rewards/storage, physical terminal/cart/chute, timed scanner, shelf compass, comfort unlocks, clipboard and 20 internal achievements. The 93-test suite passes. Typical/conservative simulations meet the declared timing targets; real human pacing and physical-input acceptance remain open. See `M4_REPORT.md` and `screens/m4/`. Stop before M5.
 
 Deliver the data-driven stars economy, discovery/completion idempotence, tier gates at 25%/60%, upgrade terminal, all upgrade mechanics, clipboard and internal achievements. Include the physical sorting chute, cart, and functional late-game comfort/cosmetic unlocks. Use representative placeholder content for radio themes, posters and the cat. Photo-mode unlock integration can be tested here; full camera/photo functionality is explicitly M7.
 

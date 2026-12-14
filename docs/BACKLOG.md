@@ -1,6 +1,6 @@
 # Backlog
 
-M0–M3 systems are implemented. M2 timing and M3 target-hardware/graphics acceptance remain open. Current self-audit evidence is in `M3_REPORT.md`.
+M0–M4 systems are implemented. M2 timing and M3 target-hardware/graphics acceptance remain open. Current self-audit evidence is in `M4_REPORT.md`; prior hardware/renderer limits remain in `M3_REPORT.md`.
 
 ## Hardware/manual validation still needed
 
@@ -15,7 +15,7 @@ M0–M3 systems are implemented. M2 timing and M3 target-hardware/graphics accep
 | --- | --- |
 | M2 acceptance | Verify strict hitch/FPS budgets and geometry-table vertex cost on target hardware; inspect editor bake buttons manually |
 | M3 acceptance | Actual Steam Deck measurements, physical input/comfort session, renderer shutdown diagnostics and hardware preset inspection |
-| M4 | Economy, upgrades, pacing simulator, clipboard, achievements and comfort unlocks |
+| M4 acceptance | Human pacing/purchase strategy playtests, physical-input proof of every upgrade, extended comfort session |
 | M5 | Complete bunker content, remaining allocator patterns, import/thumbnail/validator tools, collectibles/lore/ending |
 | M6 | World save/load/migrations/backups, full settings and remapping UI, audio polish, final menus and complete localization |
 | M7 | Steam integration, exports, photo mode, crash fault injection, platform and shipping validation |
@@ -31,5 +31,5 @@ The stress scene deliberately has only three 120-cell sections for profiling; it
 - The current reflection probe captures once; it does not rebake for every restoration stage. Inspect changing highlights on target hardware before accepting reflective replacement assets.
 - Imported meshes can use generated LODs. Geometry-table MultiMeshes currently use per-pool distance culling; true per-type LOD needs another geometry representation and profiling.
 - M2's 168-item-draw result excludes M3 architecture, shadow and post-processing passes. Re-audit the fully populated bunker; the pantry's total rendering counter is a separate metric.
-- Stage controls and scanner/compass previews demonstrate M3 shaders, not the economy or upgrades scheduled for M4.
+- The separate M3 scene retains shader previews. M4 workshop uses purchased scanner/compass mechanics and a labeled one-time test budget; it is not the full bunker economy playthrough.
 - The lightmap is a low-resolution base (128 × 128 × 8, 140 users, 75 probes). Imported production assets require new UV2, baking and visual review. The generator preserves an existing bake and cannot detect stale geometry automatically.
