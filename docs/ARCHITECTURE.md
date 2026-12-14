@@ -20,7 +20,7 @@ The full target is 150–200 item types, 7,000–9,000 items, 8–10 rooms acros
 
 ## 2. Project layout
 
-The project root is `/workspace`, with a local Git repository and no remote configured.
+The project root is `/workspace`, with Git remote `https://github.com/StraightLine-Slava/deep-shelter.git`.
 
 ```text
 res://
@@ -192,3 +192,8 @@ The compiler rejects unsupported material features instead of flattening them si
 ## M3 implemented visual slice — 2026-12-13
 
 The user authorized continuation after the M2 atlas report. The independently selectable pantry slice uses the existing interaction domain. Room-owned Resources define four restoration stages (30%, 70%, 100%), transition timing, practical-light levels, grading, fog, ambient life and audio. One baked base supplies constant irradiance and 75 probes; five practicals supply dynamic stage lighting. Five data-defined quality profiles control supported renderer features, scaling, LOD, particles and visibility. A debug panel exposes stage forcing and shader previews without granting progression upgrades. The M1 training and M2 stress fixtures remain intact. Actual Deck/reference GPU performance remains an external acceptance gate.
+
+
+## M4 active implementation — 2026-12-14
+
+The user authorized M4 after the M3 handoff. A pure `ProgressionState` observes committed `OrganizingSession` transactions, records idempotent receipts and validates purchases with an expected-level version. Room/section/shelf identities determine rewards; UI and animations never issue currency. Typed upgrade effects and levels, reward values and achievement thresholds are authored in `data/authoring/m4.json` and generated Resources. The playable adapter will extend the pantry while retaining the independent M1–M3 fixtures. A data-driven eight-room/8,000-item simulator estimates pacing with real ownership/reward transactions; it is not a physical playtest or M5 content. Cart/chute storage joins the same ownership accounting as world, hands and shelves. Per-type stack caps are separate from total carrying capacity.

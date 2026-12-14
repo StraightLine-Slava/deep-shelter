@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="UpgradeDef" format=3]
+[ext_resource type="Script" path="res://scripts/data/upgrade_def.gd" id="def"]
+[ext_resource type="Script" path="res://scripts/data/upgrade_level.gd" id="level"]
+[ext_resource type="Script" path="res://scripts/data/upgrade_effect.gd" id="effect"]
+[sub_resource type="Resource" id="effect0"]
+script=ExtResource("effect")
+kind=8
+amount=1
+[sub_resource type="Resource" id="level0"]
+script=ExtResource("level")
+cost=18
+effect=SubResource("effect0")
+[resource]
+script=ExtResource("def")
+id=&"mixed"
+name_key=&"UP_MIXED"
+description_key=&"UP_MIXED_DESC"
+tier=2
+prerequisites=Array[StringName]([&"capacity"])
+levels=Array[ExtResource("level")]([SubResource("level0")])

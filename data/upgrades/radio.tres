@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="UpgradeDef" format=3]
+[ext_resource type="Script" path="res://scripts/data/upgrade_def.gd" id="def"]
+[ext_resource type="Script" path="res://scripts/data/upgrade_level.gd" id="level"]
+[ext_resource type="Script" path="res://scripts/data/upgrade_effect.gd" id="effect"]
+[sub_resource type="Resource" id="effect0"]
+script=ExtResource("effect")
+kind=11
+amount=1
+[sub_resource type="Resource" id="level0"]
+script=ExtResource("level")
+cost=10
+effect=SubResource("effect0")
+[sub_resource type="Resource" id="effect1"]
+script=ExtResource("effect")
+kind=11
+amount=2
+[sub_resource type="Resource" id="level1"]
+script=ExtResource("level")
+cost=12
+effect=SubResource("effect1")
+[resource]
+script=ExtResource("def")
+id=&"radio"
+name_key=&"UP_RADIO"
+description_key=&"UP_RADIO_DESC"
+tier=3
+prerequisites=Array[StringName]([])
+levels=Array[ExtResource("level")]([SubResource("level0"),SubResource("level1")])

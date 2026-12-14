@@ -1,0 +1,350 @@
+[
+	{
+		"all_purchases": true,
+		"earned": 290,
+		"first_purchase_minute": 6.30833333333332,
+		"items": 8000,
+		"max_gap_until_90_minutes": 11.4064153432781,
+		"ninety_percent_minute": 106.32438480621,
+		"purchases": [
+			{
+				"completion": 0.0125,
+				"level": 1,
+				"minute": 6.30833333333332,
+				"placed": 100,
+				"upgrade": "capacity"
+			},
+			{
+				"completion": 0.025125,
+				"level": 1,
+				"minute": 10.4900833333333,
+				"placed": 201,
+				"upgrade": "sweep"
+			},
+			{
+				"completion": 0.05,
+				"level": 1,
+				"minute": 16.1343448906212,
+				"placed": 400,
+				"upgrade": "speed"
+			},
+			{
+				"completion": 0.075,
+				"level": 1,
+				"minute": 21.2507439990067,
+				"placed": 600,
+				"upgrade": "label"
+			},
+			{
+				"completion": 0.0875,
+				"level": 1,
+				"minute": 23.8756102198661,
+				"placed": 700,
+				"upgrade": "jump"
+			},
+			{
+				"completion": 0.1125,
+				"level": 2,
+				"minute": 28.9920093282516,
+				"placed": 900,
+				"upgrade": "capacity"
+			},
+			{
+				"completion": 0.15,
+				"level": 3,
+				"minute": 35.2546691299492,
+				"placed": 1200,
+				"upgrade": "capacity"
+			},
+			{
+				"completion": 0.25,
+				"level": 1,
+				"minute": 46.6610844732272,
+				"placed": 2000,
+				"upgrade": "magnet"
+			},
+			{
+				"completion": 0.25,
+				"level": 1,
+				"minute": 46.7944178065606,
+				"placed": 2000,
+				"upgrade": "compass"
+			},
+			{
+				"completion": 0.325,
+				"level": 1,
+				"minute": 55.370649618329,
+				"placed": 2600,
+				"upgrade": "scanner"
+			},
+			{
+				"completion": 0.375,
+				"level": 1,
+				"minute": 60.6405143116659,
+				"placed": 3000,
+				"upgrade": "mixed"
+			},
+			{
+				"completion": 0.45,
+				"level": 2,
+				"minute": 68.8953113516713,
+				"placed": 3600,
+				"upgrade": "magnet"
+			},
+			{
+				"completion": 0.5,
+				"level": 3,
+				"minute": 74.0717676497969,
+				"placed": 4000,
+				"upgrade": "magnet"
+			},
+			{
+				"completion": 0.6,
+				"level": 1,
+				"minute": 84.5478849018679,
+				"placed": 4800,
+				"upgrade": "chute"
+			},
+			{
+				"completion": 0.625,
+				"level": 1,
+				"minute": 87.162747548219,
+				"placed": 5000,
+				"upgrade": "cart"
+			},
+			{
+				"completion": 0.675,
+				"level": 1,
+				"minute": 90.8239543223992,
+				"placed": 5400,
+				"upgrade": "radio"
+			},
+			{
+				"completion": 0.7125,
+				"level": 1,
+				"minute": 93.2906927363678,
+				"placed": 5700,
+				"upgrade": "lamps"
+			},
+			{
+				"completion": 0.75,
+				"level": 1,
+				"minute": 95.7574311503363,
+				"placed": 6000,
+				"upgrade": "poster"
+			},
+			{
+				"completion": 0.8,
+				"level": 1,
+				"minute": 99.4186379245166,
+				"placed": 6400,
+				"upgrade": "cat"
+			},
+			{
+				"completion": 0.8375,
+				"level": 1,
+				"minute": 101.885376338485,
+				"placed": 6700,
+				"upgrade": "flashlight"
+			},
+			{
+				"completion": 0.875,
+				"level": 2,
+				"minute": 104.352114752454,
+				"placed": 7000,
+				"upgrade": "radio"
+			},
+			{
+				"completion": 0.925,
+				"level": 2,
+				"minute": 108.013321526634,
+				"placed": 7400,
+				"upgrade": "lamps"
+			},
+			{
+				"completion": 0.9625,
+				"level": 1,
+				"minute": 110.480059940602,
+				"placed": 7700,
+				"upgrade": "photo"
+			}
+		],
+		"remaining": 16,
+		"scenario": "typical",
+		"spent": 274
+	},
+	{
+		"all_purchases": true,
+		"earned": 290,
+		"first_purchase_minute": 6.85000000000001,
+		"items": 8000,
+		"max_gap_until_90_minutes": 12.2804779150557,
+		"ninety_percent_minute": 113.822053580886,
+		"purchases": [
+			{
+				"completion": 0.0125,
+				"level": 1,
+				"minute": 6.85000000000001,
+				"placed": 100,
+				"upgrade": "capacity"
+			},
+			{
+				"completion": 0.025125,
+				"level": 1,
+				"minute": 11.473625,
+				"placed": 201,
+				"upgrade": "sweep"
+			},
+			{
+				"completion": 0.05,
+				"level": 1,
+				"minute": 17.5597019730481,
+				"placed": 400,
+				"upgrade": "speed"
+			},
+			{
+				"completion": 0.075,
+				"level": 1,
+				"minute": 23.0854144529403,
+				"placed": 600,
+				"upgrade": "label"
+			},
+			{
+				"completion": 0.0875,
+				"level": 1,
+				"minute": 25.9149373595531,
+				"placed": 700,
+				"upgrade": "jump"
+			},
+			{
+				"completion": 0.1125,
+				"level": 2,
+				"minute": 31.4406498394454,
+				"placed": 900,
+				"upgrade": "capacity"
+			},
+			{
+				"completion": 0.15,
+				"level": 3,
+				"minute": 38.1655958868492,
+				"placed": 1200,
+				"upgrade": "capacity"
+			},
+			{
+				"completion": 0.25,
+				"level": 1,
+				"minute": 50.4460738019049,
+				"placed": 2000,
+				"upgrade": "magnet"
+			},
+			{
+				"completion": 0.25,
+				"level": 1,
+				"minute": 50.5794071352383,
+				"placed": 2000,
+				"upgrade": "compass"
+			},
+			{
+				"completion": 0.325,
+				"level": 1,
+				"minute": 59.7366502765932,
+				"placed": 2600,
+				"upgrade": "scanner"
+			},
+			{
+				"completion": 0.375,
+				"level": 1,
+				"minute": 65.3565880566925,
+				"placed": 3000,
+				"upgrade": "mixed"
+			},
+			{
+				"completion": 0.45,
+				"level": 2,
+				"minute": 74.1364947268414,
+				"placed": 3600,
+				"upgrade": "magnet"
+			},
+			{
+				"completion": 0.5,
+				"level": 3,
+				"minute": 79.6467791734295,
+				"placed": 4000,
+				"upgrade": "magnet"
+			},
+			{
+				"completion": 0.6,
+				"level": 1,
+				"minute": 90.7627042567733,
+				"placed": 4800,
+				"upgrade": "chute"
+			},
+			{
+				"completion": 0.625,
+				"level": 1,
+				"minute": 93.5375188609426,
+				"placed": 5000,
+				"upgrade": "cart"
+			},
+			{
+				"completion": 0.675,
+				"level": 1,
+				"minute": 97.4028888100233,
+				"placed": 5400,
+				"upgrade": "radio"
+			},
+			{
+				"completion": 0.7125,
+				"level": 1,
+				"minute": 100.022749605167,
+				"placed": 5700,
+				"upgrade": "lamps"
+			},
+			{
+				"completion": 0.75,
+				"level": 1,
+				"minute": 102.642610400311,
+				"placed": 6000,
+				"upgrade": "poster"
+			},
+			{
+				"completion": 0.8,
+				"level": 1,
+				"minute": 106.507980349392,
+				"placed": 6400,
+				"upgrade": "cat"
+			},
+			{
+				"completion": 0.8375,
+				"level": 1,
+				"minute": 109.127841144536,
+				"placed": 6700,
+				"upgrade": "flashlight"
+			},
+			{
+				"completion": 0.875,
+				"level": 2,
+				"minute": 111.747701939679,
+				"placed": 7000,
+				"upgrade": "radio"
+			},
+			{
+				"completion": 0.925,
+				"level": 2,
+				"minute": 115.61307188876,
+				"placed": 7400,
+				"upgrade": "lamps"
+			},
+			{
+				"completion": 0.9625,
+				"level": 1,
+				"minute": 118.232932683904,
+				"placed": 7700,
+				"upgrade": "photo"
+			}
+		],
+		"remaining": 16,
+		"scenario": "conservative",
+		"spent": 274
+	}
+]

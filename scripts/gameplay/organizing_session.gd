@@ -5,6 +5,7 @@ var definitions: Dictionary[StringName, ItemDef] = {}
 var instances: Dictionary[int, StringName] = {}
 var world: Dictionary[int, bool] = {}
 var inventory: Array[int] = []
+var storage: Dictionary[StringName, ItemStorage] = {}
 var sections: Dictionary[StringName, SectionState] = {}
 var carry_capacity: int
 var mixed_carry: bool = false
@@ -38,7 +39,7 @@ func pickup(instance_id: int) -> InteractionResult:
 		result.error = &"ITEM_UNAVAILABLE"
 		return result
 	var item: ItemDef = definitions[instances[instance_id]]
-	if inventory.size() >= carry_capacity or inventory.size() >= item.max_stack:
+	if inventory.size() >= carry_capacity or _carried_type_count(item.id) >= item.max_stack:
 		result.error = &"HANDS_FULL"
 	elif not mixed_carry and not inventory.is_empty() and instances[inventory[0]] != item.id:
 		result.error = &"IDENTICAL_ONLY"
@@ -57,8 +58,12 @@ func place_next(section_id: StringName) -> InteractionResult:
 	if not sections.has(section_id):
 		result.error = &"INVALID_SECTION"
 		return result
+	return _place_id(inventory, section_id)
+
+func _place_id(source: Array[int], section_id: StringName) -> InteractionResult:
+	var result: InteractionResult = InteractionResult.new()
 	var state: SectionState = sections[section_id]
-	var instance_id: int = inventory[0]
+	var instance_id: int = source[0]
 	var item_id: StringName = instances[instance_id]
 	var candidate: Dictionary[StringName, int] = state.counts.duplicate()
 	candidate[item_id] = candidate.get(item_id, 0) + 1
@@ -66,7 +71,7 @@ func place_next(section_id: StringName) -> InteractionResult:
 	if not layout.is_valid():
 		result.error = layout.error
 		return result
-	inventory.pop_front()
+	source.pop_front()
 	state.instances.append(instance_id)
 	state.counts = candidate
 	state.layout = layout
@@ -104,4 +109,58 @@ func conserved_count() -> int:
 	var count: int = world.size() + inventory.size()
 	for state: SectionState in sections.values():
 		count += state.instances.size()
+	for container: ItemStorage in storage.values():
+		count += container.ids.size()
+	return count
+
+func register_storage(id: StringName, capacity: int) -> bool:
+	if id.is_empty() or capacity <= 0 or storage.has(id):
+		return false
+	storage[id] = ItemStorage.new(capacity)
+	return true
+
+func store_inventory(id: StringName) -> int:
+	if not storage.has(id):
+		return 0
+	var container: ItemStorage = storage[id]
+	var count: int = mini(inventory.size(), container.capacity - container.ids.size())
+	for index: int in range(count):
+		container.ids.append(inventory.pop_front())
+	return count
+
+func retrieve_storage(id: StringName) -> int:
+	if not storage.has(id):
+		return 0
+	var container: ItemStorage = storage[id]
+	var retrieved: int = 0
+	for instance_id: int in container.ids.duplicate():
+		var item: ItemDef = definitions[instances[instance_id]]
+		if inventory.size() >= carry_capacity:
+			break
+		if _carried_type_count(item.id) >= item.max_stack:
+			continue
+		if not mixed_carry and not inventory.is_empty() and instances[inventory[0]] != item.id:
+			continue
+		container.ids.erase(instance_id)
+		inventory.append(instance_id)
+		retrieved += 1
+	return retrieved
+
+func place_stored(id: StringName, section: StringName, instance_id: int) -> InteractionResult:
+	var result: InteractionResult = InteractionResult.new()
+	if not storage.has(id) or not storage[id].ids.has(instance_id) or not sections.has(section):
+		result.error = &"ITEM_UNAVAILABLE"
+		return result
+	# Candidate order is private until successful placement; failure preserves storage.
+	var candidate: Array[int] = [instance_id]
+	result = _place_id(candidate, section)
+	if result.succeeded():
+		storage[id].ids.erase(instance_id)
+	return result
+
+func _carried_type_count(item_id: StringName) -> int:
+	var count: int = 0
+	for instance_id: int in inventory:
+		if instances[instance_id] == item_id:
+			count += 1
 	return count

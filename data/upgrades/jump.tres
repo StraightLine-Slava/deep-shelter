@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="UpgradeDef" format=3]
+[ext_resource type="Script" path="res://scripts/data/upgrade_def.gd" id="def"]
+[ext_resource type="Script" path="res://scripts/data/upgrade_level.gd" id="level"]
+[ext_resource type="Script" path="res://scripts/data/upgrade_effect.gd" id="effect"]
+[sub_resource type="Resource" id="effect0"]
+script=ExtResource("effect")
+kind=3
+amount=1.25
+[sub_resource type="Resource" id="level0"]
+script=ExtResource("level")
+cost=5
+effect=SubResource("effect0")
+[resource]
+script=ExtResource("def")
+id=&"jump"
+name_key=&"UP_JUMP"
+description_key=&"UP_JUMP_DESC"
+tier=1
+prerequisites=Array[StringName]([])
+levels=Array[ExtResource("level")]([SubResource("level0")])

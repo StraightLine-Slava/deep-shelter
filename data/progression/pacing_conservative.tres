@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="PacingScenario" format=3]
+[ext_resource type="Script" path="res://scripts/data/pacing_scenario.gd" id="s"]
+[resource]
+script=ExtResource("s")
+id="conservative"
+search_seconds=1.35
+round_trip_seconds=8.5
+purchase_order=Array[StringName]([&"capacity",&"sweep",&"speed",&"label",&"jump",&"capacity",&"capacity",&"magnet",&"compass",&"scanner",&"mixed",&"magnet",&"magnet",&"chute",&"cart",&"radio",&"lamps",&"poster",&"cat",&"flashlight",&"radio",&"lamps",&"photo"])

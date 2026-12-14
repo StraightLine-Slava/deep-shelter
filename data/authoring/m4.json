@@ -1,0 +1,587 @@
+{
+  "economy": {
+    "section_stars": 1,
+    "shelf_stars": 2,
+    "room_stars": 5,
+    "discovery_stars": 1,
+    "trickle_stars": 1,
+    "trickle_interval": 100,
+    "tier_thresholds": [
+      0,
+      0.25,
+      0.6
+    ]
+  },
+  "upgrades": [
+    {
+      "id": "capacity",
+      "tier": 1,
+      "kind": 0,
+      "levels": [
+        {
+          "cost": 3,
+          "amount": 8
+        },
+        {
+          "cost": 9,
+          "amount": 12
+        },
+        {
+          "cost": 14,
+          "amount": 20
+        }
+      ],
+      "name": [
+        "Hand Capacity",
+        "Вместительные руки"
+      ],
+      "description": [
+        "Carry more items at once.",
+        "Переносите больше предметов."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "sweep",
+      "tier": 1,
+      "kind": 1,
+      "levels": [
+        {
+          "cost": 6,
+          "amount": 1
+        }
+      ],
+      "name": [
+        "Sweep Pickup",
+        "Сбор удержанием"
+      ],
+      "description": [
+        "Hold to pick up identical items.",
+        "Удерживайте кнопку для сбора одинаковых предметов."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "speed",
+      "tier": 1,
+      "kind": 2,
+      "levels": [
+        {
+          "cost": 6,
+          "amount": 1.2
+        }
+      ],
+      "name": [
+        "Light Feet",
+        "Лёгкий шаг"
+      ],
+      "description": [
+        "Walk and sprint 20% faster.",
+        "Ходьба и бег быстрее на 20%."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "jump",
+      "tier": 1,
+      "kind": 3,
+      "levels": [
+        {
+          "cost": 5,
+          "amount": 1.25
+        }
+      ],
+      "name": [
+        "Spring Step",
+        "Пружинистый шаг"
+      ],
+      "description": [
+        "Jump 25% more strongly.",
+        "Сила прыжка выше на 25%."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "label",
+      "tier": 1,
+      "kind": 4,
+      "levels": [
+        {
+          "cost": 6,
+          "amount": 5
+        }
+      ],
+      "name": [
+        "Label Reader",
+        "Чтение этикеток"
+      ],
+      "description": [
+        "Read labels from five metres; pickup reach stays the same.",
+        "Читайте этикетки с пяти метров; дальность подбора прежняя."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "magnet",
+      "tier": 2,
+      "kind": 5,
+      "levels": [
+        {
+          "cost": 14,
+          "amount": 2
+        },
+        {
+          "cost": 16,
+          "amount": 3
+        },
+        {
+          "cost": 18,
+          "amount": 4
+        }
+      ],
+      "name": [
+        "Magnet",
+        "Магнит"
+      ],
+      "description": [
+        "Hold to draw nearby identical supplies into your hands.",
+        "Удерживайте кнопку: одинаковые припасы притягиваются в руки."
+      ],
+      "prerequisites": [
+        "sweep"
+      ]
+    },
+    {
+      "id": "compass",
+      "tier": 2,
+      "kind": 6,
+      "levels": [
+        {
+          "cost": 16,
+          "amount": 1
+        }
+      ],
+      "name": [
+        "Shelf Compass",
+        "Компас полок"
+      ],
+      "description": [
+        "Matching sections glow through walls; an arrow points the way.",
+        "Подходящие секции видны сквозь стены; стрелка указывает путь."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "scanner",
+      "tier": 2,
+      "kind": 7,
+      "levels": [
+        {
+          "cost": 18,
+          "amount": 6
+        }
+      ],
+      "name": [
+        "Magnifier Scanner",
+        "Сканер"
+      ],
+      "description": [
+        "Pulse reveals small hidden items within six metres.",
+        "Импульс показывает мелкие скрытые предметы в радиусе шести метров."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "mixed",
+      "tier": 2,
+      "kind": 8,
+      "levels": [
+        {
+          "cost": 18,
+          "amount": 1
+        }
+      ],
+      "name": [
+        "Mixed Satchel",
+        "Раздельная сумка"
+      ],
+      "description": [
+        "Carry several item types together.",
+        "Переносите разные типы предметов вместе."
+      ],
+      "prerequisites": [
+        "capacity"
+      ]
+    },
+    {
+      "id": "chute",
+      "tier": 3,
+      "kind": 9,
+      "levels": [
+        {
+          "cost": 18,
+          "amount": 1
+        }
+      ],
+      "name": [
+        "Sorting Chute",
+        "Сортировочный шлюз"
+      ],
+      "description": [
+        "Build at the entrance; sorts previously completed categories.",
+        "Установите у входа: сортирует ранее завершённые категории."
+      ],
+      "prerequisites": [
+        "mixed"
+      ]
+    },
+    {
+      "id": "cart",
+      "tier": 3,
+      "kind": 10,
+      "levels": [
+        {
+          "cost": 18,
+          "amount": 120
+        }
+      ],
+      "name": [
+        "Cart",
+        "Тележка"
+      ],
+      "description": [
+        "Push a trolley holding 120 items.",
+        "Перевозите до 120 предметов на тележке."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "radio",
+      "tier": 3,
+      "kind": 11,
+      "levels": [
+        {
+          "cost": 10,
+          "amount": 1
+        },
+        {
+          "cost": 12,
+          "amount": 2
+        }
+      ],
+      "name": [
+        "Radio Stations",
+        "Радиостанции"
+      ],
+      "description": [
+        "Unlock additional original ambient radio themes.",
+        "Откройте дополнительные спокойные радиотемы."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "lamps",
+      "tier": 3,
+      "kind": 12,
+      "levels": [
+        {
+          "cost": 10,
+          "amount": 1,
+          "color": [
+            1,
+            0.64,
+            0.38,
+            1
+          ]
+        },
+        {
+          "cost": 12,
+          "amount": 2,
+          "color": [
+            0.55,
+            0.78,
+            1,
+            1
+          ]
+        }
+      ],
+      "name": [
+        "Lamp Themes",
+        "Цвета ламп"
+      ],
+      "description": [
+        "Change the practical light palette.",
+        "Измените палитру светильников."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "poster",
+      "tier": 3,
+      "kind": 13,
+      "levels": [
+        {
+          "cost": 10,
+          "amount": 1
+        }
+      ],
+      "name": [
+        "Decor Poster",
+        "Декоративный плакат"
+      ],
+      "description": [
+        "Hang a new shelter poster.",
+        "Повесьте новый плакат в убежище."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "cat",
+      "tier": 3,
+      "kind": 14,
+      "levels": [
+        {
+          "cost": 15,
+          "amount": 1
+        }
+      ],
+      "name": [
+        "Shelter Cat",
+        "Кот убежища"
+      ],
+      "description": [
+        "A quiet companion follows you through the room.",
+        "Спокойный спутник следует за вами по комнате."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "flashlight",
+      "tier": 3,
+      "kind": 15,
+      "levels": [
+        {
+          "cost": 10,
+          "amount": 1,
+          "color": [
+            1,
+            0.72,
+            0.35,
+            1
+          ]
+        }
+      ],
+      "name": [
+        "Flashlight Tint",
+        "Цвет фонарика"
+      ],
+      "description": [
+        "A warm amber flashlight beam.",
+        "Тёплый янтарный луч фонарика."
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "photo",
+      "tier": 3,
+      "kind": 16,
+      "levels": [
+        {
+          "cost": 10,
+          "amount": 1
+        }
+      ],
+      "name": [
+        "Photo Mode Access",
+        "Доступ к фоторежиму"
+      ],
+      "description": [
+        "Unlock the photo-camera entitlement.",
+        "Откройте доступ к фотокамере."
+      ],
+      "prerequisites": []
+    }
+  ],
+  "achievements": [
+    {
+      "id": "first_item",
+      "metric": "placements",
+      "threshold": 1,
+      "name": [
+        "A place for everything",
+        "Всему своё место"
+      ]
+    },
+    {
+      "id": "hundred",
+      "metric": "placements",
+      "threshold": 100,
+      "name": [
+        "A hundred small steps",
+        "Сто маленьких шагов"
+      ]
+    },
+    {
+      "id": "thousand",
+      "metric": "placements",
+      "threshold": 1000,
+      "name": [
+        "A thousand things",
+        "Тысяча вещей"
+      ]
+    },
+    {
+      "id": "five_thousand",
+      "metric": "placements",
+      "threshold": 5000,
+      "name": [
+        "Shelter keeper",
+        "Хранитель убежища"
+      ]
+    },
+    {
+      "id": "section",
+      "metric": "sections",
+      "threshold": 1,
+      "name": [
+        "One tidy corner",
+        "Уютный уголок"
+      ]
+    },
+    {
+      "id": "ten_sections",
+      "metric": "sections",
+      "threshold": 10,
+      "name": [
+        "Order spreads",
+        "Порядок растёт"
+      ]
+    },
+    {
+      "id": "fifty_sections",
+      "metric": "sections",
+      "threshold": 50,
+      "name": [
+        "Everything aligned",
+        "Всё по порядку"
+      ]
+    },
+    {
+      "id": "shelf",
+      "metric": "shelves",
+      "threshold": 1,
+      "name": [
+        "Shelf life",
+        "Жизнь на полке"
+      ]
+    },
+    {
+      "id": "ten_shelves",
+      "metric": "shelves",
+      "threshold": 10,
+      "name": [
+        "A quiet rhythm",
+        "Спокойный ритм"
+      ]
+    },
+    {
+      "id": "room",
+      "metric": "rooms",
+      "threshold": 1,
+      "name": [
+        "Welcome home",
+        "Добро пожаловать домой"
+      ]
+    },
+    {
+      "id": "five_rooms",
+      "metric": "rooms",
+      "threshold": 5,
+      "name": [
+        "Room by room",
+        "Комната за комнатой"
+      ]
+    },
+    {
+      "id": "discovery",
+      "metric": "categories",
+      "threshold": 3,
+      "name": [
+        "Curious hands",
+        "Любопытные руки"
+      ]
+    },
+    {
+      "id": "purchase",
+      "metric": "purchases",
+      "threshold": 1,
+      "name": [
+        "A little help",
+        "Небольшая помощь"
+      ]
+    },
+    {
+      "id": "ten_purchases",
+      "metric": "purchases",
+      "threshold": 10,
+      "name": [
+        "Well equipped",
+        "Всё под рукой"
+      ]
+    },
+    {
+      "id": "cans",
+      "metric": "food",
+      "threshold": 500,
+      "name": [
+        "Pantry stocked",
+        "Запасы готовы"
+      ]
+    },
+    {
+      "id": "books",
+      "metric": "books",
+      "threshold": 100,
+      "name": [
+        "Library order",
+        "Порядок в библиотеке"
+      ]
+    },
+    {
+      "id": "supplies",
+      "metric": "supplies",
+      "threshold": 100,
+      "name": [
+        "Ready for tomorrow",
+        "Готовы к завтрашнему дню"
+      ]
+    },
+    {
+      "id": "chute",
+      "metric": "chute",
+      "threshold": 50,
+      "name": [
+        "Pneumatic rhythm",
+        "Пневматический ритм"
+      ]
+    },
+    {
+      "id": "cart",
+      "metric": "cart",
+      "threshold": 50,
+      "name": [
+        "A useful journey",
+        "Полезная поездка"
+      ]
+    },
+    {
+      "id": "scanner",
+      "metric": "scanner",
+      "threshold": 10,
+      "name": [
+        "Found it",
+        "Нашлось"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="UpgradeDef" format=3]
+[ext_resource type="Script" path="res://scripts/data/upgrade_def.gd" id="def"]
+[ext_resource type="Script" path="res://scripts/data/upgrade_level.gd" id="level"]
+[ext_resource type="Script" path="res://scripts/data/upgrade_effect.gd" id="effect"]
+[sub_resource type="Resource" id="effect0"]
+script=ExtResource("effect")
+kind=5
+amount=2
+[sub_resource type="Resource" id="level0"]
+script=ExtResource("level")
+cost=14
+effect=SubResource("effect0")
+[sub_resource type="Resource" id="effect1"]
+script=ExtResource("effect")
+kind=5
+amount=3
+[sub_resource type="Resource" id="level1"]
+script=ExtResource("level")
+cost=16
+effect=SubResource("effect1")
+[sub_resource type="Resource" id="effect2"]
+script=ExtResource("effect")
+kind=5
+amount=4
+[sub_resource type="Resource" id="level2"]
+script=ExtResource("level")
+cost=18
+effect=SubResource("effect2")
+[resource]
+script=ExtResource("def")
+id=&"magnet"
+name_key=&"UP_MAGNET"
+description_key=&"UP_MAGNET_DESC"
+tier=2
+prerequisites=Array[StringName]([&"sweep"])
+levels=Array[ExtResource("level")]([SubResource("level0"),SubResource("level1"),SubResource("level2")])

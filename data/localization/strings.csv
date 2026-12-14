@@ -82,7 +82,6 @@ GAME_STICK_SENSITIVITY,Gamepad sensitivity,Чувствительность ге
 GAME_INSPECT_HINT,Mouse / right stick: rotate · F / X: return,Мышь / правый стик: вращать · F / X: вернуться
 DROP_POOL_FULL,Let the dropped items settle first,Подождите пока упавшие предметы улягутся
 ROOM_STRESS,Load test · 10 000 items,Нагрузочный тест · 10 000 предметов
-
 PLAY_PANTRY,Enter the pantry — visual slice,Войти в кладовую — визуальный срез
 ROOM_PANTRY,02 / Pantry · Deep Shelter,02 / Кладовая · Deep Shelter
 VISUAL_OPTIONS,Graphics / restoration,Графика / восстановление
@@ -103,3 +102,57 @@ QUALITY_MEDIUM,Medium,Среднее
 QUALITY_HIGH,High,Высокое
 QUALITY_ULTRA,Ultra,Ультра
 QUALITY_DECK,Steam Deck,Steam Deck
+UP_CAPACITY,Hand Capacity,Вместительные руки
+UP_CAPACITY_DESC,Carry more items at once.,Переносите больше предметов.
+UP_SWEEP,Sweep Pickup,Сбор удержанием
+UP_SWEEP_DESC,Hold to pick up identical items.,Удерживайте кнопку для сбора одинаковых предметов.
+UP_SPEED,Light Feet,Лёгкий шаг
+UP_SPEED_DESC,Walk and sprint 20% faster.,Ходьба и бег быстрее на 20%.
+UP_JUMP,Spring Step,Пружинистый шаг
+UP_JUMP_DESC,Jump 25% more strongly.,Сила прыжка выше на 25%.
+UP_LABEL,Label Reader,Чтение этикеток
+UP_LABEL_DESC,Read labels from five metres; pickup reach stays the same.,Читайте этикетки с пяти метров; дальность подбора прежняя.
+UP_MAGNET,Magnet,Магнит
+UP_MAGNET_DESC,Hold to draw nearby identical supplies into your hands.,Удерживайте кнопку: одинаковые припасы притягиваются в руки.
+UP_COMPASS,Shelf Compass,Компас полок
+UP_COMPASS_DESC,Matching sections glow through walls; an arrow points the way.,Подходящие секции видны сквозь стены; стрелка указывает путь.
+UP_SCANNER,Magnifier Scanner,Сканер
+UP_SCANNER_DESC,Pulse reveals small hidden items within six metres.,Импульс показывает мелкие скрытые предметы в радиусе шести метров.
+UP_MIXED,Mixed Satchel,Раздельная сумка
+UP_MIXED_DESC,Carry several item types together.,Переносите разные типы предметов вместе.
+UP_CHUTE,Sorting Chute,Сортировочный шлюз
+UP_CHUTE_DESC,Build at the entrance; sorts previously completed categories.,Установите у входа: сортирует ранее завершённые категории.
+UP_CART,Cart,Тележка
+UP_CART_DESC,Push a trolley holding 120 items.,Перевозите до 120 предметов на тележке.
+UP_RADIO,Radio Stations,Радиостанции
+UP_RADIO_DESC,Unlock additional original ambient radio themes.,Откройте дополнительные спокойные радиотемы.
+UP_LAMPS,Lamp Themes,Цвета ламп
+UP_LAMPS_DESC,Change the practical light palette.,Измените палитру светильников.
+UP_POSTER,Decor Poster,Декоративный плакат
+UP_POSTER_DESC,Hang a new shelter poster.,Повесьте новый плакат в убежище.
+UP_CAT,Shelter Cat,Кот убежища
+UP_CAT_DESC,A quiet companion follows you through the room.,Спокойный спутник следует за вами по комнате.
+UP_FLASHLIGHT,Flashlight Tint,Цвет фонарика
+UP_FLASHLIGHT_DESC,A warm amber flashlight beam.,Тёплый янтарный луч фонарика.
+UP_PHOTO,Photo Mode Access,Доступ к фоторежиму
+UP_PHOTO_DESC,Unlock the photo-camera entitlement.,Откройте доступ к фотокамере.
+ACH_FIRST_ITEM,A place for everything,Всему своё место
+ACH_HUNDRED,A hundred small steps,Сто маленьких шагов
+ACH_THOUSAND,A thousand things,Тысяча вещей
+ACH_FIVE_THOUSAND,Shelter keeper,Хранитель убежища
+ACH_SECTION,One tidy corner,Уютный уголок
+ACH_TEN_SECTIONS,Order spreads,Порядок растёт
+ACH_FIFTY_SECTIONS,Everything aligned,Всё по порядку
+ACH_SHELF,Shelf life,Жизнь на полке
+ACH_TEN_SHELVES,A quiet rhythm,Спокойный ритм
+ACH_ROOM,Welcome home,Добро пожаловать домой
+ACH_FIVE_ROOMS,Room by room,Комната за комнатой
+ACH_DISCOVERY,Curious hands,Любопытные руки
+ACH_PURCHASE,A little help,Небольшая помощь
+ACH_TEN_PURCHASES,Well equipped,Всё под рукой
+ACH_CANS,Pantry stocked,Запасы готовы
+ACH_BOOKS,Library order,Порядок в библиотеке
+ACH_SUPPLIES,Ready for tomorrow,Готовы к завтрашнему дню
+ACH_CHUTE,Pneumatic rhythm,Пневматический ритм
+ACH_CART,A useful journey,Полезная поездка
+ACH_SCANNER,Found it,Нашлось

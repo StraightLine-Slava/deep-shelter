@@ -1,7 +1,7 @@
 # Deep Shelter — Milestone Plan
 
 Status: design approved; M0–M3 systems implemented and audited through 2026-12-14. Current verification and remaining acceptance gaps are recorded in `M3_REPORT.md`.
-Current milestone: M3 handoff. Pantry implementation and self-audit are delivered; actual Deck performance and graphics shutdown diagnostics remain open. M2 target FPS and strict <4 ms hitch acceptance remain open. M4 has not started.
+Current milestone: M4 implementation, authorized 2026-12-14 after M3 handoff. Economy/storage/pacing domain is being implemented first, then playable upgrade adapters and UI. M2 timing and M3 hardware/graphics acceptance gates remain open. M5 has not started.
 
 ## Working agreement
 

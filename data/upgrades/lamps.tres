@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="UpgradeDef" format=3]
+[ext_resource type="Script" path="res://scripts/data/upgrade_def.gd" id="def"]
+[ext_resource type="Script" path="res://scripts/data/upgrade_level.gd" id="level"]
+[ext_resource type="Script" path="res://scripts/data/upgrade_effect.gd" id="effect"]
+[sub_resource type="Resource" id="effect0"]
+script=ExtResource("effect")
+kind=12
+amount=1
+color=Color(1,0.64,0.38,1)
+[sub_resource type="Resource" id="level0"]
+script=ExtResource("level")
+cost=10
+effect=SubResource("effect0")
+[sub_resource type="Resource" id="effect1"]
+script=ExtResource("effect")
+kind=12
+amount=2
+color=Color(0.55,0.78,1,1)
+[sub_resource type="Resource" id="level1"]
+script=ExtResource("level")
+cost=12
+effect=SubResource("effect1")
+[resource]
+script=ExtResource("def")
+id=&"lamps"
+name_key=&"UP_LAMPS"
+description_key=&"UP_LAMPS_DESC"
+tier=3
+prerequisites=Array[StringName]([])
+levels=Array[ExtResource("level")]([SubResource("level0"),SubResource("level1")])

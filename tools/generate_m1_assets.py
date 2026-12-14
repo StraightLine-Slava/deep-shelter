@@ -55,7 +55,7 @@ for item in DATA['items']:
     extras=ext('Resource',f'data/categories/{item["category"]}.tres','cat')+ext('PackedScene',visual_path,'scene')+ext('Texture2D',f'assets/placeholder/icons/{ident}.svg','icon')
     if (ROOT/f'data/render/{ident}.res').exists(): extras+=ext('Resource',f'data/render/{ident}.res','render')
     extras+='[sub_resource type="BoxShape3D" id="shape"]\nsize='+vec(item['size'])+'\n'
-    props=f'id=&"{ident}"\ndisplay_name_key=&"{key}"\ncategory=ExtResource("cat")\nsubcategory=&"{kind}"\nscene=ExtResource("scene")\ncollision_shape=SubResource("shape")\nslot_footprint={vec([x,y,z+0.006])}\nmax_stack=8\nicon=ExtResource("icon")\nmaterial_sound={item["sound"]}\nweight_feel=0.3\n'
+    props=f'id=&"{ident}"\ndisplay_name_key=&"{key}"\ncategory=ExtResource("cat")\nsubcategory=&"{kind}"\nscene=ExtResource("scene")\ncollision_shape=SubResource("shape")\nslot_footprint={vec([x,y,z+0.006])}\nmax_stack={item.get("max_stack", DATA["carry_stack_limit"])}\nicon=ExtResource("icon")\nmaterial_sound={item["sound"]}\nweight_feel=0.3\n'
     if not item.get('atlas', True): props+='atlas_enabled=false\n'
     if (ROOT/f'data/render/{ident}.res').exists(): props+='render_data=ExtResource("render")\n'
     write(f'data/items/{ident}.tres',resource('ItemDef','scripts/data/item_def.gd',props,extras))
