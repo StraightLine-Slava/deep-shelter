@@ -1,0 +1,721 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Started Project initialization (5 steps)[39m[0m
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Scanning file structure...[39m[0m
+[  16% ] [90m[1mfirst_scan_filesystem[22m | Loading global class names...[39m[0m
+[  33% ] [90m[1mfirst_scan_filesystem[22m | Verifying GDExtensions...[39m[0m
+[  50% ] [90m[1mfirst_scan_filesystem[22m | Creating autoload scripts...[39m[0m
+[  66% ] [90m[1mfirst_scan_filesystem[22m | Initializing plugins...[39m[0m
+[  83% ] [90m[1mfirst_scan_filesystem[22m | Starting file scan...[39m[0m
+[92m[ DONE ][39m [1mfirst_scan_filesystem[22m
+[0m
+[   0% ] [90m[1mupdate_scripts_classes[22m | Started Registering global classes... (176 steps)[39m[0m
+[   0% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[   0% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[   1% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[   1% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[   2% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[   2% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[   3% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[   3% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[   4% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[   5% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[   5% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[   6% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[   6% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[   7% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[   7% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[   8% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[   9% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[   9% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  10% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  10% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  11% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  11% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  12% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  12% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  13% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  14% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  14% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  15% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  15% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  16% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  16% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  17% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  18% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  18% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  19% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  19% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  20% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  20% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  21% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  22% ] [90m[1mupdate_scripts_classes[22m | GutErrorTracker[39m[0m
+[  22% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  23% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  23% ] [90m[1mupdate_scripts_classes[22m | GutMain[39m[0m
+[  24% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  24% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  25% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  25% ] [90m[1mupdate_scripts_classes[22m | GutConstants[39m[0m
+[  26% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  27% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  27% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  28% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  28% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  29% ] [90m[1mupdate_scripts_classes[22m | GutTrackedError[39m[0m
+[  29% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  30% ] [90m[1mupdate_scripts_classes[22m | GutHookScript[39m[0m
+[  31% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  31% ] [90m[1mupdate_scripts_classes[22m | GutInputFactory[39m[0m
+[  32% ] [90m[1mupdate_scripts_classes[22m | GutInputSender[39m[0m
+[  32% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  33% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  33% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  34% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  35% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  35% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  36% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  36% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  37% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  37% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  38% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  38% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  39% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  40% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  40% ] [90m[1mupdate_scripts_classes[22m | GutStringUtils[39m[0m
+[  41% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  41% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  42% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  42% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  43% ] [90m[1mupdate_scripts_classes[22m | GutTest[39m[0m
+[  44% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  44% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  45% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  45% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  46% ] [90m[1mupdate_scripts_classes[22m | GutUtils[39m[0m
+[  46% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  47% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  48% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  48% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  49% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  49% ] [90m[1mupdate_scripts_classes[22m | FoundationBootstrap[39m[0m
+[  50% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  50% ] [90m[1mupdate_scripts_classes[22m | FoundationShell[39m[0m
+[  51% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  51% ] [90m[1mupdate_scripts_classes[22m | InputDeviceTracker[39m[0m
+[  52% ] [90m[1mupdate_scripts_classes[22m | ItemDatabase[39m[0m
+[  53% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  53% ] [90m[1mupdate_scripts_classes[22m | SessionState[39m[0m
+[  54% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  54% ] [90m[1mupdate_scripts_classes[22m | SettingsStore[39m[0m
+[  55% ] [90m[1mupdate_scripts_classes[22m | AudioPalette[39m[0m
+[  55% ] [90m[1mupdate_scripts_classes[22m | CategoryDef[39m[0m
+[  56% ] [90m[1mupdate_scripts_classes[22m | ContentCatalog[39m[0m
+[  57% ] [90m[1mupdate_scripts_classes[22m | InputBinding[39m[0m
+[  57% ] [90m[1mupdate_scripts_classes[22m | InputPolicy[39m[0m
+[  58% ] [90m[1mupdate_scripts_classes[22m | InteractionTuning[39m[0m
+[  58% ] [90m[1mupdate_scripts_classes[22m | ItemAtlas[39m[0m
+[  59% ] [90m[1mupdate_scripts_classes[22m | ItemDef[39m[0m
+[  59% ] [90m[1mupdate_scripts_classes[22m | ItemRenderData[39m[0m
+[  60% ] [90m[1mupdate_scripts_classes[22m | ItemSpawnDef[39m[0m
+[  61% ] [90m[1mupdate_scripts_classes[22m | LoreEntry[39m[0m
+[  61% ] [90m[1mupdate_scripts_classes[22m | MaterialSoundBank[39m[0m
+[  62% ] [90m[1mupdate_scripts_classes[22m | PileBakeSettings[39m[0m
+[  62% ] [90m[1mupdate_scripts_classes[22m | PileData[39m[0m
+[  63% ] [90m[1mupdate_scripts_classes[22m | PilePlacement[39m[0m
+[  63% ] [90m[1mupdate_scripts_classes[22m | PileTuning[39m[0m
+[  64% ] [90m[1mupdate_scripts_classes[22m | PlayerTuning[39m[0m
+[  64% ] [90m[1mupdate_scripts_classes[22m | QualityProfile[39m[0m
+[  65% ] [90m[1mupdate_scripts_classes[22m | RestorationProfile[39m[0m
+[  66% ] [90m[1mupdate_scripts_classes[22m | RestorationStage[39m[0m
+[  66% ] [90m[1mupdate_scripts_classes[22m | RoomDef[39m[0m
+[  67% ] [90m[1mupdate_scripts_classes[22m | ShelfSectionDef[39m[0m
+[  67% ] [90m[1mupdate_scripts_classes[22m | UserPreferences[39m[0m
+[  68% ] [90m[1mupdate_scripts_classes[22m | PileCollider[39m[0m
+[  68% ] [90m[1mupdate_scripts_classes[22m | PileRecord[39m[0m
+[  69% ] [90m[1mupdate_scripts_classes[22m | PileWorld[39m[0m
+[  70% ] [90m[1mupdate_scripts_classes[22m | ProximityScan[39m[0m
+[  70% ] [90m[1mupdate_scripts_classes[22m | SpatialHash[39m[0m
+[  71% ] [90m[1mupdate_scripts_classes[22m | InteractionResult[39m[0m
+[  71% ] [90m[1mupdate_scripts_classes[22m | OrganizingSession[39m[0m
+[  72% ] [90m[1mupdate_scripts_classes[22m | PantryRoom[39m[0m
+[  72% ] [90m[1mupdate_scripts_classes[22m | ShelterPlayer[39m[0m
+[  73% ] [90m[1mupdate_scripts_classes[22m | SectionState[39m[0m
+[  74% ] [90m[1mupdate_scripts_classes[22m | ShelfView[39m[0m
+[  74% ] [90m[1mupdate_scripts_classes[22m | SlotAllocator[39m[0m
+[  75% ] [90m[1mupdate_scripts_classes[22m | SlotLayout[39m[0m
+[  75% ] [90m[1mupdate_scripts_classes[22m | SlotPlacement[39m[0m
+[  76% ] [90m[1mupdate_scripts_classes[22m | TrainingRoom[39m[0m
+[  76% ] [90m[1mupdate_scripts_classes[22m | WorldItem[39m[0m
+[  77% ] [90m[1mupdate_scripts_classes[22m | AtlasBatchPool[39m[0m
+[  77% ] [90m[1mupdate_scripts_classes[22m | ItemBatch[39m[0m
+[  78% ] [90m[1mupdate_scripts_classes[22m | QualityController[39m[0m
+[  79% ] [90m[1mupdate_scripts_classes[22m | RoomAtmosphere[39m[0m
+[  79% ] [90m[1mupdate_scripts_classes[22m | ItemAtlasBaker[39m[0m
+[  80% ] [90m[1mupdate_scripts_classes[22m | ItemRenderBaker[39m[0m
+[  80% ] [90m[1mupdate_scripts_classes[22m | PileBaker[39m[0m
+[  81% ] [90m[1mupdate_scripts_classes[22m | PileSpawner[39m[0m
+[  81% ] [90m[1mupdate_scripts_classes[22m | CatalogFixtureFactory[39m[0m
+[  82% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  83% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  83% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  84% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  84% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  85% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  85% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  86% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  87% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  87% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  88% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  88% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  89% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  89% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  90% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  90% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  91% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  92% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  92% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  93% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  93% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  94% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  94% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  95% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  96% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  96% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  97% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  97% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  98% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  98% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[92m[ DONE ][39m [1mupdate_scripts_classes[22m
+[0m
+[   0% ] [90m[1m_update_scan_actions[22m | Started Scanning actions... (114 steps)[39m[0m
+[   0% ] [90m[1m_update_scan_actions[22m | AnonymousPro-Bold.ttf[39m[0m
+[   0% ] [90m[1m_update_scan_actions[22m | AnonymousPro-BoldItalic.ttf[39m[0m
+[   1% ] [90m[1m_update_scan_actions[22m | AnonymousPro-Italic.ttf[39m[0m
+[   2% ] [90m[1m_update_scan_actions[22m | AnonymousPro-Regular.ttf[39m[0m
+[   3% ] [90m[1m_update_scan_actions[22m | CourierPrime-Bold.ttf[39m[0m
+[   4% ] [90m[1m_update_scan_actions[22m | CourierPrime-BoldItalic.ttf[39m[0m
+[   5% ] [90m[1m_update_scan_actions[22m | CourierPrime-Italic.ttf[39m[0m
+[   6% ] [90m[1m_update_scan_actions[22m | CourierPrime-Regular.ttf[39m[0m
+[   6% ] [90m[1m_update_scan_actions[22m | LobsterTwo-Bold.ttf[39m[0m
+[   7% ] [90m[1m_update_scan_actions[22m | LobsterTwo-BoldItalic.ttf[39m[0m
+[   8% ] [90m[1m_update_scan_actions[22m | LobsterTwo-Italic.ttf[39m[0m
+[   9% ] [90m[1m_update_scan_actions[22m | LobsterTwo-Regular.ttf[39m[0m
+[  10% ] [90m[1m_update_scan_actions[22m | arrow.png[39m[0m
+[  11% ] [90m[1m_update_scan_actions[22m | play.png[39m[0m
+[  12% ] [90m[1m_update_scan_actions[22m | eyey.png[39m[0m
+[  13% ] [90m[1m_update_scan_actions[22m | Folder.svg[39m[0m
+[  13% ] [90m[1m_update_scan_actions[22m | green.png[39m[0m
+[  14% ] [90m[1m_update_scan_actions[22m | GutIconV2_base.png[39m[0m
+[  15% ] [90m[1m_update_scan_actions[22m | GutIconV2_no_shine.png[39m[0m
+[  16% ] [90m[1m_update_scan_actions[22m | HSplitContainer.svg[39m[0m
+[  17% ] [90m[1m_update_scan_actions[22m | red.png[39m[0m
+[  18% ] [90m[1m_update_scan_actions[22m | Script.svg[39m[0m
+[  19% ] [90m[1m_update_scan_actions[22m | VSplitContainer.svg[39m[0m
+[  20% ] [90m[1m_update_scan_actions[22m | yellow.png[39m[0m
+[  20% ] [90m[1m_update_scan_actions[22m | icon.png[39m[0m
+[  21% ] [90m[1m_update_scan_actions[22m | source_code_pro.fnt[39m[0m
+[  22% ] [90m[1m_update_scan_actions[22m | hum.wav[39m[0m
+[  23% ] [90m[1m_update_scan_actions[22m | relay.wav[39m[0m
+[  24% ] [90m[1m_update_scan_actions[22m | radio.wav[39m[0m
+[  25% ] [90m[1m_update_scan_actions[22m | 0_pickup_0.wav[39m[0m
+[  26% ] [90m[1m_update_scan_actions[22m | 0_pickup_1.wav[39m[0m
+[  26% ] [90m[1m_update_scan_actions[22m | 0_pickup_2.wav[39m[0m
+[  27% ] [90m[1m_update_scan_actions[22m | 0_pickup_3.wav[39m[0m
+[  28% ] [90m[1m_update_scan_actions[22m | 0_place_0.wav[39m[0m
+[  29% ] [90m[1m_update_scan_actions[22m | 0_place_1.wav[39m[0m
+[  30% ] [90m[1m_update_scan_actions[22m | 0_place_2.wav[39m[0m
+[  31% ] [90m[1m_update_scan_actions[22m | 0_place_3.wav[39m[0m
+[  32% ] [90m[1m_update_scan_actions[22m | 1_pickup_0.wav[39m[0m
+[  33% ] [90m[1m_update_scan_actions[22m | 1_pickup_1.wav[39m[0m
+[  33% ] [90m[1m_update_scan_actions[22m | 1_pickup_2.wav[39m[0m
+[  34% ] [90m[1m_update_scan_actions[22m | 1_pickup_3.wav[39m[0m
+[  35% ] [90m[1m_update_scan_actions[22m | 1_place_0.wav[39m[0m
+[  36% ] [90m[1m_update_scan_actions[22m | 1_place_1.wav[39m[0m
+[  37% ] [90m[1m_update_scan_actions[22m | 1_place_2.wav[39m[0m
+[  38% ] [90m[1m_update_scan_actions[22m | 1_place_3.wav[39m[0m
+[  39% ] [90m[1m_update_scan_actions[22m | 2_pickup_0.wav[39m[0m
+[  40% ] [90m[1m_update_scan_actions[22m | 2_pickup_1.wav[39m[0m
+[  40% ] [90m[1m_update_scan_actions[22m | 2_pickup_2.wav[39m[0m
+[  41% ] [90m[1m_update_scan_actions[22m | 2_pickup_3.wav[39m[0m
+[  42% ] [90m[1m_update_scan_actions[22m | 2_place_0.wav[39m[0m
+[  43% ] [90m[1m_update_scan_actions[22m | 2_place_1.wav[39m[0m
+[  44% ] [90m[1m_update_scan_actions[22m | 2_place_2.wav[39m[0m
+[  45% ] [90m[1m_update_scan_actions[22m | 2_place_3.wav[39m[0m
+[  46% ] [90m[1m_update_scan_actions[22m | 3_pickup_0.wav[39m[0m
+[  46% ] [90m[1m_update_scan_actions[22m | 3_pickup_1.wav[39m[0m
+[  47% ] [90m[1m_update_scan_actions[22m | 3_pickup_2.wav[39m[0m
+[  48% ] [90m[1m_update_scan_actions[22m | 3_pickup_3.wav[39m[0m
+[  49% ] [90m[1m_update_scan_actions[22m | 3_place_0.wav[39m[0m
+[  50% ] [90m[1m_update_scan_actions[22m | 3_place_1.wav[39m[0m
+[  51% ] [90m[1m_update_scan_actions[22m | 3_place_2.wav[39m[0m
+[  52% ] [90m[1m_update_scan_actions[22m | 3_place_3.wav[39m[0m
+[  53% ] [90m[1m_update_scan_actions[22m | 4_pickup_0.wav[39m[0m
+[  53% ] [90m[1m_update_scan_actions[22m | 4_pickup_1.wav[39m[0m
+[  54% ] [90m[1m_update_scan_actions[22m | 4_pickup_2.wav[39m[0m
+[  55% ] [90m[1m_update_scan_actions[22m | 4_pickup_3.wav[39m[0m
+[  56% ] [90m[1m_update_scan_actions[22m | 4_place_0.wav[39m[0m
+[  57% ] [90m[1m_update_scan_actions[22m | 4_place_1.wav[39m[0m
+[  58% ] [90m[1m_update_scan_actions[22m | 4_place_2.wav[39m[0m
+[  59% ] [90m[1m_update_scan_actions[22m | 4_place_3.wav[39m[0m
+[  60% ] [90m[1m_update_scan_actions[22m | 5_pickup_0.wav[39m[0m
+[  60% ] [90m[1m_update_scan_actions[22m | 5_pickup_1.wav[39m[0m
+[  61% ] [90m[1m_update_scan_actions[22m | 5_pickup_2.wav[39m[0m
+[  62% ] [90m[1m_update_scan_actions[22m | 5_pickup_3.wav[39m[0m
+[  63% ] [90m[1m_update_scan_actions[22m | 5_place_0.wav[39m[0m
+[  64% ] [90m[1m_update_scan_actions[22m | 5_place_1.wav[39m[0m
+[  65% ] [90m[1m_update_scan_actions[22m | 5_place_2.wav[39m[0m
+[  66% ] [90m[1m_update_scan_actions[22m | 5_place_3.wav[39m[0m
+[  66% ] [90m[1m_update_scan_actions[22m | 6_pickup_0.wav[39m[0m
+[  67% ] [90m[1m_update_scan_actions[22m | 6_pickup_1.wav[39m[0m
+[  68% ] [90m[1m_update_scan_actions[22m | 6_pickup_2.wav[39m[0m
+[  69% ] [90m[1m_update_scan_actions[22m | 6_pickup_3.wav[39m[0m
+[  70% ] [90m[1m_update_scan_actions[22m | 6_place_0.wav[39m[0m
+[  71% ] [90m[1m_update_scan_actions[22m | 6_place_1.wav[39m[0m
+[  72% ] [90m[1m_update_scan_actions[22m | 6_place_2.wav[39m[0m
+[  73% ] [90m[1m_update_scan_actions[22m | 6_place_3.wav[39m[0m
+[  73% ] [90m[1m_update_scan_actions[22m | antiseptic.svg[39m[0m
+[  74% ] [90m[1m_update_scan_actions[22m | atlas.svg[39m[0m
+[  75% ] [90m[1m_update_scan_actions[22m | bandage.svg[39m[0m
+[  76% ] [90m[1m_update_scan_actions[22m | batteries.svg[39m[0m
+[  77% ] [90m[1m_update_scan_actions[22m | beans.svg[39m[0m
+[  78% ] [90m[1m_update_scan_actions[22m | journal.svg[39m[0m
+[  79% ] [90m[1m_update_scan_actions[22m | manual.svg[39m[0m
+[  80% ] [90m[1m_update_scan_actions[22m | peaches.svg[39m[0m
+[  80% ] [90m[1m_update_scan_actions[22m | peas.svg[39m[0m
+[  81% ] [90m[1m_update_scan_actions[22m | soap.svg[39m[0m
+[  82% ] [90m[1m_update_scan_actions[22m | antiseptic.png[39m[0m
+[  83% ] [90m[1m_update_scan_actions[22m | atlas.png[39m[0m
+[  84% ] [90m[1m_update_scan_actions[22m | bandage.png[39m[0m
+[  85% ] [90m[1m_update_scan_actions[22m | batteries.png[39m[0m
+[  86% ] [90m[1m_update_scan_actions[22m | beans.png[39m[0m
+[  86% ] [90m[1m_update_scan_actions[22m | journal.png[39m[0m
+[  87% ] [90m[1m_update_scan_actions[22m | manual.png[39m[0m
+[  88% ] [90m[1m_update_scan_actions[22m | peaches.png[39m[0m
+[  89% ] [90m[1m_update_scan_actions[22m | peas.png[39m[0m
+[  90% ] [90m[1m_update_scan_actions[22m | soap.png[39m[0m
+[  91% ] [90m[1m_update_scan_actions[22m | crt.png[39m[0m
+[  92% ] [90m[1m_update_scan_actions[22m | grain.png[39m[0m
+[  93% ] [90m[1m_update_scan_actions[22m | manifest.png[39m[0m
+[  93% ] [90m[1m_update_scan_actions[22m | pantry.exr[39m[0m
+[  94% ] [90m[1m_update_scan_actions[22m | scuff.png[39m[0m
+[  95% ] [90m[1m_update_scan_actions[22m | title.png[39m[0m
+[  96% ] [90m[1m_update_scan_actions[22m | warning.png[39m[0m
+[  97% ] [90m[1m_update_scan_actions[22m | JetBrainsMono.ttf[39m[0m
+[  98% ] [90m[1m_update_scan_actions[22m | strings.csv[39m[0m
+[92m[ DONE ][39m [1m_update_scan_actions[22m
+[0m
+[   0% ] [90m[1mreimport[22m | Started (Re)Importing Assets (102 steps)[39m[0m
+[   0% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   0% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   1% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   2% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   3% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   4% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   5% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   6% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   7% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   8% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   9% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  10% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  11% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  12% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  13% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  14% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  15% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  16% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  17% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  18% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  19% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  20% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  21% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  22% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  23% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  24% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  25% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  26% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  27% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  28% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  29% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  30% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  31% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  32% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  33% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  33% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  34% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  35% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  36% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  37% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  38% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  39% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  40% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  41% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  42% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  43% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  44% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  45% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  46% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  47% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  48% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  49% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  50% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  51% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  52% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  53% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  54% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  55% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  56% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  57% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  58% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  59% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  60% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  61% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  62% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  63% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  64% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  65% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  66% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  66% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  67% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  68% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  69% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  70% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  71% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  72% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  73% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  74% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  75% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  76% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  77% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  78% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  79% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  80% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  81% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  82% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  83% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  84% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  85% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  86% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  87% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  88% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  89% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  90% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  91% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  92% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  93% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  94% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  95% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  96% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  97% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  98% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   0% ] [90m[1mreimport[22m | Executing pre-reimport operations...[39m[0m
+[   0% ] [90m[1mreimport[22m | pantry.exr[39m[0m
+[   0% ] [90m[1mreimport[22m | strings.csv[39m[0m
+[   1% ] [90m[1mreimport[22m | source_code_pro.fnt[39m[0m
+[   2% ] [90m[1mreimport[22m | pantry.exr[39m[0m
+[   3% ] [90m[1mreimport[22m | strings.csv[39m[0m
+[   4% ] [90m[1mreimport[22m | source_code_pro.fnt[39m[0m
+[   5% ] [90m[1mreimport[22m | JetBrainsMono.ttf[39m[0m
+[   6% ] [90m[1mreimport[22m | LobsterTwo-Regular.ttf[39m[0m
+[   7% ] [90m[1mreimport[22m | LobsterTwo-Italic.ttf[39m[0m
+[   8% ] [90m[1mreimport[22m | LobsterTwo-BoldItalic.ttf[39m[0m
+[   9% ] [90m[1mreimport[22m | AnonymousPro-Bold.ttf[39m[0m
+[  10% ] [90m[1mreimport[22m | AnonymousPro-BoldItalic.ttf[39m[0m
+[  11% ] [90m[1mreimport[22m | AnonymousPro-Italic.ttf[39m[0m
+[  12% ] [90m[1mreimport[22m | CourierPrime-Bold.ttf[39m[0m
+[  13% ] [90m[1mreimport[22m | pantry.exr[39m[0m
+[  14% ] [90m[1mreimport[22m | strings.csv[39m[0m
+[  15% ] [90m[1mreimport[22m | source_code_pro.fnt[39m[0m
+[  16% ] [90m[1mreimport[22m | JetBrainsMono.ttf[39m[0m
+[  17% ] [90m[1mreimport[22m | LobsterTwo-Regular.ttf[39m[0m
+[  18% ] [90m[1mreimport[22m | LobsterTwo-Italic.ttf[39m[0m
+[  19% ] [90m[1mreimport[22m | LobsterTwo-BoldItalic.ttf[39m[0m
+[  20% ] [90m[1mreimport[22m | AnonymousPro-Bold.ttf[39m[0m
+[  21% ] [90m[1mreimport[22m | AnonymousPro-BoldItalic.ttf[39m[0m
+[  22% ] [90m[1mreimport[22m | AnonymousPro-Italic.ttf[39m[0m
+[  23% ] [90m[1mreimport[22m | CourierPrime-Bold.ttf[39m[0m
+[  24% ] [90m[1mreimport[22m | LobsterTwo-Bold.ttf[39m[0m
+[  25% ] [90m[1mreimport[22m | CourierPrime-Italic.ttf[39m[0m
+[  26% ] [90m[1mreimport[22m | CourierPrime-BoldItalic.ttf[39m[0m
+[  27% ] [90m[1mreimport[22m | antiseptic.svg[39m[0m
+[  28% ] [90m[1mreimport[22m | atlas.svg[39m[0m
+[  29% ] [90m[1mreimport[22m | bandage.svg[39m[0m
+[  30% ] [90m[1mreimport[22m | batteries.svg[39m[0m
+[  31% ] [90m[1mreimport[22m | beans.svg[39m[0m
+[  32% ] [90m[1mreimport[22m | journal.svg[39m[0m
+[  33% ] [90m[1mreimport[22m | manual.svg[39m[0m
+[  33% ] [90m[1mreimport[22m | peaches.svg[39m[0m
+[  34% ] [90m[1mreimport[22m | peas.svg[39m[0m
+[  35% ] [90m[1mreimport[22m | soap.svg[39m[0m
+[  36% ] [90m[1mreimport[22m | antiseptic.png[39m[0m
+[  37% ] [90m[1mreimport[22m | atlas.png[39m[0m
+[  38% ] [90m[1mreimport[22m | bandage.png[39m[0m
+[  39% ] [90m[1mreimport[22m | batteries.png[39m[0m
+[  40% ] [90m[1mreimport[22m | beans.png[39m[0m
+[  41% ] [90m[1mreimport[22m | pantry.exr[39m[0m
+[  42% ] [90m[1mreimport[22m | strings.csv[39m[0m
+[  43% ] [90m[1mreimport[22m | source_code_pro.fnt[39m[0m
+[  44% ] [90m[1mreimport[22m | JetBrainsMono.ttf[39m[0m
+[  45% ] [90m[1mreimport[22m | LobsterTwo-Regular.ttf[39m[0m
+[  46% ] [90m[1mreimport[22m | LobsterTwo-Italic.ttf[39m[0m
+[  47% ] [90m[1mreimport[22m | LobsterTwo-BoldItalic.ttf[39m[0m
+[  48% ] [90m[1mreimport[22m | AnonymousPro-Bold.ttf[39m[0m
+[  49% ] [90m[1mreimport[22m | AnonymousPro-BoldItalic.ttf[39m[0m
+[  50% ] [90m[1mreimport[22m | AnonymousPro-Italic.ttf[39m[0m
+[  51% ] [90m[1mreimport[22m | CourierPrime-Bold.ttf[39m[0m
+[  52% ] [90m[1mreimport[22m | LobsterTwo-Bold.ttf[39m[0m
+[  53% ] [90m[1mreimport[22m | CourierPrime-Italic.ttf[39m[0m
+[  54% ] [90m[1mreimport[22m | CourierPrime-BoldItalic.ttf[39m[0m
+[  55% ] [90m[1mreimport[22m | antiseptic.svg[39m[0m
+[  56% ] [90m[1mreimport[22m | atlas.svg[39m[0m
+[  57% ] [90m[1mreimport[22m | bandage.svg[39m[0m
+[  58% ] [90m[1mreimport[22m | batteries.svg[39m[0m
+[  59% ] [90m[1mreimport[22m | beans.svg[39m[0m
+[  60% ] [90m[1mreimport[22m | journal.svg[39m[0m
+[  61% ] [90m[1mreimport[22m | manual.svg[39m[0m
+[  62% ] [90m[1mreimport[22m | peaches.svg[39m[0m
+[  63% ] [90m[1mreimport[22m | peas.svg[39m[0m
+[  64% ] [90m[1mreimport[22m | soap.svg[39m[0m
+[  65% ] [90m[1mreimport[22m | antiseptic.png[39m[0m
+[  66% ] [90m[1mreimport[22m | atlas.png[39m[0m
+[  66% ] [90m[1mreimport[22m | bandage.png[39m[0m
+[  67% ] [90m[1mreimport[22m | batteries.png[39m[0m
+[  68% ] [90m[1mreimport[22m | beans.png[39m[0m
+[  69% ] [90m[1mreimport[22m | journal.png[39m[0m
+[  70% ] [90m[1mreimport[22m | manual.png[39m[0m
+[  71% ] [90m[1mreimport[22m | peaches.png[39m[0m
+[  72% ] [90m[1mreimport[22m | peas.png[39m[0m
+[  73% ] [90m[1mreimport[22m | soap.png[39m[0m
+[  74% ] [90m[1mreimport[22m | crt.png[39m[0m
+[  75% ] [90m[1mreimport[22m | grain.png[39m[0m
+[  76% ] [90m[1mreimport[22m | manifest.png[39m[0m
+[  77% ] [90m[1mreimport[22m | scuff.png[39m[0m
+[  78% ] [90m[1mreimport[22m | title.png[39m[0m
+[  79% ] [90m[1mreimport[22m | warning.png[39m[0m
+[  80% ] [90m[1mreimport[22m | GutIconV2_no_shine.png[39m[0m
+[  81% ] [90m[1mreimport[22m | Script.svg[39m[0m
+[  82% ] [90m[1mreimport[22m | Folder.svg[39m[0m
+[  83% ] [90m[1mreimport[22m | 1_pickup_3.wav[39m[0m
+[  84% ] [90m[1mreimport[22m | 1_place_0.wav[39m[0m
+[  85% ] [90m[1mreimport[22m | 1_place_1.wav[39m[0m
+[  86% ] [90m[1mreimport[22m | 1_place_2.wav[39m[0m
+[  87% ] [90m[1mreimport[22m | 1_place_3.wav[39m[0m
+[  88% ] [90m[1mreimport[22m | 2_pickup_0.wav[39m[0m
+[  89% ] [90m[1mreimport[22m | 2_pickup_1.wav[39m[0m
+[  90% ] [90m[1mreimport[22m | 2_pickup_2.wav[39m[0m
+[  91% ] [90m[1mreimport[22m | 2_pickup_3.wav[39m[0m
+[  92% ] [90m[1mreimport[22m | 2_place_0.wav[39m[0m
+[  93% ] [90m[1mreimport[22m | 2_place_1.wav[39m[0m
+[  94% ] [90m[1mreimport[22m | 2_place_2.wav[39m[0m
+[  95% ] [90m[1mreimport[22m | 6_place_3.wav[39m[0m
+[  96% ] [90m[1mreimport[22m | 6_place_2.wav[39m[0m
+[  97% ] [90m[1mreimport[22m | 1_pickup_2.wav[39m[0m
+[  98% ] [90m[1mreimport[22m | 1_pickup_1.wav[39m[0m
+[  99% ] [90m[1mreimport[22m | Finalizing Asset Import...[39m[0m
+[92m[ DONE ][39m [1mreimport[22m
+[0m
+[   0% ] [90m[1mreimport[22m | Started (Re)Importing Assets (102 steps)[39m[0m
+[   0% ] [90m[1mreimport[22m | Executing post-reimport operations...[39m[0m
+[92m[ DONE ][39m [1mreimport[22m
+[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Started Loading editor (5 steps)[39m[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Loading editor layout...[39m[0m
+[  16% ] [90m[1mloading_editor_layout[22m | Loading docks...[39m[0m
+[92m[ DONE ][39m [1mloading_editor_layout[22m
+[0m
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+First-party script validation: 0 invalid
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/tmp/tmp.tkmGqxcFpe/data/DeepShelter] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+
+
+res://tests/integration/test_bootstrap.gd
+* test_all_services_initialize_before_ready_event
+* test_jolt_is_configured_and_advances_a_body
+2/2 passed.
+
+
+res://tests/integration/test_core_loop.gd
+* test_real_raycast_pickup_preview_wrong_shelf_and_place
+* test_complete_authored_room_through_scene_transactions
+* test_drop_creates_repickable_physics_body_without_changing_identity
+* test_movement_accelerates_decelerates_and_jumps
+* test_crouch_cannot_stand_inside_low_beam
+* test_step_up_climbs_authored_low_crate
+* test_pause_freezes_player_and_settings_apply_to_camera
+* test_hold_sweeps_identical_items_and_places_the_stack
+* test_inspection_rotates_item_without_rotating_camera
+* test_gamepad_soft_snap_reduces_angle_to_visible_item
+10/10 passed.
+
+
+res://tests/integration/test_pantry.gd
+* test_pantry_stage_interruption_and_debug_return_to_progress
+* test_pantry_completes_via_real_rays_and_reaches_restored_stage
+* test_quality_switch_restores_authored_shadow_and_isolates_materials
+3/3 passed.
+
+
+res://tests/integration/test_pile_runtime.gd
+* test_swap_removal_growth_and_custom_data_keep_stable_identity
+* test_pool_is_bounded_amortized_and_rebinds_after_removal
+* test_saturated_ray_waits_for_occluders_instead_of_picking_through
+* test_drop_pool_exhaustion_and_sleep_recycle_keep_identity
+* test_settle_interruption_does_not_resurrect_removed_item
+* test_baker_waits_for_real_sleep_and_preserves_valid_transforms
+* test_baker_cancellation_and_timeout_return_no_partial_data
+* test_real_ray_resolves_swap_survivor_and_natural_sleep_recycles
+    --- Awaiting 2.0 seconds  ---
+8/8 passed.
+
+
+res://tests/integration/test_shared_batches.gd
+* test_two_types_share_gpu_batch_without_losing_identity_on_swap_and_growth
+* test_explicit_legacy_material_still_works_without_atlas
+* test_room_can_opt_out_of_atlas_without_rebaking_assets
+3/3 passed.
+
+
+res://tests/integration/test_shell.gd
+* test_navigation_has_initial_focus_and_input_panel_toggles
+* test_controller_navigation_moves_focus_and_updates_prompts
+* test_controller_accept_activates_focused_button
+* test_language_switch_persists_and_russian_translation_exists
+* test_both_locales_cover_every_csv_key
+5/5 passed.
+
+
+res://tests/integration/test_stress_room.gd
+* test_10000_baked_instances_use_bounded_nodes_and_distinct_stable_ids
+* test_full_section_rebuild_is_canonical_and_has_no_per_item_visuals
+* test_pool_exhaustion_keeps_carried_ownership_and_exit_cancels_flights
+3/3 passed.
+
+
+res://tests/unit/test_authored_assets.gd
+* test_ten_authored_types_have_meshes_contained_by_declared_footprints
+* test_material_banks_have_four_pickup_and_place_variants
+2/2 passed.
+
+
+res://tests/unit/test_catalog.gd
+* test_valid_catalog_and_intentionally_empty_foundation
+* test_duplicate_ids_and_null_references_are_rejected
+* test_category_identity_and_localization_are_checked
+* test_invalid_geometry_and_missing_assets_are_rejected
+* test_database_sorts_ids_and_fails_closed_on_invalid_reload
+5/5 passed.
+
+
+res://tests/unit/test_input.gd
+* test_all_semantic_actions_have_keyboard_and_controller_bindings
+* test_rt_mouse_and_drop_buttons_resolve_to_correct_actions
+* test_stick_deadzone_and_analog_strength_reach_input_map
+* test_device_switch_ignores_drift_and_released_buttons
+* test_missing_action_is_reported_with_its_name
+5/5 passed.
+
+
+res://tests/unit/test_item_atlas.gd
+* test_baked_table_matches_source_geometry_normals_and_bounds
+* test_compiler_rejects_unsupported_material_without_mutating_source
+* test_invalid_atlas_reference_is_a_validation_error_not_silent_fallback
+* test_catalog_requires_explicit_choice_of_legacy_rendering
+* test_compiler_limits_bucket_count_and_minimizes_catalog_padding
+5/5 passed.
+
+
+res://tests/unit/test_lifecycle.gd
+* test_foundation_enters_tree_and_initializes
+1/1 passed.
+
+
+res://tests/unit/test_organizing_session.gd
+* test_pickup_drop_and_repeated_commands_preserve_ownership
+* test_wrong_category_and_full_section_leave_inventory_unchanged
+* test_capacity_and_identical_stack_rules_are_enforced
+* test_preview_does_not_mutate_and_matches_committed_layout
+4/4 passed.
+
+
+res://tests/unit/test_pile_data.gd
+* test_spatial_hash_handles_negative_cells_moves_and_deletes
+* test_bake_validation_rejects_bad_mix_and_duplicate_ids
+* test_static_render_baker_preserves_parts_and_rejects_dynamic_nodes
+* test_incremental_nearest_scan_is_bounded_and_handles_changes_between_steps
+4/4 passed.
+
+
+res://tests/unit/test_restoration.gd
+* test_restoration_thresholds_and_profile_contract
+* test_quality_profiles_have_distinct_valid_budgets
+* test_graphics_preferences_roundtrip_and_validation
+* test_deck_detection_does_not_misclassify_other_handhelds
+* test_restoration_rejects_null_and_nonfinite_content
+5/5 passed.
+
+
+res://tests/unit/test_session.gd
+* test_new_session_resets_progress_and_playtime
+* test_save_slots_are_bounded_and_persistence_is_honestly_unavailable
+2/2 passed.
+
+
+res://tests/unit/test_settings.gd
+* test_missing_file_uses_independent_defaults
+* test_round_trip_preserves_all_preferences_and_replaces_existing_file
+* test_invalid_file_types_and_versions_do_not_mutate_live_settings
+* test_out_of_range_nonfinite_and_unknown_language_are_rejected
+* test_apply_is_transactional_and_snapshots_are_isolated
+* test_audio_uses_gains_and_mutes_zero_without_duplicate_connections
+6/6 passed.
+
+
+res://tests/unit/test_slot_allocator.gd
+* test_front_rows_fill_before_back_rows_and_capacity_is_geometric
+* test_pyramid_rows_taper_and_leaning_books_reserve_rotated_bounds
+* test_mixed_footprints_use_multiple_cells_and_ignore_dictionary_order
+* test_wrong_category_invalid_geometry_and_oversized_items_are_rejected
+4/4 passed.
+
+
+
+
+==============================================
+= Run Summary
+==============================================
+
+Totals
+------
+Scripts              18
+Tests                77
+Passing Tests        77
+Asserts            1743
+Time              16.763s
+
+
+---- All tests passed! ----
+
+Results saved to /workspace/.artifacts/failure-paths/clean/junit.xml
+Validated JUnit report: 77 executed test cases
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FOUNDATION_READY
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ROOM_READY items=30 sections=3
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ROOM_READY items=10000 sections=3
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ROOM_READY items=30 sections=3
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+{"baked_users":140,"probe_check":"unavailable_headless","textures":[{"height":128,"layers":8,"width":128}]}
+All checks passed. Reports: /workspace/.artifacts/failure-paths/clean

@@ -1,0 +1,49 @@
+{
+	"device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+	"engine": "4.7.2-stable (official)",
+	"hardware_is_deck": false,
+	"presets": [
+		{
+			"draw_calls": 165.0,
+			"max_ms": 2118.652,
+			"median_ms": 1354.677,
+			"p95_ms": 2118.652,
+			"preset": "low",
+			"samples": 10
+		},
+		{
+			"draw_calls": 381.0,
+			"max_ms": 3464.756,
+			"median_ms": 2248.956,
+			"p95_ms": 3464.756,
+			"preset": "medium",
+			"samples": 10
+		},
+		{
+			"draw_calls": 381.0,
+			"max_ms": 4847.857,
+			"median_ms": 3545.793,
+			"p95_ms": 4847.857,
+			"preset": "high",
+			"samples": 10
+		},
+		{
+			"draw_calls": 381.0,
+			"max_ms": 4052.834,
+			"median_ms": 3639.943,
+			"p95_ms": 4052.834,
+			"preset": "ultra",
+			"samples": 10
+		},
+		{
+			"draw_calls": 166.0,
+			"max_ms": 3339.869,
+			"median_ms": 2138.689,
+			"p95_ms": 3339.869,
+			"preset": "deck",
+			"samples": 10
+		}
+	],
+	"renderer": "forward_plus",
+	"viewport": "1280x800"
+}

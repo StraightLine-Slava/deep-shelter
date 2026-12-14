@@ -1,7 +1,7 @@
 # Deep Shelter — Architecture
 
-Status: approved; M0 and M1 implemented, with clean headless verification through 2026-12-11. Manual/controller/GPU acceptance remains pending in `M1_REPORT.md`.
-Scope of this revision: implemented foundation/core loop contracts plus planned M2–M7 architecture.
+Status: approved; M0–M3 systems implemented and audited through 2026-12-14. M3 self-audit and current verification are in `M3_REPORT.md`; target hardware and renderer shutdown diagnostics remain open.
+Scope of this revision: implemented foundation, core loop, scale technology and pantry visual slice, plus planned M4–M7 architecture.
 
 M1 was authorized on 2026-12-11. Its implemented allocator uses a section-local integer cell grid: multi-cell footprints reserve contiguous cells, stacking tapers by layer, and leaning books reserve their conservative rotated bounds. Visual scenes use center pivots, meters and +Z label-facing direction. An isolated organizing session owns stable integer instance IDs across world, inventory and sections; animation only presents committed transactions. GameState exposes the resulting progress counters; the room's OrganizingSession owns item identity and placement state.
 
@@ -181,10 +181,14 @@ M2 adds `PileBaker`/`PileSpawner`/`PileData`, shared render descriptors, dense s
 
 `tools/check.sh` performs import, explicit validation of every first-party script, 69 GUT tests, and independent menu/sorting-room/stress startup smokes. `tools/check_failure_paths.sh` verifies a cold copy and two rejection paths. See `docs/M2_ATLAS_REPORT.md` and `docs/PERF_ATLAS.md` for evidence and unresolved acceptance gates.
 
-The original M2 renderer required 96 item draws for the ten-type fixture and 384 for a synthetic 160-type single-pool audit. The authorized follow-up replaces physical per-type/per-surface batches with heterogeneous geometry-table instancing. The current ten-type fixture requires eight item draws; the strengthened 160-variant audit with four piles and 80 sections measures 168. This closes the demonstrated draw-count failure for those workloads, not the unmeasured final bunker or target GPU frame-time gates. See `PERF_ATLAS.md` for the vertex-work and memory trade-offs. M3 has not started.
+The original M2 renderer required 96 item draws for the ten-type fixture and 384 for a synthetic 160-type single-pool audit. The authorized follow-up replaces physical per-type/per-surface batches with heterogeneous geometry-table instancing. The current ten-type fixture requires eight item draws; the strengthened 160-variant audit with four piles and 80 sections measures 168. This closes the demonstrated draw-count failure for those workloads, not the unmeasured final bunker or target GPU frame-time gates. See `PERF_ATLAS.md` for the vertex-work and memory trade-offs. M3 was subsequently authorized and is reported below.
 
 ## M2 follow-up — heterogeneous instancing (implemented, 2026-12-12)
 
 Following the user's instruction to continue resolving M2, the renderer now uses a shared geometry table and material atlas, retaining MultiMesh transforms and stable-ID mappings. Physical batches group items into at most two power-of-two triangle budgets within each pile/section; logical per-type batches remain the ownership adapter. A vertex shader fetches the selected type's position/normal/UV/material data from a baked texture using INSTANCE_CUSTOM and VERTEX_ID. Padded triangles collapse to zero area. This changes the physical per-type/per-surface batching contract explicitly; it avoids duplicating all static geometry or rebuilding a mesh on pickup.
 
 The compiler rejects unsupported material features instead of flattening them silently; the existing renderer remains an explicit per-item data choice and a `--legacy` profiler option. Tests cover geometry equivalence, IDs across shared-batch swap removal, hidden/moving instances, culling bounds and the two-group partition. Graphics checks cover material appearance, actual GPU custom data and draw count. The compiler selects the two-group split minimizing padded vertex counts for equally weighted catalog types; different room distributions can have more padding. Current profiling records that cost explicitly. This is M2 work, not the M3 visual milestone.
+
+## M3 implemented visual slice — 2026-12-13
+
+The user authorized continuation after the M2 atlas report. The independently selectable pantry slice uses the existing interaction domain. Room-owned Resources define four restoration stages (30%, 70%, 100%), transition timing, practical-light levels, grading, fog, ambient life and audio. One baked base supplies constant irradiance and 75 probes; five practicals supply dynamic stage lighting. Five data-defined quality profiles control supported renderer features, scaling, LOD, particles and visibility. A debug panel exposes stage forcing and shader previews without granting progression upgrades. The M1 training and M2 stress fixtures remain intact. Actual Deck/reference GPU performance remains an external acceptance gate.

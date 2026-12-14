@@ -1,7 +1,7 @@
 # Deep Shelter — Milestone Plan
 
-Status: design approved; M0–M2 systems implemented and automated functional verification complete through 2026-12-12.
-Current milestone: M2 handoff. The atlas follow-up passes the strengthened draw-call audit; target FPS and the strict <4 ms hitch bound remain unverified or exceeded on this host. M3 has not started.
+Status: design approved; M0–M3 systems implemented and audited through 2026-12-14. Current verification and remaining acceptance gaps are recorded in `M3_REPORT.md`.
+Current milestone: M3 handoff. Pantry implementation and self-audit are delivered; actual Deck performance and graphics shutdown diagnostics remain open. M2 target FPS and strict <4 ms hitch acceptance remain open. M4 has not started.
 
 ## Working agreement
 
@@ -88,7 +88,7 @@ Acceptance: allocator tests prove deterministic layout, bounds, nonoverlap, mixe
 
 Implemented: offline Jolt baking with cancellation/timeout and atomic output, four genuinely sleeping 2,500-body bakes, shared label/render resources, MultiMesh world/shelves, stable swap mappings, spatial hash and incremental nearest-K collider allocation, bounded fake settling, 16 reusable loose bodies and a playable 10,000-item stress scene. The suite now contains 69 tests, including natural sleep/recycling, saturation safety, interruption and cross-pile conservation. Detailed results and run instructions: `M2_ATLAS_REPORT.md`, `PERF_ATLAS.md`, `ART_GUIDE.md`.
 
-**Atlas follow-up implemented.** Physical batches now share a geometry table/material atlas and use at most two triangle budgets per pile/section. The ten-type scene measures eight item draws; the strengthened 160-variant, four-pile/80-section audit measures 168. The original per-type/per-surface limitation is addressed in these workloads. `M2_ATLAS_REPORT.md` and `PERF_ATLAS.md` retain the measured increase in software-rendered frame time and all timing maxima. **Overall performance acceptance is still open:** reference GPU/Deck and strict <4 ms hitch validation are pending. Stopped before M3.
+**Atlas follow-up implemented.** Physical batches now share a geometry table/material atlas and use at most two triangle budgets per pile/section. The ten-type scene measures eight item draws; the strengthened 160-variant, four-pile/80-section audit measures 168. The original per-type/per-surface limitation is addressed in these workloads. `M2_ATLAS_REPORT.md` and `PERF_ATLAS.md` retain the measured increase in software-rendered frame time and all timing maxima. **Overall performance acceptance is still open:** reference GPU/Deck and strict <4 ms hitch validation are pending. The user subsequently authorized M3.
 
 Deliver offline PileBaker/PileData, MultiMesh piles and shelf rendering, stable instance maps, spatial hashing, amortized proximity colliders, fake settling and temporary dropped-body recycling. Include pool exhaustion behavior and interruption tests.
 
@@ -97,6 +97,8 @@ Create a 10,000-item stress scene with realistic type/material diversity and den
 Acceptance: 10k items, under 200 item draw calls in the defined representative visible workload, pickup/place hitch below 4 ms, and reproducible `docs/PERF.md` evidence including hardware, settings and measurement method. If all-bunker diversity breaks the goal, report the measured limitation and proposed batching change before accepting M2. Stop before M3.
 
 ## M3 — Visual vertical slice
+
+Implemented and audited: independently playable modular pantry, baked base/probes, four restoration stages, six shader roles, five graphics profiles and debug controls. See `M3_REPORT.md`, `PERF_M3.md` and the matched-camera stage gallery. Automated checks and software Forward+ captures do not close actual Deck, physical-controller or warning-free graphics acceptance. Stop before M4.
 
 Build one pantry from the modular placeholder kit with cream/green walls, warm tungsten and cool teal practicals, stencil signage, readable labels and intentional wear. Deliver baked LightmapGI base, room reflection probe, fog, decals, dust/interaction particles and the specified outline, scanner, compass, CRT, category plate and dust-layer shaders.
 
@@ -143,6 +145,10 @@ Release dependencies such as Steam credentials/app ID, licensed art/audio and ph
 - Placeholder generation starts in M1; bulk import, validation dock and icons are complete by M5.
 - Baseline interaction feedback starts in M1; M3 delivers visual quality, M6 delivers final audio/UI coverage.
 - Runtime restoration uses baked base plus dynamic stages initially; validate in M3.
-- Godot 4.7.2 and compatible GUT 9.7.1 are pinned and verified. Engine warning settings and Jolt are tested. The Cloud host has software OpenGL but lacks required Vulkan surface support; target GPU and physical-controller checks remain pending.
+- Godot 4.7.2 and compatible GUT 9.7.1 are pinned and verified. Engine warning settings and Jolt are tested. The Cloud host now runs software OpenGL and Vulkan through an isolated Mesa llvmpipe driver; target GPU and physical-controller checks remain pending.
 - Performance targets remain acceptance gates until measured on appropriate hardware; headless success cannot establish them.
 - Changes to these decisions are recorded with reasons and affected acceptance criteria before the corresponding milestone is closed.
+
+## M3 authorization and implementation — 2026-12-12 to 2026-12-13
+
+The user authorized continuation after the M2 atlas report. Build an independently selectable pantry slice using the existing interaction domain. Room-owned Resources define four restoration stages (30%, 70%, 100%), transition timing, practical-light levels, grading, fog, ambient life and audio. Use one baked base with dynamic practicals. Five data-defined quality profiles control supported renderer features, scaling, LOD, particles and visibility. A debug panel exposes stage forcing and shader previews without granting progression upgrades. Keep the M1 training and M2 stress fixtures intact. Actual Deck/reference GPU performance remains an external acceptance gate.

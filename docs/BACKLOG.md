@@ -1,10 +1,10 @@
 # Backlog
 
-M0–M2 systems are implemented and automated functional checks pass. M2 performance acceptance remains open; these are measured limits, not claimed passes or hidden stubs.
+M0–M3 systems are implemented. M2 timing and M3 target-hardware/graphics acceptance remain open. Current self-audit evidence is in `M3_REPORT.md`.
 
 ## Hardware/manual validation still needed
 
-- Open and run on a Vulkan-capable machine with Forward+ and confirm zero graphics-driver diagnostics. This Cloud machine uses llvmpipe and lacks required Vulkan surface support. Its Compatibility render also emits a driver V-Sync warning.
+- Run Forward+ on a hardware GPU/Steam Deck and confirm zero graphics diagnostics. Cloud now supports software Vulkan via isolated Mesa llvmpipe. Its Compatibility render emits a driver V-Sync warning; Forward+ lightmap runs and editor bake shutdown diagnostics are recorded in `M3_REPORT.md`.
 - Verify a physical gamepad/Steam Deck, including reconnection, sticks, trigger and button prompts. Synthetic input tests pass for navigation, activation, drift handling, RT and a nonzero controller slot; no physical controller was attached.
 - The full game's performance budgets remain later acceptance gates; the M1 room does not represent full-bunker scale.
 - M1 now has a playable room. Verify ≥60 FPS, readable labels at 1.5 m, actual mouse/controller comfort and a 30-minute session on target hardware. Cloud Compatibility renders it but uses slow software rasterization; it is not acceptance evidence for the reference GPU.
@@ -14,7 +14,7 @@ M0–M2 systems are implemented and automated functional checks pass. M2 perform
 | Milestone | Work |
 | --- | --- |
 | M2 acceptance | Verify strict hitch/FPS budgets and geometry-table vertex cost on target hardware; inspect editor bake buttons manually |
-| M3 | Pantry visual slice, lightmaps, restoration, shaders, quality presets and actual Deck measurements |
+| M3 acceptance | Actual Steam Deck measurements, physical input/comfort session, renderer shutdown diagnostics and hardware preset inspection |
 | M4 | Economy, upgrades, pacing simulator, clipboard, achievements and comfort unlocks |
 | M5 | Complete bunker content, remaining allocator patterns, import/thumbnail/validator tools, collectibles/lore/ending |
 | M6 | World save/load/migrations/backups, full settings and remapping UI, audio polish, final menus and complete localization |
@@ -25,3 +25,11 @@ M0–M2 systems are implemented and automated functional checks pass. M2 perform
 M2 replaced per-item viewports with shared PNG labels and descriptors, converted world/shelf rendering to MultiMesh, and recycles sleeping dropped bodies. Stable IDs and transactional ownership remain tested. The geometry-table/material-atlas follow-up now passes the strengthened draw-count audit; see `PERF_ATLAS.md`. Full target-hardware performance remains open. The simpler legacy renderer is retained for materials outside the atlas contract and controlled GPU comparisons.
 
 The stress scene deliberately has only three 120-cell sections for profiling; it cannot be sorted to 100%. The complete 7,000–9,000-item bunker is M5. The strengthened 160-type audit generates subdivision, dimension and material-tint variants of ten base recipes. It stresses separate geometry rows and a large material atlas, but is not a claim that 160 finished game items exist.
+
+## Visual-slice limitations to carry into later content
+
+- The current reflection probe captures once; it does not rebake for every restoration stage. Inspect changing highlights on target hardware before accepting reflective replacement assets.
+- Imported meshes can use generated LODs. Geometry-table MultiMeshes currently use per-pool distance culling; true per-type LOD needs another geometry representation and profiling.
+- M2's 168-item-draw result excludes M3 architecture, shadow and post-processing passes. Re-audit the fully populated bunker; the pantry's total rendering counter is a separate metric.
+- Stage controls and scanner/compass previews demonstrate M3 shaders, not the economy or upgrades scheduled for M4.
+- The lightmap is a low-resolution base (128 × 128 × 8, 140 users, 75 probes). Imported production assets require new UV2, baking and visual review. The generator preserves an existing bake and cannot detect stale geometry automatically.
