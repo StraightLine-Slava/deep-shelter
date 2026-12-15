@@ -52,10 +52,7 @@ func record_pickup(room_id: StringName, id: int) -> bool:
 	_sealed = true
 	var model: OrganizingSession = rooms[room_id]
 	var item: ItemDef = model.definitions[model.instances[id]]
-	if item.is_collectible:
-		collectibles[item.id] = item
-	if item.lore != null:
-		lore[item.lore.id] = item.lore
+	record_find(item)
 	var category: StringName = item.category.id
 	if not discovered.has(category):
 		discovered[category] = true
@@ -163,3 +160,11 @@ func grant_test_budget(amount: int) -> void:
 
 func upgrade_definition(id: StringName) -> UpgradeDef:
 	return _upgrades.get(id)
+
+func record_find(item: ItemDef) -> void:
+	if item.is_collectible and not collectibles.has(item.id):
+		collectibles[item.id] = item
+		_add_stat(&"collectibles")
+	if item.lore != null and not lore.has(item.lore.id):
+		lore[item.lore.id] = item.lore
+		_add_stat(&"lore")

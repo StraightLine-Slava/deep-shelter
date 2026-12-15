@@ -84,3 +84,36 @@ func _assert_contained_without_overlap(section: ShelfSectionDef, layout: SlotLay
 		assert_true(bounds.encloses(layout.slots[i].bounds), "slot inside section")
 		for j: int in range(i):
 			assert_false(layout.slots[i].bounds.grow(-0.00001).intersects(layout.slots[j].bounds), "slots cannot overlap")
+
+func test_hooks_hang_from_cell_top_and_reject_hidden_depth_rows() -> void:
+	var item: ItemDef = CatalogFixtureFactory.valid_catalog().items[0]
+	var section: ShelfSectionDef = _section(item.category, ShelfSectionDef.FillPattern.HANGING_HOOKS)
+	section.grid_size = Vector3i(4, 2, 1)
+	var layout: SlotLayout = SlotAllocator.plan(section, {item.id: 8}, {item.id: item})
+	assert_true(layout.is_valid())
+	assert_almost_eq(layout.slots[0].bounds.end.y, section.cell_size.y, 0.0001)
+	assert_almost_eq(layout.slots[4].bounds.end.y, section.cell_size.y * 2.0, 0.0001)
+	_assert_contained_without_overlap(section, layout)
+	section.grid_size.z = 2
+	assert_false(section.validate().is_empty())
+
+func test_crate_fills_columns_with_deterministic_nonoverlapping_bounds() -> void:
+	var item: ItemDef = CatalogFixtureFactory.valid_catalog().items[0]
+	var section: ShelfSectionDef = _section(item.category, ShelfSectionDef.FillPattern.CRATE_BIN)
+	section.grid_size = Vector3i(3, 2, 2)
+	var large: ItemDef = item.duplicate() as ItemDef
+	large.id = &"large"
+	large.slot_footprint.x = 0.35
+	var definitions: Dictionary[StringName, ItemDef] = {item.id: item, large.id: large}
+	var full: SlotLayout = SlotAllocator.plan(section, {item.id: 12}, definitions)
+	assert_true(full.is_valid())
+	assert_eq(full.slots[1].cell, Vector3i(0, 1, 0))
+	assert_eq(full.slots[2].cell, Vector3i(1, 0, 0))
+	_assert_contained_without_overlap(section, full)
+	var a: SlotLayout = SlotAllocator.plan(section, {item.id: 4, large.id: 2}, definitions)
+	var b: SlotLayout = SlotAllocator.plan(section, {large.id: 2, item.id: 4}, definitions)
+	assert_true(a.is_valid())
+	assert_true(b.is_valid())
+	for index: int in range(a.slots.size()):
+		assert_eq(a.slots[index].transform, b.slots[index].transform)
+	_assert_contained_without_overlap(section, a)

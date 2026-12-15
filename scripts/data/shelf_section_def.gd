@@ -1,7 +1,7 @@
 class_name ShelfSectionDef
 extends Resource
 
-enum FillPattern { FRONT_TO_BACK, STACKED, LEANING_BOOKS }
+enum FillPattern { FRONT_TO_BACK, STACKED, LEANING_BOOKS, HANGING_HOOKS, CRATE_BIN }
 
 @export var id: StringName = &""
 @export var accepted_category: CategoryDef
@@ -39,6 +39,8 @@ func validate() -> PackedStringArray:
 		issues.append("section: grid must contain 1–120 cells")
 	if not cell_size.is_finite() or cell_size.x <= 0.0 or cell_size.y <= 0.0 or cell_size.z <= 0.0:
 		issues.append("section: invalid cell size")
+	if fill_pattern == FillPattern.HANGING_HOOKS and grid_size.z != 1:
+		issues.append("section: hanging hooks require a single depth row")
 	if not FillPattern.values().has(fill_pattern):
 		issues.append("section: invalid fill pattern")
 	return issues

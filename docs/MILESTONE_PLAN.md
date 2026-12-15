@@ -1,7 +1,7 @@
 # Deep Shelter — Milestone Plan
 
 Status: design approved; M0–M4 systems implemented and audited through 2026-12-14. Current progression evidence and remaining acceptance gaps are recorded in `M4_REPORT.md`.
-Current milestone: M4 handoff. Economy, all upgrade adapters, utilities, terminal/clipboard and deterministic pacing scenarios are implemented. Manual M4 acceptance, M2 timing and M3 hardware/graphics gates remain open. M5 has not started.
+Current milestone: M5 implementation, authorized by the user after the M4 handoff. Economy, all upgrade adapters, utilities, terminal/clipboard and deterministic pacing scenarios are implemented. Manual M4 acceptance, M2 timing and M3 hardware/graphics gates remain open. M5 is in progress; M6 has not started.
 
 ## Working agreement
 

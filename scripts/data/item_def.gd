@@ -20,3 +20,5 @@ enum MaterialSound { METAL, GLASS, CARDBOARD, PAPER, PLASTIC, CLOTH, WOOD }
 @export_range(0.01, 10.0) var weight_feel: float = 0.3
 @export var lore: LoreEntry
 @export var is_collectible: bool = false
+
+@export var collection_index: int = -1

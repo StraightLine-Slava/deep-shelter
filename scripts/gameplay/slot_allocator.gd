@@ -51,6 +51,8 @@ static func plan(section: ShelfSectionDef, counts: Dictionary[StringName, int], 
 			var size: Vector3 = _rotated_size(item.slot_footprint, angle)
 			var taper: float = float(cell.y) * 0.5 if section.fill_pattern == ShelfSectionDef.FillPattern.STACKED else 0.0
 			var center: Vector3 = Vector3((float(cell.x) + float(span.x) * 0.5 + taper) * section.cell_size.x, float(cell.y) * section.cell_size.y + size.y * 0.5, -(float(cell.z) + float(span.z) * 0.5) * section.cell_size.z)
+			if section.fill_pattern == ShelfSectionDef.FillPattern.HANGING_HOOKS:
+				center.y = float(cell.y + span.y) * section.cell_size.y - size.y * 0.5
 			slot.transform = Transform3D(rotation, center)
 			slot.bounds = AABB(center - size * 0.5, size)
 			result.slots.append(slot)
@@ -65,6 +67,8 @@ static func _rotated_size(size: Vector3, angle: float) -> Vector3:
 	return Vector3(absf(cos(angle)) * size.x + absf(sin(angle)) * size.y, absf(sin(angle)) * size.x + absf(cos(angle)) * size.y, size.z)
 
 static func _find_cell(section: ShelfSectionDef, span: Vector3i, occupied: Dictionary[Vector3i, bool], previous: Vector3i) -> Vector3i:
+	if section.fill_pattern == ShelfSectionDef.FillPattern.CRATE_BIN:
+		return _find_crate_cell(section, span, occupied, previous)
 	for y: int in range(previous.y, section.grid_size.y - span.y + 1):
 		var start_z: int = previous.z if y == previous.y else 0
 		for z: int in range(start_z, section.grid_size.z - span.z + 1):
@@ -78,4 +82,23 @@ static func _find_cell(section: ShelfSectionDef, span: Vector3i, occupied: Dicti
 								free = false
 				if free:
 					return Vector3i(x, y, z)
+	return Vector3i(-1, -1, -1)
+
+static func _find_crate_cell(section: ShelfSectionDef, span: Vector3i, occupied: Dictionary[Vector3i, bool], previous: Vector3i) -> Vector3i:
+	# Each column fills bottom-to-top before the next column; all slots remain
+	# axis aligned and reserve the complete footprint, including larger items.
+	var start: int = 0 if previous.x < 0 else previous.y + section.grid_size.y * (previous.x + section.grid_size.x * previous.z) + 1
+	for index: int in range(start, section.capacity()):
+		var column: int = floori(float(index) / float(section.grid_size.y))
+		var cell: Vector3i = Vector3i(column % section.grid_size.x, index % section.grid_size.y, floori(float(column) / float(section.grid_size.x)))
+		if cell.x + span.x > section.grid_size.x or cell.y + span.y > section.grid_size.y or cell.z + span.z > section.grid_size.z:
+			continue
+		var free: bool = true
+		for x: int in range(span.x):
+			for y: int in range(span.y):
+				for z: int in range(span.z):
+					if occupied.has(cell + Vector3i(x, y, z)):
+						free = false
+		if free:
+			return cell
 	return Vector3i(-1, -1, -1)

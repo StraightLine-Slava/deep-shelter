@@ -28,6 +28,12 @@ func _ready() -> void:
 	for x: float in [-thickness * 0.5, volume.x + thickness * 0.5]:
 		_box(Vector3(thickness, global_position.y + volume.y, thickness), Vector3(x, (volume.y - global_position.y) * 0.5, 0))
 		_box(Vector3(thickness, global_position.y + volume.y, thickness), Vector3(x, (volume.y - global_position.y) * 0.5, -volume.z))
+	if definition.fill_pattern == ShelfSectionDef.FillPattern.HANGING_HOOKS:
+		for x: int in range(definition.grid_size.x):
+			for y: int in range(definition.grid_size.y):
+				_box(Vector3(0.018, 0.04, volume.z * 0.6), Vector3((float(x) + 0.5) * definition.cell_size.x, float(y + 1) * definition.cell_size.y, -volume.z * 0.5), false)
+	elif definition.fill_pattern == ShelfSectionDef.FillPattern.CRATE_BIN:
+		_box(Vector3(volume.x, volume.y * 0.2, thickness), Vector3(volume.x * 0.5, volume.y * 0.1, 0), false)
 	var plate_width: float = maxf(volume.x + thickness * 2.0, definition.plate_min_width)
 	_box(Vector3(plate_width, definition.plate_height, thickness), Vector3(volume.x * 0.5, volume.y + definition.plate_offset, -thickness))
 	_box(Vector3(thickness, definition.plate_offset, thickness), Vector3(volume.x * 0.5, volume.y + definition.plate_offset * 0.5, -thickness))
