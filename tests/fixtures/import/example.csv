@@ -1,0 +1,2 @@
+file,id,category,name_key,subcategory,meters_per_unit,max_stack,material_sound
+offset_case.gltf,pipeline_case,res://data/categories/bunker/b_tools.tres,ITEM_IMPORT_CASE,case,0.08,20,0

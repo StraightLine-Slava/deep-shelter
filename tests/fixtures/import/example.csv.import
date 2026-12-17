@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://ymh5jeon65fk"
+
+[deps]
+
+files=["res://tests/fixtures/import/example.id.translation", "res://tests/fixtures/import/example.category.translation", "res://tests/fixtures/import/example.name.translation", "res://tests/fixtures/import/example.subcategory.translation", "res://tests/fixtures/import/example.meters.translation", "res://tests/fixtures/import/example.max.translation", "res://tests/fixtures/import/example.material.translation"]
+
+source_file="res://tests/fixtures/import/example.csv"
+dest_files=["res://tests/fixtures/import/example.id.translation", "res://tests/fixtures/import/example.category.translation", "res://tests/fixtures/import/example.name.translation", "res://tests/fixtures/import/example.subcategory.translation", "res://tests/fixtures/import/example.meters.translation", "res://tests/fixtures/import/example.max.translation", "res://tests/fixtures/import/example.material.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

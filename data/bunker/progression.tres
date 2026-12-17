@@ -1,0 +1,156 @@
+[gd_resource type="Resource" script_class="ProgressionCatalog" format=3]
+[ext_resource type="Script" path="res://scripts/data/progression_catalog.gd" id="catalog"]
+[ext_resource type="Script" path="res://scripts/data/achievement_def.gd" id="achievement"]
+[ext_resource type="Script" path="res://scripts/data/upgrade_def.gd" id="upgrade"]
+[ext_resource type="Script" path="res://scripts/data/economy_def.gd" id="economy"]
+[ext_resource type="Resource" path="res://data/upgrades/capacity.tres" id="capacity"]
+[ext_resource type="Resource" path="res://data/upgrades/sweep.tres" id="sweep"]
+[ext_resource type="Resource" path="res://data/upgrades/speed.tres" id="speed"]
+[ext_resource type="Resource" path="res://data/upgrades/jump.tres" id="jump"]
+[ext_resource type="Resource" path="res://data/upgrades/label.tres" id="label"]
+[ext_resource type="Resource" path="res://data/upgrades/magnet.tres" id="magnet"]
+[ext_resource type="Resource" path="res://data/upgrades/compass.tres" id="compass"]
+[ext_resource type="Resource" path="res://data/upgrades/scanner.tres" id="scanner"]
+[ext_resource type="Resource" path="res://data/upgrades/mixed.tres" id="mixed"]
+[ext_resource type="Resource" path="res://data/upgrades/chute.tres" id="chute"]
+[ext_resource type="Resource" path="res://data/upgrades/cart.tres" id="cart"]
+[ext_resource type="Resource" path="res://data/upgrades/radio.tres" id="radio"]
+[ext_resource type="Resource" path="res://data/upgrades/lamps.tres" id="lamps"]
+[ext_resource type="Resource" path="res://data/upgrades/poster.tres" id="poster"]
+[ext_resource type="Resource" path="res://data/upgrades/cat.tres" id="cat"]
+[ext_resource type="Resource" path="res://data/upgrades/flashlight.tres" id="flashlight"]
+[ext_resource type="Resource" path="res://data/upgrades/photo.tres" id="photo"]
+[sub_resource type="Resource" id="economy"]
+script=ExtResource("economy")
+section_stars=1
+shelf_stars=2
+room_stars=5
+discovery_stars=1
+trickle_stars=1
+trickle_interval=100
+tier_thresholds=PackedFloat32Array(0,0.25,0.6)
+[sub_resource type="Resource" id="a0"]
+script=ExtResource("achievement")
+id=&"first_item"
+name_key=&"ACH_FIRST_ITEM"
+metric=&"placements"
+threshold=1
+[sub_resource type="Resource" id="a1"]
+script=ExtResource("achievement")
+id=&"hundred"
+name_key=&"ACH_HUNDRED"
+metric=&"placements"
+threshold=100
+[sub_resource type="Resource" id="a2"]
+script=ExtResource("achievement")
+id=&"thousand"
+name_key=&"ACH_THOUSAND"
+metric=&"placements"
+threshold=1000
+[sub_resource type="Resource" id="a3"]
+script=ExtResource("achievement")
+id=&"five_thousand"
+name_key=&"ACH_FIVE_THOUSAND"
+metric=&"placements"
+threshold=5000
+[sub_resource type="Resource" id="a4"]
+script=ExtResource("achievement")
+id=&"section"
+name_key=&"ACH_SECTION"
+metric=&"sections"
+threshold=1
+[sub_resource type="Resource" id="a5"]
+script=ExtResource("achievement")
+id=&"ten_sections"
+name_key=&"ACH_TEN_SECTIONS"
+metric=&"sections"
+threshold=10
+[sub_resource type="Resource" id="a6"]
+script=ExtResource("achievement")
+id=&"fifty_sections"
+name_key=&"ACH_FIFTY_SECTIONS"
+metric=&"sections"
+threshold=50
+[sub_resource type="Resource" id="a7"]
+script=ExtResource("achievement")
+id=&"shelf"
+name_key=&"ACH_SHELF"
+metric=&"shelves"
+threshold=1
+[sub_resource type="Resource" id="a8"]
+script=ExtResource("achievement")
+id=&"robots"
+name_key=&"ACH_ROBOTS"
+metric=&"collectibles"
+threshold=48
+[sub_resource type="Resource" id="a9"]
+script=ExtResource("achievement")
+id=&"room"
+name_key=&"ACH_ROOM"
+metric=&"rooms"
+threshold=1
+[sub_resource type="Resource" id="a10"]
+script=ExtResource("achievement")
+id=&"five_rooms"
+name_key=&"ACH_FIVE_ROOMS"
+metric=&"rooms"
+threshold=5
+[sub_resource type="Resource" id="a11"]
+script=ExtResource("achievement")
+id=&"discovery"
+name_key=&"ACH_DISCOVERY"
+metric=&"categories"
+threshold=3
+[sub_resource type="Resource" id="a12"]
+script=ExtResource("achievement")
+id=&"purchase"
+name_key=&"ACH_PURCHASE"
+metric=&"purchases"
+threshold=1
+[sub_resource type="Resource" id="a13"]
+script=ExtResource("achievement")
+id=&"ten_purchases"
+name_key=&"ACH_TEN_PURCHASES"
+metric=&"purchases"
+threshold=10
+[sub_resource type="Resource" id="a14"]
+script=ExtResource("achievement")
+id=&"cans"
+name_key=&"ACH_CANS"
+metric=&"food"
+threshold=500
+[sub_resource type="Resource" id="a15"]
+script=ExtResource("achievement")
+id=&"books"
+name_key=&"ACH_BOOKS"
+metric=&"books"
+threshold=100
+[sub_resource type="Resource" id="a16"]
+script=ExtResource("achievement")
+id=&"archive"
+name_key=&"ACH_ARCHIVE"
+metric=&"lore"
+threshold=24
+[sub_resource type="Resource" id="a17"]
+script=ExtResource("achievement")
+id=&"chute"
+name_key=&"ACH_CHUTE"
+metric=&"chute"
+threshold=50
+[sub_resource type="Resource" id="a18"]
+script=ExtResource("achievement")
+id=&"cart"
+name_key=&"ACH_CART"
+metric=&"cart"
+threshold=50
+[sub_resource type="Resource" id="a19"]
+script=ExtResource("achievement")
+id=&"scanner"
+name_key=&"ACH_SCANNER"
+metric=&"scanner"
+threshold=10
+[resource]
+script=ExtResource("catalog")
+economy=SubResource("economy")
+upgrades=Array[ExtResource("upgrade")]([ExtResource("capacity"),ExtResource("sweep"),ExtResource("speed"),ExtResource("jump"),ExtResource("label"),ExtResource("magnet"),ExtResource("compass"),ExtResource("scanner"),ExtResource("mixed"),ExtResource("chute"),ExtResource("cart"),ExtResource("radio"),ExtResource("lamps"),ExtResource("poster"),ExtResource("cat"),ExtResource("flashlight"),ExtResource("photo")])
+achievements=Array[ExtResource("achievement")]([SubResource("a0"),SubResource("a1"),SubResource("a2"),SubResource("a3"),SubResource("a4"),SubResource("a5"),SubResource("a6"),SubResource("a7"),SubResource("a8"),SubResource("a9"),SubResource("a10"),SubResource("a11"),SubResource("a12"),SubResource("a13"),SubResource("a14"),SubResource("a15"),SubResource("a16"),SubResource("a17"),SubResource("a18"),SubResource("a19")])

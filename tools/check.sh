@@ -68,4 +68,11 @@ grep -qx 'ROOM_READY items=30 sections=3' "$artifact_dir/pantry.log"
 run_checked progression "$GODOT_BIN" --headless --path "$PWD" res://scenes/rooms/progression_room.tscn -- --room-smoke
 grep -qx 'ROOM_READY items=60 sections=6' "$artifact_dir/progression.log"
 run_checked lightmap "$GODOT_BIN" --headless --path "$PWD" --script tools/verify_pantry_bake.gd
+run_checked bunker_lightmap "$GODOT_BIN" --headless --path "$PWD" --script tools/verify_pantry_bake.gd -- --bunker
+run_checked bunker "$GODOT_BIN" --headless --path "$PWD" res://scenes/rooms/bunker.tscn -- --room-smoke
+grep -qx 'ROOM_READY items=7752 sections=80' "$artifact_dir/bunker.log"
+run_checked bunker_content "$GODOT_BIN" --headless --path "$PWD" --script tools/validate_bunker.gd -- --playthrough
+grep -q '^BUNKER_CONTENT_OK ' "$artifact_dir/bunker_content.log"
+run_checked bunker_navigation "$GODOT_BIN" --headless --path "$PWD" --fixed-fps 60 res://tools/verify_bunker_navigation.tscn
+grep -qx 'BUNKER_NAVIGATION_OK checkpoints=39' "$artifact_dir/bunker_navigation.log"
 echo "All checks passed. Reports: $artifact_dir"

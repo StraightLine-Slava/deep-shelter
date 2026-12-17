@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="ProgressionTuning" format=3]
+[ext_resource type="Script" path="res://scripts/data/progression_tuning.gd" id="s"]
+[ext_resource type="Resource" path="res://data/bunker/progression.tres" id="catalog"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/station1.wav" id="radio0"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/station2.wav" id="radio1"]
+[resource]
+script=ExtResource("s")
+catalog=ExtResource("catalog")
+shelf_groups={"food":PackedStringArray("pantry","pantry_upper"),"supplies":PackedStringArray("stores","stores_upper"),"books":PackedStringArray("library","library_upper")}
+radio_tracks=Array[AudioStream]([ExtResource("radio0"),ExtResource("radio1")])
+terminal_position=Vector3(21.22,1.22,-22.14)
+cart_position=Vector3(15,0,-16)
+chute_position=Vector3(2.5,0.0,2.2)
+cat_position=Vector3(18,0,-19)
+poster_position=Vector3(10.15,1.8,-24)
+cart_speed=3.5
+cart_follow_distance=1.25
+cat_speed=1.5
+cat_stop_distance=1.0
+scanner_duration=3.0
+scanner_cooldown=10.0
+scanner_max_extent=0.65
+magnet_interval=0.18
+chute_interval=0.35
+chute_flight_seconds=1.0
+chute_capacity=80
+pipe_height=2.9
+test_budget=500
+
+cat_home_bounds=AABB(10.0,-0.2,-28.0,16,4,16)

@@ -44,6 +44,8 @@ func bake(parent: Node, settings: PileBakeSettings) -> PileData:
 	data.engine_version = Engine.get_version_info().string
 	for index: int in range(settings.count):
 		var type: int = random.randi_range(0, settings.items.size() - 1) if settings.weights.is_empty() else random.rand_weighted(settings.weights)
+		if not settings.type_sequence.is_empty():
+			type = settings.type_sequence[index]
 		var item: ItemDef = settings.items[type]
 		var body: RigidBody3D = RigidBody3D.new()
 		body.mass = item.weight_feel

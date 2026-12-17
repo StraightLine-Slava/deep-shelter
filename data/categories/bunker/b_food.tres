@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="CategoryDef" format=3]
+[ext_resource type="Script" path="res://scripts/data/category_def.gd" id="script"]
+[resource]
+script=ExtResource("script")
+id=&"b_food"
+name_key=&"CAT_B_FOOD"
+color=Color(0.64,0.58,0.34,1)
+icon_shape=2
+floor_zone=&"lower"
+achievement_metric=&"food"

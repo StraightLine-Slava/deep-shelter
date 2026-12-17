@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="CategoryDef" format=3]
+[ext_resource type="Script" path="res://scripts/data/category_def.gd" id="script"]
+[resource]
+script=ExtResource("script")
+id=&"b_medicine"
+name_key=&"CAT_B_MEDICINE"
+color=Color(0.67,0.67,0.51,1)
+icon_shape=0
+floor_zone=&"upper"
+achievement_metric=&""

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ContentCatalog" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/category_def.gd" id="1_als83"]
+[ext_resource type="Resource" path="res://data/categories/bunker/b_tools.tres" id="2_frnj2"]
+[ext_resource type="Script" path="res://scripts/data/item_def.gd" id="3_538oh"]
+[ext_resource type="Resource" path="res://data/items/imported/example/pipeline_case.tres" id="4_rer87"]
+[ext_resource type="Script" path="res://scripts/data/content_catalog.gd" id="5_qtri3"]
+
+[resource]
+script = ExtResource("5_qtri3")
+categories = Array[ExtResource("1_als83")]([ExtResource("2_frnj2")])
+items = Array[ExtResource("3_538oh")]([ExtResource("4_rer87")])

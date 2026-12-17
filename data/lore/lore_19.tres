@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="LoreEntry" format=3]
+[ext_resource type="Script" path="res://scripts/data/lore_entry.gd" id="script"]
+[resource]
+script=ExtResource("script")
+id=&"lore_19"
+title_key=&"LORE_LORE_19"
+transcript_key=&"LORE_LORE_19_TEXT"
+medium=0

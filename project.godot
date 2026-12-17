@@ -77,7 +77,7 @@ window/stretch/mode="canvas_items"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/pantry_bake/plugin.cfg", "res://addons/gut/plugin.cfg")
+enabled=PackedStringArray("res://addons/pantry_bake/plugin.cfg", "res://addons/gut/plugin.cfg", "res://addons/item_workshop/plugin.cfg")
 
 [input]
 

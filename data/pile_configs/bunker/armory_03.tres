@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="PileBakeSettings" format=3]
+[ext_resource type="Script" path="res://scripts/data/pile_bake_settings.gd" id="s"]
+[ext_resource type="Script" path="res://scripts/data/item_def.gd" id="item"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_protection_06.tres" id="i0"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_protection_01.tres" id="i1"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_protection_02.tres" id="i2"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_protection_07.tres" id="i3"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_protection_11.tres" id="i4"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_protection_08.tres" id="i5"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_protection_03.tres" id="i6"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_protection_10.tres" id="i7"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_protection_12.tres" id="i8"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_protection_04.tres" id="i9"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_protection_09.tres" id="i10"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_protection_05.tres" id="i11"]
+[resource]
+script=ExtResource("s")
+pile_id=&"armory_03"
+items=Array[ExtResource("item")]([ExtResource("i0"),ExtResource("i1"),ExtResource("i2"),ExtResource("i3"),ExtResource("i4"),ExtResource("i5"),ExtResource("i6"),ExtResource("i7"),ExtResource("i8"),ExtResource("i9"),ExtResource("i10"),ExtResource("i11")])
+type_sequence=PackedInt32Array(0,1,2,3,4,0,5,6,5,7,7,3,6,5,8,6,2,0,9,0,10,3,9,7,10,0,10,6,6,3,5,10,4,4,9,3,6,11,5,5,10,5,7,6,1,9,0,4,8,0,6,0,1,1,3,10,4,3,10,7,9,4,3,8,5,3,4,10,8,5,3,0,7,4,10,4,2,0,10,3,10,4,1,8,11,10,9,7,2,2,3,11,0,2,5,4,5,0,1,11,10,0,11,7,9,10,3,6,6,0,8,3,0,6,0,7,6,7,7,6,5,4,0,1,3,10,5,7,1,3,10,2,9,7,5,11,4,0,10,10,11,1,5,4,9,0,3,1,2,0,0,1,3,5,5,6,3,2,10,10,11,5,9,0,1,2,6,2,4,9,10,9,1,5,4,11,11,11,3,0,7,3,6,0,0,6,2,1,5,11,7,5)
+count=192
+first_instance_id=7169
+seed_value=9155
+area=Vector3(3.4,4,3.4)
+maximum_frames=3600
+sleep_confirmation_frames=30

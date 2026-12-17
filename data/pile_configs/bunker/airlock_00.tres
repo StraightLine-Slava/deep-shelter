@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="PileBakeSettings" format=3]
+[ext_resource type="Script" path="res://scripts/data/pile_bake_settings.gd" id="s"]
+[ext_resource type="Script" path="res://scripts/data/item_def.gd" id="item"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_survival_11.tres" id="i0"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_survival_09.tres" id="i1"]
+[ext_resource type="Resource" path="res://data/items/bunker/robot_10.tres" id="i2"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_survival_02.tres" id="i3"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_survival_06.tres" id="i4"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_survival_04.tres" id="i5"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_survival_12.tres" id="i6"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_survival_03.tres" id="i7"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_survival_08.tres" id="i8"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_survival_01.tres" id="i9"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_survival_10.tres" id="i10"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_survival_05.tres" id="i11"]
+[ext_resource type="Resource" path="res://data/items/bunker/robot_37.tres" id="i12"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_survival_07.tres" id="i13"]
+[ext_resource type="Resource" path="res://data/items/bunker/find_lore_10.tres" id="i14"]
+[ext_resource type="Resource" path="res://data/items/bunker/robot_01.tres" id="i15"]
+[ext_resource type="Resource" path="res://data/items/bunker/find_lore_19.tres" id="i16"]
+[ext_resource type="Resource" path="res://data/items/bunker/find_lore_01.tres" id="i17"]
+[ext_resource type="Resource" path="res://data/items/bunker/robot_19.tres" id="i18"]
+[ext_resource type="Resource" path="res://data/items/bunker/robot_46.tres" id="i19"]
+[ext_resource type="Resource" path="res://data/items/bunker/robot_28.tres" id="i20"]
+[resource]
+script=ExtResource("s")
+pile_id=&"airlock_00"
+items=Array[ExtResource("item")]([ExtResource("i0"),ExtResource("i1"),ExtResource("i2"),ExtResource("i3"),ExtResource("i4"),ExtResource("i5"),ExtResource("i6"),ExtResource("i7"),ExtResource("i8"),ExtResource("i9"),ExtResource("i10"),ExtResource("i11"),ExtResource("i12"),ExtResource("i13"),ExtResource("i14"),ExtResource("i15"),ExtResource("i16"),ExtResource("i17"),ExtResource("i18"),ExtResource("i19"),ExtResource("i20")])
+type_sequence=PackedInt32Array(0,1,0,2,3,1,4,5,3,1,6,6,3,3,1,7,8,5,8,9,10,9,11,10,5,6,3,0,5,11,1,10,7,0,4,4,11,8,3,4,10,4,6,3,11,5,7,11,12,4,10,13,1,6,0,6,3,6,1,9,13,4,6,7,13,13,1,13,13,10,13,11,4,7,7,11,3,7,11,5,4,9,14,4,0,4,6,4,9,5,7,13,13,13,8,5,0,13,0,9,13,4,4,1,1,5,9,8,6,9,3,5,5,6,4,13,5,11,9,11,6,13,9,3,9,5,8,1,11,7,1,5,7,6,4,3,10,15,7,13,11,0,9,7,16,1,1,3,17,3,1,11,3,18,0,0,19,9,11,6,8,11,4,11,11,6,13,5,7,3,5,7,4,7,8,8,11,1,6,3,13,13,10,9,10,0,3,20,5,9,0,3,8,5,8,4,5,5,8,10,4)
+count=201
+first_instance_id=0
+seed_value=1986
+area=Vector3(3.4,4,3.4)
+maximum_frames=3600
+sleep_confirmation_frames=30

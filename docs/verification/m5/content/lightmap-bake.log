@@ -1,0 +1,10 @@
+BAKE_INPUT res://assets/placeholder/bunker/bunker.lmbake meshes=561
+Done baking lightmaps in 00:03:39.01.
+PANTRY_BAKE_RETURNED res://assets/placeholder/bunker/bunker.lmbake
+ERROR: Can't use get_node() with absolute paths from outside the active scene tree.
+   at: get_node_or_null (scene/main/node.cpp:1910)
+WARNING: 7 RIDs of type "Texture" were leaked.
+   at: finalize (servers/rendering/rendering_device.cpp:8900)
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+{"baked_users":483,"probe_check":"unavailable_headless","textures":[{"height":512,"layers":8,"width":512}]}

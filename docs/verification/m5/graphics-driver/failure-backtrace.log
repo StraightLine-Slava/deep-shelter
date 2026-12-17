@@ -1,0 +1,55 @@
+warning: Error disabling address space randomization: Operation not permitted
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+[Detaching after vfork from child process 1183]
+[New Thread 0x7f77b52646c0 (LWP 1184)]
+[New Thread 0x7f77b4a3a6c0 (LWP 1185)]
+[New Thread 0x7f77b42396c0 (LWP 1186)]
+[New Thread 0x7f77b3a386c0 (LWP 1187)]
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+[Detaching after fork from child process 1188]
+[Detaching after fork from child process 1189]
+[Detaching after fork from child process 1195]
+[New Thread 0x7f779a42a6c0 (LWP 1201)]
+[New Thread 0x7f7799c296c0 (LWP 1202)]
+[New Thread 0x7f77994286c0 (LWP 1203)]
+[New Thread 0x7f7798c276c0 (LWP 1204)]
+[New Thread 0x7f778bfff6c0 (LWP 1205)]
+[New Thread 0x7f779821a6c0 (LWP 1206)]
+[New Thread 0x7f778b7fe6c0 (LWP 1207)]
+[Thread 0x7f779821a6c0 (LWP 1206) exited]
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+[New Thread 0x7f778ae046c0 (LWP 1208)]
+[Detaching after fork from child process 1209]
+[New Thread 0x7f778a6036c0 (LWP 1210)]
+[New Thread 0x7f7789e026c0 (LWP 1211)]
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+[New Thread 0x7f7788b7a6c0 (LWP 1212)]
+
+[New Thread 0x7f77773ff6c0 (LWP 1218)]
+[Thread 0x7f778b7fe6c0 (LWP 1207) exited]
+CAPTURE_INIT occlusion=true
+CAPTURE_LOADED
+CAPTURE_READY
+[New Thread 0x7f7774bfd6c0 (LWP 1251)]
+[Thread 0x7f7774bfd6c0 (LWP 1251) exited]
+
+Thread 6 "llvmpipe-0" received signal SIGILL, Illegal instruction.
+[Switching to Thread 0x7f779a42a6c0 (LWP 1201)]
+0x00007f77883083f5 in ?? ()
+   0x7f77883083e5:	leave
+   0x7f77883083e6:	vpextrd $0x2,%xmm3,%r10d
+   0x7f77883083ec:	movslq %r10d,%r10
+   0x7f77883083ef:	vpextrd $0x3,%xmm3,%r11d
+=> 0x7f77883083f5:	vmovw  (%rcx,%rax,1),%xmm3
+   0x7f77883083fc:	vpinsrw $0x1,(%rdx,%rax,1),%xmm3,%xmm3
+   0x7f7788308402:	vpinsrw $0x2,(%rsi,%rax,1),%xmm3,%xmm3
+   0x7f7788308408:	vpinsrw $0x3,(%rdi,%rax,1),%xmm3,%xmm3
+   0x7f778830840e:	vpinsrw $0x4,(%r8,%rax,1),%xmm3,%xmm3
+   0x7f7788308415:	vpinsrw $0x5,(%r9,%rax,1),%xmm3,%xmm3
+#0  0x00007f77883083f5 in ?? ()
+#1  0x00007f7788306988 in ?? ()
+#2  0x32a710003b482d1b in ?? ()
+#3  0x00001e002fd6c429 in ?? ()
+#4  0x0000000000000000 in ?? ()

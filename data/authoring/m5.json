@@ -1,0 +1,4459 @@
+{
+  "version": 1,
+  "seed": 1986,
+  "required_items": 7680,
+  "categories": [
+    {
+      "id": "b_survival",
+      "en": "SURVIVAL",
+      "ru": "ВЫЖИВАНИЕ",
+      "room": "airlock",
+      "sections": 8,
+      "subcategories": [
+        "lighting",
+        "camping",
+        "navigation"
+      ],
+      "color": [
+        0.58,
+        0.65,
+        0.42
+      ],
+      "shape": 0,
+      "floor": "upper",
+      "pattern": 0,
+      "achievement_metric": ""
+    },
+    {
+      "id": "b_tools",
+      "en": "TOOLS",
+      "ru": "ИНСТРУМЕНТЫ",
+      "room": "workshop",
+      "sections": 10,
+      "subcategories": [
+        "fasteners",
+        "hand_tools",
+        "measuring",
+        "repairs"
+      ],
+      "color": [
+        0.65,
+        0.52,
+        0.28
+      ],
+      "shape": 1,
+      "floor": "upper",
+      "pattern": 0,
+      "achievement_metric": ""
+    },
+    {
+      "id": "b_tech",
+      "en": "ELECTRONICS",
+      "ru": "ЭЛЕКТРОНИКА",
+      "room": "workshop",
+      "sections": 6,
+      "subcategories": [
+        "components",
+        "cables",
+        "instruments"
+      ],
+      "color": [
+        0.32,
+        0.57,
+        0.54
+      ],
+      "shape": 2,
+      "floor": "upper",
+      "pattern": 0,
+      "achievement_metric": ""
+    },
+    {
+      "id": "b_books",
+      "en": "LIBRARY",
+      "ru": "БИБЛИОТЕКА",
+      "room": "library",
+      "sections": 8,
+      "subcategories": [
+        "manuals",
+        "fiction",
+        "reference",
+        "radio"
+      ],
+      "color": [
+        0.39,
+        0.48,
+        0.64
+      ],
+      "shape": 3,
+      "floor": "upper",
+      "pattern": 2,
+      "achievement_metric": "books"
+    },
+    {
+      "id": "b_medicine",
+      "en": "MEDICINE",
+      "ru": "МЕДИЦИНА",
+      "room": "infirmary",
+      "sections": 8,
+      "subcategories": [
+        "dressings",
+        "hygiene",
+        "bottles",
+        "equipment"
+      ],
+      "color": [
+        0.67,
+        0.67,
+        0.51
+      ],
+      "shape": 0,
+      "floor": "upper",
+      "pattern": 0,
+      "achievement_metric": ""
+    },
+    {
+      "id": "b_household",
+      "en": "HOUSEHOLD",
+      "ru": "БЫТ",
+      "room": "living",
+      "sections": 10,
+      "subcategories": [
+        "kitchen",
+        "linen",
+        "cleaning",
+        "pets"
+      ],
+      "color": [
+        0.59,
+        0.45,
+        0.32
+      ],
+      "shape": 1,
+      "floor": "upper",
+      "pattern": 4,
+      "achievement_metric": ""
+    },
+    {
+      "id": "b_food",
+      "en": "PANTRY",
+      "ru": "ПРОДУКТЫ",
+      "room": "pantry",
+      "sections": 10,
+      "subcategories": [
+        "vegetables",
+        "fruit",
+        "grains",
+        "preserves"
+      ],
+      "color": [
+        0.64,
+        0.58,
+        0.34
+      ],
+      "shape": 2,
+      "floor": "lower",
+      "pattern": 0,
+      "achievement_metric": "food"
+    },
+    {
+      "id": "b_drinks",
+      "en": "DRINKS",
+      "ru": "НАПИТКИ",
+      "room": "cold",
+      "sections": 8,
+      "subcategories": [
+        "water",
+        "juice",
+        "concentrate"
+      ],
+      "color": [
+        0.32,
+        0.54,
+        0.59
+      ],
+      "shape": 3,
+      "floor": "lower",
+      "pattern": 0,
+      "achievement_metric": ""
+    },
+    {
+      "id": "b_protection",
+      "en": "PROTECTIVE GEAR",
+      "ru": "ЗАЩИТНОЕ СНАРЯЖЕНИЕ",
+      "room": "armory",
+      "sections": 8,
+      "subcategories": [
+        "eye_protection",
+        "equipment",
+        "maintenance"
+      ],
+      "color": [
+        0.47,
+        0.55,
+        0.39
+      ],
+      "shape": 0,
+      "floor": "lower",
+      "pattern": 0,
+      "achievement_metric": ""
+    },
+    {
+      "id": "b_energy",
+      "en": "POWER SUPPLIES",
+      "ru": "ЭНЕРГОСНАБЖЕНИЕ",
+      "room": "generator",
+      "sections": 4,
+      "subcategories": [
+        "cells",
+        "fuel",
+        "spares"
+      ],
+      "color": [
+        0.63,
+        0.51,
+        0.34
+      ],
+      "shape": 1,
+      "floor": "lower",
+      "pattern": 4,
+      "achievement_metric": ""
+    }
+  ],
+  "items": [
+    {
+      "id": "b_survival_01",
+      "en": "Pocket torch",
+      "ru": "Карманный фонарь",
+      "category": "b_survival",
+      "subcategory": "lighting",
+      "kind": "torch",
+      "size": [
+        0.21,
+        0.18,
+        0.18
+      ],
+      "color": [
+        0.58,
+        0.65,
+        0.42
+      ],
+      "sound": 0,
+      "count": 64
+    },
+    {
+      "id": "b_survival_02",
+      "en": "Storm matches",
+      "ru": "Штормовые спички",
+      "category": "b_survival",
+      "subcategory": "camping",
+      "kind": "box",
+      "size": [
+        0.21,
+        0.18,
+        0.18
+      ],
+      "color": [
+        0.58,
+        0.65,
+        0.42
+      ],
+      "sound": 0,
+      "count": 64
+    },
+    {
+      "id": "b_survival_03",
+      "en": "Compass",
+      "ru": "Компас",
+      "category": "b_survival",
+      "subcategory": "navigation",
+      "kind": "bottle",
+      "size": [
+        0.14,
+        0.24,
+        0.14
+      ],
+      "color": [
+        0.58,
+        0.65,
+        0.42
+      ],
+      "sound": 1,
+      "count": 64
+    },
+    {
+      "id": "b_survival_04",
+      "en": "Whistle",
+      "ru": "Свисток",
+      "category": "b_survival",
+      "subcategory": "lighting",
+      "kind": "torch",
+      "size": [
+        0.21,
+        0.18,
+        0.18
+      ],
+      "color": [
+        0.58,
+        0.65,
+        0.42
+      ],
+      "sound": 0,
+      "count": 64
+    },
+    {
+      "id": "b_survival_05",
+      "en": "Cord reel",
+      "ru": "Катушка шнура",
+      "category": "b_survival",
+      "subcategory": "camping",
+      "kind": "box",
+      "size": [
+        0.21,
+        0.18,
+        0.18
+      ],
+      "color": [
+        0.58,
+        0.65,
+        0.42
+      ],
+      "sound": 0,
+      "count": 64
+    },
+    {
+      "id": "b_survival_06",
+      "en": "Water tablets",
+      "ru": "Таблетки для воды",
+      "category": "b_survival",
+      "subcategory": "navigation",
+      "kind": "bottle",
+      "size": [
+        0.14,
+        0.24,
+        0.14
+      ],
+      "color": [
+        0.58,
+        0.65,
+        0.42
+      ],
+      "sound": 1,
+      "count": 64
+    },
+    {
+      "id": "b_survival_07",
+      "en": "Signal mirror",
+      "ru": "Сигнальное зеркало",
+      "category": "b_survival",
+      "subcategory": "lighting",
+      "kind": "torch",
+      "size": [
+        0.21,
+        0.18,
+        0.18
+      ],
+      "color": [
+        0.58,
+        0.65,
+        0.42
+      ],
+      "sound": 0,
+      "count": 64
+    },
+    {
+      "id": "b_survival_08",
+      "en": "Pocket map",
+      "ru": "Карманная карта",
+      "category": "b_survival",
+      "subcategory": "camping",
+      "kind": "box",
+      "size": [
+        0.21,
+        0.18,
+        0.18
+      ],
+      "color": [
+        0.58,
+        0.65,
+        0.42
+      ],
+      "sound": 0,
+      "count": 64
+    },
+    {
+      "id": "b_survival_09",
+      "en": "Emergency candle",
+      "ru": "Аварийная свеча",
+      "category": "b_survival",
+      "subcategory": "navigation",
+      "kind": "bottle",
+      "size": [
+        0.14,
+        0.24,
+        0.14
+      ],
+      "color": [
+        0.58,
+        0.65,
+        0.42
+      ],
+      "sound": 1,
+      "count": 64
+    },
+    {
+      "id": "b_survival_10",
+      "en": "Poncho pouch",
+      "ru": "Чехол с пончо",
+      "category": "b_survival",
+      "subcategory": "lighting",
+      "kind": "torch",
+      "size": [
+        0.21,
+        0.18,
+        0.18
+      ],
+      "color": [
+        0.58,
+        0.65,
+        0.42
+      ],
+      "sound": 0,
+      "count": 64
+    },
+    {
+      "id": "b_survival_11",
+      "en": "Fire starter",
+      "ru": "Огниво",
+      "category": "b_survival",
+      "subcategory": "camping",
+      "kind": "box",
+      "size": [
+        0.21,
+        0.18,
+        0.18
+      ],
+      "color": [
+        0.58,
+        0.65,
+        0.42
+      ],
+      "sound": 0,
+      "count": 64
+    },
+    {
+      "id": "b_survival_12",
+      "en": "Travel soap",
+      "ru": "Походное мыло",
+      "category": "b_survival",
+      "subcategory": "navigation",
+      "kind": "bottle",
+      "size": [
+        0.14,
+        0.24,
+        0.14
+      ],
+      "color": [
+        0.58,
+        0.65,
+        0.42
+      ],
+      "sound": 1,
+      "count": 64
+    },
+    {
+      "id": "b_tools_01",
+      "en": "Spanner",
+      "ru": "Гаечный ключ",
+      "category": "b_tools",
+      "subcategory": "fasteners",
+      "kind": "tool",
+      "size": [
+        0.18,
+        0.25,
+        0.1
+      ],
+      "color": [
+        0.65,
+        0.52,
+        0.28
+      ],
+      "sound": 0,
+      "count": 60
+    },
+    {
+      "id": "b_tools_02",
+      "en": "Pliers",
+      "ru": "Плоскогубцы",
+      "category": "b_tools",
+      "subcategory": "hand_tools",
+      "kind": "box",
+      "size": [
+        0.21,
+        0.18,
+        0.18
+      ],
+      "color": [
+        0.65,
+        0.52,
+        0.28
+      ],
+      "sound": 0,
+      "count": 60
+    },
+    {
+      "id": "b_tools_03",
+      "en": "Screwdriver",
+      "ru": "Отвёртка",
+      "category": "b_tools",
+      "subcategory": "measuring",
+      "kind": "reel",
+      "size": [
+        0.21,
+        0.18,
+        0.18
+      ],
+      "color": [
+        0.65,
+        0.52,
+        0.28
+      ],
+      "sound": 0,
+      "count": 60
+    },
+    {
+      "id": "b_tools_04",
+      "en": "Small hammer",
+      "ru": "Малый молоток",
+      "category": "b_tools",
+      "subcategory": "repairs",
+      "kind": "tool",
+      "size": [
+        0.18,
+        0.25,
+        0.1
+      ],
+      "color": [
+        0.65,
+        0.52,
+        0.28
+      ],
+      "sound": 0,
+      "count": 60
+    },
+    {
+      "id": "b_tools_05",
+      "en": "Steel rule",
+      "ru": "Стальная линейка",
+      "category": "b_tools",
+      "subcategory": "fasteners",
+      "kind": "box",
+      "size": [
+        0.21,
+        0.18,
+        0.18
+      ],
+      "color": [
+        0.65,
+        0.52,
+        0.28
+      ],
+      "sound": 0,
+      "count": 60
+    },
+    {
+      "id": "b_tools_06",
+      "en": "Measuring tape",
+      "ru": "Рулетка",
+      "category": "b_tools",
+      "subcategory": "hand_tools",
+      "kind": "reel",
+      "size": [
+        0.21,
+        0.18,
+        0.18
+      ],
+      "color": [
+        0.65,
+        0.52,
+        0.28
+      ],
+      "sound": 0,
+      "count": 60
+    },
+    {
+      "id": "b_tools_07",
+      "en": "Wood screws",
+      "ru": "Шурупы",
+      "category": "b_tools",
+      "subcategory": "measuring",
+      "kind": "tool",
+      "size": [
+        0.18,
+        0.25,
+        0.1
+      ],
+      "color": [
+        0.65,
+        0.52,
+        0.28
+      ],
+      "sound": 0,
+      "count": 60
+    },
+    {
+      "id": "b_tools_08",
+      "en": "Hex bolts",
+      "ru": "Болты",
+      "category": "b_tools",
+      "subcategory": "repairs",
+      "kind": "box",
+      "size": [
+        0.21,
+        0.18,
+        0.18
+      ],
+      "color": [
+        0.65,
+        0.52,
+        0.28
+      ],
+      "sound": 0,
+      "count": 60
+    },
+    {
+      "id": "b_tools_09",
+      "en": "Washers",
+      "ru": "Шайбы",
+      "category": "b_tools",
+      "subcategory": "fasteners",
+      "kind": "reel",
+      "size": [
+        0.21,
+        0.18,
+        0.18
+      ],
+      "color": [
+        0.65,
+        0.52,
+        0.28
+      ],
+      "sound": 0,
+      "count": 60
+    },
+    {
+      "id": "b_tools_10",
+      "en": "Wing nuts",
+      "ru": "Барашковые гайки",
+      "category": "b_tools",
+      "subcategory": "hand_tools",
+      "kind": "tool",
+      "size": [
+        0.18,
+        0.25,
+        0.1
+      ],
+      "color": [
+        0.65,
+        0.52,
+        0.28
+      ],
+      "sound": 0,
+      "count": 60
+    },
+    {
+      "id": "b_tools_11",
+      "en": "Sandpaper",
+      "ru": "Наждачная бумага",
+      "category": "b_tools",
+      "subcategory": "measuring",
+      "kind": "box",
+      "size": [
+        0.21,
+        0.18,
+        0.18
+      ],
+      "color": [
+        0.65,
+        0.52,
+        0.28
+      ],
+      "sound": 0,
+      "count": 60
+    },
+    {
+      "id": "b_tools_12",
+      "en": "Wood glue",
+      "ru": "Столярный клей",
+      "category": "b_tools",
+      "subcategory": "repairs",
+      "kind": "reel",
+      "size": [
+        0.21,
+        0.18,
+        0.18
+      ],
+      "color": [
+        0.65,
+        0.52,
+        0.28
+      ],
+      "sound": 0,
+      "count": 60
+    },
+    {
+      "id": "b_tools_13",
+      "en": "Brush",
+      "ru": "Кисть",
+      "category": "b_tools",
+      "subcategory": "fasteners",
+      "kind": "tool",
+      "size": [
+        0.18,
+        0.25,
+        0.1
+      ],
+      "color": [
+        0.65,
+        0.52,
+        0.28
+      ],
+      "sound": 0,
+      "count": 60
+    },
+    {
+      "id": "b_tools_14",
+      "en": "Oil can",
+      "ru": "Маслёнка",
+      "category": "b_tools",
+      "subcategory": "hand_tools",
+      "kind": "box",
+      "size": [
+        0.21,
+        0.18,
+        0.18
+      ],
+      "color": [
+        0.65,
+        0.52,
+        0.28
+      ],
+      "sound": 0,
+      "count": 60
+    },
+    {
+      "id": "b_tools_15",
+      "en": "File",
+      "ru": "Напильник",
+      "category": "b_tools",
+      "subcategory": "measuring",
+      "kind": "reel",
+      "size": [
+        0.21,
+        0.18,
+        0.18
+      ],
+      "color": [
+        0.65,
+        0.52,
+        0.28
+      ],
+      "sound": 0,
+      "count": 60
+    },
+    {
+      "id": "b_tools_16",
+      "en": "Insulating tape",
+      "ru": "Изолента",
+      "category": "b_tools",
+      "subcategory": "repairs",
+      "kind": "tool",
+      "size": [
+        0.18,
+        0.25,
+        0.1
+      ],
+      "color": [
+        0.65,
+        0.52,
+        0.28
+      ],
+      "sound": 0,
+      "count": 60
+    },
+    {
+      "id": "b_tech_01",
+      "en": "Fuse cartridge",
+      "ru": "Патрон предохранителя",
+      "category": "b_tech",
+      "subcategory": "components",
+      "kind": "box",
+      "size": [
+        0.21,
+        0.18,
+        0.18
+      ],
+      "color": [
+        0.32,
+        0.57,
+        0.54
+      ],
+      "sound": 0,
+      "count": 48
+    },
+    {
+      "id": "b_tech_02",
+      "en": "Relay",
+      "ru": "Реле",
+      "category": "b_tech",
+      "subcategory": "cables",
+      "kind": "reel",
+      "size": [
+        0.21,
+        0.18,
+        0.18
+      ],
+      "color": [
+        0.32,
+        0.57,
+        0.54
+      ],
+      "sound": 0,
+      "count": 48
+    },
+    {
+      "id": "b_tech_03",
+      "en": "Switch",
+      "ru": "Выключатель",
+      "category": "b_tech",
+      "subcategory": "instruments",
+      "kind": "radio",
+      "size": [
+        0.26,
+        0.18,
+        0.2
+      ],
+      "color": [
+        0.32,
+        0.57,
+        0.54
+      ],
+      "sound": 0,
+      "count": 48
+    },
+    {
+      "id": "b_tech_04",
+      "en": "Copper wire",
+      "ru": "Медный провод",
+      "category": "b_tech",
+      "subcategory": "components",
+      "kind": "box",
+      "size": [
+        0.21,
+        0.18,
+        0.18
+      ],
+      "color": [
+        0.32,
+        0.57,
+        0.54
+      ],
+      "sound": 0,
+      "count": 48
+    },
+    {
+      "id": "b_tech_05",
+      "en": "Test meter",
+      "ru": "Тестер",
+      "category": "b_tech",
+      "subcategory": "cables",
+      "kind": "reel",
+      "size": [
+        0.21,
+        0.18,
+        0.18
+      ],
+      "color": [
+        0.32,
+        0.57,
+        0.54
+      ],
+      "sound": 0,
+      "count": 48
+    },
+    {
+      "id": "b_tech_06",
+      "en": "Solder reel",
+      "ru": "Катушка припоя",
+      "category": "b_tech",
+      "subcategory": "instruments",
+      "kind": "radio",
+      "size": [
+        0.26,
+        0.18,
+        0.2
+      ],
+      "color": [
+        0.32,
+        0.57,
+        0.54
+      ],
+      "sound": 0,
+      "count": 48
+    },
+    {
+      "id": "b_tech_07",
+      "en": "Valve tube",
+      "ru": "Радиолампа",
+      "category": "b_tech",
+      "subcategory": "components",
+      "kind": "box",
+      "size": [
+        0.21,
+        0.18,
+        0.18
+      ],
+      "color": [
+        0.32,
+        0.57,
+        0.54
+      ],
+      "sound": 0,
+      "count": 48
+    },
+    {
+      "id": "b_tech_08",
+      "en": "Connector",
+      "ru": "Разъём",
+      "category": "b_tech",
+      "subcategory": "cables",
+      "kind": "reel",
+      "size": [
+        0.21,
+        0.18,
+        0.18
+      ],
+      "color": [
+        0.32,
+        0.57,
+        0.54
+      ],
+      "sound": 0,
+      "count": 48
+    },
+    {
+      "id": "b_tech_09",
+      "en": "Headphone plug",
+      "ru": "Штекер наушников",
+      "category": "b_tech",
+      "subcategory": "instruments",
+      "kind": "radio",
+      "size": [
+        0.26,
+        0.18,
+        0.2
+      ],
+      "color": [
+        0.32,
+        0.57,
+        0.54
+      ],
+      "sound": 0,
+      "count": 48
+    },
+    {
+      "id": "b_tech_10",
+      "en": "Cable reel",
+      "ru": "Кабельная катушка",
+      "category": "b_tech",
+      "subcategory": "components",
+      "kind": "box",
+      "size": [
+        0.21,
+        0.18,
+        0.18
+      ],
+      "color": [
+        0.32,
+        0.57,
+        0.54
+      ],
+      "sound": 0,
+      "count": 48
+    },
+    {
+      "id": "b_tech_11",
+      "en": "Circuit box",
+      "ru": "Коробка схем",
+      "category": "b_tech",
+      "subcategory": "cables",
+      "kind": "reel",
+      "size": [
+        0.21,
+        0.18,
+        0.18
+      ],
+      "color": [
+        0.32,
+        0.57,
+        0.54
+      ],
+      "sound": 0,
+      "count": 48
+    },
+    {
+      "id": "b_tech_12",
+      "en": "Spare dial",
+      "ru": "Запасной регулятор",
+      "category": "b_tech",
+      "subcategory": "instruments",
+      "kind": "radio",
+      "size": [
+        0.26,
+        0.18,
+        0.2
+      ],
+      "color": [
+        0.32,
+        0.57,
+        0.54
+      ],
+      "sound": 0,
+      "count": 48
+    },
+    {
+      "id": "b_books_01",
+      "en": "First aid handbook",
+      "ru": "Справочник первой помощи",
+      "category": "b_books",
+      "subcategory": "manuals",
+      "kind": "book",
+      "size": [
+        0.12,
+        0.23,
+        0.14
+      ],
+      "color": [
+        0.39,
+        0.48,
+        0.64
+      ],
+      "sound": 3,
+      "count": 64
+    },
+    {
+      "id": "b_books_02",
+      "en": "Field botany",
+      "ru": "Полевая ботаника",
+      "category": "b_books",
+      "subcategory": "fiction",
+      "kind": "book",
+      "size": [
+        0.12,
+        0.23,
+        0.14
+      ],
+      "color": [
+        0.39,
+        0.48,
+        0.64
+      ],
+      "sound": 3,
+      "count": 64
+    },
+    {
+      "id": "b_books_03",
+      "en": "Radio manual",
+      "ru": "Руководство радиста",
+      "category": "b_books",
+      "subcategory": "reference",
+      "kind": "book",
+      "size": [
+        0.12,
+        0.23,
+        0.14
+      ],
+      "color": [
+        0.39,
+        0.48,
+        0.64
+      ],
+      "sound": 3,
+      "count": 64
+    },
+    {
+      "id": "b_books_04",
+      "en": "Electrical tables",
+      "ru": "Электрические таблицы",
+      "category": "b_books",
+      "subcategory": "radio",
+      "kind": "book",
+      "size": [
+        0.12,
+        0.23,
+        0.14
+      ],
+      "color": [
+        0.39,
+        0.48,
+        0.64
+      ],
+      "sound": 3,
+      "count": 64
+    },
+    {
+      "id": "b_books_05",
+      "en": "Repair notebook",
+      "ru": "Тетрадь ремонта",
+      "category": "b_books",
+      "subcategory": "manuals",
+      "kind": "book",
+      "size": [
+        0.12,
+        0.23,
+        0.14
+      ],
+      "color": [
+        0.39,
+        0.48,
+        0.64
+      ],
+      "sound": 3,
+      "count": 64
+    },
+    {
+      "id": "b_books_06",
+      "en": "World atlas",
+      "ru": "Атлас мира",
+      "category": "b_books",
+      "subcategory": "fiction",
+      "kind": "book",
+      "size": [
+        0.12,
+        0.23,
+        0.14
+      ],
+      "color": [
+        0.39,
+        0.48,
+        0.64
+      ],
+      "sound": 3,
+      "count": 64
+    },
+    {
+      "id": "b_books_07",
+      "en": "Poetry volume",
+      "ru": "Сборник стихов",
+      "category": "b_books",
+      "subcategory": "reference",
+      "kind": "book",
+      "size": [
+        0.12,
+        0.23,
+        0.14
+      ],
+      "color": [
+        0.39,
+        0.48,
+        0.64
+      ],
+      "sound": 3,
+      "count": 64
+    },
+    {
+      "id": "b_books_08",
+      "en": "Sea stories",
+      "ru": "Морские рассказы",
+      "category": "b_books",
+      "subcategory": "radio",
+      "kind": "book",
+      "size": [
+        0.12,
+        0.23,
+        0.14
+      ],
+      "color": [
+        0.39,
+        0.48,
+        0.64
+      ],
+      "sound": 3,
+      "count": 64
+    },
+    {
+      "id": "b_books_09",
+      "en": "Chess guide",
+      "ru": "Учебник шахмат",
+      "category": "b_books",
+      "subcategory": "manuals",
+      "kind": "book",
+      "size": [
+        0.12,
+        0.23,
+        0.14
+      ],
+      "color": [
+        0.39,
+        0.48,
+        0.64
+      ],
+      "sound": 3,
+      "count": 64
+    },
+    {
+      "id": "b_books_10",
+      "en": "Night sky atlas",
+      "ru": "Атлас звёздного неба",
+      "category": "b_books",
+      "subcategory": "fiction",
+      "kind": "book",
+      "size": [
+        0.12,
+        0.23,
+        0.14
+      ],
+      "color": [
+        0.39,
+        0.48,
+        0.64
+      ],
+      "sound": 3,
+      "count": 64
+    },
+    {
+      "id": "b_books_11",
+      "en": "Kitchen handbook",
+      "ru": "Кулинарная книга",
+      "category": "b_books",
+      "subcategory": "reference",
+      "kind": "book",
+      "size": [
+        0.12,
+        0.23,
+        0.14
+      ],
+      "color": [
+        0.39,
+        0.48,
+        0.64
+      ],
+      "sound": 3,
+      "count": 64
+    },
+    {
+      "id": "b_books_12",
+      "en": "Weather records",
+      "ru": "Записи погоды",
+      "category": "b_books",
+      "subcategory": "radio",
+      "kind": "book",
+      "size": [
+        0.12,
+        0.23,
+        0.14
+      ],
+      "color": [
+        0.39,
+        0.48,
+        0.64
+      ],
+      "sound": 3,
+      "count": 64
+    },
+    {
+      "id": "b_medicine_01",
+      "en": "Cotton bandage",
+      "ru": "Хлопковый бинт",
+      "category": "b_medicine",
+      "subcategory": "dressings",
+      "kind": "bottle",
+      "size": [
+        0.14,
+        0.24,
+        0.14
+      ],
+      "color": [
+        0.67,
+        0.67,
+        0.51
+      ],
+      "sound": 1,
+      "count": 64
+    },
+    {
+      "id": "b_medicine_02",
+      "en": "Gauze pack",
+      "ru": "Пакет марли",
+      "category": "b_medicine",
+      "subcategory": "hygiene",
+      "kind": "box",
+      "size": [
+        0.21,
+        0.18,
+        0.18
+      ],
+      "color": [
+        0.67,
+        0.67,
+        0.51
+      ],
+      "sound": 0,
+      "count": 64
+    },
+    {
+      "id": "b_medicine_03",
+      "en": "Medical tape",
+      "ru": "Медицинский пластырь",
+      "category": "b_medicine",
+      "subcategory": "bottles",
+      "kind": "roll",
+      "size": [
+        0.21,
+        0.18,
+        0.18
+      ],
+      "color": [
+        0.67,
+        0.67,
+        0.51
+      ],
+      "sound": 5,
+      "count": 64
+    },
+    {
+      "id": "b_medicine_04",
+      "en": "Antiseptic bottle",
+      "ru": "Флакон антисептика",
+      "category": "b_medicine",
+      "subcategory": "equipment",
+      "kind": "bottle",
+      "size": [
+        0.14,
+        0.24,
+        0.14
+      ],
+      "color": [
+        0.67,
+        0.67,
+        0.51
+      ],
+      "sound": 1,
+      "count": 64
+    },
+    {
+      "id": "b_medicine_05",
+      "en": "Saline bottle",
+      "ru": "Флакон физраствора",
+      "category": "b_medicine",
+      "subcategory": "dressings",
+      "kind": "box",
+      "size": [
+        0.21,
+        0.18,
+        0.18
+      ],
+      "color": [
+        0.67,
+        0.67,
+        0.51
+      ],
+      "sound": 0,
+      "count": 64
+    },
+    {
+      "id": "b_medicine_06",
+      "en": "Vitamin tin",
+      "ru": "Банка витаминов",
+      "category": "b_medicine",
+      "subcategory": "hygiene",
+      "kind": "roll",
+      "size": [
+        0.21,
+        0.18,
+        0.18
+      ],
+      "color": [
+        0.67,
+        0.67,
+        0.51
+      ],
+      "sound": 5,
+      "count": 64
+    },
+    {
+      "id": "b_medicine_07",
+      "en": "Thermometer case",
+      "ru": "Футляр термометра",
+      "category": "b_medicine",
+      "subcategory": "bottles",
+      "kind": "bottle",
+      "size": [
+        0.14,
+        0.24,
+        0.14
+      ],
+      "color": [
+        0.67,
+        0.67,
+        0.51
+      ],
+      "sound": 1,
+      "count": 64
+    },
+    {
+      "id": "b_medicine_08",
+      "en": "Glove packet",
+      "ru": "Пакет перчаток",
+      "category": "b_medicine",
+      "subcategory": "equipment",
+      "kind": "box",
+      "size": [
+        0.21,
+        0.18,
+        0.18
+      ],
+      "color": [
+        0.67,
+        0.67,
+        0.51
+      ],
+      "sound": 0,
+      "count": 64
+    },
+    {
+      "id": "b_medicine_09",
+      "en": "Cotton wool",
+      "ru": "Вата",
+      "category": "b_medicine",
+      "subcategory": "dressings",
+      "kind": "roll",
+      "size": [
+        0.21,
+        0.18,
+        0.18
+      ],
+      "color": [
+        0.67,
+        0.67,
+        0.51
+      ],
+      "sound": 5,
+      "count": 64
+    },
+    {
+      "id": "b_medicine_10",
+      "en": "Hand soap",
+      "ru": "Мыло для рук",
+      "category": "b_medicine",
+      "subcategory": "hygiene",
+      "kind": "bottle",
+      "size": [
+        0.14,
+        0.24,
+        0.14
+      ],
+      "color": [
+        0.67,
+        0.67,
+        0.51
+      ],
+      "sound": 1,
+      "count": 64
+    },
+    {
+      "id": "b_medicine_11",
+      "en": "Toothpaste",
+      "ru": "Зубная паста",
+      "category": "b_medicine",
+      "subcategory": "bottles",
+      "kind": "box",
+      "size": [
+        0.21,
+        0.18,
+        0.18
+      ],
+      "color": [
+        0.67,
+        0.67,
+        0.51
+      ],
+      "sound": 0,
+      "count": 64
+    },
+    {
+      "id": "b_medicine_12",
+      "en": "Towel roll",
+      "ru": "Свёрнутое полотенце",
+      "category": "b_medicine",
+      "subcategory": "equipment",
+      "kind": "roll",
+      "size": [
+        0.21,
+        0.18,
+        0.18
+      ],
+      "color": [
+        0.67,
+        0.67,
+        0.51
+      ],
+      "sound": 5,
+      "count": 64
+    },
+    {
+      "id": "b_household_01",
+      "en": "Enamel cup",
+      "ru": "Эмалированная кружка",
+      "category": "b_household",
+      "subcategory": "kitchen",
+      "kind": "box",
+      "size": [
+        0.21,
+        0.18,
+        0.18
+      ],
+      "color": [
+        0.59,
+        0.45,
+        0.32
+      ],
+      "sound": 0,
+      "count": 60
+    },
+    {
+      "id": "b_household_02",
+      "en": "Tea strainer",
+      "ru": "Ситечко для чая",
+      "category": "b_household",
+      "subcategory": "linen",
+      "kind": "bottle",
+      "size": [
+        0.14,
+        0.24,
+        0.14
+      ],
+      "color": [
+        0.59,
+        0.45,
+        0.32
+      ],
+      "sound": 1,
+      "count": 60
+    },
+    {
+      "id": "b_household_03",
+      "en": "Spoon bundle",
+      "ru": "Связка ложек",
+      "category": "b_household",
+      "subcategory": "cleaning",
+      "kind": "roll",
+      "size": [
+        0.21,
+        0.18,
+        0.18
+      ],
+      "color": [
+        0.59,
+        0.45,
+        0.32
+      ],
+      "sound": 5,
+      "count": 60
+    },
+    {
+      "id": "b_household_04",
+      "en": "Kitchen sponge",
+      "ru": "Кухонная губка",
+      "category": "b_household",
+      "subcategory": "pets",
+      "kind": "cup",
+      "size": [
+        0.21,
+        0.18,
+        0.18
+      ],
+      "color": [
+        0.59,
+        0.45,
+        0.32
+      ],
+      "sound": 0,
+      "count": 60
+    },
+    {
+      "id": "b_household_05",
+      "en": "Dish soap",
+      "ru": "Средство для посуды",
+      "category": "b_household",
+      "subcategory": "kitchen",
+      "kind": "box",
+      "size": [
+        0.21,
+        0.18,
+        0.18
+      ],
+      "color": [
+        0.59,
+        0.45,
+        0.32
+      ],
+      "sound": 0,
+      "count": 60
+    },
+    {
+      "id": "b_household_06",
+      "en": "Cloth roll",
+      "ru": "Рулон ткани",
+      "category": "b_household",
+      "subcategory": "linen",
+      "kind": "bottle",
+      "size": [
+        0.14,
+        0.24,
+        0.14
+      ],
+      "color": [
+        0.59,
+        0.45,
+        0.32
+      ],
+      "sound": 1,
+      "count": 60
+    },
+    {
+      "id": "b_household_07",
+      "en": "Sewing kit",
+      "ru": "Швейный набор",
+      "category": "b_household",
+      "subcategory": "cleaning",
+      "kind": "roll",
+      "size": [
+        0.21,
+        0.18,
+        0.18
+      ],
+      "color": [
+        0.59,
+        0.45,
+        0.32
+      ],
+      "sound": 5,
+      "count": 60
+    },
+    {
+      "id": "b_household_08",
+      "en": "Button tin",
+      "ru": "Коробка пуговиц",
+      "category": "b_household",
+      "subcategory": "pets",
+      "kind": "cup",
+      "size": [
+        0.21,
+        0.18,
+        0.18
+      ],
+      "color": [
+        0.59,
+        0.45,
+        0.32
+      ],
+      "sound": 0,
+      "count": 60
+    },
+    {
+      "id": "b_household_09",
+      "en": "Wool ball",
+      "ru": "Клубок шерсти",
+      "category": "b_household",
+      "subcategory": "kitchen",
+      "kind": "box",
+      "size": [
+        0.21,
+        0.18,
+        0.18
+      ],
+      "color": [
+        0.59,
+        0.45,
+        0.32
+      ],
+      "sound": 0,
+      "count": 60
+    },
+    {
+      "id": "b_household_10",
+      "en": "Laundry soap",
+      "ru": "Хозяйственное мыло",
+      "category": "b_household",
+      "subcategory": "linen",
+      "kind": "bottle",
+      "size": [
+        0.14,
+        0.24,
+        0.14
+      ],
+      "color": [
+        0.59,
+        0.45,
+        0.32
+      ],
+      "sound": 1,
+      "count": 60
+    },
+    {
+      "id": "b_household_11",
+      "en": "Cleaning brush",
+      "ru": "Щётка для уборки",
+      "category": "b_household",
+      "subcategory": "cleaning",
+      "kind": "roll",
+      "size": [
+        0.21,
+        0.18,
+        0.18
+      ],
+      "color": [
+        0.59,
+        0.45,
+        0.32
+      ],
+      "sound": 5,
+      "count": 60
+    },
+    {
+      "id": "b_household_12",
+      "en": "Clothes pegs",
+      "ru": "Прищепки",
+      "category": "b_household",
+      "subcategory": "pets",
+      "kind": "cup",
+      "size": [
+        0.21,
+        0.18,
+        0.18
+      ],
+      "color": [
+        0.59,
+        0.45,
+        0.32
+      ],
+      "sound": 0,
+      "count": 60
+    },
+    {
+      "id": "b_household_13",
+      "en": "Cat food tin",
+      "ru": "Кошачьи консервы",
+      "category": "b_household",
+      "subcategory": "kitchen",
+      "kind": "box",
+      "size": [
+        0.21,
+        0.18,
+        0.18
+      ],
+      "color": [
+        0.59,
+        0.45,
+        0.32
+      ],
+      "sound": 0,
+      "count": 60
+    },
+    {
+      "id": "b_household_14",
+      "en": "Pet bowl",
+      "ru": "Миска питомца",
+      "category": "b_household",
+      "subcategory": "linen",
+      "kind": "bottle",
+      "size": [
+        0.14,
+        0.24,
+        0.14
+      ],
+      "color": [
+        0.59,
+        0.45,
+        0.32
+      ],
+      "sound": 1,
+      "count": 60
+    },
+    {
+      "id": "b_household_15",
+      "en": "Toy ball",
+      "ru": "Игрушечный мяч",
+      "category": "b_household",
+      "subcategory": "cleaning",
+      "kind": "roll",
+      "size": [
+        0.21,
+        0.18,
+        0.18
+      ],
+      "color": [
+        0.59,
+        0.45,
+        0.32
+      ],
+      "sound": 5,
+      "count": 60
+    },
+    {
+      "id": "b_household_16",
+      "en": "Blanket bundle",
+      "ru": "Свёрнутое одеяло",
+      "category": "b_household",
+      "subcategory": "pets",
+      "kind": "cup",
+      "size": [
+        0.21,
+        0.18,
+        0.18
+      ],
+      "color": [
+        0.59,
+        0.45,
+        0.32
+      ],
+      "sound": 0,
+      "count": 60
+    },
+    {
+      "id": "b_food_01",
+      "en": "Garden peas",
+      "ru": "Садовый горошек",
+      "category": "b_food",
+      "subcategory": "vegetables",
+      "kind": "can",
+      "size": [
+        0.14,
+        0.24,
+        0.14
+      ],
+      "color": [
+        0.64,
+        0.58,
+        0.34
+      ],
+      "sound": 0,
+      "count": 60
+    },
+    {
+      "id": "b_food_02",
+      "en": "White beans",
+      "ru": "Белая фасоль",
+      "category": "b_food",
+      "subcategory": "fruit",
+      "kind": "box",
+      "size": [
+        0.21,
+        0.18,
+        0.18
+      ],
+      "color": [
+        0.64,
+        0.58,
+        0.34
+      ],
+      "sound": 0,
+      "count": 60
+    },
+    {
+      "id": "b_food_03",
+      "en": "Tomato tin",
+      "ru": "Томаты в банке",
+      "category": "b_food",
+      "subcategory": "grains",
+      "kind": "can",
+      "size": [
+        0.14,
+        0.24,
+        0.14
+      ],
+      "color": [
+        0.64,
+        0.58,
+        0.34
+      ],
+      "sound": 0,
+      "count": 60
+    },
+    {
+      "id": "b_food_04",
+      "en": "Sweet corn",
+      "ru": "Сладкая кукуруза",
+      "category": "b_food",
+      "subcategory": "preserves",
+      "kind": "box",
+      "size": [
+        0.21,
+        0.18,
+        0.18
+      ],
+      "color": [
+        0.64,
+        0.58,
+        0.34
+      ],
+      "sound": 0,
+      "count": 60
+    },
+    {
+      "id": "b_food_05",
+      "en": "Sliced peaches",
+      "ru": "Дольки персика",
+      "category": "b_food",
+      "subcategory": "vegetables",
+      "kind": "can",
+      "size": [
+        0.14,
+        0.24,
+        0.14
+      ],
+      "color": [
+        0.64,
+        0.58,
+        0.34
+      ],
+      "sound": 0,
+      "count": 60
+    },
+    {
+      "id": "b_food_06",
+      "en": "Pear halves",
+      "ru": "Половинки груш",
+      "category": "b_food",
+      "subcategory": "fruit",
+      "kind": "box",
+      "size": [
+        0.21,
+        0.18,
+        0.18
+      ],
+      "color": [
+        0.64,
+        0.58,
+        0.34
+      ],
+      "sound": 0,
+      "count": 60
+    },
+    {
+      "id": "b_food_07",
+      "en": "Apple preserve",
+      "ru": "Яблочное варенье",
+      "category": "b_food",
+      "subcategory": "grains",
+      "kind": "can",
+      "size": [
+        0.14,
+        0.24,
+        0.14
+      ],
+      "color": [
+        0.64,
+        0.58,
+        0.34
+      ],
+      "sound": 0,
+      "count": 60
+    },
+    {
+      "id": "b_food_08",
+      "en": "Berry preserve",
+      "ru": "Ягодное варенье",
+      "category": "b_food",
+      "subcategory": "preserves",
+      "kind": "box",
+      "size": [
+        0.21,
+        0.18,
+        0.18
+      ],
+      "color": [
+        0.64,
+        0.58,
+        0.34
+      ],
+      "sound": 0,
+      "count": 60
+    },
+    {
+      "id": "b_food_09",
+      "en": "Rice carton",
+      "ru": "Коробка риса",
+      "category": "b_food",
+      "subcategory": "vegetables",
+      "kind": "can",
+      "size": [
+        0.14,
+        0.24,
+        0.14
+      ],
+      "color": [
+        0.64,
+        0.58,
+        0.34
+      ],
+      "sound": 0,
+      "count": 60
+    },
+    {
+      "id": "b_food_10",
+      "en": "Oat flakes",
+      "ru": "Овсяные хлопья",
+      "category": "b_food",
+      "subcategory": "fruit",
+      "kind": "box",
+      "size": [
+        0.21,
+        0.18,
+        0.18
+      ],
+      "color": [
+        0.64,
+        0.58,
+        0.34
+      ],
+      "sound": 0,
+      "count": 60
+    },
+    {
+      "id": "b_food_11",
+      "en": "Buckwheat",
+      "ru": "Гречка",
+      "category": "b_food",
+      "subcategory": "grains",
+      "kind": "can",
+      "size": [
+        0.14,
+        0.24,
+        0.14
+      ],
+      "color": [
+        0.64,
+        0.58,
+        0.34
+      ],
+      "sound": 0,
+      "count": 60
+    },
+    {
+      "id": "b_food_12",
+      "en": "Pasta carton",
+      "ru": "Коробка макарон",
+      "category": "b_food",
+      "subcategory": "preserves",
+      "kind": "box",
+      "size": [
+        0.21,
+        0.18,
+        0.18
+      ],
+      "color": [
+        0.64,
+        0.58,
+        0.34
+      ],
+      "sound": 0,
+      "count": 60
+    },
+    {
+      "id": "b_food_13",
+      "en": "Soup tin",
+      "ru": "Суп в банке",
+      "category": "b_food",
+      "subcategory": "vegetables",
+      "kind": "can",
+      "size": [
+        0.14,
+        0.24,
+        0.14
+      ],
+      "color": [
+        0.64,
+        0.58,
+        0.34
+      ],
+      "sound": 0,
+      "count": 60
+    },
+    {
+      "id": "b_food_14",
+      "en": "Fish tin",
+      "ru": "Рыбные консервы",
+      "category": "b_food",
+      "subcategory": "fruit",
+      "kind": "box",
+      "size": [
+        0.21,
+        0.18,
+        0.18
+      ],
+      "color": [
+        0.64,
+        0.58,
+        0.34
+      ],
+      "sound": 0,
+      "count": 60
+    },
+    {
+      "id": "b_food_15",
+      "en": "Cocoa tin",
+      "ru": "Банка какао",
+      "category": "b_food",
+      "subcategory": "grains",
+      "kind": "can",
+      "size": [
+        0.14,
+        0.24,
+        0.14
+      ],
+      "color": [
+        0.64,
+        0.58,
+        0.34
+      ],
+      "sound": 0,
+      "count": 60
+    },
+    {
+      "id": "b_food_16",
+      "en": "Tea carton",
+      "ru": "Коробка чая",
+      "category": "b_food",
+      "subcategory": "preserves",
+      "kind": "box",
+      "size": [
+        0.21,
+        0.18,
+        0.18
+      ],
+      "color": [
+        0.64,
+        0.58,
+        0.34
+      ],
+      "sound": 0,
+      "count": 60
+    },
+    {
+      "id": "b_drinks_01",
+      "en": "Spring water",
+      "ru": "Родниковая вода",
+      "category": "b_drinks",
+      "subcategory": "water",
+      "kind": "bottle",
+      "size": [
+        0.14,
+        0.24,
+        0.14
+      ],
+      "color": [
+        0.32,
+        0.54,
+        0.59
+      ],
+      "sound": 1,
+      "count": 64
+    },
+    {
+      "id": "b_drinks_02",
+      "en": "Mineral water",
+      "ru": "Минеральная вода",
+      "category": "b_drinks",
+      "subcategory": "juice",
+      "kind": "can",
+      "size": [
+        0.14,
+        0.24,
+        0.14
+      ],
+      "color": [
+        0.32,
+        0.54,
+        0.59
+      ],
+      "sound": 0,
+      "count": 64
+    },
+    {
+      "id": "b_drinks_03",
+      "en": "Apple juice",
+      "ru": "Яблочный сок",
+      "category": "b_drinks",
+      "subcategory": "concentrate",
+      "kind": "bottle",
+      "size": [
+        0.14,
+        0.24,
+        0.14
+      ],
+      "color": [
+        0.32,
+        0.54,
+        0.59
+      ],
+      "sound": 1,
+      "count": 64
+    },
+    {
+      "id": "b_drinks_04",
+      "en": "Tomato juice",
+      "ru": "Томатный сок",
+      "category": "b_drinks",
+      "subcategory": "water",
+      "kind": "can",
+      "size": [
+        0.14,
+        0.24,
+        0.14
+      ],
+      "color": [
+        0.32,
+        0.54,
+        0.59
+      ],
+      "sound": 0,
+      "count": 64
+    },
+    {
+      "id": "b_drinks_05",
+      "en": "Berry drink",
+      "ru": "Ягодный морс",
+      "category": "b_drinks",
+      "subcategory": "juice",
+      "kind": "bottle",
+      "size": [
+        0.14,
+        0.24,
+        0.14
+      ],
+      "color": [
+        0.32,
+        0.54,
+        0.59
+      ],
+      "sound": 1,
+      "count": 64
+    },
+    {
+      "id": "b_drinks_06",
+      "en": "Pear juice",
+      "ru": "Грушевый сок",
+      "category": "b_drinks",
+      "subcategory": "concentrate",
+      "kind": "can",
+      "size": [
+        0.14,
+        0.24,
+        0.14
+      ],
+      "color": [
+        0.32,
+        0.54,
+        0.59
+      ],
+      "sound": 0,
+      "count": 64
+    },
+    {
+      "id": "b_drinks_07",
+      "en": "Grape juice",
+      "ru": "Виноградный сок",
+      "category": "b_drinks",
+      "subcategory": "water",
+      "kind": "bottle",
+      "size": [
+        0.14,
+        0.24,
+        0.14
+      ],
+      "color": [
+        0.32,
+        0.54,
+        0.59
+      ],
+      "sound": 1,
+      "count": 64
+    },
+    {
+      "id": "b_drinks_08",
+      "en": "Lemon syrup",
+      "ru": "Лимонный сироп",
+      "category": "b_drinks",
+      "subcategory": "juice",
+      "kind": "can",
+      "size": [
+        0.14,
+        0.24,
+        0.14
+      ],
+      "color": [
+        0.32,
+        0.54,
+        0.59
+      ],
+      "sound": 0,
+      "count": 64
+    },
+    {
+      "id": "b_drinks_09",
+      "en": "Mint syrup",
+      "ru": "Мятный сироп",
+      "category": "b_drinks",
+      "subcategory": "concentrate",
+      "kind": "bottle",
+      "size": [
+        0.14,
+        0.24,
+        0.14
+      ],
+      "color": [
+        0.32,
+        0.54,
+        0.59
+      ],
+      "sound": 1,
+      "count": 64
+    },
+    {
+      "id": "b_drinks_10",
+      "en": "Rosehip drink",
+      "ru": "Напиток шиповника",
+      "category": "b_drinks",
+      "subcategory": "water",
+      "kind": "can",
+      "size": [
+        0.14,
+        0.24,
+        0.14
+      ],
+      "color": [
+        0.32,
+        0.54,
+        0.59
+      ],
+      "sound": 0,
+      "count": 64
+    },
+    {
+      "id": "b_drinks_11",
+      "en": "Malted drink",
+      "ru": "Солодовый напиток",
+      "category": "b_drinks",
+      "subcategory": "juice",
+      "kind": "bottle",
+      "size": [
+        0.14,
+        0.24,
+        0.14
+      ],
+      "color": [
+        0.32,
+        0.54,
+        0.59
+      ],
+      "sound": 1,
+      "count": 64
+    },
+    {
+      "id": "b_drinks_12",
+      "en": "Coffee concentrate",
+      "ru": "Кофейный концентрат",
+      "category": "b_drinks",
+      "subcategory": "concentrate",
+      "kind": "can",
+      "size": [
+        0.14,
+        0.24,
+        0.14
+      ],
+      "color": [
+        0.32,
+        0.54,
+        0.59
+      ],
+      "sound": 0,
+      "count": 64
+    },
+    {
+      "id": "b_protection_01",
+      "en": "Safety goggles",
+      "ru": "Защитные очки",
+      "category": "b_protection",
+      "subcategory": "eye_protection",
+      "kind": "case",
+      "size": [
+        0.26,
+        0.18,
+        0.2
+      ],
+      "color": [
+        0.47,
+        0.55,
+        0.39
+      ],
+      "sound": 0,
+      "count": 64
+    },
+    {
+      "id": "b_protection_02",
+      "en": "Ear defenders",
+      "ru": "Защитные наушники",
+      "category": "b_protection",
+      "subcategory": "equipment",
+      "kind": "box",
+      "size": [
+        0.21,
+        0.18,
+        0.18
+      ],
+      "color": [
+        0.47,
+        0.55,
+        0.39
+      ],
+      "sound": 0,
+      "count": 64
+    },
+    {
+      "id": "b_protection_03",
+      "en": "Filter cartridge",
+      "ru": "Фильтрующий патрон",
+      "category": "b_protection",
+      "subcategory": "maintenance",
+      "kind": "tool",
+      "size": [
+        0.18,
+        0.25,
+        0.1
+      ],
+      "color": [
+        0.47,
+        0.55,
+        0.39
+      ],
+      "sound": 0,
+      "count": 64
+    },
+    {
+      "id": "b_protection_04",
+      "en": "Respirator pouch",
+      "ru": "Чехол респиратора",
+      "category": "b_protection",
+      "subcategory": "eye_protection",
+      "kind": "case",
+      "size": [
+        0.26,
+        0.18,
+        0.2
+      ],
+      "color": [
+        0.47,
+        0.55,
+        0.39
+      ],
+      "sound": 0,
+      "count": 64
+    },
+    {
+      "id": "b_protection_05",
+      "en": "Canvas gloves",
+      "ru": "Брезентовые рукавицы",
+      "category": "b_protection",
+      "subcategory": "equipment",
+      "kind": "box",
+      "size": [
+        0.21,
+        0.18,
+        0.18
+      ],
+      "color": [
+        0.47,
+        0.55,
+        0.39
+      ],
+      "sound": 0,
+      "count": 64
+    },
+    {
+      "id": "b_protection_06",
+      "en": "Dust mask box",
+      "ru": "Коробка масок",
+      "category": "b_protection",
+      "subcategory": "maintenance",
+      "kind": "tool",
+      "size": [
+        0.18,
+        0.25,
+        0.1
+      ],
+      "color": [
+        0.47,
+        0.55,
+        0.39
+      ],
+      "sound": 0,
+      "count": 64
+    },
+    {
+      "id": "b_protection_07",
+      "en": "Training flare case",
+      "ru": "Футляр учебной ракеты",
+      "category": "b_protection",
+      "subcategory": "eye_protection",
+      "kind": "case",
+      "size": [
+        0.26,
+        0.18,
+        0.2
+      ],
+      "color": [
+        0.47,
+        0.55,
+        0.39
+      ],
+      "sound": 0,
+      "count": 64
+    },
+    {
+      "id": "b_protection_08",
+      "en": "Inert signal pistol",
+      "ru": "Учебный сигнальный пистолет",
+      "category": "b_protection",
+      "subcategory": "equipment",
+      "kind": "box",
+      "size": [
+        0.21,
+        0.18,
+        0.18
+      ],
+      "color": [
+        0.47,
+        0.55,
+        0.39
+      ],
+      "sound": 0,
+      "count": 64
+    },
+    {
+      "id": "b_protection_09",
+      "en": "Cleaning rod kit",
+      "ru": "Набор шомполов",
+      "category": "b_protection",
+      "subcategory": "maintenance",
+      "kind": "tool",
+      "size": [
+        0.18,
+        0.25,
+        0.1
+      ],
+      "color": [
+        0.47,
+        0.55,
+        0.39
+      ],
+      "sound": 0,
+      "count": 64
+    },
+    {
+      "id": "b_protection_10",
+      "en": "Maintenance cloth",
+      "ru": "Салфетка для ухода",
+      "category": "b_protection",
+      "subcategory": "eye_protection",
+      "kind": "case",
+      "size": [
+        0.26,
+        0.18,
+        0.2
+      ],
+      "color": [
+        0.47,
+        0.55,
+        0.39
+      ],
+      "sound": 0,
+      "count": 64
+    },
+    {
+      "id": "b_protection_11",
+      "en": "Sling roll",
+      "ru": "Свёрнутый ремень",
+      "category": "b_protection",
+      "subcategory": "equipment",
+      "kind": "box",
+      "size": [
+        0.21,
+        0.18,
+        0.18
+      ],
+      "color": [
+        0.47,
+        0.55,
+        0.39
+      ],
+      "sound": 0,
+      "count": 64
+    },
+    {
+      "id": "b_protection_12",
+      "en": "Safety lock box",
+      "ru": "Коробка замков",
+      "category": "b_protection",
+      "subcategory": "maintenance",
+      "kind": "tool",
+      "size": [
+        0.18,
+        0.25,
+        0.1
+      ],
+      "color": [
+        0.47,
+        0.55,
+        0.39
+      ],
+      "sound": 0,
+      "count": 64
+    },
+    {
+      "id": "b_energy_01",
+      "en": "Dry cell",
+      "ru": "Сухой элемент",
+      "category": "b_energy",
+      "subcategory": "cells",
+      "kind": "battery",
+      "size": [
+        0.14,
+        0.24,
+        0.14
+      ],
+      "color": [
+        0.63,
+        0.51,
+        0.34
+      ],
+      "sound": 0,
+      "count": 48
+    },
+    {
+      "id": "b_energy_02",
+      "en": "Battery pack",
+      "ru": "Батарейный блок",
+      "category": "b_energy",
+      "subcategory": "fuel",
+      "kind": "can",
+      "size": [
+        0.14,
+        0.24,
+        0.14
+      ],
+      "color": [
+        0.63,
+        0.51,
+        0.34
+      ],
+      "sound": 0,
+      "count": 48
+    },
+    {
+      "id": "b_energy_03",
+      "en": "Lamp battery",
+      "ru": "Батарея фонаря",
+      "category": "b_energy",
+      "subcategory": "spares",
+      "kind": "box",
+      "size": [
+        0.21,
+        0.18,
+        0.18
+      ],
+      "color": [
+        0.63,
+        0.51,
+        0.34
+      ],
+      "sound": 0,
+      "count": 48
+    },
+    {
+      "id": "b_energy_04",
+      "en": "Starter cell",
+      "ru": "Пусковой элемент",
+      "category": "b_energy",
+      "subcategory": "cells",
+      "kind": "battery",
+      "size": [
+        0.14,
+        0.24,
+        0.14
+      ],
+      "color": [
+        0.63,
+        0.51,
+        0.34
+      ],
+      "sound": 0,
+      "count": 48
+    },
+    {
+      "id": "b_energy_05",
+      "en": "Lubricant tin",
+      "ru": "Банка смазки",
+      "category": "b_energy",
+      "subcategory": "fuel",
+      "kind": "can",
+      "size": [
+        0.14,
+        0.24,
+        0.14
+      ],
+      "color": [
+        0.63,
+        0.51,
+        0.34
+      ],
+      "sound": 0,
+      "count": 48
+    },
+    {
+      "id": "b_energy_06",
+      "en": "Fuel additive",
+      "ru": "Присадка к топливу",
+      "category": "b_energy",
+      "subcategory": "spares",
+      "kind": "box",
+      "size": [
+        0.21,
+        0.18,
+        0.18
+      ],
+      "color": [
+        0.63,
+        0.51,
+        0.34
+      ],
+      "sound": 0,
+      "count": 48
+    },
+    {
+      "id": "b_energy_07",
+      "en": "Gasket pack",
+      "ru": "Набор прокладок",
+      "category": "b_energy",
+      "subcategory": "cells",
+      "kind": "battery",
+      "size": [
+        0.14,
+        0.24,
+        0.14
+      ],
+      "color": [
+        0.63,
+        0.51,
+        0.34
+      ],
+      "sound": 0,
+      "count": 48
+    },
+    {
+      "id": "b_energy_08",
+      "en": "Spare fuse box",
+      "ru": "Коробка предохранителей",
+      "category": "b_energy",
+      "subcategory": "fuel",
+      "kind": "can",
+      "size": [
+        0.14,
+        0.24,
+        0.14
+      ],
+      "color": [
+        0.63,
+        0.51,
+        0.34
+      ],
+      "sound": 0,
+      "count": 48
+    }
+  ],
+  "rooms": [
+    {
+      "id": "airlock",
+      "en": "Entrance airlock",
+      "ru": "Входной шлюз",
+      "origin": [
+        0,
+        0,
+        22
+      ],
+      "floor": 0,
+      "connections": [
+        "upper_hub"
+      ],
+      "color": [
+        0.56,
+        0.75,
+        0.7
+      ],
+      "furniture": [
+        {
+          "kind": "table",
+          "position": [
+            4.5,
+            0,
+            4.8
+          ]
+        },
+        {
+          "kind": "cabinet",
+          "position": [
+            -5.5,
+            0,
+            -5.8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "workshop",
+      "en": "Workshop",
+      "ru": "Мастерская",
+      "origin": [
+        -18,
+        0,
+        0
+      ],
+      "floor": 0,
+      "connections": [
+        "upper_hub"
+      ],
+      "color": [
+        0.92,
+        0.76,
+        0.52
+      ],
+      "furniture": [
+        {
+          "kind": "table",
+          "position": [
+            4.5,
+            0,
+            4.8
+          ]
+        },
+        {
+          "kind": "cabinet",
+          "position": [
+            -5.5,
+            0,
+            -5.8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "library",
+      "en": "Library / radio",
+      "ru": "Библиотека / радио",
+      "origin": [
+        18,
+        0,
+        0
+      ],
+      "floor": 0,
+      "connections": [
+        "upper_hub"
+      ],
+      "color": [
+        0.56,
+        0.75,
+        0.7
+      ],
+      "furniture": [
+        {
+          "kind": "table",
+          "position": [
+            4.5,
+            0,
+            4.8
+          ]
+        },
+        {
+          "kind": "cabinet",
+          "position": [
+            -5.5,
+            0,
+            -5.8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "infirmary",
+      "en": "Infirmary",
+      "ru": "Медпункт",
+      "origin": [
+        -18,
+        0,
+        -20
+      ],
+      "floor": 0,
+      "connections": [
+        "upper_hub"
+      ],
+      "color": [
+        0.92,
+        0.76,
+        0.52
+      ],
+      "furniture": [
+        {
+          "kind": "table",
+          "position": [
+            4.5,
+            0,
+            4.8
+          ]
+        },
+        {
+          "kind": "cabinet",
+          "position": [
+            -5.5,
+            0,
+            -5.8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "living",
+      "en": "Living quarters",
+      "ru": "Жилые комнаты",
+      "origin": [
+        18,
+        0,
+        -20
+      ],
+      "floor": 0,
+      "connections": [
+        "upper_hub"
+      ],
+      "color": [
+        0.56,
+        0.75,
+        0.7
+      ],
+      "furniture": [
+        {
+          "kind": "bed",
+          "position": [
+            4.8,
+            0,
+            4.5
+          ]
+        },
+        {
+          "kind": "table",
+          "position": [
+            -4.8,
+            0,
+            4.5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pantry",
+      "en": "Pantry",
+      "ru": "Кладовая",
+      "origin": [
+        -18,
+        -5,
+        0
+      ],
+      "floor": 1,
+      "connections": [
+        "lower_hub"
+      ],
+      "color": [
+        0.92,
+        0.76,
+        0.52
+      ],
+      "furniture": [
+        {
+          "kind": "table",
+          "position": [
+            4.5,
+            0,
+            4.8
+          ]
+        },
+        {
+          "kind": "cabinet",
+          "position": [
+            -5.5,
+            0,
+            -5.8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cold",
+      "en": "Cold storage",
+      "ru": "Холодильная",
+      "origin": [
+        18,
+        -5,
+        0
+      ],
+      "floor": 1,
+      "connections": [
+        "lower_hub"
+      ],
+      "color": [
+        0.56,
+        0.75,
+        0.7
+      ],
+      "furniture": [
+        {
+          "kind": "table",
+          "position": [
+            4.5,
+            0,
+            4.8
+          ]
+        },
+        {
+          "kind": "cabinet",
+          "position": [
+            -5.5,
+            0,
+            -5.8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "armory",
+      "en": "Equipment store",
+      "ru": "Склад снаряжения",
+      "origin": [
+        -18,
+        -5,
+        -20
+      ],
+      "floor": 1,
+      "connections": [
+        "lower_hub"
+      ],
+      "color": [
+        0.92,
+        0.76,
+        0.52
+      ],
+      "furniture": [
+        {
+          "kind": "table",
+          "position": [
+            4.5,
+            0,
+            4.8
+          ]
+        },
+        {
+          "kind": "cabinet",
+          "position": [
+            -5.5,
+            0,
+            -5.8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "generator",
+      "en": "Generator room",
+      "ru": "Генераторная",
+      "origin": [
+        18,
+        -5,
+        -20
+      ],
+      "floor": 1,
+      "connections": [
+        "lower_hub"
+      ],
+      "color": [
+        0.56,
+        0.75,
+        0.7
+      ],
+      "furniture": [
+        {
+          "kind": "generator",
+          "position": [
+            4.5,
+            0,
+            4.8
+          ]
+        },
+        {
+          "kind": "generator",
+          "position": [
+            -4.5,
+            0,
+            4.8
+          ]
+        }
+      ]
+    }
+  ],
+  "robots": [
+    {
+      "id": "robot_01",
+      "en": "Tin Robot 01",
+      "ru": "Жестяной робот 01",
+      "index": 0,
+      "room": "airlock",
+      "head": 0,
+      "body": 0,
+      "arms": 0,
+      "size": [
+        0.25,
+        0.34,
+        0.2
+      ],
+      "color": [
+        0.58,
+        0.65,
+        0.42
+      ]
+    },
+    {
+      "id": "robot_02",
+      "en": "Tin Robot 02",
+      "ru": "Жестяной робот 02",
+      "index": 1,
+      "room": "workshop",
+      "head": 1,
+      "body": 0,
+      "arms": 0,
+      "size": [
+        0.25,
+        0.34,
+        0.2
+      ],
+      "color": [
+        0.65,
+        0.52,
+        0.28
+      ]
+    },
+    {
+      "id": "robot_03",
+      "en": "Tin Robot 03",
+      "ru": "Жестяной робот 03",
+      "index": 2,
+      "room": "library",
+      "head": 2,
+      "body": 0,
+      "arms": 0,
+      "size": [
+        0.25,
+        0.34,
+        0.2
+      ],
+      "color": [
+        0.32,
+        0.57,
+        0.54
+      ]
+    },
+    {
+      "id": "robot_04",
+      "en": "Tin Robot 04",
+      "ru": "Жестяной робот 04",
+      "index": 3,
+      "room": "infirmary",
+      "head": 0,
+      "body": 1,
+      "arms": 0,
+      "size": [
+        0.25,
+        0.34,
+        0.2
+      ],
+      "color": [
+        0.39,
+        0.48,
+        0.64
+      ]
+    },
+    {
+      "id": "robot_05",
+      "en": "Tin Robot 05",
+      "ru": "Жестяной робот 05",
+      "index": 4,
+      "room": "living",
+      "head": 1,
+      "body": 1,
+      "arms": 0,
+      "size": [
+        0.25,
+        0.34,
+        0.2
+      ],
+      "color": [
+        0.67,
+        0.67,
+        0.51
+      ]
+    },
+    {
+      "id": "robot_06",
+      "en": "Tin Robot 06",
+      "ru": "Жестяной робот 06",
+      "index": 5,
+      "room": "pantry",
+      "head": 2,
+      "body": 1,
+      "arms": 0,
+      "size": [
+        0.25,
+        0.34,
+        0.2
+      ],
+      "color": [
+        0.59,
+        0.45,
+        0.32
+      ]
+    },
+    {
+      "id": "robot_07",
+      "en": "Tin Robot 07",
+      "ru": "Жестяной робот 07",
+      "index": 6,
+      "room": "cold",
+      "head": 0,
+      "body": 2,
+      "arms": 0,
+      "size": [
+        0.25,
+        0.34,
+        0.2
+      ],
+      "color": [
+        0.64,
+        0.58,
+        0.34
+      ]
+    },
+    {
+      "id": "robot_08",
+      "en": "Tin Robot 08",
+      "ru": "Жестяной робот 08",
+      "index": 7,
+      "room": "armory",
+      "head": 1,
+      "body": 2,
+      "arms": 0,
+      "size": [
+        0.25,
+        0.34,
+        0.2
+      ],
+      "color": [
+        0.32,
+        0.54,
+        0.59
+      ]
+    },
+    {
+      "id": "robot_09",
+      "en": "Tin Robot 09",
+      "ru": "Жестяной робот 09",
+      "index": 8,
+      "room": "generator",
+      "head": 2,
+      "body": 2,
+      "arms": 0,
+      "size": [
+        0.25,
+        0.34,
+        0.2
+      ],
+      "color": [
+        0.47,
+        0.55,
+        0.39
+      ]
+    },
+    {
+      "id": "robot_10",
+      "en": "Tin Robot 10",
+      "ru": "Жестяной робот 10",
+      "index": 9,
+      "room": "airlock",
+      "head": 0,
+      "body": 3,
+      "arms": 0,
+      "size": [
+        0.25,
+        0.34,
+        0.2
+      ],
+      "color": [
+        0.63,
+        0.51,
+        0.34
+      ]
+    },
+    {
+      "id": "robot_11",
+      "en": "Tin Robot 11",
+      "ru": "Жестяной робот 11",
+      "index": 10,
+      "room": "workshop",
+      "head": 1,
+      "body": 3,
+      "arms": 0,
+      "size": [
+        0.25,
+        0.34,
+        0.2
+      ],
+      "color": [
+        0.58,
+        0.65,
+        0.42
+      ]
+    },
+    {
+      "id": "robot_12",
+      "en": "Tin Robot 12",
+      "ru": "Жестяной робот 12",
+      "index": 11,
+      "room": "library",
+      "head": 2,
+      "body": 3,
+      "arms": 0,
+      "size": [
+        0.25,
+        0.34,
+        0.2
+      ],
+      "color": [
+        0.65,
+        0.52,
+        0.28
+      ]
+    },
+    {
+      "id": "robot_13",
+      "en": "Tin Robot 13",
+      "ru": "Жестяной робот 13",
+      "index": 12,
+      "room": "infirmary",
+      "head": 0,
+      "body": 0,
+      "arms": 1,
+      "size": [
+        0.25,
+        0.34,
+        0.2
+      ],
+      "color": [
+        0.32,
+        0.57,
+        0.54
+      ]
+    },
+    {
+      "id": "robot_14",
+      "en": "Tin Robot 14",
+      "ru": "Жестяной робот 14",
+      "index": 13,
+      "room": "living",
+      "head": 1,
+      "body": 0,
+      "arms": 1,
+      "size": [
+        0.25,
+        0.34,
+        0.2
+      ],
+      "color": [
+        0.39,
+        0.48,
+        0.64
+      ]
+    },
+    {
+      "id": "robot_15",
+      "en": "Tin Robot 15",
+      "ru": "Жестяной робот 15",
+      "index": 14,
+      "room": "pantry",
+      "head": 2,
+      "body": 0,
+      "arms": 1,
+      "size": [
+        0.25,
+        0.34,
+        0.2
+      ],
+      "color": [
+        0.67,
+        0.67,
+        0.51
+      ]
+    },
+    {
+      "id": "robot_16",
+      "en": "Tin Robot 16",
+      "ru": "Жестяной робот 16",
+      "index": 15,
+      "room": "cold",
+      "head": 0,
+      "body": 1,
+      "arms": 1,
+      "size": [
+        0.25,
+        0.34,
+        0.2
+      ],
+      "color": [
+        0.59,
+        0.45,
+        0.32
+      ]
+    },
+    {
+      "id": "robot_17",
+      "en": "Tin Robot 17",
+      "ru": "Жестяной робот 17",
+      "index": 16,
+      "room": "armory",
+      "head": 1,
+      "body": 1,
+      "arms": 1,
+      "size": [
+        0.25,
+        0.34,
+        0.2
+      ],
+      "color": [
+        0.64,
+        0.58,
+        0.34
+      ]
+    },
+    {
+      "id": "robot_18",
+      "en": "Tin Robot 18",
+      "ru": "Жестяной робот 18",
+      "index": 17,
+      "room": "generator",
+      "head": 2,
+      "body": 1,
+      "arms": 1,
+      "size": [
+        0.25,
+        0.34,
+        0.2
+      ],
+      "color": [
+        0.32,
+        0.54,
+        0.59
+      ]
+    },
+    {
+      "id": "robot_19",
+      "en": "Tin Robot 19",
+      "ru": "Жестяной робот 19",
+      "index": 18,
+      "room": "airlock",
+      "head": 0,
+      "body": 2,
+      "arms": 1,
+      "size": [
+        0.25,
+        0.34,
+        0.2
+      ],
+      "color": [
+        0.47,
+        0.55,
+        0.39
+      ]
+    },
+    {
+      "id": "robot_20",
+      "en": "Tin Robot 20",
+      "ru": "Жестяной робот 20",
+      "index": 19,
+      "room": "workshop",
+      "head": 1,
+      "body": 2,
+      "arms": 1,
+      "size": [
+        0.25,
+        0.34,
+        0.2
+      ],
+      "color": [
+        0.63,
+        0.51,
+        0.34
+      ]
+    },
+    {
+      "id": "robot_21",
+      "en": "Tin Robot 21",
+      "ru": "Жестяной робот 21",
+      "index": 20,
+      "room": "library",
+      "head": 2,
+      "body": 2,
+      "arms": 1,
+      "size": [
+        0.25,
+        0.34,
+        0.2
+      ],
+      "color": [
+        0.58,
+        0.65,
+        0.42
+      ]
+    },
+    {
+      "id": "robot_22",
+      "en": "Tin Robot 22",
+      "ru": "Жестяной робот 22",
+      "index": 21,
+      "room": "infirmary",
+      "head": 0,
+      "body": 3,
+      "arms": 1,
+      "size": [
+        0.25,
+        0.34,
+        0.2
+      ],
+      "color": [
+        0.65,
+        0.52,
+        0.28
+      ]
+    },
+    {
+      "id": "robot_23",
+      "en": "Tin Robot 23",
+      "ru": "Жестяной робот 23",
+      "index": 22,
+      "room": "living",
+      "head": 1,
+      "body": 3,
+      "arms": 1,
+      "size": [
+        0.25,
+        0.34,
+        0.2
+      ],
+      "color": [
+        0.32,
+        0.57,
+        0.54
+      ]
+    },
+    {
+      "id": "robot_24",
+      "en": "Tin Robot 24",
+      "ru": "Жестяной робот 24",
+      "index": 23,
+      "room": "pantry",
+      "head": 2,
+      "body": 3,
+      "arms": 1,
+      "size": [
+        0.25,
+        0.34,
+        0.2
+      ],
+      "color": [
+        0.39,
+        0.48,
+        0.64
+      ]
+    },
+    {
+      "id": "robot_25",
+      "en": "Tin Robot 25",
+      "ru": "Жестяной робот 25",
+      "index": 24,
+      "room": "cold",
+      "head": 0,
+      "body": 0,
+      "arms": 2,
+      "size": [
+        0.25,
+        0.34,
+        0.2
+      ],
+      "color": [
+        0.67,
+        0.67,
+        0.51
+      ]
+    },
+    {
+      "id": "robot_26",
+      "en": "Tin Robot 26",
+      "ru": "Жестяной робот 26",
+      "index": 25,
+      "room": "armory",
+      "head": 1,
+      "body": 0,
+      "arms": 2,
+      "size": [
+        0.25,
+        0.34,
+        0.2
+      ],
+      "color": [
+        0.59,
+        0.45,
+        0.32
+      ]
+    },
+    {
+      "id": "robot_27",
+      "en": "Tin Robot 27",
+      "ru": "Жестяной робот 27",
+      "index": 26,
+      "room": "generator",
+      "head": 2,
+      "body": 0,
+      "arms": 2,
+      "size": [
+        0.25,
+        0.34,
+        0.2
+      ],
+      "color": [
+        0.64,
+        0.58,
+        0.34
+      ]
+    },
+    {
+      "id": "robot_28",
+      "en": "Tin Robot 28",
+      "ru": "Жестяной робот 28",
+      "index": 27,
+      "room": "airlock",
+      "head": 0,
+      "body": 1,
+      "arms": 2,
+      "size": [
+        0.25,
+        0.34,
+        0.2
+      ],
+      "color": [
+        0.32,
+        0.54,
+        0.59
+      ]
+    },
+    {
+      "id": "robot_29",
+      "en": "Tin Robot 29",
+      "ru": "Жестяной робот 29",
+      "index": 28,
+      "room": "workshop",
+      "head": 1,
+      "body": 1,
+      "arms": 2,
+      "size": [
+        0.25,
+        0.34,
+        0.2
+      ],
+      "color": [
+        0.47,
+        0.55,
+        0.39
+      ]
+    },
+    {
+      "id": "robot_30",
+      "en": "Tin Robot 30",
+      "ru": "Жестяной робот 30",
+      "index": 29,
+      "room": "library",
+      "head": 2,
+      "body": 1,
+      "arms": 2,
+      "size": [
+        0.25,
+        0.34,
+        0.2
+      ],
+      "color": [
+        0.63,
+        0.51,
+        0.34
+      ]
+    },
+    {
+      "id": "robot_31",
+      "en": "Tin Robot 31",
+      "ru": "Жестяной робот 31",
+      "index": 30,
+      "room": "infirmary",
+      "head": 0,
+      "body": 2,
+      "arms": 2,
+      "size": [
+        0.25,
+        0.34,
+        0.2
+      ],
+      "color": [
+        0.58,
+        0.65,
+        0.42
+      ]
+    },
+    {
+      "id": "robot_32",
+      "en": "Tin Robot 32",
+      "ru": "Жестяной робот 32",
+      "index": 31,
+      "room": "living",
+      "head": 1,
+      "body": 2,
+      "arms": 2,
+      "size": [
+        0.25,
+        0.34,
+        0.2
+      ],
+      "color": [
+        0.65,
+        0.52,
+        0.28
+      ]
+    },
+    {
+      "id": "robot_33",
+      "en": "Tin Robot 33",
+      "ru": "Жестяной робот 33",
+      "index": 32,
+      "room": "pantry",
+      "head": 2,
+      "body": 2,
+      "arms": 2,
+      "size": [
+        0.25,
+        0.34,
+        0.2
+      ],
+      "color": [
+        0.32,
+        0.57,
+        0.54
+      ]
+    },
+    {
+      "id": "robot_34",
+      "en": "Tin Robot 34",
+      "ru": "Жестяной робот 34",
+      "index": 33,
+      "room": "cold",
+      "head": 0,
+      "body": 3,
+      "arms": 2,
+      "size": [
+        0.25,
+        0.34,
+        0.2
+      ],
+      "color": [
+        0.39,
+        0.48,
+        0.64
+      ]
+    },
+    {
+      "id": "robot_35",
+      "en": "Tin Robot 35",
+      "ru": "Жестяной робот 35",
+      "index": 34,
+      "room": "armory",
+      "head": 1,
+      "body": 3,
+      "arms": 2,
+      "size": [
+        0.25,
+        0.34,
+        0.2
+      ],
+      "color": [
+        0.67,
+        0.67,
+        0.51
+      ]
+    },
+    {
+      "id": "robot_36",
+      "en": "Tin Robot 36",
+      "ru": "Жестяной робот 36",
+      "index": 35,
+      "room": "generator",
+      "head": 2,
+      "body": 3,
+      "arms": 2,
+      "size": [
+        0.25,
+        0.34,
+        0.2
+      ],
+      "color": [
+        0.59,
+        0.45,
+        0.32
+      ]
+    },
+    {
+      "id": "robot_37",
+      "en": "Tin Robot 37",
+      "ru": "Жестяной робот 37",
+      "index": 36,
+      "room": "airlock",
+      "head": 0,
+      "body": 0,
+      "arms": 3,
+      "size": [
+        0.25,
+        0.34,
+        0.2
+      ],
+      "color": [
+        0.64,
+        0.58,
+        0.34
+      ]
+    },
+    {
+      "id": "robot_38",
+      "en": "Tin Robot 38",
+      "ru": "Жестяной робот 38",
+      "index": 37,
+      "room": "workshop",
+      "head": 1,
+      "body": 0,
+      "arms": 3,
+      "size": [
+        0.25,
+        0.34,
+        0.2
+      ],
+      "color": [
+        0.32,
+        0.54,
+        0.59
+      ]
+    },
+    {
+      "id": "robot_39",
+      "en": "Tin Robot 39",
+      "ru": "Жестяной робот 39",
+      "index": 38,
+      "room": "library",
+      "head": 2,
+      "body": 0,
+      "arms": 3,
+      "size": [
+        0.25,
+        0.34,
+        0.2
+      ],
+      "color": [
+        0.47,
+        0.55,
+        0.39
+      ]
+    },
+    {
+      "id": "robot_40",
+      "en": "Tin Robot 40",
+      "ru": "Жестяной робот 40",
+      "index": 39,
+      "room": "infirmary",
+      "head": 0,
+      "body": 1,
+      "arms": 3,
+      "size": [
+        0.25,
+        0.34,
+        0.2
+      ],
+      "color": [
+        0.63,
+        0.51,
+        0.34
+      ]
+    },
+    {
+      "id": "robot_41",
+      "en": "Tin Robot 41",
+      "ru": "Жестяной робот 41",
+      "index": 40,
+      "room": "living",
+      "head": 1,
+      "body": 1,
+      "arms": 3,
+      "size": [
+        0.25,
+        0.34,
+        0.2
+      ],
+      "color": [
+        0.58,
+        0.65,
+        0.42
+      ]
+    },
+    {
+      "id": "robot_42",
+      "en": "Tin Robot 42",
+      "ru": "Жестяной робот 42",
+      "index": 41,
+      "room": "pantry",
+      "head": 2,
+      "body": 1,
+      "arms": 3,
+      "size": [
+        0.25,
+        0.34,
+        0.2
+      ],
+      "color": [
+        0.65,
+        0.52,
+        0.28
+      ]
+    },
+    {
+      "id": "robot_43",
+      "en": "Tin Robot 43",
+      "ru": "Жестяной робот 43",
+      "index": 42,
+      "room": "cold",
+      "head": 0,
+      "body": 2,
+      "arms": 3,
+      "size": [
+        0.25,
+        0.34,
+        0.2
+      ],
+      "color": [
+        0.32,
+        0.57,
+        0.54
+      ]
+    },
+    {
+      "id": "robot_44",
+      "en": "Tin Robot 44",
+      "ru": "Жестяной робот 44",
+      "index": 43,
+      "room": "armory",
+      "head": 1,
+      "body": 2,
+      "arms": 3,
+      "size": [
+        0.25,
+        0.34,
+        0.2
+      ],
+      "color": [
+        0.39,
+        0.48,
+        0.64
+      ]
+    },
+    {
+      "id": "robot_45",
+      "en": "Tin Robot 45",
+      "ru": "Жестяной робот 45",
+      "index": 44,
+      "room": "generator",
+      "head": 2,
+      "body": 2,
+      "arms": 3,
+      "size": [
+        0.25,
+        0.34,
+        0.2
+      ],
+      "color": [
+        0.67,
+        0.67,
+        0.51
+      ]
+    },
+    {
+      "id": "robot_46",
+      "en": "Tin Robot 46",
+      "ru": "Жестяной робот 46",
+      "index": 45,
+      "room": "airlock",
+      "head": 0,
+      "body": 3,
+      "arms": 3,
+      "size": [
+        0.25,
+        0.34,
+        0.2
+      ],
+      "color": [
+        0.59,
+        0.45,
+        0.32
+      ]
+    },
+    {
+      "id": "robot_47",
+      "en": "Tin Robot 47",
+      "ru": "Жестяной робот 47",
+      "index": 46,
+      "room": "workshop",
+      "head": 1,
+      "body": 3,
+      "arms": 3,
+      "size": [
+        0.25,
+        0.34,
+        0.2
+      ],
+      "color": [
+        0.64,
+        0.58,
+        0.34
+      ]
+    },
+    {
+      "id": "robot_48",
+      "en": "Tin Robot 48",
+      "ru": "Жестяной робот 48",
+      "index": 47,
+      "room": "library",
+      "head": 2,
+      "body": 3,
+      "arms": 3,
+      "size": [
+        0.25,
+        0.34,
+        0.2
+      ],
+      "color": [
+        0.32,
+        0.54,
+        0.59
+      ]
+    }
+  ],
+  "lore": [
+    {
+      "id": "lore_01",
+      "en": "First shift",
+      "ru": "Первая смена",
+      "text_en": "Dad wrote our names beside the switches. A shelter should remember people, not just numbers.",
+      "text_ru": "Папа подписал наши имена рядом с выключателями. Убежище должно помнить людей, а не только номера.",
+      "medium": 0,
+      "room": "airlock"
+    },
+    {
+      "id": "lore_02",
+      "en": "The spare key",
+      "ru": "Запасной ключ",
+      "text_en": "The spare key is for the neighbour, Mira said. There is room at our table even when the door is closed.",
+      "text_ru": "Запасной ключ — для соседки, сказала Мира. За нашим столом есть место, даже когда дверь закрыта.",
+      "medium": 1,
+      "room": "workshop"
+    },
+    {
+      "id": "lore_03",
+      "en": "Quiet frequency",
+      "ru": "Тихая частота",
+      "text_en": "We found a station that plays piano after midnight. Pavel marked the dial with a tiny star.",
+      "text_ru": "Мы нашли станцию, где после полуночи играет пианино. Павел отметил частоту маленькой звездой.",
+      "medium": 2,
+      "room": "library"
+    },
+    {
+      "id": "lore_04",
+      "en": "Inventory Sunday",
+      "ru": "Воскресный учёт",
+      "text_en": "Every Sunday we count jars, then trade the labels for a game. Nina always finds the missing peaches.",
+      "text_ru": "По воскресеньям мы считаем банки, а потом превращаем этикетки в игру. Нина всегда находит пропавшие персики.",
+      "medium": 0,
+      "room": "infirmary"
+    },
+    {
+      "id": "lore_05",
+      "en": "Warm light",
+      "ru": "Тёплый свет",
+      "text_en": "Leave the desk lamp on for the late shift. Nobody should come home to a room that feels abandoned.",
+      "text_ru": "Оставьте настольную лампу для поздней смены. Никто не должен возвращаться в комнату, которая кажется заброшенной.",
+      "medium": 1,
+      "room": "living"
+    },
+    {
+      "id": "lore_06",
+      "en": "Small patient",
+      "ru": "Маленький пациент",
+      "text_en": "Today the only patient was a wooden bear with a loose arm. Nina made him a bandage from an old curtain.",
+      "text_ru": "Сегодня единственным пациентом был деревянный мишка с расшатанной лапой. Нина перевязала её лоскутком старой шторы.",
+      "medium": 2,
+      "room": "pantry"
+    },
+    {
+      "id": "lore_07",
+      "en": "After the rain",
+      "ru": "После дождя",
+      "text_en": "The ventilation carried the smell of wet leaves. We stood under the grille and guessed which trees were upstairs.",
+      "text_ru": "Вентиляция принесла запах мокрых листьев. Мы стояли под решёткой и угадывали, какие деревья растут наверху.",
+      "medium": 0,
+      "room": "cold"
+    },
+    {
+      "id": "lore_08",
+      "en": "The first robot",
+      "ru": "Первый робот",
+      "text_en": "I made a wind-up friend from a tea tin. Forty-seven more, Nina announced, so nobody has to stand alone.",
+      "text_ru": "Я сделал заводного друга из чайной банки. Ещё сорок семь, объявила Нина, чтобы никто не стоял один.",
+      "medium": 1,
+      "room": "armory"
+    },
+    {
+      "id": "lore_09",
+      "en": "Tea at six",
+      "ru": "Чай в шесть",
+      "text_en": "The kettle whistles louder than the generator. We agreed that this makes it the most important machine here.",
+      "text_ru": "Чайник свистит громче генератора. Мы решили, что поэтому он здесь самая важная машина.",
+      "medium": 2,
+      "room": "generator"
+    },
+    {
+      "id": "lore_10",
+      "en": "Repair lesson",
+      "ru": "Урок ремонта",
+      "text_en": "Pavel lets me hold the torch while he works. He says a careful repair is a letter to whoever uses the thing next.",
+      "text_ru": "Павел разрешает мне держать фонарь. Он говорит: хороший ремонт — письмо тому, кто воспользуется вещью после тебя.",
+      "medium": 0,
+      "room": "airlock"
+    },
+    {
+      "id": "lore_11",
+      "en": "Two blue cups",
+      "ru": "Две синие кружки",
+      "text_en": "Mira brought two blue cups from the house. They do not match anything here. That is exactly why we kept them.",
+      "text_ru": "Мира принесла из дома две синие кружки. Они здесь ни к чему не подходят. Именно поэтому мы их оставили.",
+      "medium": 1,
+      "room": "workshop"
+    },
+    {
+      "id": "lore_12",
+      "en": "Evening broadcast",
+      "ru": "Вечерний эфир",
+      "text_en": "No urgent news tonight. Only a gardening programme and a song we all know. We listened until the tape ran out.",
+      "text_ru": "Сегодня никаких срочных новостей. Только передача о саде и знакомая всем песня. Мы слушали, пока не кончилась лента.",
+      "medium": 2,
+      "room": "library"
+    },
+    {
+      "id": "lore_13",
+      "en": "Boots by the door",
+      "ru": "Ботинки у двери",
+      "text_en": "Keep the walkway clear, says the sign. Below it Nina added: so the cat can make its rounds.",
+      "text_ru": "Не загромождайте проход, гласит табличка. Ниже Нина дописала: чтобы кот мог делать обход.",
+      "medium": 0,
+      "room": "infirmary"
+    },
+    {
+      "id": "lore_14",
+      "en": "The long shelf",
+      "ru": "Длинная полка",
+      "text_en": "We split the long shelf into small sections. Finishing one before lunch feels better than staring at a wall of cans.",
+      "text_ru": "Мы разделили длинную полку на маленькие секции. Закончить одну до обеда приятнее, чем смотреть на стену банок.",
+      "medium": 1,
+      "room": "living"
+    },
+    {
+      "id": "lore_15",
+      "en": "Borrowed atlas",
+      "ru": "Одолженный атлас",
+      "text_en": "Someone left a pressed fern inside the atlas. We put it back between the mountains and the sea.",
+      "text_ru": "Кто-то оставил в атласе засушенный папоротник. Мы вернули его между горами и морем.",
+      "medium": 2,
+      "room": "pantry"
+    },
+    {
+      "id": "lore_16",
+      "en": "A soft engine",
+      "ru": "Тихий двигатель",
+      "text_en": "The new gasket stopped the rattle. For the first time we could hear the clock from the stairs.",
+      "text_ru": "Новая прокладка убрала дребезг. Впервые с лестницы стало слышно часы.",
+      "medium": 0,
+      "room": "cold"
+    },
+    {
+      "id": "lore_17",
+      "en": "Winter garden",
+      "ru": "Зимний сад",
+      "text_en": "There are seeds in the last envelope. We are not planting them down here. They are a promise for later.",
+      "text_ru": "В последнем конверте лежат семена. Мы не будем сажать их здесь. Это обещание на потом.",
+      "medium": 1,
+      "room": "armory"
+    },
+    {
+      "id": "lore_18",
+      "en": "Cabinet plan",
+      "ru": "План витрины",
+      "text_en": "Six rows, eight little places. Nina measured each one twice and left the middle row for the brave robots.",
+      "text_ru": "Шесть рядов по восемь мест. Нина дважды всё измерила и оставила средний ряд для храбрых роботов.",
+      "medium": 2,
+      "room": "generator"
+    },
+    {
+      "id": "lore_19",
+      "en": "All clear",
+      "ru": "Всё спокойно",
+      "text_en": "The outside line is quiet and ordinary again. We can take our time packing. Nothing is chasing us.",
+      "text_ru": "Снаружи снова тихо и обыкновенно. Можно собираться без спешки. Нас никто не торопит.",
+      "medium": 0,
+      "room": "airlock"
+    },
+    {
+      "id": "lore_20",
+      "en": "Leaving instructions",
+      "ru": "Записка перед уходом",
+      "text_en": "Whoever comes next: the cups are clean, the radio works, and the little room at the end catches the morning sun.",
+      "text_ru": "Тому, кто придёт после нас: кружки чистые, радио работает, а маленькая комната в конце встречает утреннее солнце.",
+      "medium": 1,
+      "room": "workshop"
+    },
+    {
+      "id": "lore_21",
+      "en": "One last round",
+      "ru": "Последний обход",
+      "text_en": "We turned off the large lights and left the emergency circuit. Pavel checked every door except the one to daylight.",
+      "text_ru": "Мы выключили большой свет и оставили аварийный. Павел проверил все двери, кроме той, что ведёт к дневному свету.",
+      "medium": 2,
+      "room": "library"
+    },
+    {
+      "id": "lore_22",
+      "en": "Return address",
+      "ru": "Обратный адрес",
+      "text_en": "No forwarding address is needed. If you put things back where they belong, you have already answered us.",
+      "text_ru": "Обратный адрес не нужен. Если вы вернёте вещи на свои места, вы уже ответили нам.",
+      "medium": 0,
+      "room": "infirmary"
+    },
+    {
+      "id": "lore_23",
+      "en": "Morning list",
+      "ru": "Утренний список",
+      "text_en": "Open the shutters. Boil water. Let the cat decide whether to go outside. Everything else can wait.",
+      "text_ru": "Открыть ставни. Вскипятить воду. Пусть кот сам решит, выходить ли наружу. Всё остальное подождёт.",
+      "medium": 1,
+      "room": "living"
+    },
+    {
+      "id": "lore_24",
+      "en": "For the next keeper",
+      "ru": "Следующему хранителю",
+      "text_en": "This was never meant to be our whole world. Thank you for making it a home again. The morning is yours.",
+      "text_ru": "Это место никогда не должно было стать всем нашим миром. Спасибо, что снова сделали его домом. Это утро — ваше.",
+      "medium": 2,
+      "room": "pantry"
+    }
+  ],
+  "tuning": {
+    "section_cells": 96,
+    "pile_size": 192,
+    "cell_size": [
+      0.34,
+      0.36,
+      0.3
+    ],
+    "room_size": [
+      16,
+      4,
+      16
+    ],
+    "floor_height": 5,
+    "hub_half_width": 6,
+    "pile_area": [
+      3.4,
+      4,
+      3.4
+    ]
+  },
+  "achievements": [
+    {
+      "replace": "ten_shelves",
+      "id": "robots",
+      "metric": "collectibles",
+      "threshold": 48,
+      "en": "No robot left alone",
+      "ru": "Ни один робот не одинок"
+    },
+    {
+      "replace": "supplies",
+      "id": "archive",
+      "metric": "lore",
+      "threshold": 24,
+      "en": "The people who lived here",
+      "ru": "Люди, которые здесь жили"
+    }
+  ],
+  "world": {
+    "hub_half_width": 6,
+    "hub_z_min": -30,
+    "hub_z_max": 14,
+    "stair_width": 3.2,
+    "stair_z_start": 8,
+    "stair_z_end": -12,
+    "stair_steps": 28,
+    "vault_position": [
+      0,
+      -5,
+      -32
+    ],
+    "daylight_position": [
+      0,
+      -5,
+      -40
+    ],
+    "terminal_position": [
+      21.22,
+      1.22,
+      -22.14
+    ],
+    "cart_position": [
+      15,
+      0,
+      -16
+    ],
+    "chute_offsets": {
+      "west": [
+        6.2,
+        0,
+        2.5
+      ],
+      "east": [
+        -6.2,
+        0,
+        2.5
+      ],
+      "airlock": [
+        3,
+        0,
+        -6.2
+      ]
+    },
+    "cat_position": [
+      18,
+      0,
+      -19
+    ],
+    "cabinet_position": [
+      18,
+      0,
+      -26.5
+    ],
+    "poster_position": [
+      10.15,
+      1.8,
+      -24
+    ],
+    "tape_position": [
+      19,
+      1.1,
+      4
+    ],
+    "terminal_log_position": [
+      20,
+      1.2,
+      4
+    ]
+  },
+  "ui": {
+    "BUNKER_HUB": [
+      "Central stair / two floors",
+      "Центральная лестница / два этажа"
+    ],
+    "TIN_ROBOTS": [
+      "TIN ROBOTS · 48 PLACES",
+      "ЖЕСТЯНЫЕ РОБОТЫ · 48 МЕСТ"
+    ],
+    "VAULT_LOCKED": [
+      "DAYLIGHT · RESTORE EVERY ROOM",
+      "ДНЕВНОЙ СВЕТ · ПРИВЕДИТЕ КОМНАТЫ В ПОРЯДОК"
+    ],
+    "VAULT_OPEN": [
+      "The morning is waiting.",
+      "Утро ждёт вас."
+    ],
+    "DAYLIGHT_ENDING": [
+      "Everything has a place again.\nThank you for keeping the shelter.\nThe morning is yours.",
+      "Всё снова на своих местах.\nСпасибо, что позаботились об убежище.\nЭто утро — ваше."
+    ],
+    "ROBOT_FOUND": [
+      "Tin robot found — placed in the living-room cabinet.",
+      "Робот найден — он занял место в витрине жилой комнаты."
+    ],
+    "LORE_FOUND": [
+      "A memory found. Read it in the clipboard; tapes and logs also have players in the library.",
+      "Найдена запись. Читайте её в планшете; кассеты и журналы можно открыть в библиотеке."
+    ],
+    "USE_TAPES": [
+      "Use cassette player · LMB / RT",
+      "Кассетный проигрыватель · ЛКМ / RT"
+    ],
+    "USE_LOGS": [
+      "Read terminal archive · LMB / RT",
+      "Архив терминала · ЛКМ / RT"
+    ],
+    "PLAY_RECORDING": [
+      "Play tape / read transcript",
+      "Слушать кассету / читать текст"
+    ],
+    "PLAY_BUNKER": [
+      "Enter the bunker — full content",
+      "Войти в бункер — все комнаты"
+    ],
+    "ITEM_IMPORT_CASE": [
+      "Imported metal case",
+      "Импортированный металлический ящик"
+    ]
+  }
+}

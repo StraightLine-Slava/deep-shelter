@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Resource" path="res://data/categories/bunker/b_tools.tres" id="1_tahaj"]
+[ext_resource type="Texture2D" path="res://assets/placeholder/imported/pipeline_case.res" id="2_tahaj"]
+[ext_resource type="Resource" path="res://data/items/imported/example/pipeline_case_render.res" id="3_b7hun"]
+[ext_resource type="PackedScene" path="res://scenes/props/imported/example/pipeline_case.tscn" id="4_5ihap"]
+[ext_resource type="Script" path="res://scripts/data/item_def.gd" id="5_4rrqj"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0v372"]
+size = Vector3(0.16399999, 0.16399999, 0.16399999)
+
+[resource]
+script = ExtResource("5_4rrqj")
+id = &"pipeline_case"
+display_name_key = &"ITEM_IMPORT_CASE"
+category = ExtResource("1_tahaj")
+subcategory = &"case"
+scene = ExtResource("4_5ihap")
+render_data = ExtResource("3_b7hun")
+atlas_enabled = false
+collision_shape = SubResource("BoxShape3D_0v372")
+slot_footprint = Vector3(0.16399999, 0.16399999, 0.16399999)
+max_stack = 20
+icon = ExtResource("2_tahaj")

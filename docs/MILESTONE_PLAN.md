@@ -118,6 +118,8 @@ Acceptance: first purchase under seven minutes (aiming for five to seven), no in
 
 ## M5 — Full bunker content
 
+Implemented: nine rooms/two floors, 200 production ItemDefs, 7,752 instances, 80 sections, 48 robots/24 optional records, daylight ending, final patterns and import/validation/icon tools. Current verification and unresolved acceptance are recorded in `M5_REPORT.md`. M6 has not started.
+
 Complete the hub/spoke bunker, all rooms, two floors and the sealed final chamber. Generate at least 150 ItemDefs, author 7,000–9,000 placed/scattered items and bake piles. Keep section sizes within the content budget. Add all 48 distinct placeholder tin robots, cabinet progression, 24 lore entries, optional playback/reading and the daylight ending.
 
 Complete remaining hanging-hook/crate-bin allocator patterns, ItemImporter, ItemValidator dock and IconBaker. Validate purchased-asset replacement through a representative supported model. Expand art/authoring documentation with the process for adding an item in under two minutes.

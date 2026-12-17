@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ShelfSectionDef" format=3]
+[ext_resource type="Script" path="res://scripts/data/shelf_section_def.gd" id="s"]
+[ext_resource type="Resource" path="res://data/categories/bunker/b_food.tres" id="c"]
+[ext_resource type="Material" path="res://assets/placeholder/shelf_material.tres" id="m"]
+[resource]
+script=ExtResource("s")
+id=&"pantry_b_food_05"
+accepted_category=ExtResource("c")
+grid_size=Vector3i(8,3,4)
+cell_size=Vector3(0.34,0.36,0.3)
+fill_pattern=0
+frame_material=ExtResource("m")
+plate_min_width=1.5
+label_font_size=32
+interior_tiers=true

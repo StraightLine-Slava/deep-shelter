@@ -3,6 +3,7 @@ extends Node3D
 
 @export var definition: ShelfSectionDef
 @export var tuning: InteractionTuning
+@export var support_base_y: float = 0.0
 
 var label: Label3D
 var target: Area3D
@@ -23,11 +24,15 @@ func _ready() -> void:
 	add_child(render_pool)
 	var volume: Vector3 = Vector3(definition.grid_size) * definition.cell_size
 	var thickness: float = definition.frame_thickness
+	var support_height: float = maxf(0.0, global_position.y - support_base_y)
 	_box(Vector3(volume.x + thickness * 2.0, thickness, volume.z + thickness * 2.0), Vector3(volume.x * 0.5, -thickness * 0.5, -volume.z * 0.5))
 	_box(Vector3(volume.x + thickness * 2.0, thickness, volume.z + thickness * 2.0), Vector3(volume.x * 0.5, volume.y + thickness, -volume.z * 0.5))
 	for x: float in [-thickness * 0.5, volume.x + thickness * 0.5]:
-		_box(Vector3(thickness, global_position.y + volume.y, thickness), Vector3(x, (volume.y - global_position.y) * 0.5, 0))
-		_box(Vector3(thickness, global_position.y + volume.y, thickness), Vector3(x, (volume.y - global_position.y) * 0.5, -volume.z))
+		_box(Vector3(thickness, support_height + volume.y, thickness), Vector3(x, (volume.y - support_height) * 0.5, 0))
+		_box(Vector3(thickness, support_height + volume.y, thickness), Vector3(x, (volume.y - support_height) * 0.5, -volume.z))
+	if definition.interior_tiers:
+		for layer: int in range(1, definition.grid_size.y):
+			_box(Vector3(volume.x, thickness, volume.z), Vector3(volume.x * 0.5, float(layer) * definition.cell_size.y - thickness * 0.5, -volume.z * 0.5))
 	if definition.fill_pattern == ShelfSectionDef.FillPattern.HANGING_HOOKS:
 		for x: int in range(definition.grid_size.x):
 			for y: int in range(definition.grid_size.y):

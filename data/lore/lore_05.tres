@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="LoreEntry" format=3]
+[ext_resource type="Script" path="res://scripts/data/lore_entry.gd" id="script"]
+[ext_resource type="AudioStream" path="res://assets/audio/lore/lore_05.wav" id="audio"]
+[resource]
+script=ExtResource("script")
+id=&"lore_05"
+title_key=&"LORE_LORE_05"
+transcript_key=&"LORE_LORE_05_TEXT"
+medium=1
+recording=ExtResource("audio")

@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="PileBakeSettings" format=3]
+[ext_resource type="Script" path="res://scripts/data/pile_bake_settings.gd" id="s"]
+[ext_resource type="Script" path="res://scripts/data/item_def.gd" id="item"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_medicine_05.tres" id="i0"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_medicine_07.tres" id="i1"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_medicine_08.tres" id="i2"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_medicine_12.tres" id="i3"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_medicine_11.tres" id="i4"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_medicine_03.tres" id="i5"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_medicine_06.tres" id="i6"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_medicine_09.tres" id="i7"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_medicine_10.tres" id="i8"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_medicine_02.tres" id="i9"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_medicine_04.tres" id="i10"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_medicine_01.tres" id="i11"]
+[resource]
+script=ExtResource("s")
+pile_id=&"infirmary_03"
+items=Array[ExtResource("item")]([ExtResource("i0"),ExtResource("i1"),ExtResource("i2"),ExtResource("i3"),ExtResource("i4"),ExtResource("i5"),ExtResource("i6"),ExtResource("i7"),ExtResource("i8"),ExtResource("i9"),ExtResource("i10"),ExtResource("i11")])
+type_sequence=PackedInt32Array(0,0,1,2,3,1,2,0,3,4,5,6,4,3,3,7,8,0,0,1,9,7,8,6,0,10,7,1,5,3,7,1,0,0,11,5,11,8,8,3,11,3,1,4,8,3,9,6,10,8,9,6,1,1,2,7,2,10,3,0,1,3,4,4,11,6,9,2,8,11,4,6,2,9,3,7,4,0,9,11,2,11,10,2,2,4,6,2,3,6,9,0,9,1,9,1,1,4,9,8,9,10,0,0,5,7,7,3,9,5,6,3,5,11,5,7,2,11,0,11,7,11,9,6,6,3,10,10,5,11,0,8,0,10,10,11,11,1,10,1,10,6,0,6,3,6,0,2,8,1,10,6,6,1,10,1,11,9,5,9,1,2,1,11,7,6,5,5,0,2,0,7,8,5,0,3,3,4,9,0,9,0,3,7,0,3,7,1,9,0,5,8)
+count=192
+first_instance_id=3683
+seed_value=5669
+area=Vector3(3.4,4,3.4)
+maximum_frames=3600
+sleep_confirmation_frames=30

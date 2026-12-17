@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BunkerRoomDef" format=3]
+[ext_resource type="Script" path="res://scripts/data/bunker_room_def.gd" id="s"]
+[ext_resource type="Resource" path="res://data/rooms/bunker/generator.tres" id="room"]
+[resource]
+script=ExtResource("s")
+room=ExtResource("room")
+origin=Vector3(18,-5,-20)
+size=Vector3(16,4,16)
+floor_index=1
+shelf_groups={"b_energy_0":PackedStringArray("generator_b_energy_00","generator_b_energy_01"),"b_energy_1":PackedStringArray("generator_b_energy_02","generator_b_energy_03")}
+shelf_poses=Array[Transform3D]([Transform3D(1.0,0,0.0,0,1,0,-0.0,0,1.0,-6.8,0.25,-6.65),Transform3D(1.0,0,0.0,0,1,0,-0.0,0,1.0,-3.5,0.25,-6.65),Transform3D(1.0,0,0.0,0,1,0,-0.0,0,1.0,-0.2,0.25,-6.65),Transform3D(1.0,0,0.0,0,1,0,-0.0,0,1.0,3.1,0.25,-6.65)])
+connections=PackedStringArray("lower_hub")
+light_color=Color(0.56,0.75,0.7,1)

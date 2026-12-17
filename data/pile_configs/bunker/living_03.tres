@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="PileBakeSettings" format=3]
+[ext_resource type="Script" path="res://scripts/data/pile_bake_settings.gd" id="s"]
+[ext_resource type="Script" path="res://scripts/data/item_def.gd" id="item"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_household_10.tres" id="i0"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_household_12.tres" id="i1"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_household_11.tres" id="i2"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_household_06.tres" id="i3"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_household_15.tres" id="i4"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_household_14.tres" id="i5"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_household_05.tres" id="i6"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_household_03.tres" id="i7"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_household_09.tres" id="i8"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_household_13.tres" id="i9"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_household_01.tres" id="i10"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_household_08.tres" id="i11"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_household_04.tres" id="i12"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_household_16.tres" id="i13"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_household_07.tres" id="i14"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_household_02.tres" id="i15"]
+[resource]
+script=ExtResource("s")
+pile_id=&"living_03"
+items=Array[ExtResource("item")]([ExtResource("i0"),ExtResource("i1"),ExtResource("i2"),ExtResource("i3"),ExtResource("i4"),ExtResource("i5"),ExtResource("i6"),ExtResource("i7"),ExtResource("i8"),ExtResource("i9"),ExtResource("i10"),ExtResource("i11"),ExtResource("i12"),ExtResource("i13"),ExtResource("i14"),ExtResource("i15")])
+type_sequence=PackedInt32Array(0,1,2,3,4,3,2,5,6,4,4,7,8,9,10,9,5,11,12,5,13,11,10,14,9,12,14,11,14,2,4,4,9,2,3,5,11,4,15,8,3,11,14,15,9,5,6,15,7,0,7,9,7,0,5,3,8,1,0,0,10,12,4,10,14,11,3,3,3,1,5,12,15,8,5,4,10,10,4,5,12,6,13,12,4,13,8,9,1,3,2,12,1,2,3,3,9,1,14,4,10,6,15,1,3,5,0,4,6,11,0,15,8,12,14,4,3,10,6,6,1,13,5,0,6,1,2,8,0,6,6,1,10,10,12,14,11,3,15,2,3,15,3,4,8,15,8,15,6,14,2,4,15,6,7,6,1,6,11,11,9,7,7,7,8,7,10,5,2,7,4,12,6,15,3,10,15,4,12,8,14,9,1,14,7,14,0,15,9,10,5,13)
+count=192
+first_instance_id=4459
+seed_value=6445
+area=Vector3(3.4,4,3.4)
+maximum_frames=3600
+sleep_confirmation_frames=30

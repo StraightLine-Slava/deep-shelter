@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://tests/fixtures/import/offset_case.gltf" id="1_40k2n"]
+
+[node name="pipeline_case" type="Node3D" unique_id=1432716944]
+
+[node name="offset_case" type="Node3D" parent="." unique_id=392500282 instance=ExtResource("1_40k2n")]
+transform = Transform3D(0.08, 0, 0, 0, 0.08, 0, 0, 0, 0.08, -0.48, -0.16, 0.32)

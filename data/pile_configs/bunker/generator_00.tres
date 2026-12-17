@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="PileBakeSettings" format=3]
+[ext_resource type="Script" path="res://scripts/data/pile_bake_settings.gd" id="s"]
+[ext_resource type="Script" path="res://scripts/data/item_def.gd" id="item"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_energy_05.tres" id="i0"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_energy_01.tres" id="i1"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_energy_02.tres" id="i2"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_energy_08.tres" id="i3"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_energy_03.tres" id="i4"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_energy_06.tres" id="i5"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_energy_07.tres" id="i6"]
+[ext_resource type="Resource" path="res://data/items/bunker/robot_45.tres" id="i7"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_energy_04.tres" id="i8"]
+[ext_resource type="Resource" path="res://data/items/bunker/robot_27.tres" id="i9"]
+[ext_resource type="Resource" path="res://data/items/bunker/find_lore_18.tres" id="i10"]
+[ext_resource type="Resource" path="res://data/items/bunker/find_lore_09.tres" id="i11"]
+[ext_resource type="Resource" path="res://data/items/bunker/robot_18.tres" id="i12"]
+[ext_resource type="Resource" path="res://data/items/bunker/robot_09.tres" id="i13"]
+[ext_resource type="Resource" path="res://data/items/bunker/robot_36.tres" id="i14"]
+[resource]
+script=ExtResource("s")
+pile_id=&"generator_00"
+items=Array[ExtResource("item")]([ExtResource("i0"),ExtResource("i1"),ExtResource("i2"),ExtResource("i3"),ExtResource("i4"),ExtResource("i5"),ExtResource("i6"),ExtResource("i7"),ExtResource("i8"),ExtResource("i9"),ExtResource("i10"),ExtResource("i11"),ExtResource("i12"),ExtResource("i13"),ExtResource("i14")])
+type_sequence=PackedInt32Array(0,1,2,3,0,4,1,0,0,5,5,0,6,0,5,4,1,6,4,7,8,2,0,1,3,3,4,3,2,4,4,8,1,2,4,2,4,4,5,8,4,0,8,4,3,6,1,4,5,4,4,9,3,10,1,6,0,8,1,6,4,8,3,11,4,2,1,8,3,8,3,1,1,3,6,1,0,4,3,1,8,8,3,2,8,1,0,8,5,4,1,0,1,4,4,5,2,12,6,8,2,5,2,2,2,1,0,2,6,1,6,8,4,3,0,3,2,2,2,6,0,2,2,8,6,2,6,8,13,6,5,8,8,0,6,4,0,6,1,0,4,4,6,0,4,2,3,0,4,8,8,3,3,2,5,1,5,3,8,2,6,0,6,14,2,4,5,5,2,3,8,5,0,8,2,8,4,5,6,6,6,8,0,4,4,3,6,0,2,5,2,2,1,4,3,4,3,5,1)
+count=199
+first_instance_id=7361
+seed_value=9347
+area=Vector3(3.4,4,3.4)
+maximum_frames=3600
+sleep_confirmation_frames=30

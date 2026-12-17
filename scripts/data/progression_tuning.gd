@@ -10,6 +10,9 @@ extends Resource
 @export var poster_position: Vector3 = Vector3(-3.87, 1.8, 0)
 @export var cart_speed: float = 3.5
 @export var cart_follow_distance: float = 1.25
+@export var cart_step_height: float = 0.25
+@export var cart_step_probe: float = 0.3
+@export var cat_home_bounds: AABB = AABB()
 @export var cat_speed: float = 1.5
 @export var cat_stop_distance: float = 1.0
 @export var scanner_duration: float = 3.0
@@ -29,7 +32,7 @@ func validate() -> PackedStringArray:
 		errors.append("Missing progression catalog")
 		return errors
 	errors.append_array(catalog.validate())
-	for value: float in [cart_speed, cart_follow_distance, cat_speed, cat_stop_distance, scanner_duration, scanner_cooldown, scanner_max_extent, magnet_interval, chute_interval, chute_flight_seconds, pipe_height]:
+	for value: float in [cart_speed, cart_follow_distance, cart_step_height, cart_step_probe, cat_speed, cat_stop_distance, scanner_duration, scanner_cooldown, scanner_max_extent, magnet_interval, chute_interval, chute_flight_seconds, pipe_height]:
 		if not is_finite(value) or value <= 0.0:
 			errors.append("Progression distances and timings must be finite and positive")
 	if scanner_cooldown < scanner_duration or chute_capacity <= 0 or test_budget < 0:
@@ -37,6 +40,8 @@ func validate() -> PackedStringArray:
 	for point: Vector3 in [terminal_position, cart_position, chute_position, cat_position, poster_position]:
 		if not point.is_finite():
 			errors.append("Invalid prop position")
+	if not cat_home_bounds.position.is_finite() or not cat_home_bounds.size.is_finite() or cat_home_bounds.size.x < 0 or cat_home_bounds.size.y < 0 or cat_home_bounds.size.z < 0:
+		errors.append("Invalid cat home bounds")
 	var required: Array[StringName] = [&"capacity", &"sweep", &"speed", &"jump", &"label", &"magnet", &"compass", &"scanner", &"mixed", &"chute", &"cart", &"radio", &"lamps", &"poster", &"cat", &"flashlight", &"photo"]
 	for upgrade: UpgradeDef in catalog.upgrades:
 		required.erase(upgrade.id)

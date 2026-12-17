@@ -1,0 +1,37 @@
+[gd_scene format=3]
+[ext_resource type="Texture2D" path="res://assets/placeholder/bunker/labels/find_lore_15.png" id="label"]
+[sub_resource type="StandardMaterial3D" id="bodymat"]
+albedo_color=Color(0.43,0.49,0.39,1)
+roughness=0.72
+[sub_resource type="StandardMaterial3D" id="metal"]
+albedo_color=Color(0.48,0.52,0.46,1)
+metallic=0.55
+roughness=0.5
+[sub_resource type="StandardMaterial3D" id="paper"]
+albedo_texture=ExtResource("label")
+roughness=0.9
+[sub_resource type="BoxMesh" id="p1"]
+size=Vector3(0.18,0.12,0.035)
+[sub_resource type="BoxMesh" id="p2"]
+size=Vector3(0.15839999999999999,0.11279999999999998,0.03325)
+[sub_resource type="QuadMesh" id="p3"]
+size=Vector2(0.144,0.072)
+[node name="find_lore_15" type="Node3D"]
+[node name="Part1" type="MeshInstance3D" parent="."]
+gi_mode=2
+position=Vector3(0,0,0)
+rotation=Vector3(0,0,0)
+mesh=SubResource("p1")
+material_override=SubResource("bodymat")
+[node name="Part2" type="MeshInstance3D" parent="."]
+gi_mode=2
+position=Vector3(0.0063,0,0.0014000000000000002)
+rotation=Vector3(0,0,0)
+mesh=SubResource("p2")
+material_override=SubResource("metal")
+[node name="Part3" type="MeshInstance3D" parent="."]
+gi_mode=2
+position=Vector3(0,0,0.021500000000000002)
+rotation=Vector3(0,0,0)
+mesh=SubResource("p3")
+material_override=SubResource("paper")

@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="PileBakeSettings" format=3]
+[ext_resource type="Script" path="res://scripts/data/pile_bake_settings.gd" id="s"]
+[ext_resource type="Script" path="res://scripts/data/item_def.gd" id="item"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_household_01.tres" id="i0"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_household_16.tres" id="i1"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_household_06.tres" id="i2"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_household_11.tres" id="i3"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_household_12.tres" id="i4"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_household_04.tres" id="i5"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_household_15.tres" id="i6"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_household_08.tres" id="i7"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_household_10.tres" id="i8"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_household_13.tres" id="i9"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_household_07.tres" id="i10"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_household_14.tres" id="i11"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_household_05.tres" id="i12"]
+[ext_resource type="Resource" path="res://data/items/bunker/find_lore_14.tres" id="i13"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_household_03.tres" id="i14"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_household_09.tres" id="i15"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_household_02.tres" id="i16"]
+[ext_resource type="Resource" path="res://data/items/bunker/robot_14.tres" id="i17"]
+[ext_resource type="Resource" path="res://data/items/bunker/robot_23.tres" id="i18"]
+[ext_resource type="Resource" path="res://data/items/bunker/find_lore_23.tres" id="i19"]
+[ext_resource type="Resource" path="res://data/items/bunker/robot_32.tres" id="i20"]
+[ext_resource type="Resource" path="res://data/items/bunker/robot_05.tres" id="i21"]
+[ext_resource type="Resource" path="res://data/items/bunker/find_lore_05.tres" id="i22"]
+[ext_resource type="Resource" path="res://data/items/bunker/robot_41.tres" id="i23"]
+[resource]
+script=ExtResource("s")
+pile_id=&"living_00"
+items=Array[ExtResource("item")]([ExtResource("i0"),ExtResource("i1"),ExtResource("i2"),ExtResource("i3"),ExtResource("i4"),ExtResource("i5"),ExtResource("i6"),ExtResource("i7"),ExtResource("i8"),ExtResource("i9"),ExtResource("i10"),ExtResource("i11"),ExtResource("i12"),ExtResource("i13"),ExtResource("i14"),ExtResource("i15"),ExtResource("i16"),ExtResource("i17"),ExtResource("i18"),ExtResource("i19"),ExtResource("i20"),ExtResource("i21"),ExtResource("i22"),ExtResource("i23")])
+type_sequence=PackedInt32Array(0,1,2,3,4,1,5,4,6,7,8,9,10,11,10,12,0,13,2,4,10,14,10,1,10,7,5,6,3,5,11,9,9,2,5,7,15,3,4,1,9,9,16,17,16,14,14,9,15,15,8,0,5,1,16,4,15,7,16,18,16,9,8,4,12,12,10,2,4,16,3,19,6,7,8,14,15,1,12,8,2,15,10,5,14,10,12,1,14,16,0,11,4,11,16,6,4,11,6,8,7,7,15,7,12,12,3,11,12,8,6,12,20,1,10,1,10,3,10,1,2,7,21,2,6,0,8,15,5,6,7,14,11,22,15,10,1,15,15,10,7,9,2,9,3,2,1,9,6,4,5,10,8,11,8,0,4,15,1,2,3,10,11,0,11,10,1,0,23,16,10,8,11,8,0,9,16,2,11,11,16,14,7,2,12,11,5,7,1,8,12,2,1,5,4,8,6,6,1,5)
+count=200
+first_instance_id=3875
+seed_value=5861
+area=Vector3(3.4,4,3.4)
+maximum_frames=3600
+sleep_confirmation_frames=30

@@ -107,3 +107,52 @@ Shader roles:
 Low/Medium/High/Ultra/Deck profiles are editable Resources in `data/rendering/`. They control supported screen effects, fog/glow, positional shadow atlas, render scale, TAA/FSR2, particle ratio, viewport LOD threshold and item visibility range. MSAA 2× replaces TAA/FSR2 when selected. Low and Compatibility use distance fog; Forward+-only effects are disabled on other renderers. SDFGI is an explicit experimental replacement for LightmapGI, not the default Ultra mode. Primitive placeholders have fixed topology; viewport LOD thresholds benefit imported meshes with generated LODs. Heterogeneous geometry-table batches currently use distance culling rather than native per-type mesh LOD; introducing true per-row LOD requires a separately baked geometry-table representation and renewed draw/vertex audits.
 
 The preset visibility range applies per physical batch (20–30 m), not individually to each item; pools remain spatially local. High-quality fading is used on Forward+. The single-room envelope also has wall occluders generated from the same dimensions. Full inter-room portal/streaming policy remains part of the M5 bunker layout.
+
+## M5 catalog, workshop and imported models
+
+`data/authoring/m5.json` is the authoring source for the nine-room bunker: 128 required supply types, 48 robot silhouettes and 24 optional lore objects. It produces 200 production ItemDefs, 7,680 required units, 72 finds, 80 sections and 40 offline piles. The ten-type training/stress catalog remains independent. Each section has 96 cells; hooks have a single depth row and crate contents physically rest on the highest overlapping item below.
+
+The **Item Workshop** editor dock validates the production catalog/full bunker, imports a folder through a CSV mapping, and renders transparent 256 × 256 three-quarter studio icons. It does not modify purchased source files. Supported sources are static glTF/GLB/FBX scenes that Godot has already imported. Animated or scripted scenes are rejected. The importer recenters the measured visual bounds, converts the declared source units into meters, creates a wrapper, derives a conservative box collider/footprint, and saves an ItemDef/render descriptor. Imported materials initially use the explicit non-atlas rendering path; combining them into the production atlas is a separate validated bake. Existing outputs are never silently overwritten.
+
+### Add a mapped item
+
+1. Copy the licensed source into a project asset folder; let Godot finish importing. Keep textures alongside the source as required by that format.
+2. Create a CSV row with `file,id,category,name_key,subcategory,meters_per_unit,max_stack,material_sound`. Category is a Resource path; `name_key` must exist in both English and Russian. `meters_per_unit` is 1 for a meter-based model, 0.01 for centimeters. Keep IDs stable.
+3. Set **Imported glTF / FBX folder** and **Category mapping CSV** in Item Workshop, then click **Import mapped static models**. Output goes to `data/items/imported/workshop/` and `scenes/props/imported/workshop/`; its actual studio icon is assigned automatically.
+4. Add the ItemDef/category to the desired catalog and press **Validate item catalog**. Place a representative item, check the +Z label/front, footprint and scale, then bake production batches/piles if needed.
+
+The mapped import, normalization, icon render and validation are automated. The original offset-cube glTF fixture completed this pipeline in 974 ms after source import on the Cloud host; this is tool timing, not a measured novice editing session. The short workflow targets under two minutes once source import and translations are ready. No purchased pack was supplied: this verifies the supported replacement path with an original glTF, not arbitrary FBX files or a commercial art pack.
+
+The same pipeline is available from the CLI (choose a new output directory if the example already exists):
+
+```sh
+godot --headless --editor --path . --import
+godot --path . --script tools/import_items.gd -- \
+  --folder=res://tests/fixtures/import \
+  --mapping=res://tests/fixtures/import/example.csv \
+  --output=res://data/items/imported/my_example --icons
+```
+
+`--icons` needs a graphics display. The committed `data/items/imported/example/catalog.tres` and normalized wrapper are a reproducible example, separate from the 200-item production catalog. Without `--icons`, the importer retains the mapped/default icon until the studio pass.
+
+### Regenerate production content
+
+```sh
+python3 tools/build_bunker_assets.py
+python3 tools/build_bunker_content.py
+python3 tools/build_bunker_world.py
+godot --headless --editor --path . --import
+godot --headless --path . --script tools/bake_item_render_data.gd -- \
+  --catalog=res://data/bunker_catalog.tres --output=res://data/render/bunker
+godot --headless --path . --fixed-fps 60 --script tools/bake_bunker_piles.gd
+python3 tools/build_bunker_content.py
+godot --path . --script tools/bake_bunker_icons.gd
+python3 tools/build_bunker_assets.py
+godot --headless --editor --path . --import
+./tools/bake_bunker.sh
+./tools/check.sh
+```
+
+Run only the stages affected by a change. Geometry/size changes require new descriptors, icons and physical piles; architectural changes require a new lightmap. Keep the final editor-saved kit paired with its bake. Pile inputs use an explicit shuffled type sequence: counts and instance IDs are deterministic; committed natural-sleep Jolt results are the authoritative poses, not a promise of bitwise cross-platform physics.
+
+To replace an existing generated visual, set its JSON `scene_override` to the normalized wrapper path and update `size` to enclose the new model. Preserve its ID, category and required count. Rebuild its render representation and icons, rebake affected piles, and rerun the complete content/ownership validator. The generator adds the authored label clearance to Z; the validator rejects visuals outside the centered footprint. A material unsupported by the atlas compiler must remain explicitly on the non-atlas path or be adapted deliberately.

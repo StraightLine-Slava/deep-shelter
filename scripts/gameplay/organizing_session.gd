@@ -70,6 +70,9 @@ func _place_id(source: Array[int], section_id: StringName) -> InteractionResult:
 	var state: SectionState = sections[section_id]
 	var instance_id: int = source[0]
 	var item_id: StringName = instances[instance_id]
+	if state.complete and state.definition.accepts(definitions[item_id]):
+		result.error = &"SHELF_FULL"
+		return result
 	var candidate: Dictionary[StringName, int] = state.counts.duplicate()
 	candidate[item_id] = candidate.get(item_id, 0) + 1
 	var layout: SlotLayout = SlotAllocator.plan(state.definition, candidate, definitions)
@@ -92,6 +95,8 @@ func preview(section_id: StringName) -> SlotPlacement:
 	if inventory.is_empty() or not sections.has(section_id):
 		return null
 	var state: SectionState = sections[section_id]
+	if state.complete:
+		return null
 	var id: StringName = instances[next_for_section(section_id)]
 	var candidate: Dictionary[StringName, int] = state.counts.duplicate()
 	var ordinal: int = candidate.get(id, 0)

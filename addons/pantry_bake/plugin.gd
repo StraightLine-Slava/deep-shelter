@@ -3,20 +3,26 @@ extends EditorPlugin
 ## The engine exposes lightmap baking through its editor plugin, not LightmapGI's
 ## script API. Use the genuine editor bake action and validate its saved output.
 
+var _target: String = "pantry"
+
 func _enter_tree() -> void:
-	if "--bake-pantry" in OS.get_cmdline_user_args():
+	if "--bake-bunker" in OS.get_cmdline_user_args():
+		_target = "bunker"
+	if "--bake-pantry" in OS.get_cmdline_user_args() or _target == "bunker":
 		_run.call_deferred()
 
 func _run() -> void:
 	await get_tree().create_timer(3.0).timeout
-	EditorInterface.open_scene_from_path("res://scenes/props/kit/pantry_kit.tscn")
+	var scene_path: String = "res://scenes/props/kit/%s_kit.tscn" % _target
+	var bake_path: String = "res://assets/placeholder/%s/%s.lmbake" % [_target, _target]
+	EditorInterface.open_scene_from_path(scene_path)
 	await get_tree().process_frame
 	var scene: Node = EditorInterface.get_edited_scene_root()
 	var lightmap: LightmapGI = scene.get_node("LightmapGI") as LightmapGI
 	if lightmap.light_data == null:
 		lightmap.light_data = LightmapGIData.new()
-		ResourceSaver.save(lightmap.light_data, "res://assets/placeholder/pantry/pantry.lmbake", ResourceSaver.FLAG_CHANGE_PATH)
-	lightmap.light_data.take_over_path("res://assets/placeholder/pantry/pantry.lmbake")
+		ResourceSaver.save(lightmap.light_data, bake_path, ResourceSaver.FLAG_CHANGE_PATH)
+	lightmap.light_data.take_over_path(bake_path)
 	print("BAKE_INPUT ", lightmap.light_data.resource_path, " meshes=", scene.find_children("*", "MeshInstance3D", true, false).size())
 	EditorInterface.edit_node(lightmap)
 	await get_tree().process_frame
@@ -47,7 +53,7 @@ func _run() -> void:
 		get_tree().quit(1)
 		return
 	var packed: PackedScene = PackedScene.new()
-	if packed.pack(scene) != OK or ResourceSaver.save(packed, "res://scenes/props/kit/pantry_kit.tscn") != OK:
+	if packed.pack(scene) != OK or ResourceSaver.save(packed, scene_path) != OK:
 		printerr("PANTRY_BAKE_FAILED: could not save matching kit scene")
 		get_tree().quit(1)
 		return

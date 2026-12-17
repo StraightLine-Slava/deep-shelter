@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="PileBakeSettings" format=3]
+[ext_resource type="Script" path="res://scripts/data/pile_bake_settings.gd" id="s"]
+[ext_resource type="Script" path="res://scripts/data/item_def.gd" id="item"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_drinks_12.tres" id="i0"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_drinks_08.tres" id="i1"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_drinks_01.tres" id="i2"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_drinks_06.tres" id="i3"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_drinks_05.tres" id="i4"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_drinks_03.tres" id="i5"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_drinks_10.tres" id="i6"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_drinks_07.tres" id="i7"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_drinks_04.tres" id="i8"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_drinks_02.tres" id="i9"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_drinks_09.tres" id="i10"]
+[ext_resource type="Resource" path="res://data/items/bunker/b_drinks_11.tres" id="i11"]
+[resource]
+script=ExtResource("s")
+pile_id=&"cold_03"
+items=Array[ExtResource("item")]([ExtResource("i0"),ExtResource("i1"),ExtResource("i2"),ExtResource("i3"),ExtResource("i4"),ExtResource("i5"),ExtResource("i6"),ExtResource("i7"),ExtResource("i8"),ExtResource("i9"),ExtResource("i10"),ExtResource("i11")])
+type_sequence=PackedInt32Array(0,1,2,3,2,4,5,2,6,7,2,6,8,3,5,1,9,0,7,5,2,8,3,2,9,0,1,10,9,9,1,8,10,5,5,4,10,8,0,10,1,6,1,8,10,4,5,10,9,11,4,6,9,5,7,7,6,1,4,1,9,9,2,0,8,4,10,9,1,10,8,5,11,6,2,0,2,1,10,6,6,8,10,5,4,8,11,2,7,8,5,4,5,6,10,11,3,5,1,5,9,5,4,5,0,7,5,2,8,1,0,4,5,1,11,8,0,7,9,7,10,1,10,7,4,0,2,6,6,9,10,7,5,0,2,5,4,11,11,4,1,3,11,2,7,1,9,10,0,3,9,1,10,4,1,2,11,7,2,0,5,1,0,1,2,3,3,8,0,5,4,0,11,3,6,2,5,1,7,5,4,1,0,1,11,9,7,1,3,3,6,0)
+count=192
+first_instance_id=6394
+seed_value=8380
+area=Vector3(3.4,4,3.4)
+maximum_frames=3600
+sleep_confirmation_frames=30

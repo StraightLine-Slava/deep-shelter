@@ -9,6 +9,9 @@ var _scanner: bool = false
 
 func _enter_tree() -> void:
 	super._enter_tree()
+	_bind_atmosphere()
+
+func _bind_atmosphere() -> void:
 	atmosphere = get_node("Atmosphere") as RoomAtmosphere
 	atmosphere.profile = definition.restoration
 	atmosphere.environment = (get_node("Kit/Environment") as WorldEnvironment).environment
@@ -25,6 +28,9 @@ func _ready() -> void:
 
 func _refresh_hud() -> void:
 	super._refresh_hud()
+	_update_restoration()
+
+func _update_restoration() -> void:
 	if atmosphere != null:
 		atmosphere.update_progress(float(model.placed_count) / maxf(1.0, float(model.instances.size())))
 

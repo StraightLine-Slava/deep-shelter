@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="CategoryDef" format=3]
+[ext_resource type="Script" path="res://scripts/data/category_def.gd" id="script"]
+[resource]
+script=ExtResource("script")
+id=&"b_energy"
+name_key=&"CAT_B_ENERGY"
+color=Color(0.63,0.51,0.34,1)
+icon_shape=1
+floor_zone=&"lower"
+achievement_metric=&""

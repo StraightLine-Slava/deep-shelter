@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="CategoryDef" format=3]
+[ext_resource type="Script" path="res://scripts/data/category_def.gd" id="script"]
+[resource]
+script=ExtResource("script")
+id=&"b_books"
+name_key=&"CAT_B_BOOKS"
+color=Color(0.39,0.48,0.64,1)
+icon_shape=3
+floor_zone=&"upper"
+achievement_metric=&"books"

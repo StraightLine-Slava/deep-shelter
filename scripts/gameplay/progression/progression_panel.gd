@@ -7,6 +7,7 @@ signal closed
 var state: ProgressionState
 var mode: StringName = &"terminal"
 var chute_built: bool = false
+var room_chutes: Dictionary[StringName, bool] = {}
 var pushing: bool = false
 var cart_count: int = 0
 var chute_count: int = 0
@@ -89,8 +90,11 @@ func _terminal() -> void:
 		if not error.is_empty() and not complete:
 			description += "\n" + tr(error)
 		_text(description)
-	if state.level(&"chute") > 0 and not chute_built:
-		_button(tr("BUILD_CHUTE"), func() -> void: command_requested.emit(&"build_chute"))
+	if state.level(&"chute") > 0:
+		if room_chutes.is_empty() and not chute_built:
+			_button(tr("BUILD_CHUTE"), func() -> void: command_requested.emit(&"build_chute"))
+		for room_id: StringName in room_chutes:
+			_button(tr("BUILD_CHUTE") + " · " + tr("ROOM_" + String(room_id).to_upper()), func() -> void: command_requested.emit(StringName("build_room_chute:" + room_id)), room_chutes[room_id])
 	for id: StringName in [&"radio", &"lamps", &"poster", &"cat", &"flashlight"]:
 		if state.level(id) > 0:
 			_button(tr("TOGGLE_" + String(id).to_upper()), func() -> void: command_requested.emit(id))
@@ -114,7 +118,10 @@ func _clipboard() -> void:
 	for row: int in range(6):
 		var cells: PackedStringArray = []
 		for column: int in range(8):
-			cells.append("●" if row * 8 + column < state.collectibles.size() else "□")
+			var found: bool = false
+			for item: ItemDef in state.collectibles.values():
+				found = found or item.collection_index == row * 8 + column
+			cells.append("●" if found else "□")
 		_text("  ".join(cells))
 	for item: ItemDef in state.collectibles.values():
 		_text(tr(item.display_name_key))

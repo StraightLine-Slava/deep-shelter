@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="BunkerDef" format=3]
+[ext_resource type="Script" path="res://scripts/data/bunker_def.gd" id="s"]
+[ext_resource type="Script" path="res://scripts/data/bunker_room_def.gd" id="room"]
+[ext_resource type="Resource" path="res://data/bunker_catalog.tres" id="catalog"]
+[ext_resource type="Resource" path="res://data/bunker/rooms/airlock.tres" id="r0"]
+[ext_resource type="Resource" path="res://data/bunker/rooms/workshop.tres" id="r1"]
+[ext_resource type="Resource" path="res://data/bunker/rooms/library.tres" id="r2"]
+[ext_resource type="Resource" path="res://data/bunker/rooms/infirmary.tres" id="r3"]
+[ext_resource type="Resource" path="res://data/bunker/rooms/living.tres" id="r4"]
+[ext_resource type="Resource" path="res://data/bunker/rooms/pantry.tres" id="r5"]
+[ext_resource type="Resource" path="res://data/bunker/rooms/cold.tres" id="r6"]
+[ext_resource type="Resource" path="res://data/bunker/rooms/armory.tres" id="r7"]
+[ext_resource type="Resource" path="res://data/bunker/rooms/generator.tres" id="r8"]
+[ext_resource type="Resource" path="res://data/bunker/progression.tres" id="progression"]
+[resource]
+script=ExtResource("s")
+catalog=ExtResource("catalog")
+progression_catalog=ExtResource("progression")
+rooms=Array[ExtResource("room")]([ExtResource("r0"),ExtResource("r1"),ExtResource("r2"),ExtResource("r3"),ExtResource("r4"),ExtResource("r5"),ExtResource("r6"),ExtResource("r7"),ExtResource("r8")])
+required_items=7680
+hub_connections={"upper_hub":PackedStringArray("airlock","workshop","library","infirmary","living","lower_hub"),"lower_hub":PackedStringArray("pantry","cold","armory","generator","upper_hub")}
+chute_positions={"airlock":Vector3(3,0,15.8),"workshop":Vector3(-11.8,0,2.5),"library":Vector3(11.8,0,2.5),"infirmary":Vector3(-11.8,0,-17.5),"living":Vector3(11.8,0,-17.5),"pantry":Vector3(-11.8,-5,2.5),"cold":Vector3(11.8,-5,2.5),"armory":Vector3(-11.8,-5,-17.5),"generator":Vector3(11.8,-5,-17.5)}
+vault_position=Vector3(0,-5,-32)
+daylight_position=Vector3(0,-5,-40)

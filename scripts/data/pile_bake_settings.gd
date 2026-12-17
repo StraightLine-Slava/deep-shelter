@@ -4,6 +4,7 @@ extends Resource
 
 @export var pile_id: StringName = &"pile"
 @export var items: Array[ItemDef] = []
+@export var type_sequence: PackedInt32Array = []
 @export var weights: PackedFloat32Array = []
 @export_range(1, 10000) var count: int = 100
 @export var first_instance_id: int = 0
@@ -25,6 +26,11 @@ func validate() -> PackedStringArray:
 		total += weight
 	if not weights.is_empty() and total <= 0:
 		issues.append("Mix must have positive weight")
+	if not type_sequence.is_empty() and type_sequence.size() != count:
+		issues.append("Explicit type sequence must match count")
+	for type: int in type_sequence:
+		if type < 0 or type >= items.size():
+			issues.append("Explicit type index outside item mix")
 	for item: ItemDef in items:
 		if item == null or item.collision_shape == null or item.render_data == null:
 			issues.append("Bake requires valid item collision/render resources")

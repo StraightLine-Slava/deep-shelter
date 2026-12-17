@@ -1,0 +1,45 @@
+[gd_scene format=3]
+[ext_resource type="Texture2D" path="res://assets/placeholder/bunker/labels/b_food_05.png" id="label"]
+[sub_resource type="StandardMaterial3D" id="bodymat"]
+albedo_color=Color(0.64,0.58,0.34,1)
+roughness=0.72
+[sub_resource type="StandardMaterial3D" id="metal"]
+albedo_color=Color(0.48,0.52,0.46,1)
+metallic=0.55
+roughness=0.5
+[sub_resource type="StandardMaterial3D" id="paper"]
+albedo_texture=ExtResource("label")
+roughness=0.9
+[sub_resource type="CylinderMesh" id="p1"]
+top_radius=0.07
+bottom_radius=0.07
+height=0.204
+radial_segments=12
+rings=1
+[sub_resource type="CylinderMesh" id="p2"]
+top_radius=0.0665
+bottom_radius=0.0665
+height=0.036
+radial_segments=12
+rings=1
+[sub_resource type="QuadMesh" id="p3"]
+size=Vector2(0.11200000000000002,0.144)
+[node name="b_food_05" type="Node3D"]
+[node name="Part1" type="MeshInstance3D" parent="."]
+gi_mode=2
+position=Vector3(0,-0.018,0)
+rotation=Vector3(0,0,0)
+mesh=SubResource("p1")
+material_override=SubResource("bodymat")
+[node name="Part2" type="MeshInstance3D" parent="."]
+gi_mode=2
+position=Vector3(0,0.102,0)
+rotation=Vector3(0,0,0)
+mesh=SubResource("p2")
+material_override=SubResource("metal")
+[node name="Part3" type="MeshInstance3D" parent="."]
+gi_mode=2
+position=Vector3(0,0,0.07300000000000001)
+rotation=Vector3(0,0,0)
+mesh=SubResource("p3")
+material_override=SubResource("paper")

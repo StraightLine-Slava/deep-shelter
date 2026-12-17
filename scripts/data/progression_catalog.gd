@@ -1,3 +1,4 @@
+@tool
 class_name ProgressionCatalog
 extends Resource
 
@@ -29,7 +30,7 @@ func validate() -> PackedStringArray:
 	for achievement: AchievementDef in achievements:
 		if achievement == null or achievement.id.is_empty() or achievement.name_key.is_empty() or achievement.threshold <= 0 or ids.has(achievement.id):
 			return ["Invalid/duplicate achievement"]
-		if not ["placements", "sections", "shelves", "rooms", "categories", "purchases", "food", "books", "supplies", "chute", "cart", "scanner"].has(String(achievement.metric)):
+		if not ["placements", "sections", "shelves", "rooms", "categories", "purchases", "food", "books", "supplies", "chute", "cart", "scanner", "collectibles", "lore"].has(String(achievement.metric)):
 			return ["Unknown achievement metric"]
 		ids[achievement.id] = true
 	return []

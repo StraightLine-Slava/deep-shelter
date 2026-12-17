@@ -1,10 +1,10 @@
 # Deep Shelter
 
-A cozy first-person organizing game in a 1986 bunker. **M4 progression is implemented:** a 60-item pantry workshop with a physical upgrade terminal, stars, 17 upgrade families, scanner, compass, cart, sorting chute, clipboard and 20 internal achievements. The separate M1 training, M2 10,000-item stress and M3 visual fixtures remain available. See [M4 report](docs/M4_REPORT.md) for evidence and open manual/hardware acceptance gates.
+A cozy first-person organizing game in a 1986 bunker. **M5 full-bunker content is implemented:** nine rooms on two connected floors, 200 item definitions, 7,680 supplies, 48 collectible robots, 24 optional records and a daylight ending. Shared hands, cart, room sorting chutes, upgrades and restoration work across the bunker. The M1–M4 fixtures remain available. See [M5 report](docs/M5_REPORT.md) for verification and open acceptance gates.
 
 ## Play
 
-Use **Godot 4.7.2 stable**, standard edition. Open `project.godot`, press **F5**, then select **Enter the pantry — upgrades**. Choose **English / Русский** before entering to change language.
+Use **Godot 4.7.2 stable**, standard edition. Open `project.godot`, press **F5**, then select **Enter the bunker — full content**. Choose **English / Русский** before entering to change language.
 
 ```sh
 godot --editor --path /workspace
@@ -106,6 +106,6 @@ Settings live at `user://settings.cfg` (Linux default `~/.local/share/DeepShelte
 
 ## Status
 
-Read [M4_REPORT](docs/M4_REPORT.md) for progression and [M3_REPORT](docs/M3_REPORT.md) for the earlier visual slice, self-audit and remaining acceptance gaps, and [PERF_M3](docs/PERF_M3.md) for measurements. Historical M2 results remain in `docs/M2_ATLAS_REPORT.md` / `docs/PERF_ATLAS.md`; original M1/M2 reports are retained. M3 evidence is under `docs/screens/m3/` and `docs/verification/m3/`.
+Read [M5_REPORT](docs/M5_REPORT.md) for the full bunker, [M4_REPORT](docs/M4_REPORT.md) for progression and [M3_REPORT](docs/M3_REPORT.md) for the earlier visual slice, self-audit and remaining acceptance gaps, and [PERF_M3](docs/PERF_M3.md) for measurements. Historical M2 results remain in `docs/M2_ATLAS_REPORT.md` / `docs/PERF_ATLAS.md`; original M1/M2 reports are retained. M3 evidence is under `docs/screens/m3/` and `docs/verification/m3/`.
 
-Architecture, milestone boundaries, deferred work and dependency provenance are in `docs/ARCHITECTURE.md`, `docs/MILESTONE_PLAN.md`, `docs/BACKLOG.md` and `docs/DEPENDENCIES.md`. M4 stops for review; M5 has not started. World saves, full rebinding and final audio/UI remain later milestones.
+Architecture, milestone boundaries, deferred work and dependency provenance are in `docs/ARCHITECTURE.md`, `docs/MILESTONE_PLAN.md`, `docs/BACKLOG.md` and `docs/DEPENDENCIES.md`. M5 is the current milestone; M6 has not started. World saves, full rebinding and final audio/UI remain later milestones.

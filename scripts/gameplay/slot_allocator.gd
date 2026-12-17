@@ -53,6 +53,15 @@ static func plan(section: ShelfSectionDef, counts: Dictionary[StringName, int], 
 			var center: Vector3 = Vector3((float(cell.x) + float(span.x) * 0.5 + taper) * section.cell_size.x, float(cell.y) * section.cell_size.y + size.y * 0.5, -(float(cell.z) + float(span.z) * 0.5) * section.cell_size.z)
 			if section.fill_pattern == ShelfSectionDef.FillPattern.HANGING_HOOKS:
 				center.y = float(cell.y + span.y) * section.cell_size.y - size.y * 0.5
+			if section.fill_pattern == ShelfSectionDef.FillPattern.CRATE_BIN:
+				var base: float = 0.0
+				for existing: SlotPlacement in result.slots:
+					if center.x + size.x * 0.5 > existing.bounds.position.x + 0.00001 and center.x - size.x * 0.5 < existing.bounds.end.x - 0.00001 and center.z + size.z * 0.5 > existing.bounds.position.z + 0.00001 and center.z - size.z * 0.5 < existing.bounds.end.z - 0.00001:
+						base = maxf(base, existing.bounds.end.y)
+				center.y = base + size.y * 0.5
+				if base + size.y > section_size.y + 0.00001:
+					result.error = &"SHELF_FULL"
+					return result
 			slot.transform = Transform3D(rotation, center)
 			slot.bounds = AABB(center - size * 0.5, size)
 			result.slots.append(slot)

@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="RoomDef" format=3]
+[ext_resource type="Script" path="res://scripts/data/room_def.gd" id="s"]
+[ext_resource type="Script" path="res://scripts/data/shelf_section_def.gd" id="section"]
+[ext_resource type="Script" path="res://scripts/data/pile_placement.gd" id="pile"]
+[ext_resource type="Resource" path="res://data/restoration/pantry.tres" id="restoration"]
+[ext_resource type="Resource" path="res://data/shelves/bunker/living_b_household_00.tres" id="s0"]
+[ext_resource type="Resource" path="res://data/shelves/bunker/living_b_household_01.tres" id="s1"]
+[ext_resource type="Resource" path="res://data/shelves/bunker/living_b_household_02.tres" id="s2"]
+[ext_resource type="Resource" path="res://data/shelves/bunker/living_b_household_03.tres" id="s3"]
+[ext_resource type="Resource" path="res://data/shelves/bunker/living_b_household_04.tres" id="s4"]
+[ext_resource type="Resource" path="res://data/shelves/bunker/living_b_household_05.tres" id="s5"]
+[ext_resource type="Resource" path="res://data/shelves/bunker/living_b_household_06.tres" id="s6"]
+[ext_resource type="Resource" path="res://data/shelves/bunker/living_b_household_07.tres" id="s7"]
+[ext_resource type="Resource" path="res://data/shelves/bunker/living_b_household_08.tres" id="s8"]
+[ext_resource type="Resource" path="res://data/shelves/bunker/living_b_household_09.tres" id="s9"]
+[ext_resource type="Resource" path="res://data/piles/bunker/living_00.tres" id="p0"]
+[ext_resource type="Resource" path="res://data/piles/bunker/living_01.tres" id="p1"]
+[ext_resource type="Resource" path="res://data/piles/bunker/living_02.tres" id="p2"]
+[ext_resource type="Resource" path="res://data/piles/bunker/living_03.tres" id="p3"]
+[ext_resource type="Resource" path="res://data/piles/bunker/living_04.tres" id="p4"]
+[sub_resource type="Resource" id="placement0"]
+script=ExtResource("pile")
+data=ExtResource("p0")
+transform=Transform3D(1.0,0,0.0,0,1,0,-0.0,0,1.0,-4.3,0,-3.4)
+[sub_resource type="Resource" id="placement1"]
+script=ExtResource("pile")
+data=ExtResource("p1")
+transform=Transform3D(1.0,0,0.0,0,1,0,-0.0,0,1.0,0,0,-3.4)
+[sub_resource type="Resource" id="placement2"]
+script=ExtResource("pile")
+data=ExtResource("p2")
+transform=Transform3D(1.0,0,0.0,0,1,0,-0.0,0,1.0,4.3,0,-3.4)
+[sub_resource type="Resource" id="placement3"]
+script=ExtResource("pile")
+data=ExtResource("p3")
+transform=Transform3D(1.0,0,0.0,0,1,0,-0.0,0,1.0,-4.3,0,0.9)
+[sub_resource type="Resource" id="placement4"]
+script=ExtResource("pile")
+data=ExtResource("p4")
+transform=Transform3D(1.0,0,0.0,0,1,0,-0.0,0,1.0,0,0,0.9)
+[resource]
+script=ExtResource("s")
+id=&"living"
+name_key=&"ROOM_LIVING"
+restoration=ExtResource("restoration")
+sections=Array[ExtResource("section")]([ExtResource("s0"),ExtResource("s1"),ExtResource("s2"),ExtResource("s3"),ExtResource("s4"),ExtResource("s5"),ExtResource("s6"),ExtResource("s7"),ExtResource("s8"),ExtResource("s9")])
+piles=Array[ExtResource("pile")]([SubResource("placement0"),SubResource("placement1"),SubResource("placement2"),SubResource("placement3"),SubResource("placement4")])

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BunkerRoomDef" format=3]
+[ext_resource type="Script" path="res://scripts/data/bunker_room_def.gd" id="s"]
+[ext_resource type="Resource" path="res://data/rooms/bunker/infirmary.tres" id="room"]
+[resource]
+script=ExtResource("s")
+room=ExtResource("room")
+origin=Vector3(-18,0,-20)
+size=Vector3(16,4,16)
+floor_index=0
+shelf_groups={"b_medicine_0":PackedStringArray("infirmary_b_medicine_00","infirmary_b_medicine_01"),"b_medicine_1":PackedStringArray("infirmary_b_medicine_02","infirmary_b_medicine_03"),"b_medicine_2":PackedStringArray("infirmary_b_medicine_04","infirmary_b_medicine_05"),"b_medicine_3":PackedStringArray("infirmary_b_medicine_06","infirmary_b_medicine_07")}
+shelf_poses=Array[Transform3D]([Transform3D(1.0,0,0.0,0,1,0,-0.0,0,1.0,-6.8,0.25,-6.65),Transform3D(1.0,0,0.0,0,1,0,-0.0,0,1.0,-3.5,0.25,-6.65),Transform3D(1.0,0,0.0,0,1,0,-0.0,0,1.0,-0.2,0.25,-6.65),Transform3D(1.0,0,0.0,0,1,0,-0.0,0,1.0,3.1,0.25,-6.65),Transform3D(1.0,0,0.0,0,1,0,-0.0,0,1.0,-6.8,1.8,-6.65),Transform3D(1.0,0,0.0,0,1,0,-0.0,0,1.0,-3.5,1.8,-6.65),Transform3D(1.0,0,0.0,0,1,0,-0.0,0,1.0,-0.2,1.8,-6.65),Transform3D(1.0,0,0.0,0,1,0,-0.0,0,1.0,3.1,1.8,-6.65)])
+connections=PackedStringArray("upper_hub")
+light_color=Color(0.92,0.76,0.52,1)

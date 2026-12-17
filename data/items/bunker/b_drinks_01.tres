@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+[ext_resource type="Script" path="res://scripts/data/item_def.gd" id="script"]
+[ext_resource type="Resource" path="res://data/render/bunker/b_drinks_01.res" id="render"]
+[ext_resource type="Resource" path="res://data/categories/bunker/b_drinks.tres" id="cat"]
+[ext_resource type="PackedScene" path="res://scenes/props/bunker/b_drinks_01.tscn" id="visual"]
+[ext_resource type="Texture2D" path="res://assets/placeholder/bunker/icons/b_drinks_01.png" id="icon"]
+[sub_resource type="BoxShape3D" id="shape"]
+size=Vector3(0.14,0.24,0.17)
+[resource]
+script=ExtResource("script")
+id=&"b_drinks_01"
+display_name_key=&"ITEM_B_DRINKS_01"
+category=ExtResource("cat")
+subcategory=&"water"
+scene=ExtResource("visual")
+icon=ExtResource("icon")
+collision_shape=SubResource("shape")
+slot_footprint=Vector3(0.14,0.24,0.17)
+max_stack=20
+material_sound=1
+weight_feel=0.3
+render_data=ExtResource("render")

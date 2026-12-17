@@ -1,0 +1,53 @@
+[gd_scene format=3]
+[ext_resource type="Texture2D" path="res://assets/placeholder/bunker/labels/b_tech_06.png" id="label"]
+[sub_resource type="StandardMaterial3D" id="bodymat"]
+albedo_color=Color(0.32,0.57,0.54,1)
+roughness=0.72
+[sub_resource type="StandardMaterial3D" id="metal"]
+albedo_color=Color(0.48,0.52,0.46,1)
+metallic=0.55
+roughness=0.5
+[sub_resource type="StandardMaterial3D" id="paper"]
+albedo_texture=ExtResource("label")
+roughness=0.9
+[sub_resource type="BoxMesh" id="p1"]
+size=Vector3(0.26,0.18,0.2)
+[sub_resource type="CylinderMesh" id="p2"]
+top_radius=0.0182
+bottom_radius=0.0182
+height=0.024
+radial_segments=12
+rings=1
+[sub_resource type="CylinderMesh" id="p3"]
+top_radius=0.0182
+bottom_radius=0.0182
+height=0.024
+radial_segments=12
+rings=1
+[sub_resource type="QuadMesh" id="p4"]
+size=Vector2(0.20800000000000002,0.108)
+[node name="b_tech_06" type="Node3D"]
+[node name="Part1" type="MeshInstance3D" parent="."]
+gi_mode=2
+position=Vector3(0,0,0)
+rotation=Vector3(0,0,0)
+mesh=SubResource("p1")
+material_override=SubResource("bodymat")
+[node name="Part2" type="MeshInstance3D" parent="."]
+gi_mode=2
+position=Vector3(-0.078,-0.045,0.1)
+rotation=Vector3(1.5707963267948966,0,0)
+mesh=SubResource("p2")
+material_override=SubResource("metal")
+[node name="Part3" type="MeshInstance3D" parent="."]
+gi_mode=2
+position=Vector3(0.078,-0.045,0.1)
+rotation=Vector3(1.5707963267948966,0,0)
+mesh=SubResource("p3")
+material_override=SubResource("metal")
+[node name="Part4" type="MeshInstance3D" parent="."]
+gi_mode=2
+position=Vector3(0,0,0.10400000000000001)
+rotation=Vector3(0,0,0)
+mesh=SubResource("p4")
+material_override=SubResource("paper")

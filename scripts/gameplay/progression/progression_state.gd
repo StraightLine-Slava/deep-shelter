@@ -71,7 +71,8 @@ func record_placement(room_id: StringName, section: StringName, id: int) -> bool
 	placements[key] = true
 	_add_stat(&"placements")
 	var category: StringName = model.definitions[model.instances[id]].category.id
-	_add_stat(category)
+	var category_def: CategoryDef = model.definitions[model.instances[id]].category
+	_add_stat(category if category_def.achievement_metric.is_empty() else category_def.achievement_metric)
 	if placements.size() % catalog.economy.trickle_interval == 0:
 		_award("trickle/%d" % placements.size(), catalog.economy.trickle_stars)
 	if model.sections[section].complete:

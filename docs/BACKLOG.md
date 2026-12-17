@@ -1,6 +1,6 @@
 # Backlog
 
-M0–M4 systems are implemented. M2 timing and M3 target-hardware/graphics acceptance remain open. Current self-audit evidence is in `M4_REPORT.md`; prior hardware/renderer limits remain in `M3_REPORT.md`.
+M0–M5 systems/content are implemented; M5 final graphics verification is in progress. M2 timing and M3 target-hardware/graphics acceptance remain open. Current self-audit evidence is in `M4_REPORT.md`; prior hardware/renderer limits remain in `M3_REPORT.md`.
 
 ## Hardware/manual validation still needed
 
@@ -16,15 +16,15 @@ M0–M4 systems are implemented. M2 timing and M3 target-hardware/graphics accep
 | M2 acceptance | Verify strict hitch/FPS budgets and geometry-table vertex cost on target hardware; inspect editor bake buttons manually |
 | M3 acceptance | Actual Steam Deck measurements, physical input/comfort session, renderer shutdown diagnostics and hardware preset inspection |
 | M4 acceptance | Human pacing/purchase strategy playtests, physical-input proof of every upgrade, extended comfort session |
-| M5 | Complete bunker content, remaining allocator patterns, import/thumbnail/validator tools, collectibles/lore/ending |
+| M5 acceptance | Human full sorting/accessibility, physical input, purchased-asset review and target-GPU performance; automated evidence is in M5_REPORT.md |
 | M6 | World save/load/migrations/backups, full settings and remapping UI, audio polish, final menus and complete localization |
 | M7 | Steam integration, exports, photo mode, crash fault injection, platform and shipping validation |
 
-`SaveManager` owns valid slot paths and explicitly reports persistence unavailable. `InputBinding` is a typed data contract for future remapping; there is no rebinding screen yet. The catalog now contains ten playable item types. Settings persistence is implemented separately from world saves; returning to the menu resets the room.
+`SaveManager` owns valid slot paths and explicitly reports persistence unavailable. `InputBinding` is a typed data contract for future remapping; there is no rebinding screen yet. The production bunker catalog contains 200 types; the ten-type fixture catalog remains separate. Settings persistence is implemented separately from world saves; returning to the menu resets the room.
 
 M2 replaced per-item viewports with shared PNG labels and descriptors, converted world/shelf rendering to MultiMesh, and recycles sleeping dropped bodies. Stable IDs and transactional ownership remain tested. The geometry-table/material-atlas follow-up now passes the strengthened draw-count audit; see `PERF_ATLAS.md`. Full target-hardware performance remains open. The simpler legacy renderer is retained for materials outside the atlas contract and controlled GPU comparisons.
 
-The stress scene deliberately has only three 120-cell sections for profiling; it cannot be sorted to 100%. The complete 7,000–9,000-item bunker is M5. The strengthened 160-type audit generates subdivision, dimension and material-tint variants of ten base recipes. It stresses separate geometry rows and a large material atlas, but is not a claim that 160 finished game items exist.
+The stress scene deliberately has only three 120-cell sections for profiling; it cannot be sorted to 100%. M5 now supplies the separate complete 7,752-instance bunker. The strengthened 160-type audit generates subdivision, dimension and material-tint variants of ten base recipes. It stresses separate geometry rows and a large material atlas, but is not a claim that 160 finished game items exist.
 
 ## Visual-slice limitations to carry into later content
 

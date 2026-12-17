@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BunkerRoomDef" format=3]
+[ext_resource type="Script" path="res://scripts/data/bunker_room_def.gd" id="s"]
+[ext_resource type="Resource" path="res://data/rooms/bunker/workshop.tres" id="room"]
+[resource]
+script=ExtResource("s")
+room=ExtResource("room")
+origin=Vector3(-18,0,0)
+size=Vector3(16,4,16)
+floor_index=0
+shelf_groups={"b_tools_0":PackedStringArray("workshop_b_tools_00","workshop_b_tools_01"),"b_tools_1":PackedStringArray("workshop_b_tools_02","workshop_b_tools_03"),"b_tools_2":PackedStringArray("workshop_b_tools_04","workshop_b_tools_05"),"b_tools_3":PackedStringArray("workshop_b_tools_06","workshop_b_tools_07"),"b_tools_4":PackedStringArray("workshop_b_tools_08","workshop_b_tools_09"),"b_tech_0":PackedStringArray("workshop_b_tech_00","workshop_b_tech_01"),"b_tech_1":PackedStringArray("workshop_b_tech_02","workshop_b_tech_03"),"b_tech_2":PackedStringArray("workshop_b_tech_04","workshop_b_tech_05")}
+shelf_poses=Array[Transform3D]([Transform3D(1.0,0,0.0,0,1,0,-0.0,0,1.0,-7,0.25,-6.65),Transform3D(1.0,0,0.0,0,1,0,-0.0,0,1.0,-1,0.25,-6.65),Transform3D(1.0,0,0.0,0,1,0,-0.0,0,1.0,2.2,0.25,-6.65),Transform3D(1.0,0,0.0,0,1,0,-0.0,0,1.0,-1,1.8,-6.65),Transform3D(1.0,0,0.0,0,1,0,-0.0,0,1.0,2.2,1.8,-6.65),Transform3D(0.0,0,1.0,0,1,0,-1.0,0,0.0,-6.65,0.25,6.8),Transform3D(0.0,0,1.0,0,1,0,-1.0,0,0.0,-6.65,0.25,3.8),Transform3D(0.0,0,1.0,0,1,0,-1.0,0,0.0,-6.65,0.25,-3.8),Transform3D(0.0,0,1.0,0,1,0,-1.0,0,0.0,-6.65,1.8,6.8),Transform3D(0.0,0,1.0,0,1,0,-1.0,0,0.0,-6.65,1.8,3.8),Transform3D(0.0,0,1.0,0,1,0,-1.0,0,0.0,-6.65,1.8,-3.8),Transform3D(0.0,0,-1.0,0,1,0,1.0,0,0.0,6.65,0.25,-6.8),Transform3D(0.0,0,-1.0,0,1,0,1.0,0,0.0,6.65,0.25,-3.8),Transform3D(0.0,0,-1.0,0,1,0,1.0,0,0.0,6.65,0.25,3.8),Transform3D(0.0,0,-1.0,0,1,0,1.0,0,0.0,6.65,1.8,-6.8),Transform3D(0.0,0,-1.0,0,1,0,1.0,0,0.0,6.65,1.8,-3.8)])
+connections=PackedStringArray("upper_hub")
+light_color=Color(0.92,0.76,0.52,1)

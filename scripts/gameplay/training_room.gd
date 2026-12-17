@@ -44,8 +44,11 @@ func _enter_tree() -> void:
 func _ready() -> void:
 	if not _startup_issues.is_empty():
 		feedback.text = "\n".join(_startup_issues)
+		if "--room-smoke" in OS.get_cmdline_user_args():
+			printerr(feedback.text)
+			get_tree().quit(1)
 		return
-	model = OrganizingSession.new(tuning.carry_capacity)
+	model = _create_model()
 	for child: Node in $Shelves.get_children():
 		var shelf: ShelfView = child as ShelfView
 		if shelf == null or not model.register_section(shelf.definition):
@@ -453,3 +456,6 @@ func _settings_changed() -> void:
 func _return_to_menu() -> void:
 	get_tree().paused = false
 	get_tree().change_scene_to_file("res://scenes/main/foundation.tscn")
+
+func _create_model() -> OrganizingSession:
+	return OrganizingSession.new(tuning.carry_capacity)

@@ -36,16 +36,7 @@ func configure(data: ProgressionTuning, actor: ShelterPlayer) -> void:
 	_action(cart, Vector3(0, 0.6, 0), Vector3(0.9, 1.1, 0.7), &"cart")
 	cart.hide()
 	cart.collision_layer = 0
-	chute = Node3D.new()
-	chute.name = "Chute"
-	add_child(chute)
-	chute.position = tuning.chute_position
-	_box(chute, Vector3(0.7, 1.1, 0.65), Vector3(0, 0.55, 0), _steel)
-	_box(chute, Vector3(0.5, 0.08, 0.5), Vector3(0, 1.12, 0), _wood)
-	_box(chute, Vector3(0.12, tuning.pipe_height - 1.1, 0.12), Vector3(0, (tuning.pipe_height + 1.1) * 0.5, 0), _steel)
-	chute_label = _label(chute, Vector3(0, 1.45, 0), "CHUTE")
-	_action(chute, Vector3(0, 0.65, 0), Vector3(0.8, 1.3, 0.8), &"chute")
-	chute.hide()
+	create_chute(tuning.chute_position)
 	poster = Node3D.new()
 	add_child(poster)
 	poster.position = tuning.poster_position
@@ -149,19 +140,42 @@ func _physics_process(delta: float) -> void:
 		var direction: Vector3 = Vector3(difference.x, 0, difference.z)
 		cart.velocity = direction.limit_length(tuning.cart_speed * delta) / maxf(delta, 0.0001) if pushing else Vector3.ZERO
 		cart.velocity.y = -2.0
+		_step_cart(Vector3(cart.velocity.x, 0, cart.velocity.z) * delta)
 		cart.move_and_slide()
 		if pushing:
 			cart.rotation.y = player.rotation.y
 			if cart.global_position.distance_to(player.global_position) > tuning.cart_follow_distance * 2.0:
 				pushing = false
 	if cat.visible:
-		var difference: Vector3 = player.global_position - cat.global_position
+		var target: Vector3 = player.global_position
+		if tuning.cat_home_bounds.has_volume() and not tuning.cat_home_bounds.has_point(target):
+			target = tuning.cat_position
+		var difference: Vector3 = target - cat.global_position
 		var direction: Vector3 = Vector3(difference.x, 0, difference.z)
 		cat.velocity = direction.normalized() * tuning.cat_speed if direction.length() > tuning.cat_stop_distance else Vector3.ZERO
 		cat.velocity.y = -2.0
 		cat.move_and_slide()
 		if direction.length() > tuning.cat_stop_distance:
 			cat.rotation.y = atan2(-direction.x, -direction.z)
+
+func _step_cart(motion: Vector3) -> void:
+	if not cart.is_on_floor() or motion.length_squared() < 0.00001:
+		return
+	var forward: Vector3 = motion.normalized() * maxf(motion.length(), tuning.cart_step_probe)
+	if not cart.test_move(cart.global_transform, forward):
+		return
+	var raised: Transform3D = cart.global_transform
+	if cart.test_move(raised, Vector3.UP * tuning.cart_step_height):
+		return
+	raised.origin.y += tuning.cart_step_height
+	if cart.test_move(raised, forward):
+		return
+	raised.origin += forward
+	var landing: KinematicCollision3D = KinematicCollision3D.new()
+	if cart.test_move(raised, Vector3.DOWN * tuning.cart_step_height, landing) and landing.get_normal().y >= player.tuning.floor_normal_min:
+		var rise: float = tuning.cart_step_height + landing.get_travel().y
+		if rise > 0.005:
+			cart.global_position.y += rise + 0.005
 
 func set_cart_available(enabled: bool) -> void:
 	cart.visible = enabled
@@ -188,8 +202,9 @@ func build_chute() -> void:
 		body.add_child(collision)
 
 func connect_pipe(destination: Vector3) -> void:
-	var top: Vector3 = Vector3(chute.global_position.x, tuning.pipe_height, chute.global_position.z)
-	var end: Vector3 = Vector3(destination.x, tuning.pipe_height, destination.z)
+	var height: float = chute.global_position.y + tuning.pipe_height
+	var top: Vector3 = Vector3(chute.global_position.x, height, chute.global_position.z)
+	var end: Vector3 = Vector3(destination.x, height, destination.z)
 	_pipe(top, end)
 	_pipe(end, destination)
 
@@ -209,13 +224,13 @@ func _pipe(from: Vector3, to: Vector3) -> void:
 	visual.mesh = mesh
 	visual.material_override = material
 	visual.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	add_child(visual)
+	chute.add_child(visual)
 	visual.global_position = (from + to) * 0.5
 	visual.global_basis = Basis(Quaternion(Vector3.UP, difference.normalized()))
 
-func update_cargo(model: OrganizingSession) -> void:
+func update_cargo(model: OrganizingSession, chute_id: StringName = &"chute") -> void:
 	_cargo(cart, model.storage[&"cart"].ids, model, 6, 0.36)
-	_cargo(chute, model.storage[&"chute"].ids, model, 3, 1.18)
+	_cargo(chute, model.storage[chute_id].ids, model, 3, 1.18)
 
 func _cargo(parent: Node3D, ids: Array[int], model: OrganizingSession, limit: int, height: float) -> void:
 	if parent.has_meta("cargo_ids") and parent.get_meta("cargo_ids") == ids:
@@ -236,3 +251,17 @@ func _cargo(parent: Node3D, ids: Array[int], model: OrganizingSession, limit: in
 	var tween: Tween = content.create_tween()
 	content.scale = Vector3.ONE * 0.92
 	tween.tween_property(content, "scale", Vector3.ONE, 0.15)
+
+func create_chute(point: Vector3) -> Node3D:
+	chute = Node3D.new()
+	chute.name = "Chute"
+	add_child(chute)
+	chute.position = point
+	_box(chute, Vector3(0.7, 1.1, 0.65), Vector3(0, 0.55, 0), _steel)
+	_box(chute, Vector3(0.5, 0.08, 0.5), Vector3(0, 1.12, 0), _wood)
+	_box(chute, Vector3(0.12, tuning.pipe_height - 1.1, 0.12), Vector3(0, (tuning.pipe_height + 1.1) * 0.5, 0), _steel)
+	chute_label = _label(chute, Vector3(0, 1.45, 0), "CHUTE")
+	_action(chute, Vector3(0, 0.65, 0), Vector3(0.8, 1.3, 0.8), &"chute")
+	chute_label.name = "Status"
+	chute.hide()
+	return chute

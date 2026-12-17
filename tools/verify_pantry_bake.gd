@@ -1,7 +1,8 @@
 extends SceneTree
 
 func _initialize() -> void:
-	var kit: Node3D = (load("res://scenes/props/kit/pantry_kit.tscn") as PackedScene).instantiate() as Node3D
+	var target: String = "bunker" if "--bunker" in OS.get_cmdline_user_args() else "pantry"
+	var kit: Node3D = (load("res://scenes/props/kit/%s_kit.tscn" % target) as PackedScene).instantiate() as Node3D
 	var lightmap: LightmapGI = kit.get_node("LightmapGI") as LightmapGI
 	var data: LightmapGIData = lightmap.light_data
 	var issues: PackedStringArray = []

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BunkerRoomDef" format=3]
+[ext_resource type="Script" path="res://scripts/data/bunker_room_def.gd" id="s"]
+[ext_resource type="Resource" path="res://data/rooms/bunker/airlock.tres" id="room"]
+[resource]
+script=ExtResource("s")
+room=ExtResource("room")
+origin=Vector3(0,0,22)
+size=Vector3(16,4,16)
+floor_index=0
+shelf_groups={"b_survival_0":PackedStringArray("airlock_b_survival_00","airlock_b_survival_01"),"b_survival_1":PackedStringArray("airlock_b_survival_02","airlock_b_survival_03"),"b_survival_2":PackedStringArray("airlock_b_survival_04","airlock_b_survival_05"),"b_survival_3":PackedStringArray("airlock_b_survival_06","airlock_b_survival_07")}
+shelf_poses=Array[Transform3D]([Transform3D(1.0,0,0.0,0,1,0,-0.0,0,1.0,-6.8,0.25,-6.65),Transform3D(1.0,0,0.0,0,1,0,-0.0,0,1.0,3.1,0.25,-6.65),Transform3D(1.0,0,0.0,0,1,0,-0.0,0,1.0,-6.8,1.8,-6.65),Transform3D(1.0,0,0.0,0,1,0,-0.0,0,1.0,3.1,1.8,-6.65),Transform3D(0.0,0,1.0,0,1,0,-1.0,0,0.0,-6.65,0.25,6.8),Transform3D(0.0,0,1.0,0,1,0,-1.0,0,0.0,-6.65,0.25,3.8),Transform3D(0.0,0,1.0,0,1,0,-1.0,0,0.0,-6.65,0.25,-3.8),Transform3D(0.0,0,1.0,0,1,0,-1.0,0,0.0,-6.65,1.8,6.8)])
+connections=PackedStringArray("upper_hub")
+light_color=Color(0.56,0.75,0.7,1)

@@ -83,7 +83,7 @@ GAME_INSPECT_HINT,Mouse / right stick: rotate · F / X: return,Мышь / пра
 DROP_POOL_FULL,Let the dropped items settle first,Подождите пока упавшие предметы улягутся
 ROOM_STRESS,Load test · 10 000 items,Нагрузочный тест · 10 000 предметов
 PLAY_PANTRY,Enter the pantry — visual slice,Войти в кладовую — визуальный срез
-ROOM_PANTRY,02 / Pantry · Deep Shelter,02 / Кладовая · Deep Shelter
+ROOM_PANTRY,Pantry,Кладовая
 VISUAL_OPTIONS,Graphics / restoration,Графика / восстановление
 GRAPHICS_EFFECTS,Screen effects and volumetric fog,Экранные эффекты и объёмный туман
 GRAPHICS_MSAA,MSAA 2× (replaces TAA),MSAA 2× (вместо TAA)
@@ -199,3 +199,287 @@ POSTER_TEXT,"TAKE YOUR TIME
 PLAY_PROGRESSION,Enter the pantry — upgrades,Войти в кладовую — улучшения
 BUILD_BLOCKED,Move away from the chute installation point.,Освободите место для установки шлюза.
 MIXED_STATUS,Satchel · %d / %d · %d types,Сумка · %d / %d · типов: %d
+CAT_B_SURVIVAL,SURVIVAL,ВЫЖИВАНИЕ
+CAT_B_TOOLS,TOOLS,ИНСТРУМЕНТЫ
+CAT_B_TECH,ELECTRONICS,ЭЛЕКТРОНИКА
+CAT_B_BOOKS,LIBRARY,БИБЛИОТЕКА
+CAT_B_MEDICINE,MEDICINE,МЕДИЦИНА
+CAT_B_HOUSEHOLD,HOUSEHOLD,БЫТ
+CAT_B_FOOD,PANTRY,ПРОДУКТЫ
+CAT_B_DRINKS,DRINKS,НАПИТКИ
+CAT_B_PROTECTION,PROTECTIVE GEAR,ЗАЩИТНОЕ СНАРЯЖЕНИЕ
+CAT_B_ENERGY,POWER SUPPLIES,ЭНЕРГОСНАБЖЕНИЕ
+LORE_LORE_01,First shift,Первая смена
+LORE_LORE_01_TEXT,"Dad wrote our names beside the switches. A shelter should remember people, not just numbers.","Папа подписал наши имена рядом с выключателями. Убежище должно помнить людей, а не только номера."
+LORE_LORE_02,The spare key,Запасной ключ
+LORE_LORE_02_TEXT,"The spare key is for the neighbour, Mira said. There is room at our table even when the door is closed.","Запасной ключ — для соседки, сказала Мира. За нашим столом есть место, даже когда дверь закрыта."
+LORE_LORE_03,Quiet frequency,Тихая частота
+LORE_LORE_03_TEXT,We found a station that plays piano after midnight. Pavel marked the dial with a tiny star.,"Мы нашли станцию, где после полуночи играет пианино. Павел отметил частоту маленькой звездой."
+LORE_LORE_04,Inventory Sunday,Воскресный учёт
+LORE_LORE_04_TEXT,"Every Sunday we count jars, then trade the labels for a game. Nina always finds the missing peaches.","По воскресеньям мы считаем банки, а потом превращаем этикетки в игру. Нина всегда находит пропавшие персики."
+LORE_LORE_05,Warm light,Тёплый свет
+LORE_LORE_05_TEXT,Leave the desk lamp on for the late shift. Nobody should come home to a room that feels abandoned.,"Оставьте настольную лампу для поздней смены. Никто не должен возвращаться в комнату, которая кажется заброшенной."
+LORE_LORE_06,Small patient,Маленький пациент
+LORE_LORE_06_TEXT,Today the only patient was a wooden bear with a loose arm. Nina made him a bandage from an old curtain.,Сегодня единственным пациентом был деревянный мишка с расшатанной лапой. Нина перевязала её лоскутком старой шторы.
+LORE_LORE_07,After the rain,После дождя
+LORE_LORE_07_TEXT,The ventilation carried the smell of wet leaves. We stood under the grille and guessed which trees were upstairs.,"Вентиляция принесла запах мокрых листьев. Мы стояли под решёткой и угадывали, какие деревья растут наверху."
+LORE_LORE_08,The first robot,Первый робот
+LORE_LORE_08_TEXT,"I made a wind-up friend from a tea tin. Forty-seven more, Nina announced, so nobody has to stand alone.","Я сделал заводного друга из чайной банки. Ещё сорок семь, объявила Нина, чтобы никто не стоял один."
+LORE_LORE_09,Tea at six,Чай в шесть
+LORE_LORE_09_TEXT,The kettle whistles louder than the generator. We agreed that this makes it the most important machine here.,"Чайник свистит громче генератора. Мы решили, что поэтому он здесь самая важная машина."
+LORE_LORE_10,Repair lesson,Урок ремонта
+LORE_LORE_10_TEXT,Pavel lets me hold the torch while he works. He says a careful repair is a letter to whoever uses the thing next.,"Павел разрешает мне держать фонарь. Он говорит: хороший ремонт — письмо тому, кто воспользуется вещью после тебя."
+LORE_LORE_11,Two blue cups,Две синие кружки
+LORE_LORE_11_TEXT,Mira brought two blue cups from the house. They do not match anything here. That is exactly why we kept them.,Мира принесла из дома две синие кружки. Они здесь ни к чему не подходят. Именно поэтому мы их оставили.
+LORE_LORE_12,Evening broadcast,Вечерний эфир
+LORE_LORE_12_TEXT,No urgent news tonight. Only a gardening programme and a song we all know. We listened until the tape ran out.,"Сегодня никаких срочных новостей. Только передача о саде и знакомая всем песня. Мы слушали, пока не кончилась лента."
+LORE_LORE_13,Boots by the door,Ботинки у двери
+LORE_LORE_13_TEXT,"Keep the walkway clear, says the sign. Below it Nina added: so the cat can make its rounds.","Не загромождайте проход, гласит табличка. Ниже Нина дописала: чтобы кот мог делать обход."
+LORE_LORE_14,The long shelf,Длинная полка
+LORE_LORE_14_TEXT,We split the long shelf into small sections. Finishing one before lunch feels better than staring at a wall of cans.,"Мы разделили длинную полку на маленькие секции. Закончить одну до обеда приятнее, чем смотреть на стену банок."
+LORE_LORE_15,Borrowed atlas,Одолженный атлас
+LORE_LORE_15_TEXT,Someone left a pressed fern inside the atlas. We put it back between the mountains and the sea.,Кто-то оставил в атласе засушенный папоротник. Мы вернули его между горами и морем.
+LORE_LORE_16,A soft engine,Тихий двигатель
+LORE_LORE_16_TEXT,The new gasket stopped the rattle. For the first time we could hear the clock from the stairs.,Новая прокладка убрала дребезг. Впервые с лестницы стало слышно часы.
+LORE_LORE_17,Winter garden,Зимний сад
+LORE_LORE_17_TEXT,There are seeds in the last envelope. We are not planting them down here. They are a promise for later.,В последнем конверте лежат семена. Мы не будем сажать их здесь. Это обещание на потом.
+LORE_LORE_18,Cabinet plan,План витрины
+LORE_LORE_18_TEXT,"Six rows, eight little places. Nina measured each one twice and left the middle row for the brave robots.",Шесть рядов по восемь мест. Нина дважды всё измерила и оставила средний ряд для храбрых роботов.
+LORE_LORE_19,All clear,Всё спокойно
+LORE_LORE_19_TEXT,The outside line is quiet and ordinary again. We can take our time packing. Nothing is chasing us.,Снаружи снова тихо и обыкновенно. Можно собираться без спешки. Нас никто не торопит.
+LORE_LORE_20,Leaving instructions,Записка перед уходом
+LORE_LORE_20_TEXT,"Whoever comes next: the cups are clean, the radio works, and the little room at the end catches the morning sun.","Тому, кто придёт после нас: кружки чистые, радио работает, а маленькая комната в конце встречает утреннее солнце."
+LORE_LORE_21,One last round,Последний обход
+LORE_LORE_21_TEXT,We turned off the large lights and left the emergency circuit. Pavel checked every door except the one to daylight.,"Мы выключили большой свет и оставили аварийный. Павел проверил все двери, кроме той, что ведёт к дневному свету."
+LORE_LORE_22,Return address,Обратный адрес
+LORE_LORE_22_TEXT,"No forwarding address is needed. If you put things back where they belong, you have already answered us.","Обратный адрес не нужен. Если вы вернёте вещи на свои места, вы уже ответили нам."
+LORE_LORE_23,Morning list,Утренний список
+LORE_LORE_23_TEXT,Open the shutters. Boil water. Let the cat decide whether to go outside. Everything else can wait.,"Открыть ставни. Вскипятить воду. Пусть кот сам решит, выходить ли наружу. Всё остальное подождёт."
+LORE_LORE_24,For the next keeper,Следующему хранителю
+LORE_LORE_24_TEXT,This was never meant to be our whole world. Thank you for making it a home again. The morning is yours.,"Это место никогда не должно было стать всем нашим миром. Спасибо, что снова сделали его домом. Это утро — ваше."
+ITEM_B_SURVIVAL_01,Pocket torch,Карманный фонарь
+ITEM_B_SURVIVAL_02,Storm matches,Штормовые спички
+ITEM_B_SURVIVAL_03,Compass,Компас
+ITEM_B_SURVIVAL_04,Whistle,Свисток
+ITEM_B_SURVIVAL_05,Cord reel,Катушка шнура
+ITEM_B_SURVIVAL_06,Water tablets,Таблетки для воды
+ITEM_B_SURVIVAL_07,Signal mirror,Сигнальное зеркало
+ITEM_B_SURVIVAL_08,Pocket map,Карманная карта
+ITEM_B_SURVIVAL_09,Emergency candle,Аварийная свеча
+ITEM_B_SURVIVAL_10,Poncho pouch,Чехол с пончо
+ITEM_B_SURVIVAL_11,Fire starter,Огниво
+ITEM_B_SURVIVAL_12,Travel soap,Походное мыло
+ITEM_B_TOOLS_01,Spanner,Гаечный ключ
+ITEM_B_TOOLS_02,Pliers,Плоскогубцы
+ITEM_B_TOOLS_03,Screwdriver,Отвёртка
+ITEM_B_TOOLS_04,Small hammer,Малый молоток
+ITEM_B_TOOLS_05,Steel rule,Стальная линейка
+ITEM_B_TOOLS_06,Measuring tape,Рулетка
+ITEM_B_TOOLS_07,Wood screws,Шурупы
+ITEM_B_TOOLS_08,Hex bolts,Болты
+ITEM_B_TOOLS_09,Washers,Шайбы
+ITEM_B_TOOLS_10,Wing nuts,Барашковые гайки
+ITEM_B_TOOLS_11,Sandpaper,Наждачная бумага
+ITEM_B_TOOLS_12,Wood glue,Столярный клей
+ITEM_B_TOOLS_13,Brush,Кисть
+ITEM_B_TOOLS_14,Oil can,Маслёнка
+ITEM_B_TOOLS_15,File,Напильник
+ITEM_B_TOOLS_16,Insulating tape,Изолента
+ITEM_B_TECH_01,Fuse cartridge,Патрон предохранителя
+ITEM_B_TECH_02,Relay,Реле
+ITEM_B_TECH_03,Switch,Выключатель
+ITEM_B_TECH_04,Copper wire,Медный провод
+ITEM_B_TECH_05,Test meter,Тестер
+ITEM_B_TECH_06,Solder reel,Катушка припоя
+ITEM_B_TECH_07,Valve tube,Радиолампа
+ITEM_B_TECH_08,Connector,Разъём
+ITEM_B_TECH_09,Headphone plug,Штекер наушников
+ITEM_B_TECH_10,Cable reel,Кабельная катушка
+ITEM_B_TECH_11,Circuit box,Коробка схем
+ITEM_B_TECH_12,Spare dial,Запасной регулятор
+ITEM_B_BOOKS_01,First aid handbook,Справочник первой помощи
+ITEM_B_BOOKS_02,Field botany,Полевая ботаника
+ITEM_B_BOOKS_03,Radio manual,Руководство радиста
+ITEM_B_BOOKS_04,Electrical tables,Электрические таблицы
+ITEM_B_BOOKS_05,Repair notebook,Тетрадь ремонта
+ITEM_B_BOOKS_06,World atlas,Атлас мира
+ITEM_B_BOOKS_07,Poetry volume,Сборник стихов
+ITEM_B_BOOKS_08,Sea stories,Морские рассказы
+ITEM_B_BOOKS_09,Chess guide,Учебник шахмат
+ITEM_B_BOOKS_10,Night sky atlas,Атлас звёздного неба
+ITEM_B_BOOKS_11,Kitchen handbook,Кулинарная книга
+ITEM_B_BOOKS_12,Weather records,Записи погоды
+ITEM_B_MEDICINE_01,Cotton bandage,Хлопковый бинт
+ITEM_B_MEDICINE_02,Gauze pack,Пакет марли
+ITEM_B_MEDICINE_03,Medical tape,Медицинский пластырь
+ITEM_B_MEDICINE_04,Antiseptic bottle,Флакон антисептика
+ITEM_B_MEDICINE_05,Saline bottle,Флакон физраствора
+ITEM_B_MEDICINE_06,Vitamin tin,Банка витаминов
+ITEM_B_MEDICINE_07,Thermometer case,Футляр термометра
+ITEM_B_MEDICINE_08,Glove packet,Пакет перчаток
+ITEM_B_MEDICINE_09,Cotton wool,Вата
+ITEM_B_MEDICINE_10,Hand soap,Мыло для рук
+ITEM_B_MEDICINE_11,Toothpaste,Зубная паста
+ITEM_B_MEDICINE_12,Towel roll,Свёрнутое полотенце
+ITEM_B_HOUSEHOLD_01,Enamel cup,Эмалированная кружка
+ITEM_B_HOUSEHOLD_02,Tea strainer,Ситечко для чая
+ITEM_B_HOUSEHOLD_03,Spoon bundle,Связка ложек
+ITEM_B_HOUSEHOLD_04,Kitchen sponge,Кухонная губка
+ITEM_B_HOUSEHOLD_05,Dish soap,Средство для посуды
+ITEM_B_HOUSEHOLD_06,Cloth roll,Рулон ткани
+ITEM_B_HOUSEHOLD_07,Sewing kit,Швейный набор
+ITEM_B_HOUSEHOLD_08,Button tin,Коробка пуговиц
+ITEM_B_HOUSEHOLD_09,Wool ball,Клубок шерсти
+ITEM_B_HOUSEHOLD_10,Laundry soap,Хозяйственное мыло
+ITEM_B_HOUSEHOLD_11,Cleaning brush,Щётка для уборки
+ITEM_B_HOUSEHOLD_12,Clothes pegs,Прищепки
+ITEM_B_HOUSEHOLD_13,Cat food tin,Кошачьи консервы
+ITEM_B_HOUSEHOLD_14,Pet bowl,Миска питомца
+ITEM_B_HOUSEHOLD_15,Toy ball,Игрушечный мяч
+ITEM_B_HOUSEHOLD_16,Blanket bundle,Свёрнутое одеяло
+ITEM_B_FOOD_01,Garden peas,Садовый горошек
+ITEM_B_FOOD_02,White beans,Белая фасоль
+ITEM_B_FOOD_03,Tomato tin,Томаты в банке
+ITEM_B_FOOD_04,Sweet corn,Сладкая кукуруза
+ITEM_B_FOOD_05,Sliced peaches,Дольки персика
+ITEM_B_FOOD_06,Pear halves,Половинки груш
+ITEM_B_FOOD_07,Apple preserve,Яблочное варенье
+ITEM_B_FOOD_08,Berry preserve,Ягодное варенье
+ITEM_B_FOOD_09,Rice carton,Коробка риса
+ITEM_B_FOOD_10,Oat flakes,Овсяные хлопья
+ITEM_B_FOOD_11,Buckwheat,Гречка
+ITEM_B_FOOD_12,Pasta carton,Коробка макарон
+ITEM_B_FOOD_13,Soup tin,Суп в банке
+ITEM_B_FOOD_14,Fish tin,Рыбные консервы
+ITEM_B_FOOD_15,Cocoa tin,Банка какао
+ITEM_B_FOOD_16,Tea carton,Коробка чая
+ITEM_B_DRINKS_01,Spring water,Родниковая вода
+ITEM_B_DRINKS_02,Mineral water,Минеральная вода
+ITEM_B_DRINKS_03,Apple juice,Яблочный сок
+ITEM_B_DRINKS_04,Tomato juice,Томатный сок
+ITEM_B_DRINKS_05,Berry drink,Ягодный морс
+ITEM_B_DRINKS_06,Pear juice,Грушевый сок
+ITEM_B_DRINKS_07,Grape juice,Виноградный сок
+ITEM_B_DRINKS_08,Lemon syrup,Лимонный сироп
+ITEM_B_DRINKS_09,Mint syrup,Мятный сироп
+ITEM_B_DRINKS_10,Rosehip drink,Напиток шиповника
+ITEM_B_DRINKS_11,Malted drink,Солодовый напиток
+ITEM_B_DRINKS_12,Coffee concentrate,Кофейный концентрат
+ITEM_B_PROTECTION_01,Safety goggles,Защитные очки
+ITEM_B_PROTECTION_02,Ear defenders,Защитные наушники
+ITEM_B_PROTECTION_03,Filter cartridge,Фильтрующий патрон
+ITEM_B_PROTECTION_04,Respirator pouch,Чехол респиратора
+ITEM_B_PROTECTION_05,Canvas gloves,Брезентовые рукавицы
+ITEM_B_PROTECTION_06,Dust mask box,Коробка масок
+ITEM_B_PROTECTION_07,Training flare case,Футляр учебной ракеты
+ITEM_B_PROTECTION_08,Inert signal pistol,Учебный сигнальный пистолет
+ITEM_B_PROTECTION_09,Cleaning rod kit,Набор шомполов
+ITEM_B_PROTECTION_10,Maintenance cloth,Салфетка для ухода
+ITEM_B_PROTECTION_11,Sling roll,Свёрнутый ремень
+ITEM_B_PROTECTION_12,Safety lock box,Коробка замков
+ITEM_B_ENERGY_01,Dry cell,Сухой элемент
+ITEM_B_ENERGY_02,Battery pack,Батарейный блок
+ITEM_B_ENERGY_03,Lamp battery,Батарея фонаря
+ITEM_B_ENERGY_04,Starter cell,Пусковой элемент
+ITEM_B_ENERGY_05,Lubricant tin,Банка смазки
+ITEM_B_ENERGY_06,Fuel additive,Присадка к топливу
+ITEM_B_ENERGY_07,Gasket pack,Набор прокладок
+ITEM_B_ENERGY_08,Spare fuse box,Коробка предохранителей
+ITEM_ROBOT_01,Tin Robot 01,Жестяной робот 01
+ITEM_ROBOT_02,Tin Robot 02,Жестяной робот 02
+ITEM_ROBOT_03,Tin Robot 03,Жестяной робот 03
+ITEM_ROBOT_04,Tin Robot 04,Жестяной робот 04
+ITEM_ROBOT_05,Tin Robot 05,Жестяной робот 05
+ITEM_ROBOT_06,Tin Robot 06,Жестяной робот 06
+ITEM_ROBOT_07,Tin Robot 07,Жестяной робот 07
+ITEM_ROBOT_08,Tin Robot 08,Жестяной робот 08
+ITEM_ROBOT_09,Tin Robot 09,Жестяной робот 09
+ITEM_ROBOT_10,Tin Robot 10,Жестяной робот 10
+ITEM_ROBOT_11,Tin Robot 11,Жестяной робот 11
+ITEM_ROBOT_12,Tin Robot 12,Жестяной робот 12
+ITEM_ROBOT_13,Tin Robot 13,Жестяной робот 13
+ITEM_ROBOT_14,Tin Robot 14,Жестяной робот 14
+ITEM_ROBOT_15,Tin Robot 15,Жестяной робот 15
+ITEM_ROBOT_16,Tin Robot 16,Жестяной робот 16
+ITEM_ROBOT_17,Tin Robot 17,Жестяной робот 17
+ITEM_ROBOT_18,Tin Robot 18,Жестяной робот 18
+ITEM_ROBOT_19,Tin Robot 19,Жестяной робот 19
+ITEM_ROBOT_20,Tin Robot 20,Жестяной робот 20
+ITEM_ROBOT_21,Tin Robot 21,Жестяной робот 21
+ITEM_ROBOT_22,Tin Robot 22,Жестяной робот 22
+ITEM_ROBOT_23,Tin Robot 23,Жестяной робот 23
+ITEM_ROBOT_24,Tin Robot 24,Жестяной робот 24
+ITEM_ROBOT_25,Tin Robot 25,Жестяной робот 25
+ITEM_ROBOT_26,Tin Robot 26,Жестяной робот 26
+ITEM_ROBOT_27,Tin Robot 27,Жестяной робот 27
+ITEM_ROBOT_28,Tin Robot 28,Жестяной робот 28
+ITEM_ROBOT_29,Tin Robot 29,Жестяной робот 29
+ITEM_ROBOT_30,Tin Robot 30,Жестяной робот 30
+ITEM_ROBOT_31,Tin Robot 31,Жестяной робот 31
+ITEM_ROBOT_32,Tin Robot 32,Жестяной робот 32
+ITEM_ROBOT_33,Tin Robot 33,Жестяной робот 33
+ITEM_ROBOT_34,Tin Robot 34,Жестяной робот 34
+ITEM_ROBOT_35,Tin Robot 35,Жестяной робот 35
+ITEM_ROBOT_36,Tin Robot 36,Жестяной робот 36
+ITEM_ROBOT_37,Tin Robot 37,Жестяной робот 37
+ITEM_ROBOT_38,Tin Robot 38,Жестяной робот 38
+ITEM_ROBOT_39,Tin Robot 39,Жестяной робот 39
+ITEM_ROBOT_40,Tin Robot 40,Жестяной робот 40
+ITEM_ROBOT_41,Tin Robot 41,Жестяной робот 41
+ITEM_ROBOT_42,Tin Robot 42,Жестяной робот 42
+ITEM_ROBOT_43,Tin Robot 43,Жестяной робот 43
+ITEM_ROBOT_44,Tin Robot 44,Жестяной робот 44
+ITEM_ROBOT_45,Tin Robot 45,Жестяной робот 45
+ITEM_ROBOT_46,Tin Robot 46,Жестяной робот 46
+ITEM_ROBOT_47,Tin Robot 47,Жестяной робот 47
+ITEM_ROBOT_48,Tin Robot 48,Жестяной робот 48
+ITEM_FIND_LORE_01,First shift,Первая смена
+ITEM_FIND_LORE_02,The spare key,Запасной ключ
+ITEM_FIND_LORE_03,Quiet frequency,Тихая частота
+ITEM_FIND_LORE_04,Inventory Sunday,Воскресный учёт
+ITEM_FIND_LORE_05,Warm light,Тёплый свет
+ITEM_FIND_LORE_06,Small patient,Маленький пациент
+ITEM_FIND_LORE_07,After the rain,После дождя
+ITEM_FIND_LORE_08,The first robot,Первый робот
+ITEM_FIND_LORE_09,Tea at six,Чай в шесть
+ITEM_FIND_LORE_10,Repair lesson,Урок ремонта
+ITEM_FIND_LORE_11,Two blue cups,Две синие кружки
+ITEM_FIND_LORE_12,Evening broadcast,Вечерний эфир
+ITEM_FIND_LORE_13,Boots by the door,Ботинки у двери
+ITEM_FIND_LORE_14,The long shelf,Длинная полка
+ITEM_FIND_LORE_15,Borrowed atlas,Одолженный атлас
+ITEM_FIND_LORE_16,A soft engine,Тихий двигатель
+ITEM_FIND_LORE_17,Winter garden,Зимний сад
+ITEM_FIND_LORE_18,Cabinet plan,План витрины
+ITEM_FIND_LORE_19,All clear,Всё спокойно
+ITEM_FIND_LORE_20,Leaving instructions,Записка перед уходом
+ITEM_FIND_LORE_21,One last round,Последний обход
+ITEM_FIND_LORE_22,Return address,Обратный адрес
+ITEM_FIND_LORE_23,Morning list,Утренний список
+ITEM_FIND_LORE_24,For the next keeper,Следующему хранителю
+ROOM_AIRLOCK,Entrance airlock,Входной шлюз
+ROOM_WORKSHOP,Workshop,Мастерская
+ROOM_LIBRARY,Library / radio,Библиотека / радио
+ROOM_INFIRMARY,Infirmary,Медпункт
+ROOM_LIVING,Living quarters,Жилые комнаты
+ROOM_COLD,Cold storage,Холодильная
+ROOM_ARMORY,Equipment store,Склад снаряжения
+ROOM_GENERATOR,Generator room,Генераторная
+ACH_ROBOTS,No robot left alone,Ни один робот не одинок
+ACH_ARCHIVE,The people who lived here,"Люди, которые здесь жили"
+BUNKER_HUB,Central stair / two floors,Центральная лестница / два этажа
+TIN_ROBOTS,TIN ROBOTS · 48 PLACES,ЖЕСТЯНЫЕ РОБОТЫ · 48 МЕСТ
+VAULT_LOCKED,DAYLIGHT · RESTORE EVERY ROOM,ДНЕВНОЙ СВЕТ · ПРИВЕДИТЕ КОМНАТЫ В ПОРЯДОК
+VAULT_OPEN,The morning is waiting.,Утро ждёт вас.
+DAYLIGHT_ENDING,"Everything has a place again.
+Thank you for keeping the shelter.
+The morning is yours.","Всё снова на своих местах.
+Спасибо, что позаботились об убежище.
+Это утро — ваше."
+ROBOT_FOUND,Tin robot found — placed in the living-room cabinet.,Робот найден — он занял место в витрине жилой комнаты.
+LORE_FOUND,A memory found. Read it in the clipboard; tapes and logs also have players in the library.,Найдена запись. Читайте её в планшете; кассеты и журналы можно открыть в библиотеке.
+USE_TAPES,Use cassette player · LMB / RT,Кассетный проигрыватель · ЛКМ / RT
+USE_LOGS,Read terminal archive · LMB / RT,Архив терминала · ЛКМ / RT
+PLAY_RECORDING,Play tape / read transcript,Слушать кассету / читать текст
+PLAY_BUNKER,Enter the bunker — full content,Войти в бункер — все комнаты
+ITEM_IMPORT_CASE,Imported metal case,Импортированный металлический ящик

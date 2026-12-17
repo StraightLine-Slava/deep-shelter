@@ -11,6 +11,7 @@ var photo_access: bool = false
 var _scanned_ids: Array[int] = []
 var _base_player: PlayerTuning
 var _utility_target: StringName = &""
+var chute_storage_id: StringName = &"chute"
 var _chute_elapsed: float = 0.0
 var _chute_flight: bool = false
 var _compass_id: StringName = &""
@@ -34,11 +35,9 @@ func _ready() -> void:
 		feedback.text = "Invalid progression tuning"
 		push_error("Invalid progression tuning")
 		return
-	progression = ProgressionState.new(progression_tuning.catalog)
-	var groups: Dictionary[String, PackedStringArray] = progression_tuning.shelf_groups
-	var registered: bool = progression.register_room(definition.id, model, groups)
+	var registered: bool = _configure_progression()
 	var cart_registered: bool = model.register_storage(&"cart", int(progression.upgrade_definition(&"cart").levels[0].effect.amount))
-	var chute_registered: bool = model.register_storage(&"chute", progression_tuning.chute_capacity)
+	var chute_registered: bool = model.register_storage(chute_storage_id, progression_tuning.chute_capacity)
 	if not registered or not cart_registered or not chute_registered:
 		initialized = false
 		player.controls_enabled = false
@@ -99,7 +98,7 @@ func _physics_process(delta: float) -> void:
 	if progression.level(&"magnet") > 0 and Input.is_action_pressed(&"interact") and _next_action <= 0.0 and not player.inspecting and not _repeat_blocked:
 		magnet_pickup()
 	_chute_elapsed += delta
-	if props.chute.visible and _chute_elapsed >= progression_tuning.chute_interval:
+	if _has_active_chute() and _chute_elapsed >= progression_tuning.chute_interval:
 		_chute_elapsed = 0.0
 		advance_chute()
 	_update_compass()
@@ -135,21 +134,21 @@ func _pickup_record(item: PileRecord) -> bool:
 	if not super._pickup_record(item):
 		return false
 	if progression != null:
-		progression.record_pickup(definition.id, id)
+		_record_pickup(id)
 		_refresh_hud()
 	return true
 
 func _complete_placement(result: InteractionResult, shelf: ShelfView, origin: Transform3D) -> void:
 	super._complete_placement(result, shelf, origin)
 	if progression != null:
-		progression.record_placement(definition.id, shelf.definition.id, result.instance_id)
+		_record_placement(shelf.definition.id, result.instance_id)
 		_refresh_hud()
 
 func _animate_placement(flying: Node3D, destination: Transform3D, shelf: ShelfView, id: int) -> void:
 	if not _chute_flight:
 		super._animate_placement(flying, destination, shelf, id)
 		return
-	var height: float = progression_tuning.pipe_height
+	var height: float = props.chute.global_position.y + progression_tuning.pipe_height
 	var tween: Tween = create_tween()
 	tween.set_meta("chute_flight", true)
 	var duration: float = progression_tuning.chute_flight_seconds / 3.0
@@ -221,7 +220,7 @@ func _refresh_panel() -> void:
 	panel.chute_built = props.chute.visible
 	panel.pushing = props.pushing
 	panel.cart_count = model.storage[&"cart"].ids.size()
-	panel.chute_count = model.storage[&"chute"].ids.size()
+	panel.chute_count = model.storage[chute_storage_id].ids.size()
 	if get_tree().paused and not pause_menu.visible:
 		panel.show_mode(panel.mode)
 
@@ -234,7 +233,7 @@ func _command(action: StringName) -> void:
 		return
 	match action:
 		&"store_cart", &"store_chute":
-			var store: StringName = &"cart" if action == &"store_cart" else &"chute"
+			var store: StringName = &"cart" if action == &"store_cart" else chute_storage_id
 			var count: int = model.store_inventory(store)
 			AudioDirector.play_feedback(count > 0)
 			if store == &"cart":
@@ -242,7 +241,7 @@ func _command(action: StringName) -> void:
 			player.inspecting = false
 			_rebuild_held()
 		&"retrieve_cart", &"retrieve_chute":
-			var retrieved: int = model.retrieve_storage(&"cart" if action == &"retrieve_cart" else &"chute")
+			var retrieved: int = model.retrieve_storage(&"cart" if action == &"retrieve_cart" else chute_storage_id)
 			AudioDirector.play_feedback(retrieved > 0)
 			_rebuild_held()
 		&"push_cart":
@@ -258,7 +257,7 @@ func _command(action: StringName) -> void:
 				query.collision_mask = 5
 				if get_world_3d().direct_space_state.intersect_shape(query, 1).is_empty():
 					props.build_chute()
-					for shelf: ShelfView in shelves.values():
+					for shelf: ShelfView in _chute_shelves():
 						props.connect_pipe(shelf.target_point())
 				else:
 					_message("BUILD_BLOCKED")
@@ -365,14 +364,14 @@ func _update_compass() -> void:
 func advance_chute() -> bool:
 	if progression.level(&"chute") == 0 or not props.chute.visible:
 		return false
-	for id: int in model.storage[&"chute"].ids.duplicate():
+	for id: int in model.storage[chute_storage_id].ids.duplicate():
 		var item: ItemDef = model.definitions[model.instances[id]]
 		if not progression.completed_categories.has(item.category.id):
 			continue
-		for shelf: ShelfView in shelves.values():
+		for shelf: ShelfView in _chute_shelves():
 			if not shelf.definition.accepts(item):
 				continue
-			var result: InteractionResult = model.place_stored(&"chute", shelf.definition.id, id)
+			var result: InteractionResult = model.place_stored(chute_storage_id, shelf.definition.id, id)
 			if result.succeeded():
 				_chute_flight = true
 				_complete_placement(result, shelf, Transform3D(Basis.IDENTITY, props.chute.global_position + Vector3.UP))
@@ -400,5 +399,21 @@ func _refresh_hud() -> void:
 			carry_text.text = tr("MIXED_STATUS") % [model.inventory.size(), model.carry_capacity, types.size()]
 	if props != null:
 		props.cart_label.text = tr("CART_STATUS") % model.storage[&"cart"].ids.size()
-		props.chute_label.text = tr("CHUTE_STATUS") % model.storage[&"chute"].ids.size()
-		props.update_cargo(model)
+		props.chute_label.text = tr("CHUTE_STATUS") % model.storage[chute_storage_id].ids.size()
+		props.update_cargo(model, chute_storage_id)
+
+func _configure_progression() -> bool:
+	progression = ProgressionState.new(progression_tuning.catalog)
+	return progression.register_room(definition.id, model, progression_tuning.shelf_groups)
+
+func _record_pickup(id: int) -> void:
+	progression.record_pickup(definition.id, id)
+
+func _record_placement(section: StringName, id: int) -> void:
+	progression.record_placement(definition.id, section, id)
+
+func _chute_shelves() -> Array[ShelfView]:
+	return shelves.values()
+
+func _has_active_chute() -> bool:
+	return props.chute.visible

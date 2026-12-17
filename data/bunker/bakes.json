@@ -1,0 +1,482 @@
+[
+  {
+    "id": "airlock_00",
+    "settings": "res://data/pile_configs/bunker/airlock_00.tres",
+    "output": "res://data/piles/bunker/airlock_00.tres",
+    "count": 201,
+    "room": "airlock",
+    "position": [
+      -4.3,
+      0,
+      -3.4
+    ]
+  },
+  {
+    "id": "airlock_01",
+    "settings": "res://data/pile_configs/bunker/airlock_01.tres",
+    "output": "res://data/piles/bunker/airlock_01.tres",
+    "count": 192,
+    "room": "airlock",
+    "position": [
+      0,
+      0,
+      -3.4
+    ]
+  },
+  {
+    "id": "airlock_02",
+    "settings": "res://data/pile_configs/bunker/airlock_02.tres",
+    "output": "res://data/piles/bunker/airlock_02.tres",
+    "count": 192,
+    "room": "airlock",
+    "position": [
+      4.3,
+      0,
+      -3.4
+    ]
+  },
+  {
+    "id": "airlock_03",
+    "settings": "res://data/pile_configs/bunker/airlock_03.tres",
+    "output": "res://data/piles/bunker/airlock_03.tres",
+    "count": 192,
+    "room": "airlock",
+    "position": [
+      -4.3,
+      0,
+      0.9
+    ]
+  },
+  {
+    "id": "workshop_00",
+    "settings": "res://data/pile_configs/bunker/workshop_00.tres",
+    "output": "res://data/piles/bunker/workshop_00.tres",
+    "count": 201,
+    "room": "workshop",
+    "position": [
+      -4.3,
+      0,
+      -3.4
+    ]
+  },
+  {
+    "id": "workshop_01",
+    "settings": "res://data/pile_configs/bunker/workshop_01.tres",
+    "output": "res://data/piles/bunker/workshop_01.tres",
+    "count": 192,
+    "room": "workshop",
+    "position": [
+      0,
+      0,
+      -3.4
+    ]
+  },
+  {
+    "id": "workshop_02",
+    "settings": "res://data/pile_configs/bunker/workshop_02.tres",
+    "output": "res://data/piles/bunker/workshop_02.tres",
+    "count": 192,
+    "room": "workshop",
+    "position": [
+      4.3,
+      0,
+      -3.4
+    ]
+  },
+  {
+    "id": "workshop_03",
+    "settings": "res://data/pile_configs/bunker/workshop_03.tres",
+    "output": "res://data/piles/bunker/workshop_03.tres",
+    "count": 192,
+    "room": "workshop",
+    "position": [
+      -4.3,
+      0,
+      0.9
+    ]
+  },
+  {
+    "id": "workshop_04",
+    "settings": "res://data/pile_configs/bunker/workshop_04.tres",
+    "output": "res://data/piles/bunker/workshop_04.tres",
+    "count": 192,
+    "room": "workshop",
+    "position": [
+      0,
+      0,
+      0.9
+    ]
+  },
+  {
+    "id": "workshop_05",
+    "settings": "res://data/pile_configs/bunker/workshop_05.tres",
+    "output": "res://data/piles/bunker/workshop_05.tres",
+    "count": 192,
+    "room": "workshop",
+    "position": [
+      4.3,
+      0,
+      0.9
+    ]
+  },
+  {
+    "id": "workshop_06",
+    "settings": "res://data/pile_configs/bunker/workshop_06.tres",
+    "output": "res://data/piles/bunker/workshop_06.tres",
+    "count": 192,
+    "room": "workshop",
+    "position": [
+      -4.3,
+      0,
+      5.2
+    ]
+  },
+  {
+    "id": "workshop_07",
+    "settings": "res://data/pile_configs/bunker/workshop_07.tres",
+    "output": "res://data/piles/bunker/workshop_07.tres",
+    "count": 192,
+    "room": "workshop",
+    "position": [
+      0,
+      0,
+      5.2
+    ]
+  },
+  {
+    "id": "library_00",
+    "settings": "res://data/pile_configs/bunker/library_00.tres",
+    "output": "res://data/piles/bunker/library_00.tres",
+    "count": 201,
+    "room": "library",
+    "position": [
+      -4.3,
+      0,
+      -3.4
+    ]
+  },
+  {
+    "id": "library_01",
+    "settings": "res://data/pile_configs/bunker/library_01.tres",
+    "output": "res://data/piles/bunker/library_01.tres",
+    "count": 192,
+    "room": "library",
+    "position": [
+      0,
+      0,
+      -3.4
+    ]
+  },
+  {
+    "id": "library_02",
+    "settings": "res://data/pile_configs/bunker/library_02.tres",
+    "output": "res://data/piles/bunker/library_02.tres",
+    "count": 192,
+    "room": "library",
+    "position": [
+      4.3,
+      0,
+      -3.4
+    ]
+  },
+  {
+    "id": "library_03",
+    "settings": "res://data/pile_configs/bunker/library_03.tres",
+    "output": "res://data/piles/bunker/library_03.tres",
+    "count": 192,
+    "room": "library",
+    "position": [
+      -4.3,
+      0,
+      0.9
+    ]
+  },
+  {
+    "id": "infirmary_00",
+    "settings": "res://data/pile_configs/bunker/infirmary_00.tres",
+    "output": "res://data/piles/bunker/infirmary_00.tres",
+    "count": 200,
+    "room": "infirmary",
+    "position": [
+      -4.3,
+      0,
+      -3.4
+    ]
+  },
+  {
+    "id": "infirmary_01",
+    "settings": "res://data/pile_configs/bunker/infirmary_01.tres",
+    "output": "res://data/piles/bunker/infirmary_01.tres",
+    "count": 192,
+    "room": "infirmary",
+    "position": [
+      0,
+      0,
+      -3.4
+    ]
+  },
+  {
+    "id": "infirmary_02",
+    "settings": "res://data/pile_configs/bunker/infirmary_02.tres",
+    "output": "res://data/piles/bunker/infirmary_02.tres",
+    "count": 192,
+    "room": "infirmary",
+    "position": [
+      4.3,
+      0,
+      -3.4
+    ]
+  },
+  {
+    "id": "infirmary_03",
+    "settings": "res://data/pile_configs/bunker/infirmary_03.tres",
+    "output": "res://data/piles/bunker/infirmary_03.tres",
+    "count": 192,
+    "room": "infirmary",
+    "position": [
+      -4.3,
+      0,
+      0.9
+    ]
+  },
+  {
+    "id": "living_00",
+    "settings": "res://data/pile_configs/bunker/living_00.tres",
+    "output": "res://data/piles/bunker/living_00.tres",
+    "count": 200,
+    "room": "living",
+    "position": [
+      -4.3,
+      0,
+      -3.4
+    ]
+  },
+  {
+    "id": "living_01",
+    "settings": "res://data/pile_configs/bunker/living_01.tres",
+    "output": "res://data/piles/bunker/living_01.tres",
+    "count": 192,
+    "room": "living",
+    "position": [
+      0,
+      0,
+      -3.4
+    ]
+  },
+  {
+    "id": "living_02",
+    "settings": "res://data/pile_configs/bunker/living_02.tres",
+    "output": "res://data/piles/bunker/living_02.tres",
+    "count": 192,
+    "room": "living",
+    "position": [
+      4.3,
+      0,
+      -3.4
+    ]
+  },
+  {
+    "id": "living_03",
+    "settings": "res://data/pile_configs/bunker/living_03.tres",
+    "output": "res://data/piles/bunker/living_03.tres",
+    "count": 192,
+    "room": "living",
+    "position": [
+      -4.3,
+      0,
+      0.9
+    ]
+  },
+  {
+    "id": "living_04",
+    "settings": "res://data/pile_configs/bunker/living_04.tres",
+    "output": "res://data/piles/bunker/living_04.tres",
+    "count": 192,
+    "room": "living",
+    "position": [
+      0,
+      0,
+      0.9
+    ]
+  },
+  {
+    "id": "pantry_00",
+    "settings": "res://data/pile_configs/bunker/pantry_00.tres",
+    "output": "res://data/piles/bunker/pantry_00.tres",
+    "count": 200,
+    "room": "pantry",
+    "position": [
+      -4.3,
+      0,
+      -3.4
+    ]
+  },
+  {
+    "id": "pantry_01",
+    "settings": "res://data/pile_configs/bunker/pantry_01.tres",
+    "output": "res://data/piles/bunker/pantry_01.tres",
+    "count": 192,
+    "room": "pantry",
+    "position": [
+      0,
+      0,
+      -3.4
+    ]
+  },
+  {
+    "id": "pantry_02",
+    "settings": "res://data/pile_configs/bunker/pantry_02.tres",
+    "output": "res://data/piles/bunker/pantry_02.tres",
+    "count": 192,
+    "room": "pantry",
+    "position": [
+      4.3,
+      0,
+      -3.4
+    ]
+  },
+  {
+    "id": "pantry_03",
+    "settings": "res://data/pile_configs/bunker/pantry_03.tres",
+    "output": "res://data/piles/bunker/pantry_03.tres",
+    "count": 192,
+    "room": "pantry",
+    "position": [
+      -4.3,
+      0,
+      0.9
+    ]
+  },
+  {
+    "id": "pantry_04",
+    "settings": "res://data/pile_configs/bunker/pantry_04.tres",
+    "output": "res://data/piles/bunker/pantry_04.tres",
+    "count": 192,
+    "room": "pantry",
+    "position": [
+      0,
+      0,
+      0.9
+    ]
+  },
+  {
+    "id": "cold_00",
+    "settings": "res://data/pile_configs/bunker/cold_00.tres",
+    "output": "res://data/piles/bunker/cold_00.tres",
+    "count": 199,
+    "room": "cold",
+    "position": [
+      -4.3,
+      0,
+      -3.4
+    ]
+  },
+  {
+    "id": "cold_01",
+    "settings": "res://data/pile_configs/bunker/cold_01.tres",
+    "output": "res://data/piles/bunker/cold_01.tres",
+    "count": 192,
+    "room": "cold",
+    "position": [
+      0,
+      0,
+      -3.4
+    ]
+  },
+  {
+    "id": "cold_02",
+    "settings": "res://data/pile_configs/bunker/cold_02.tres",
+    "output": "res://data/piles/bunker/cold_02.tres",
+    "count": 192,
+    "room": "cold",
+    "position": [
+      4.3,
+      0,
+      -3.4
+    ]
+  },
+  {
+    "id": "cold_03",
+    "settings": "res://data/pile_configs/bunker/cold_03.tres",
+    "output": "res://data/piles/bunker/cold_03.tres",
+    "count": 192,
+    "room": "cold",
+    "position": [
+      -4.3,
+      0,
+      0.9
+    ]
+  },
+  {
+    "id": "armory_00",
+    "settings": "res://data/pile_configs/bunker/armory_00.tres",
+    "output": "res://data/piles/bunker/armory_00.tres",
+    "count": 199,
+    "room": "armory",
+    "position": [
+      -4.3,
+      0,
+      -3.4
+    ]
+  },
+  {
+    "id": "armory_01",
+    "settings": "res://data/pile_configs/bunker/armory_01.tres",
+    "output": "res://data/piles/bunker/armory_01.tres",
+    "count": 192,
+    "room": "armory",
+    "position": [
+      0,
+      0,
+      -3.4
+    ]
+  },
+  {
+    "id": "armory_02",
+    "settings": "res://data/pile_configs/bunker/armory_02.tres",
+    "output": "res://data/piles/bunker/armory_02.tres",
+    "count": 192,
+    "room": "armory",
+    "position": [
+      4.3,
+      0,
+      -3.4
+    ]
+  },
+  {
+    "id": "armory_03",
+    "settings": "res://data/pile_configs/bunker/armory_03.tres",
+    "output": "res://data/piles/bunker/armory_03.tres",
+    "count": 192,
+    "room": "armory",
+    "position": [
+      -4.3,
+      0,
+      0.9
+    ]
+  },
+  {
+    "id": "generator_00",
+    "settings": "res://data/pile_configs/bunker/generator_00.tres",
+    "output": "res://data/piles/bunker/generator_00.tres",
+    "count": 199,
+    "room": "generator",
+    "position": [
+      -4.3,
+      0,
+      -3.4
+    ]
+  },
+  {
+    "id": "generator_01",
+    "settings": "res://data/pile_configs/bunker/generator_01.tres",
+    "output": "res://data/piles/bunker/generator_01.tres",
+    "count": 192,
+    "room": "generator",
+    "position": [
+      0,
+      0,
+      -3.4
+    ]
+  }
+]

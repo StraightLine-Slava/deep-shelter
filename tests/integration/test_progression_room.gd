@@ -15,6 +15,9 @@ func after_each() -> void:
 	if room.panel.visible:
 		room.close_panel()
 	get_tree().root.remove_meta("automated_capture")
+	# Flush deferred UI/cargo disposal before GUT audits detached nodes.
+	await get_tree().process_frame
+	await get_tree().process_frame
 
 func _place(id: int) -> void:
 	assert_true(room._pickup_record(room.items[id]))

@@ -28,26 +28,30 @@ static func apply(room: Node3D, environment: Environment, profile: QualityProfil
 	viewport.positional_shadow_atlas_size = profile.shadow_atlas
 	if forward:
 		RenderingServer.environment_set_volumetric_fog_volume_size(profile.fog_size, profile.fog_depth)
-	var atmosphere: RoomAtmosphere = room.get_node("Atmosphere") as RoomAtmosphere
-	if atmosphere.fog_volume != null:
-		atmosphere.fog_volume.visible = environment.volumetric_fog_enabled
-	for light: Light3D in atmosphere.lights:
-		if not light.has_meta("authored_shadows"):
-			light.set_meta("authored_shadows", light.shadow_enabled)
-		light.shadow_enabled = bool(light.get_meta("authored_shadows")) and profile.practical_shadows
-	atmosphere.particle_ratio = profile.particle_ratio
-	atmosphere.reduced_motion = preferences.motion_reduction
+	var atmospheres: Array[RoomAtmosphere] = []
+	for child: Node in room.find_children("*", "Node3D", true, false):
+		if child is RoomAtmosphere:
+			atmospheres.append(child as RoomAtmosphere)
+	for atmosphere: RoomAtmosphere in atmospheres:
+		if atmosphere.fog_volume != null:
+			atmosphere.fog_volume.visible = environment.volumetric_fog_enabled
+		for light: Light3D in atmosphere.lights:
+			if not light.has_meta("authored_shadows"):
+				light.set_meta("authored_shadows", light.shadow_enabled)
+			light.shadow_enabled = bool(light.get_meta("authored_shadows")) and profile.practical_shadows
+		atmosphere.particle_ratio = profile.particle_ratio
+		atmosphere.reduced_motion = preferences.motion_reduction
+		atmosphere.advance(0.0)
 	for node: Node in room.find_children("*", "MultiMeshInstance3D", true, false):
 		configure_batch(node as MultiMeshInstance3D, profile)
 	for node: Node in room.find_children("*", "Decal", true, false):
 		(node as Decal).visible = modern
 	var lightmap: LightmapGI = room.get_node("Kit/LightmapGI") as LightmapGI
-	for child: Node in room.get_node("Kit").get_children():
+	for child: Node in room.get_node("Kit").find_children("*", "Light3D", true, false):
 		if child is Light3D and (child as Light3D).light_bake_mode == Light3D.BAKE_STATIC:
-			(child as Light3D).visible = forward and preferences.experimental_sdfgi
+			(child as Light3D).visible = (forward and preferences.experimental_sdfgi) or lightmap.light_data == null
 	lightmap.visible = not (forward and preferences.experimental_sdfgi)
 	environment.sdfgi_enabled = forward and preferences.experimental_sdfgi
-	atmosphere.advance(0.0)
 
 static func configure_batch(batch: MultiMeshInstance3D, profile: QualityProfile) -> void:
 	batch.visibility_range_end = profile.item_distance

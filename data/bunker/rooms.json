@@ -1,0 +1,11 @@
+[
+  "res://data/bunker/rooms/airlock.tres",
+  "res://data/bunker/rooms/workshop.tres",
+  "res://data/bunker/rooms/library.tres",
+  "res://data/bunker/rooms/infirmary.tres",
+  "res://data/bunker/rooms/living.tres",
+  "res://data/bunker/rooms/pantry.tres",
+  "res://data/bunker/rooms/cold.tres",
+  "res://data/bunker/rooms/armory.tres",
+  "res://data/bunker/rooms/generator.tres"
+]

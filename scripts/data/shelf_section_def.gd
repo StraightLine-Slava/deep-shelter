@@ -1,3 +1,4 @@
+@tool
 class_name ShelfSectionDef
 extends Resource
 
@@ -10,6 +11,7 @@ enum FillPattern { FRONT_TO_BACK, STACKED, LEANING_BOOKS, HANGING_HOOKS, CRATE_B
 @export var cell_size: Vector3 = Vector3(0.2, 0.3, 0.2)
 @export var fill_pattern: FillPattern = FillPattern.FRONT_TO_BACK
 @export_range(0.0, 15.0) var lean_degrees: float = 8.0
+@export var interior_tiers: bool = false
 @export var frame_material: Material
 @export var complete_color: Color = Color(0.55, 0.85, 0.35)
 @export var frame_thickness: float = 0.035

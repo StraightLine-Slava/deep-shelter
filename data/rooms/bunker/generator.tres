@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="RoomDef" format=3]
+[ext_resource type="Script" path="res://scripts/data/room_def.gd" id="s"]
+[ext_resource type="Script" path="res://scripts/data/shelf_section_def.gd" id="section"]
+[ext_resource type="Script" path="res://scripts/data/pile_placement.gd" id="pile"]
+[ext_resource type="Resource" path="res://data/restoration/pantry.tres" id="restoration"]
+[ext_resource type="Resource" path="res://data/shelves/bunker/generator_b_energy_00.tres" id="s0"]
+[ext_resource type="Resource" path="res://data/shelves/bunker/generator_b_energy_01.tres" id="s1"]
+[ext_resource type="Resource" path="res://data/shelves/bunker/generator_b_energy_02.tres" id="s2"]
+[ext_resource type="Resource" path="res://data/shelves/bunker/generator_b_energy_03.tres" id="s3"]
+[ext_resource type="Resource" path="res://data/piles/bunker/generator_00.tres" id="p0"]
+[ext_resource type="Resource" path="res://data/piles/bunker/generator_01.tres" id="p1"]
+[sub_resource type="Resource" id="placement0"]
+script=ExtResource("pile")
+data=ExtResource("p0")
+transform=Transform3D(1.0,0,0.0,0,1,0,-0.0,0,1.0,-4.3,0,-3.4)
+[sub_resource type="Resource" id="placement1"]
+script=ExtResource("pile")
+data=ExtResource("p1")
+transform=Transform3D(1.0,0,0.0,0,1,0,-0.0,0,1.0,0,0,-3.4)
+[resource]
+script=ExtResource("s")
+id=&"generator"
+name_key=&"ROOM_GENERATOR"
+restoration=ExtResource("restoration")
+sections=Array[ExtResource("section")]([ExtResource("s0"),ExtResource("s1"),ExtResource("s2"),ExtResource("s3")])
+piles=Array[ExtResource("pile")]([SubResource("placement0"),SubResource("placement1")])
