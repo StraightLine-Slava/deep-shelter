@@ -204,7 +204,10 @@ func _update_target(delta: float) -> void:
 			_ghost.global_transform = shelf.global_transform * slot.transform
 			_ghost.show()
 	else:
-		target_text.text = tr("GAME_AIM_HINT")
+		target_text.text = _idle_hint()
+
+func _idle_hint() -> String:
+	return tr("GAME_AIM_HINT")
 
 func _assist(delta: float) -> void:
 	var from: Vector3 = player.camera.global_position

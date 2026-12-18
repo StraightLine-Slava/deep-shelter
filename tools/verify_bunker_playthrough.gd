@@ -2,7 +2,6 @@ extends Node
 ## Scripted adapter playthrough: authored item IDs, production pickup/place,
 ## animations, archive and ending. Navigation has its own physical-input audit.
 var room: BunkerRoom
-var failed: bool = false
 var started: int
 
 func _ready() -> void:
@@ -13,18 +12,22 @@ func _run() -> void:
 	if DisplayServer.get_name() != "headless":
 		get_tree().root.size = Vector2i(1280, 800)
 		get_tree().root.set_meta("automated_capture", true)
+	room = (load("res://scenes/rooms/bunker.tscn") as PackedScene).instantiate() as BunkerRoom
+	add_child(room)
+	if DisplayServer.get_name() != "headless":
 		var preferences: UserPreferences = UserPreferences.new()
 		preferences.quality = "low"
 		preferences.language = "en"
 		get_tree().root.get_node("Settings").call("apply", preferences)
-	room = (load("res://scenes/rooms/bunker.tscn") as PackedScene).instantiate() as BunkerRoom
-	add_child(room)
+	print("PLAYTHROUGH_READY quality=", room._preferences.quality)
 	if not room.initialized:
 		get_tree().quit(1)
 		return
 	room.player.controls_enabled = false
 	room.player.set_physics_process(false)
 	room.set_physics_process(false)
+	# Skip intermediate rasterization only. Physics and gameplay still run each tick.
+	RenderingServer.render_loop_enabled = false
 	var ids: Array[int] = room.bunker.model.item_rooms.keys()
 	for id: int in ids:
 		if not room._pickup_record(room.piles.records[id]):
@@ -50,7 +53,15 @@ func _run() -> void:
 	if not room.bunker.vault_unlocked() or not room.progression.collectibles.is_empty() or not room.progression.lore.is_empty():
 		_fail("Required-only vault unlock")
 		return
-	room._open_vault()
+	room.set_physics_process(true)
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	if not room._vault_open:
+		_fail("Production vault trigger")
+		return
+	if room._idle_hint() != room.tr("VAULT_OPEN"):
+		_fail("Missing vault prompt")
+		return
 	for tween: Tween in get_tree().get_processed_tweens():
 		tween.custom_step(5.0)
 	await get_tree().physics_frame
@@ -59,21 +70,43 @@ func _run() -> void:
 	if not room.get_world_3d().direct_space_state.intersect_ray(query).is_empty():
 		_fail("Vault collision did not open")
 		return
-	room.player.position = Vector3(0, -5, -34)
+	room.player.position = Vector3(0, -5, -29)
 	room.player.rotation = Vector3.ZERO
 	room.player.controls_enabled = true
 	room.player.set_physics_process(true)
 	room.set_physics_process(true)
 	Input.action_press(&"move_forward")
-	for frame: int in range(240):
+	for frame: int in range(300):
 		await get_tree().physics_frame
 		if room.bunker.ended:
 			break
 	Input.action_release(&"move_forward")
 	room.player.controls_enabled = false
-	if not room.bunker.ended or not room._ending.visible:
+	if not room.bunker.ended or not room._ending.visible or room.hud.visible:
 		_fail("Physical walk to daylight did not end")
 		return
+	room.set_paused(true)
+	if not room.pause_menu.is_visible_in_tree() or room._ending.visible:
+		_fail("Pause hidden by ending")
+		return
+	room.set_paused(false)
+	room.player.controls_enabled = false
+	if not room._ending.visible or room.hud.visible or room.pause_menu.is_visible_in_tree():
+		_fail("Ending missing on resume")
+		return
+	if DisplayServer.get_name() != "headless":
+		RenderingServer.render_loop_enabled = true
+		await _capture("daylight", Vector3(0, -5, -38), Vector3(0, -3.4, -46))
+	room.player.position = Vector3(0, -5, -35)
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	if room._ending.visible or not room.hud.visible:
+		_fail("HUD did not return on leaving the overlook")
+		return
+	if room.target_text.text != room.tr("GAME_ROOM_COMPLETE"):
+		_fail("Incorrect hint after returning from daylight")
+		return
+	RenderingServer.render_loop_enabled = false
 	for id: int in room.bunker.optional_ids:
 		if not room._pickup_record(room.piles.records[id]):
 			_fail("Optional pickup " + str(id))
@@ -94,8 +127,11 @@ func _run() -> void:
 	if DisplayServer.get_name() != "headless":
 		room.set_physics_process(false)
 		room.player.set_physics_process(false)
-		await _capture("daylight", Vector3(0, -5, -38), Vector3(0, -3.4, -46))
-		room._ending.hide()
+		RenderingServer.render_loop_enabled = true
+		room._process(room.tuning.feedback_seconds + 0.1)
+		if room.feedback.visible:
+			_fail("Archive notification did not expire")
+			return
 		await _capture("cabinet", Vector3(18, 0, -22.5), Vector3(18, 1.7, -26.5))
 		await _capture("pantry-restored", Vector3(-12.2, -5, 6.4), Vector3(-19, -3.5, -4))
 		room.open_panel(&"tapes")
@@ -118,6 +154,8 @@ func _capture(label: String, position: Vector3, target: Vector3) -> void:
 	room.player.position = position
 	room.player.camera.look_at(target)
 	room._update_room_context()
+	await get_tree().physics_frame
+	room._update_target(0.0)
 	for frame: int in range(4):
 		await get_tree().process_frame
 	await RenderingServer.frame_post_draw

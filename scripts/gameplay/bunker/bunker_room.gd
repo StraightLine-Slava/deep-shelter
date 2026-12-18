@@ -232,6 +232,11 @@ func _update_room_context() -> void:
 	if _chutes.has(next):
 		_select_chute(next)
 
+func _idle_hint() -> String:
+	if _vault_open:
+		return tr("GAME_ROOM_COMPLETE" if bunker.ended else "VAULT_OPEN")
+	return super._idle_hint()
+
 func _update_target(delta: float) -> void:
 	super._update_target(delta)
 	if _utility_target == &"chute":
