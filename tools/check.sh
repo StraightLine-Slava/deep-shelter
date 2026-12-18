@@ -34,7 +34,12 @@ PY
 run_checked() {
   local label="$1"
   shift
-  timeout 180 "$@" 2>&1 | tee "$artifact_dir/$label.log"
+  local limit=180
+  # The first editor import also compresses the eight-layer bunker lightmap.
+  if [[ "$label" == import ]]; then
+    limit=360
+  fi
+  timeout "$limit" "$@" 2>&1 | tee "$artifact_dir/$label.log"
   if grep -E '(^|[[:space:]])(SCRIPT ERROR|ERROR|WARNING):|\[DEPRECATED\]' "$artifact_dir/$label.log"; then
     echo "$label produced engine diagnostics" >&2
     return 1
