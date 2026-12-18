@@ -8,6 +8,6 @@ origin=Vector3(-18,-5,-20)
 size=Vector3(16,4,16)
 floor_index=1
 shelf_groups={"b_protection_0":PackedStringArray("armory_b_protection_00","armory_b_protection_01"),"b_protection_1":PackedStringArray("armory_b_protection_02","armory_b_protection_03"),"b_protection_2":PackedStringArray("armory_b_protection_04","armory_b_protection_05"),"b_protection_3":PackedStringArray("armory_b_protection_06","armory_b_protection_07")}
-shelf_poses=Array[Transform3D]([Transform3D(1.0,0,0.0,0,1,0,-0.0,0,1.0,-7,0.25,-6.65),Transform3D(1.0,0,0.0,0,1,0,-0.0,0,1.0,-1,0.25,-6.65),Transform3D(1.0,0,0.0,0,1,0,-0.0,0,1.0,2.2,0.25,-6.65),Transform3D(1.0,0,0.0,0,1,0,-0.0,0,1.0,-1,1.8,-6.65),Transform3D(1.0,0,0.0,0,1,0,-0.0,0,1.0,2.2,1.8,-6.65),Transform3D(0.0,0,1.0,0,1,0,-1.0,0,0.0,-6.65,0.25,6.8),Transform3D(0.0,0,1.0,0,1,0,-1.0,0,0.0,-6.65,0.25,3.8),Transform3D(0.0,0,1.0,0,1,0,-1.0,0,0.0,-6.65,0.25,-3.8)])
+shelf_poses=Array[Transform3D]([Transform3D(1.0,0,0.0,0,1,0,-0.0,0,1.0,-3.65,0.25,-6.65),Transform3D(1.0,0,0.0,0,1,0,-0.0,0,1.0,2.4,0.25,-6.65),Transform3D(1.0,0,0.0,0,1,0,-0.0,0,1.0,2.4,1.85,-6.65),Transform3D(0.0,0,1.0,0,1,0,-1.0,0,0.0,-6.65,0.25,3.05),Transform3D(0.0,0,1.0,0,1,0,-1.0,0,0.0,-6.65,1.85,3.05),Transform3D(0.0,0,1.0,0,1,0,-1.0,0,0.0,-6.65,0.25,0),Transform3D(0.0,0,1.0,0,1,0,-1.0,0,0.0,-6.65,1.85,0),Transform3D(0.0,0,1.0,0,1,0,-1.0,0,0.0,-6.65,0.25,6.1)])
 connections=PackedStringArray("lower_hub")
 light_color=Color(0.92,0.76,0.52,1)

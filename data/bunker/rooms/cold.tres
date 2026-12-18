@@ -8,6 +8,6 @@ origin=Vector3(18,-5,0)
 size=Vector3(16,4,16)
 floor_index=1
 shelf_groups={"b_drinks_0":PackedStringArray("cold_b_drinks_00","cold_b_drinks_01"),"b_drinks_1":PackedStringArray("cold_b_drinks_02","cold_b_drinks_03"),"b_drinks_2":PackedStringArray("cold_b_drinks_04","cold_b_drinks_05"),"b_drinks_3":PackedStringArray("cold_b_drinks_06","cold_b_drinks_07")}
-shelf_poses=Array[Transform3D]([Transform3D(1.0,0,0.0,0,1,0,-0.0,0,1.0,-6.8,0.25,-6.65),Transform3D(1.0,0,0.0,0,1,0,-0.0,0,1.0,-3.5,0.25,-6.65),Transform3D(1.0,0,0.0,0,1,0,-0.0,0,1.0,-0.2,0.25,-6.65),Transform3D(1.0,0,0.0,0,1,0,-0.0,0,1.0,3.1,0.25,-6.65),Transform3D(1.0,0,0.0,0,1,0,-0.0,0,1.0,-6.8,1.8,-6.65),Transform3D(1.0,0,0.0,0,1,0,-0.0,0,1.0,-3.5,1.8,-6.65),Transform3D(1.0,0,0.0,0,1,0,-0.0,0,1.0,-0.2,1.8,-6.65),Transform3D(1.0,0,0.0,0,1,0,-0.0,0,1.0,3.1,1.8,-6.65)])
+shelf_poses=Array[Transform3D]([Transform3D(1.0,0,0.0,0,1,0,-0.0,0,1.0,-3.55,0.25,-6.65),Transform3D(1.0,0,0.0,0,1,0,-0.0,0,1.0,-3.55,1.85,-6.65),Transform3D(1.0,0,0.0,0,1,0,-0.0,0,1.0,-0.4,0.25,-6.65),Transform3D(1.0,0,0.0,0,1,0,-0.0,0,1.0,-0.4,1.85,-6.65),Transform3D(1.0,0,0.0,0,1,0,-0.0,0,1.0,2.75,0.25,-6.65),Transform3D(1.0,0,0.0,0,1,0,-0.0,0,1.0,2.75,1.85,-6.65),Transform3D(0.0,0,-1.0,0,1,0,1.0,0,0.0,6.65,0.25,-5.8),Transform3D(0.0,0,-1.0,0,1,0,1.0,0,0.0,6.65,1.85,-5.8)])
 connections=PackedStringArray("lower_hub")
 light_color=Color(0.56,0.75,0.7,1)

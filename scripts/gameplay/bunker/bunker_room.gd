@@ -17,7 +17,7 @@ var _room_light_colors: Dictionary[StringName, PackedColorArray] = {}
 func _enter_tree() -> void:
 	definition = RoomDef.new()
 	definition.id = &"bunker"
-	definition.restoration = load("res://data/restoration/pantry.tres") as RestorationProfile
+	definition.restoration = load("res://data/restoration/bunker.tres") as RestorationProfile
 	for data: BunkerRoomDef in bunker_definition.rooms:
 		for index: int in range(data.room.sections.size()):
 			var view: ShelfView = ShelfView.new()
@@ -69,6 +69,13 @@ func _ready() -> void:
 	if not initialized:
 		return
 	player.position = bunker_definition.start_position
+	var dressing: BunkerDressing = BunkerDressing.new()
+	$Kit.add_child(dressing)
+	dressing.configure($Kit, bunker_definition, atmospheres)
+	_hub_environment.fog_density = 0.007
+	_hub_environment.fog_light_color = Color(0.36, 0.46, 0.43)
+	_hub_environment.ambient_light_energy = 0.52
+	_hub_environment.tonemap_exposure = 1.35
 	_lore_audio = AudioStreamPlayer3D.new()
 	_lore_audio.process_mode = Node.PROCESS_MODE_ALWAYS
 	_lore_audio.bus = "Music"
@@ -96,12 +103,14 @@ func _ready() -> void:
 	_ending.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
 	_ending.offset_left = -430
 	_ending.offset_right = 430
-	_ending.offset_top = -90
-	_ending.offset_bottom = 90
+	_ending.offset_top = 72
+	_ending.offset_bottom = 215
 	_ending.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_ending.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_ending.add_theme_font_size_override("font_size", 26)
-	hud.add_child(_ending)
+	_ending.add_theme_constant_override("outline_size", 6)
+	_ending.add_theme_color_override("font_outline_color", Color(0.05, 0.11, 0.1, 0.95))
+	$HUD.add_child(_ending)
 	_ending.hide()
 	_update_room_context()
 	_refresh_hud()
@@ -189,8 +198,19 @@ func _physics_process(delta: float) -> void:
 		return
 	if bunker.vault_unlocked() and not _vault_open:
 		_open_vault()
-	if _vault_open and player.global_position.distance_to(bunker_definition.daylight_position) < 2.0:
+	if _vault_open and not bunker.ended and player.global_position.z <= bunker_definition.daylight_position.z + 2.0 and player.global_position.y < bunker_definition.daylight_position.y + 1.0:
 		enter_daylight()
+	if bunker.ended:
+		_show_morning(player.global_position.z <= bunker_definition.daylight_position.z + 2.0)
+
+func _show_morning(active: bool) -> void:
+	_ending.visible = active
+	hud.visible = not active
+
+func set_paused(paused: bool) -> void:
+	if _ending != null and bunker.ended:
+		_show_morning(not paused and player.global_position.z <= bunker_definition.daylight_position.z + 2.0)
+	super.set_paused(paused)
 
 func _update_room_context() -> void:
 	var next: StringName = &""
@@ -305,7 +325,7 @@ func enter_daylight() -> bool:
 	if not bunker.enter_daylight():
 		return false
 	_ending.text = tr("DAYLIGHT_ENDING")
-	_ending.show()
+	_show_morning(true)
 	return true
 
 func _refresh_hud() -> void:

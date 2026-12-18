@@ -478,4 +478,3 @@ text="GAME_RETURN"
 
 
 [node name="Kit" parent="." instance=ExtResource("kit")]
-

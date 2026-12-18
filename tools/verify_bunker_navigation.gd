@@ -1,6 +1,6 @@
 extends Node
 ## Actual CharacterBody movement through the authored hub, doors and stairs.
-## Optional --graphics uses the same path with a real renderer; no target FPS claim.
+## Begin at the production spawn and carry the first targeted supply across both floors.
 var room: BunkerRoom
 var checkpoints: Array[Dictionary] = []
 var failed: bool = false
@@ -18,11 +18,14 @@ func _run() -> void:
 		get_tree().quit(1)
 		return
 	room.player.controls_enabled = true
-	# Fixture begins at the upper landing. Each continuous route below uses input,
-	# gravity, collisions and the production player step-up, never position updates.
-	room.player.position = Vector3(0, 0.05, 11)
 	for frame: int in range(4):
 		await get_tree().physics_frame
+	await _walk(Vector3(2.15, 0, 24), "spawn-aisle")
+	await _walk(Vector3(2.15, 0, 20.5), "first-pile")
+	await _pick_supply()
+	await _walk(Vector3(2.15, 0, 16.25), "airlock-aisle")
+	await _walk(Vector3(0, 0, 16.25), "airlock-exit")
+	await _walk(Vector3(0, 0, 11), "upper-landing")
 	await _walk(Vector3(0, -5, -14), "stairs-down")
 	await _walk(Vector3(-3.8, -5, -14), "lower-west")
 	await _walk(Vector3(-3.8, -5, -20), "armory-junction")
@@ -63,6 +66,7 @@ func _run() -> void:
 	await _walk(Vector3(-3.8, 0, 11), "airlock-junction")
 	await _walk(Vector3(0, 0, 11), "airlock-spine")
 	await _walk(Vector3(0, 0, 15), "airlock-door")
+	_check(room.model.inventory.size() == 1 and room.model.conserved_count() == 7752, "hands retained supply during route")
 	await _cart_stairs()
 	Input.action_release("move_forward")
 	DirAccess.make_dir_recursive_absolute("res://.artifacts/m5")
@@ -74,6 +78,24 @@ func _run() -> void:
 	for frame: int in range(4):
 		await get_tree().process_frame
 	get_tree().quit(1 if failed else 0)
+
+func _pick_supply() -> void:
+	if failed:
+		return
+	var eye: Vector3 = room.player.camera.global_position
+	for record: PileRecord in room.piles.records.values():
+		if eye.distance_to(record.global_position) > room.tuning.reach or room.bunker.optional_ids.has(record.instance_id):
+			continue
+		room.player.camera.look_at(record.global_position)
+		await get_tree().physics_frame
+		room._update_target(0.0)
+		var hit: PileRecord = room.piles.record_for(room._target)
+		if hit != null and not room.bunker.optional_ids.has(hit.instance_id):
+			room.interact()
+			_check(room.model.inventory.has(hit.instance_id), "first ray pickup")
+			room.player.camera.rotation = Vector3.ZERO
+			return
+	_check(false, "no supply reachable from spawn aisle")
 
 func _walk(target: Vector3, label: String) -> void:
 	if failed:

@@ -130,7 +130,7 @@ for part in parts[1:]:
  if part.startswith('[node name="ProgressionRoom"'):
   part=part.replace('name="ProgressionRoom"','name="BunkerRoom"').replace('script=ExtResource("game")','script=ExtResource("game")\nbunker_definition=ExtResource("bunker")')
  kept.append(part)
-(ROOT/'scenes/rooms/bunker.tscn').write_text(header+''.join(kept))
+(ROOT/'scenes/rooms/bunker.tscn').write_text((header+''.join(kept)).rstrip()+'\n')
 tuning=(ROOT/'data/tuning/progression.tres').read_text().replace('data/progression/catalog.tres','data/bunker/progression.tres')
 for key,values in [('terminal_position',W['terminal_position']),('cart_position',W['cart_position']),('cat_position',W['cat_position']),('poster_position',W['poster_position'])]:tuning=re.sub(r'^'+key+r'=.*$',key+'='+vec(values),tuning,flags=re.M)
 living=next(r for r in D['rooms'] if r['id']=='living')

@@ -74,5 +74,7 @@ grep -qx 'ROOM_READY items=7752 sections=80' "$artifact_dir/bunker.log"
 run_checked bunker_content "$GODOT_BIN" --headless --path "$PWD" --script tools/validate_bunker.gd -- --playthrough
 grep -q '^BUNKER_CONTENT_OK ' "$artifact_dir/bunker_content.log"
 run_checked bunker_navigation "$GODOT_BIN" --headless --path "$PWD" --fixed-fps 60 res://tools/verify_bunker_navigation.tscn
-grep -qx 'BUNKER_NAVIGATION_OK checkpoints=39' "$artifact_dir/bunker_navigation.log"
+grep -qx 'BUNKER_NAVIGATION_OK checkpoints=44' "$artifact_dir/bunker_navigation.log"
+run_checked bunker_access "$GODOT_BIN" --headless --path "$PWD" --fixed-fps 60 res://tools/verify_bunker_access.tscn
+grep -qx 'BUNKER_ACCESS_OK items=7752 shelves=80 devices=3' "$artifact_dir/bunker_access.log"
 echo "All checks passed. Reports: $artifact_dir"

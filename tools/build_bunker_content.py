@@ -13,10 +13,16 @@ manifest=[];roomfiles=[];nextid=0
 for ri,room in enumerate(D['rooms']):
  rid=room['id'];categories=[c for c in D['categories'] if c['room']==rid];sections=[];positions=[];groups={};configs=[]
  hookroom=rid in ['workshop','armory']
- slots=[(-1, .25, -6.65,0),(2.2,.25,-6.65,0),(-1,1.8,-6.65,0),(2.2,1.8,-6.65,0)] if hookroom else [(-6.8,.25,-6.65,0),(-3.5,.25,-6.65,0),(-.2,.25,-6.65,0),(3.1,.25,-6.65,0),(-6.8,1.8,-6.65,0),(-3.5,1.8,-6.65,0),(-.2,1.8,-6.65,0),(3.1,1.8,-6.65,0)]
- if rid=='airlock':slots=[(x,y,-6.65,0) for y in [.25,1.8] for x in [-6.8,3.1]]
- slots += [(-6.65,y,z,math.pi/2) for y in [.25,1.8] for z in [6.8,3.8,-3.8]]+[(6.65,y,z,-math.pi/2) for y in [.25,1.8] for z in [-6.8,-3.8,3.8]]
- if hookroom:slots.insert(0,(-7,.25,-6.65,0))
+ # Allocate bays in pairs. Leave the north cabinet, doorways and corners clear.
+ north=[(-3.55,-6.65,0),(-.4,-6.65,0),(2.75,-6.65,0)]
+ west=[(-6.65,z,math.pi/2) for z in [3.05,0,6.1,-3.05]]
+ east=[(6.65,z,-math.pi/2) for z in [-5.8,-2.75,.3,3.35]]
+ bays=north+(west if room['origin'][0]<0 else east)
+ if rid=='airlock':bays=[north[2],west[0],west[1],east[1]]
+ if rid=='living':bays=[(-5.7,-6.65,0),north[2],*east[:3]]
+ if hookroom:bays=[(2.4,-6.65,0),*west,east[0],east[3],(5.8,6.65,math.pi)]
+ slots=[(x,y,z,angle) for x,z,angle in bays for y in [.25,1.85]]
+ if hookroom:slots.insert(0,(-3.65,.25,-6.65,0))
  for category in categories:
   cid=category['id']
   for n in range(category['sections']):
@@ -35,7 +41,7 @@ for ri,room in enumerate(D['rooms']):
    text=['[gd_resource type="Resource" script_class="PileBakeSettings" format=3]',ext('Script','scripts/data/pile_bake_settings.gd','s'),ext('Script','scripts/data/item_def.gd','item')]+[ext('Resource',f'data/items/bunker/{id}.tres',f'i{i}') for i,id in enumerate(types)]
    text+=['[resource]','script=ExtResource("s")',f'pile_id=&"{pid}"','items=Array[ExtResource("item")](['+','.join(f'ExtResource("i{i}")' for i in range(len(types)))+'])','type_sequence=PackedInt32Array('+','.join(str(types.index(id)) for id in chosen)+')',f'count={len(chosen)}',f'first_instance_id={nextid}',f'seed_value={D["seed"]+nextid}','area='+vec(D['tuning']['pile_area']),'maximum_frames=3600','sleep_confirmation_frames=30']
    write(config,'\n'.join(text)+'\n');nextid+=len(chosen);entry={'id':pid,'settings':'res://'+config,'output':'res://'+output,'count':len(chosen),'room':rid,'position':[[-4.3,0,4.3][len(configs)%3],0,[-3.4,.9,5.2][len(configs)//3]]};manifest.append(entry);configs.append(entry)
- roompath=f'data/rooms/bunker/{rid}.tres';refs=[ext('Script','scripts/data/room_def.gd','s'),ext('Script','scripts/data/shelf_section_def.gd','section'),ext('Script','scripts/data/pile_placement.gd','pile'),ext('Resource','data/restoration/pantry.tres','restoration')]+[ext('Resource',p,f's{i}') for i,(_,p) in enumerate(sections)]
+ roompath=f'data/rooms/bunker/{rid}.tres';refs=[ext('Script','scripts/data/room_def.gd','s'),ext('Script','scripts/data/shelf_section_def.gd','section'),ext('Script','scripts/data/pile_placement.gd','pile'),ext('Resource','data/restoration/bunker.tres','restoration')]+[ext('Resource',p,f's{i}') for i,(_,p) in enumerate(sections)]
  existing=[c for c in configs if (ROOT/c['output'].removeprefix('res://')).exists()]
  for i,c in enumerate(existing):refs += [ext('Resource',c['output'].removeprefix('res://'),f'p{i}')]
  for i,c in enumerate(existing):refs += [f'[sub_resource type="Resource" id="placement{i}"]','script=ExtResource("pile")',f'data=ExtResource("p{i}")','transform='+pose(*c['position'])]

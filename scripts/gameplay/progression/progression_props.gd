@@ -22,7 +22,7 @@ func configure(data: ProgressionTuning, actor: ShelterPlayer) -> void:
 	_steel = _material(Color(0.26, 0.4, 0.36))
 	_wood = _material(Color(0.48, 0.31, 0.16))
 	_cat_material = _material(Color(0.72, 0.49, 0.25))
-	_action(self, tuning.terminal_position, Vector3(0.7, 0.6, 0.35), &"terminal")
+	_action(self, tuning.terminal_position, Vector3(0.76, 0.66, 0.5), &"terminal")
 	cart = _body(tuning.cart_position, Vector3(0.8, 0.85, 0.6))
 	cart.name = "Cart"
 	cart.collision_mask = 5

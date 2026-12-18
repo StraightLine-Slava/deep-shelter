@@ -17,8 +17,11 @@ var _hidden: Dictionary[int, bool] = {}
 var _motion: Dictionary[int, Tween] = {}
 var _plate_material: ShaderMaterial
 var _flash: Tween
+var _frame_body: StaticBody3D
 
 func _ready() -> void:
+	_frame_body = StaticBody3D.new()
+	add_child(_frame_body)
 	render_pool = AtlasBatchPool.new()
 	render_pool.reserve = definition.capacity()
 	add_child(render_pool)
@@ -160,11 +163,10 @@ func _box(size: Vector3, center: Vector3, solid: bool = true) -> MeshInstance3D:
 	instance.position = center
 	add_child(instance)
 	if solid:
-		var body: StaticBody3D = StaticBody3D.new()
 		var collision: CollisionShape3D = CollisionShape3D.new()
 		var shape: BoxShape3D = BoxShape3D.new()
 		shape.size = size
 		collision.shape = shape
-		body.add_child(collision)
-		instance.add_child(body)
+		collision.position = center
+		_frame_body.add_child(collision)
 	return instance

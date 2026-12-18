@@ -7,6 +7,10 @@ static func validate(definition: BunkerDef) -> PackedStringArray:
 		return ["Missing bunker/catalog"]
 	var issues: PackedStringArray = ItemValidator.validate(definition.catalog, ItemValidator.localized_keys(definition.catalog))
 	issues.append_array(definition.validate_connections())
+	if definition.progression_catalog == null:
+		issues.append("Missing bunker progression catalog")
+	else:
+		issues.append_array(definition.progression_catalog.validate())
 	var ids: Dictionary[int, bool] = {}
 	var section_ids: Dictionary[StringName, bool] = {}
 	var required: int = 0
@@ -22,6 +26,8 @@ static func validate(definition: BunkerDef) -> PackedStringArray:
 		if not room_issues.is_empty():
 			continue
 		floors[room.floor_index] = true
+		if not definition.chute_positions.has(room.room.id) or not definition.chute_positions[room.room.id].is_finite():
+			issues.append("Missing or invalid chute position: " + room.room.id)
 		for section: ShelfSectionDef in room.room.sections:
 			issues.append_array(section.validate())
 			if section_ids.has(section.id):
@@ -46,12 +52,17 @@ static func validate(definition: BunkerDef) -> PackedStringArray:
 			else:
 				required += 1
 		var interior: AABB = AABB(Vector3(-room.size.x * 0.5, 0, -room.size.z * 0.5), room.size).grow(0.02)
+		var occupied: Dictionary[StringName, AABB] = {}
 		for index: int in range(room.room.sections.size()):
 			var section: ShelfSectionDef = room.room.sections[index]
 			var volume: Vector3 = Vector3(section.grid_size) * section.cell_size
 			var bounds: AABB = room.shelf_poses[index] * AABB(Vector3(0, 0, -volume.z), volume)
 			if not interior.encloses(bounds):
 				issues.append("Shelf escapes room bounds: " + section.id)
+			for other: StringName in occupied:
+				if occupied[other].intersects(bounds):
+					issues.append("Overlapping shelf volumes: %s / %s" % [other, section.id])
+			occupied[section.id] = bounds
 		for pile: PilePlacement in room.room.piles:
 			if not pile.data.all_sleeping or pile.data.simulated_frames < 1:
 				issues.append("Pile lacks completed physics bake: " + pile.data.pile_id)
