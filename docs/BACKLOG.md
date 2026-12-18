@@ -1,6 +1,6 @@
 # Backlog
 
-M0–M5 systems/content are implemented; M5 final graphics verification is in progress. M2 timing and M3 target-hardware/graphics acceptance remain open. Current self-audit evidence is in `M4_REPORT.md`; prior hardware/renderer limits remain in `M3_REPORT.md`.
+M0–M5 systems and content are implemented. [M5_REPORT.md](M5_REPORT.md) records automated completion, access checks and software rendering measurements. Physical input, a human playthrough and target hardware checks remain open. Earlier limitations are tracked below.
 
 ## Hardware/manual validation still needed
 

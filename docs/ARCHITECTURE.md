@@ -1,7 +1,6 @@
 # Deep Shelter — Architecture
 
-Status: approved; M0–M4 systems implemented and audited through 2026-12-14. M4 evidence is in `M4_REPORT.md`; target hardware and renderer shutdown diagnostics remain open. M5 is now authorized and in progress.
-Scope of this revision: implemented foundation, core loop, scale technology, pantry and progression; M5 full-bunker work, plus planned M6–M7 architecture.
+M0–M5 are implemented. The [M5 report](M5_REPORT.md) covers the full bunker and automated verification. Physical input, GPU timing, renderer shutdown diagnostics and manual playthrough acceptance remain open. M6–M7 describe planned work.
 
 M1 was authorized on 2026-12-11. Its implemented allocator uses a section-local integer cell grid: multi-cell footprints reserve contiguous cells, stacking tapers by layer, and leaning books reserve their conservative rotated bounds. Visual scenes use center pivots, meters and +Z label-facing direction. An isolated organizing session owns stable integer instance IDs across world, inventory and sections; animation only presents committed transactions. GameState exposes the resulting progress counters; the room's OrganizingSession owns item identity and placement state.
 
@@ -9,7 +8,7 @@ M1 was authorized on 2026-12-11. Its implemented allocator uses a section-local 
 
 Deep Shelter is a calm first-person organizing game set in a warm, tactile 1986 bunker. Its central loop is pick up → identify → carry → place. Restoration lighting makes progress visible; progression rewards items, sections, shelves, rooms and discovery without timers or failure penalties.
 
-The full target is 150–200 item types, 7,000–9,000 items, 8–10 rooms across two floors plus a final chamber, 48 collectibles and 24 lore items. M0 establishes infrastructure only. Later systems described here are planned contracts, not claims of implemented functionality.
+The full target is 150–200 item types, 7,000–9,000 items, 8–10 rooms across two floors plus a final chamber, 48 collectibles and 24 lore items. Earlier milestone sections preserve their original design contracts. The implementation sections and milestone reports record delivered functionality.
 
 - Godot latest stable 4.x at implementation time; verify the release, then pin the exact engine version, download checksum and compatible GUT version. Upgrades require rerunning checks.
 - GDScript with typed variables, parameters, return values, collections and signals. First-party warnings are errors, including untyped declarations. Dynamic engine/JSON boundaries are explicitly validated and converted to typed models.
@@ -208,4 +207,4 @@ Author nine work rooms around upper/lower hubs, an accessible stair connection a
 
 `data/authoring/m5.json` authors the production catalog and contiguous bunker. `BunkerRoom` extends the verified progression adapter with `BunkerDef`, global ownership, per-room restoration, room chute queues, optional archive/cabinet, readers and guarded daylight ending. Nine room projections share global inventory/SectionState objects; only required items enter their denominators. The original fixture catalogs/scenes remain independent. Item definitions and tuning remain Resources; production content is 200 types / 7,752 instances / 80 sections / 40 baked piles.
 
-First-party editor tooling lives in `addons/item_workshop/`; import/validation/icon logic is shared with CLI verification. New source assets are normalized into wrappers without rewriting the source. Imported materials explicitly use the supported non-atlas path until a catalog bake. `tools/check.sh` now includes full-bunker validation, required-only transaction completion, startup and physical navigation. An additional production-adapter playthrough exercises every required placement and the physical ending. See `M5_REPORT.md` for methodological limits and unresolved manual/hardware gates.
+First-party editor tooling lives in `addons/item_workshop/`; import/validation/icon logic is shared with CLI verification. New source assets are normalized into wrappers without rewriting the source. Imported materials explicitly use the supported non-atlas path until a catalog bake. `tools/check.sh` now includes full-bunker validation, required-only transaction completion, startup, navigation with a carried item and permanent-obstruction checks from valid player stances. Each shelf uses one compound frame body. A separate area receives placement rays. An additional production-adapter playthrough exercises every required placement and the physical ending. See `M5_REPORT.md` for methodological limits and unresolved manual/hardware gates.

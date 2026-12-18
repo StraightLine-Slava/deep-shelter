@@ -1,6 +1,6 @@
 # Deep Shelter
 
-A cozy first-person organizing game in a 1986 bunker. **M5 full-bunker content is implemented:** nine rooms on two connected floors, 200 item definitions, 7,680 supplies, 48 collectible robots, 24 optional records and a daylight ending. Shared hands, cart, room sorting chutes, upgrades and restoration work across the bunker. The M1–M4 fixtures remain available. See [M5 report](docs/M5_REPORT.md) for verification and open acceptance gates.
+A cozy first-person organizing game in a 1986 bunker. **M5 full-bunker content is implemented:** nine rooms on two connected floors, 200 item definitions, 7,680 supplies, 48 collectible robots, 24 optional records and a daylight ending. Shared hands, cart, room sorting chutes, upgrades and restoration work across the bunker. The M1–M4 fixtures remain available. See the [M5 report](docs/M5_REPORT.md) for verification and open acceptance gates. The [screenshot gallery](docs/screens/m5/index.html) includes the ending behind a spoiler control.
 
 ## Play
 
@@ -34,17 +34,21 @@ The project default remains Forward+ with Jolt. Compatibility on the Cloud softw
 | Pause/settings | Esc | Start |
 | Frame-time monitor | F3 | Back |
 
-Carry identical items, aim at the matching labeled section, and hold to place the stack. A ghost marks the next slot. Wrong-category placement preserves the item and flashes amber. The pantry stacks cans in a pyramid, supplies fill front-to-back, and books stand with a leaning end book. Complete all 60 placements to finish the workshop. Sweep pickup and mixed carrying become available after purchase. There is no timer or penalty.
+Carry identical items, aim at the matching labeled section, and hold to place the stack. A ghost marks the next slot. Wrong-category placement preserves the item and flashes amber. The pantry stacks cans in a pyramid, supplies fill front-to-back, and books stand with a leaning end book. In the bunker you start in the airlock. Sort 7,680 supplies into 80 sections across nine rooms. Look for hooks and open crates as well as ordinary shelves. Walk through the vault at the far end of the lower corridor once all required sections are complete. Sweep pickup and mixed carrying become available after purchase. There is no timer or penalty.
 
-Pause exposes FOV, separate mouse/gamepad sensitivity, invert Y, head bob and reduced motion. Preferences persist; **room progress resets when leaving/restarting**. World saves are scheduled for M6. Full rebinding UI is also M6; input actions already live in editable project data.
+Pause exposes FOV, separate mouse/gamepad sensitivity, invert Y, head bob and reduced motion. Preferences persist; **returning to the menu or restarting resets the whole session**. World saves are scheduled for M6. Full rebinding UI is also M6; input actions already live in editable project data.
 
-## Progression workshop
+## Bunker progression
 
-Aim at the CRT terminal on the right of the shelves and press LMB/RT. Discover categories and finish sections/shelves to earn stars; upgrade tiers open at 25% and 60%. The terminal shows costs and unavailable prerequisites. Tab/Y opens rooms, categories, the 48-slot collectible tracker, lore and achievements. The full collectible/lore content arrives in M5.
+On the upper floor, visit the living quarters and use the CRT with LMB/RT. Category discoveries, completed sections, shelves and rooms earn stars. Upgrade tiers open at 25% and 60%. A complete required-only run earns 291 stars. All 23 upgrade levels together cost 274.
 
-The workshop earns 20 stars, so it cannot fund the entire 274-star catalog. To inspect every upgrade, use **Esc → Graphics / restoration → Developer: grant test stars once** once, then sort at least 36 items to open tier 3. The UI marks this grant as test currency. Full economy pacing is a separate eight-room/8000-item simulation, not playable bunker content.
+Open the clipboard with **Tab / Y** to review rooms, categories, collectibles, lore and achievements. The 48 tin robots appear in the living-room cabinet. The 24 records include notes, cassettes and terminal logs. Visit the library/radio room for the tape player and log reader. All finds are optional, including after the vault opens.
 
-After purchasing the cart, interact with it to deposit/retrieve held items and start/stop pushing. After purchasing the chute, build it from the terminal; deposit items into its tray. It routes only categories whose section you have already completed, retaining unknown/full-category items for later retrieval. Radio/lamp themes, poster, cat and flashlight choices are in the terminal after purchase. Radio follows the restored room’s audio stage. Photo unlock records entitlement only; the full photo camera is M7.
+After purchasing the cart, interact with it to deposit/retrieve held items and start/stop pushing. After purchasing the chute, choose a room at the terminal and deposit items in the tray at that entrance. It routes only categories whose section you have already completed, retaining unknown/full-category items for later retrieval. Radio/lamp themes, poster, cat and flashlight choices are in the terminal after purchase. Radio follows the restored room’s audio stage. Photo unlock records entitlement only; the full photo camera is M7.
+
+### Separate M4 fixture
+
+Run `scenes/rooms/progression_room.tscn` with **F6** for the 60-item workshop. Its normal rewards total 20 stars. To inspect all upgrades here, choose **Esc → Graphics / restoration → Developer: grant test stars once** and sort 36 items to open tier 3. The eight-room pacing simulation is a separate scenario.
 
 ## Pantry graphics and restoration
 
@@ -74,7 +78,14 @@ cd /workspace
 ./tools/check_failure_paths.sh
 ```
 
-Set `GODOT_BIN` if the exact pinned engine is elsewhere. The harness runs headless import, all first-party scripts, GUT, menu startup, sorting-room startup, 10,000-item stress startup, pantry/workshop startups and lightmap resource linkage. It isolates user preferences, rejects engine errors/warnings and deprecated GUT calls, and requires a nonempty successful JUnit report. Reports go to `.artifacts/check/`.
+Set `GODOT_BIN` if the exact pinned engine is elsewhere. The harness runs headless import, all first-party scripts, GUT, menu startup, sorting-room startup, 10,000-item stress startup, pantry/workshop/bunker startups and both lightmap checks. It also runs the full content validator, required-only playthrough, 44 navigation checkpoints and an access audit of 7,752 items, 80 section targets and three readers. It isolates user preferences, rejects engine errors/warnings and deprecated GUT calls, and requires a nonempty successful JUnit report. Reports go to `.artifacts/check/`.
+
+For an accelerated playthrough using the game scene and for graphics measurements, run the following separately. Both write to `.artifacts/`. See [M5_REPORT](docs/M5_REPORT.md) for what they measure.
+
+```sh
+godot --path . --rendering-method gl_compatibility --fixed-fps 60 res://tools/verify_bunker_playthrough.tscn
+godot --path . --rendering-method gl_compatibility res://tools/profile_bunker.tscn
+```
 
 The failure-path check uses a fresh project copy, then injects an intentional failing assertion and untyped script into that copy to prove both fail the build. It never modifies working project scripts.
 
@@ -82,6 +93,7 @@ On Windows, import in the pinned editor and run the GUT bottom panel, or use the
 
 ## Authoring
 
+- Full bunker source and regeneration steps are in `data/authoring/m5.json` and [ART_GUIDE](docs/ART_GUIDE.md#m5-catalog-workshop-and-imported-models). The commands below rebuild earlier fixtures.
 - Item/category/shelf definitions: `data/items/`, `data/categories/`, `data/shelves/`.
 - Spawn identities and room references: `data/rooms/training.tres`.
 - Player/interaction/audio tuning: `data/tuning/`.
