@@ -1,0 +1,45 @@
+{
+	"adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+	"method": "12 warmup frames; 20 wall-frame intervals; rendered draw difference with world piles hidden; no other benchmarks running",
+	"preset": "low",
+	"render_scale": 0.75,
+	"renderer": "gl_compatibility",
+	"types": 200,
+	"viewport": [
+		1280,
+		800
+	],
+	"views": [
+		{
+			"draws_max": 270,
+			"draws_median": 270.0,
+			"draws_without_piles": 270,
+			"frame_ms_max": 1834.063,
+			"frame_ms_median": 788.939,
+			"item_draw_difference": 0.0,
+			"samples": 20,
+			"view": "hub"
+		},
+		{
+			"draws_max": 378,
+			"draws_median": 378.0,
+			"draws_without_piles": 369,
+			"frame_ms_max": 2194.208,
+			"frame_ms_median": 756.3255,
+			"item_draw_difference": 9.0,
+			"samples": 20,
+			"view": "workshop"
+		},
+		{
+			"draws_max": 263,
+			"draws_median": 263.0,
+			"draws_without_piles": 248,
+			"frame_ms_max": 2125.888,
+			"frame_ms_median": 1470.741,
+			"item_draw_difference": 15.0,
+			"samples": 20,
+			"view": "pantry"
+		}
+	],
+	"world_items": 7752
+}
