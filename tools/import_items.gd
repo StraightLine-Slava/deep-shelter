@@ -22,6 +22,10 @@ func _run() -> void:
 		printerr("Use --folder=res://... --mapping=res://... [--output=res://data/items/imported/...] [--icons with graphics]")
 		quit(1)
 		return
+	if FileAccess.file_exists(output.path_join("catalog.tres")):
+		printerr("Import would overwrite an existing catalog")
+		quit(1)
+		return
 	var started: int = Time.get_ticks_msec()
 	var importer: ItemImporter = ItemImporter.new()
 	var rows: Array[Dictionary] = importer.read_mapping(mapping)
@@ -40,7 +44,7 @@ func _run() -> void:
 			return
 		if icons:
 			var baker: IconBaker = IconBaker.new()
-			if not await baker.bake_and_assign(root, item, "res://assets/placeholder/imported/%s.png" % item.id):
+			if not await baker.bake_and_assign(root, item, ItemImporter.icon_path(item.resource_path)):
 				printerr(baker.error)
 				quit(1)
 				return

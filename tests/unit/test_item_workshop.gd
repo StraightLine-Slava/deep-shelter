@@ -32,6 +32,17 @@ func test_imported_gltf_is_centered_scaled_and_does_not_change_source() -> void:
 	assert_null(importer.import_model(source, mapping, output), "existing output must never be silently overwritten")
 	assert_string_contains(importer.error, "overwrite")
 
+func test_import_outputs_cannot_alias_another_catalog() -> void:
+	var importer: ItemImporter = ItemImporter.new()
+	var output: String = "res://data/items/imported/workshop"
+	var source: String = "res://tests/fixtures/import/offset_case.gltf"
+	assert_null(importer.import_model(source, {"id":"catalog"}, output))
+	assert_string_contains(importer.error, "reserved")
+	assert_null(importer.import_model(source, {"id":"fixture_case"}, output + "/../../other"))
+	assert_string_contains(importer.error, "output directory")
+	assert_eq(ItemImporter.icon_path(output + "/pipeline_case.tres"), output + "/icons/pipeline_case.png")
+	assert_ne(ItemImporter.icon_path(output + "/pipeline_case.tres"), ItemImporter.icon_path("res://data/items/imported/example/pipeline_case.tres"))
+
 func test_explicit_pile_sequence_rejects_bad_length_and_indices() -> void:
 	var settings: PileBakeSettings = PileBakeSettings.new()
 	settings.items = [load("res://data/items/peas.tres") as ItemDef]

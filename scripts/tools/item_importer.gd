@@ -2,13 +2,19 @@
 class_name ItemImporter
 extends RefCounted
 ## Imports only mapped static models. Purchased source files remain untouched.
+const IMPORT_ROOT: String = "res://data/items/imported/"
 var error: String = ""
+
+static func icon_path(item_path: String) -> String:
+	return item_path.get_base_dir().path_join("icons").path_join(item_path.get_file().get_basename() + ".png")
+
 
 func import_model(source: String, mapping: Dictionary, output_directory: String) -> ItemDef:
 	error = ""
 	var id: String = String(mapping.get("id", ""))
-	if id.is_empty() or not id.is_valid_identifier() or not output_directory.begins_with("res://data/items/imported/"):
-		error = "Use a valid stable ID and an output directory under res://data/items/imported/"
+	output_directory = output_directory.simplify_path()
+	if id.to_lower() == "catalog" or not id.is_valid_identifier() or not output_directory.begins_with(IMPORT_ROOT) or output_directory == IMPORT_ROOT:
+		error = "Use a valid stable ID (catalog is reserved) and an output directory under " + IMPORT_ROOT
 		return null
 	if source.get_extension().to_lower() not in ["gltf", "glb", "fbx"]:
 		error = "Select an imported glTF/GLB/FBX static model"
@@ -66,10 +72,11 @@ func import_model(source: String, mapping: Dictionary, output_directory: String)
 		error = "Invalid stack/material mapping"
 		return null
 	DirAccess.make_dir_recursive_absolute(output_directory)
-	var wrapper_directory: String = "res://scenes/props/imported/" + output_directory.trim_prefix("res://data/items/imported/")
+	var wrapper_directory: String = "res://scenes/props/imported/" + output_directory.trim_prefix(IMPORT_ROOT)
 	DirAccess.make_dir_recursive_absolute(wrapper_directory)
 	var paths: Array[String] = [wrapper_directory.path_join(id + ".tscn"), output_directory.path_join(id + "_render.res"), output_directory.path_join(id + ".tres")]
-	for path: String in paths:
+	var png: String = icon_path(paths[2])
+	for path: String in paths + [png, png.get_basename() + ".res"]:
 		if FileAccess.file_exists(path):
 			error = "Import would overwrite existing output: " + path
 			return null

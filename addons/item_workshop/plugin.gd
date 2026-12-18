@@ -71,7 +71,7 @@ func _bake_icons() -> void:
 	var count: int = 0
 	for item: ItemDef in catalog.items:
 		_output.text = "Baking icon %d / %d: %s" % [count + 1, catalog.items.size(), item.id]
-		if not await baker.bake_and_assign(_dock, item, "res://assets/placeholder/imported/%s.png" % item.id):
+		if not await baker.bake_and_assign(_dock, item, ItemImporter.icon_path(item.resource_path)):
 			_output.text = baker.error
 			_busy = false
 			return
@@ -96,7 +96,7 @@ func _import_models() -> void:
 			results.append(importer.error)
 			continue
 		var baker: IconBaker = IconBaker.new()
-		if not await baker.bake_and_assign(_dock, item, "res://assets/placeholder/imported/%s.png" % item.id):
+		if not await baker.bake_and_assign(_dock, item, ItemImporter.icon_path(item.resource_path)):
 			results.append(item.id + ": " + baker.error)
 		else:
 			results.append("Imported " + item.resource_path)
