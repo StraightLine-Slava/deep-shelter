@@ -6,6 +6,8 @@ const BUS_FIELDS: Dictionary[StringName, StringName] = {
 }
 
 var initialized: bool = false
+var tape_active: bool = false
+var _ui_voice: AudioStreamPlayer
 var _palette: AudioPalette
 var _voices: Array[AudioStreamPlayer] = []
 var _next_voice: int = 0
@@ -18,9 +20,16 @@ func initialize() -> PackedStringArray:
 			return ["audio: missing bus %s in default_bus_layout.tres" % bus]
 	if not EventBus.settings_changed.is_connected(_apply_preferences):
 		EventBus.settings_changed.connect(_apply_preferences)
+	tape_active = false
 	_apply_preferences()
 	if _palette == null:
 		_palette = load("res://data/tuning/audio_palette.tres") as AudioPalette
+		_ui_voice = AudioStreamPlayer.new()
+		_ui_voice.process_mode = Node.PROCESS_MODE_ALWAYS
+		_ui_voice.bus = &"UI"
+		_ui_voice.stream = _palette.completion
+		_ui_voice.volume_linear = _palette.ui_gain
+		add_child(_ui_voice)
 		_random.randomize()
 		for index: int in range(_palette.voices):
 			var voice: AudioStreamPlayer = AudioStreamPlayer.new()
@@ -51,10 +60,21 @@ func _play(stream: AudioStream, pitch: float) -> void:
 	voice.pitch_scale = pitch * _random.randf_range(1.0 - _palette.pitch_variation, 1.0 + _palette.pitch_variation)
 	voice.play()
 
+func play_ui() -> void:
+	if initialized:
+		_ui_voice.play()
+
+func set_tape_active(active: bool) -> void:
+	if initialized and tape_active != active:
+		tape_active = active
+		_apply_preferences()
+
 func _apply_preferences() -> void:
 	var preferences: UserPreferences = Settings.snapshot()
 	for bus: StringName in BUS_FIELDS:
 		var index: int = AudioServer.get_bus_index(bus)
 		var gain: float = float(preferences.get(BUS_FIELDS[bus]))
+		if tape_active and bus in [&"Music", &"Ambience"]:
+			gain *= _palette.tape_duck_gain
 		AudioServer.set_bus_mute(index, is_zero_approx(gain))
 		AudioServer.set_bus_volume_linear(index, gain)

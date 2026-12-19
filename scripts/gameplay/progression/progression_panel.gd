@@ -146,5 +146,6 @@ func _button(value: String, action: Callable, disabled: bool = false) -> void:
 	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	button.add_theme_font_size_override("font_size", 16)
 	button.disabled = disabled
+	button.pressed.connect(AudioDirector.play_ui)
 	button.pressed.connect(action)
 	_rows.add_child(button)

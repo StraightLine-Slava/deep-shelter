@@ -12,6 +12,7 @@ var _hub_environment: Environment
 var _vault_open: bool = false
 var _displayed: Dictionary[StringName, bool] = {}
 var _lore_audio: AudioStreamPlayer3D
+var _receiver: AudioStreamPlayer3D
 var _ending: Label
 var _room_light_colors: Dictionary[StringName, PackedColorArray] = {}
 
@@ -46,6 +47,11 @@ func _bind_atmosphere() -> void:
 	for data: BunkerRoomDef in bunker_definition.rooms:
 		var room_atmosphere: RoomAtmosphere = get_node("Kit/Rooms/%s/Atmosphere" % data.room.id) as RoomAtmosphere
 		room_atmosphere.profile = data.room.restoration.duplicate(true) as RestorationProfile
+		room_atmosphere.shared_radio = true
+		if data.room.restoration.room_ambience.has(String(data.room.id)):
+			room_atmosphere.profile.ambience = data.room.restoration.room_ambience[String(data.room.id)]
+		else:
+			_startup_issues.append("Missing room ambience for " + String(data.room.id))
 		room_atmosphere.profile.fog_size = Vector3(data.size.x - 0.5, data.size.y - 0.2, data.size.z - 0.5)
 		room_atmosphere.profile.fog_position = Vector3(0, data.size.y * 0.5, 0)
 		room_atmosphere.environment = _hub_environment.duplicate(true) as Environment
@@ -79,7 +85,13 @@ func _ready() -> void:
 	_hub_environment.tonemap_exposure = 1.35
 	_lore_audio = AudioStreamPlayer3D.new()
 	_lore_audio.process_mode = Node.PROCESS_MODE_ALWAYS
-	_lore_audio.bus = "Music"
+	_lore_audio.bus = "SFX"
+	_lore_audio.finished.connect(_stop_tape)
+	_receiver = atmospheres[bunker_definition.living_room]._radio
+	_receiver.attenuation_model = AudioStreamPlayer3D.ATTENUATION_DISABLED
+	_receiver.max_distance = 0.0
+	_apply_radio()
+	_update_radio_mix()
 	_lore_audio.max_distance = 10.0
 	add_child(_lore_audio)
 	_lore_audio.global_position = (get_node("Kit/TapePlayer") as Node3D).global_position
@@ -201,14 +213,23 @@ func _apply_lamp_theme() -> void:
 			lights[index].light_color = _room_light_colors[room_id][index] if _lamp_choice == 0 else progression.upgrade_definition(&"lamps").levels[_lamp_choice - 1].effect.color
 
 func _apply_radio() -> void:
-	for room_atmosphere: RoomAtmosphere in atmospheres.values():
-		room_atmosphere._radio.stream = room_atmosphere.profile.radio if _radio_choice == 0 else progression_tuning.radio_tracks[_radio_choice - 1]
-		if DisplayServer.get_name() != "headless":
-			room_atmosphere._radio.play()
+	if _receiver == null:
+		return
+	_receiver.stream = definition.restoration.radio if _radio_choice == 0 else progression_tuning.radio_tracks[_radio_choice - 1]
+	if DisplayServer.get_name() != "headless":
+		_receiver.play()
+
+func _update_radio_mix() -> void:
+	# One playback clock. Narrow the stereo pan to the centre away from the set.
+	var distance: float = player.global_position.distance_to(_receiver.global_position)
+	var near: float = 1.0 - smoothstep(1.0, definition.restoration.radio_blend_distance, distance)
+	_receiver.panning_strength = near
+	_receiver.volume_linear = lerpf(0.09, 0.22, near)
 
 func _physics_process(delta: float) -> void:
 	if initialized and not get_tree().paused:
 		_update_room_context()
+		_update_radio_mix()
 	super._physics_process(delta)
 	if not initialized or bunker == null or get_tree().paused:
 		return
@@ -287,7 +308,25 @@ func advance_chute() -> bool:
 	_select_chute(selected)
 	return delivered
 
+func _play_tape(stream: AudioStream) -> void:
+	_stop_tape()
+	if stream == null:
+		return
+	_lore_audio.stream = stream
+	AudioDirector.set_tape_active(true)
+	_lore_audio.play()
+
+func _stop_tape() -> void:
+	if _lore_audio != null:
+		_lore_audio.stop()
+		AudioDirector.set_tape_active(false)
+
+func _exit_tree() -> void:
+	_stop_tape()
+	super._exit_tree()
+
 func open_panel(mode: StringName) -> void:
+	_stop_tape()
 	if mode not in [&"tapes", &"logs"]:
 		super.open_panel(mode)
 		return
@@ -301,16 +340,12 @@ func open_panel(mode: StringName) -> void:
 		found += 1
 		panel._text(tr(entry.title_key) + "\n" + tr(entry.transcript_key))
 		if entry.medium == LoreEntry.Medium.CASSETTE:
-			panel._button(tr("PLAY_RECORDING"), func() -> void:
-				_lore_audio.stream = entry.recording
-				_lore_audio.play()
-			)
+			panel._button(tr("PLAY_RECORDING"), _play_tape.bind(entry.recording))
 	if found == 0:
 		panel._text(tr("CLIPBOARD_LORE_EMPTY"))
 
 func close_panel() -> void:
-	if _lore_audio != null:
-		_lore_audio.stop()
+	_stop_tape()
 	super.close_panel()
 
 func _refresh_panel() -> void:

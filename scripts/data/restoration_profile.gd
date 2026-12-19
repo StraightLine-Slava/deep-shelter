@@ -18,6 +18,8 @@ extends Resource
 @export var relay_sound: AudioStream
 @export var ambience: AudioStream
 @export var radio: AudioStream
+@export var room_ambience: Dictionary[String, AudioStream] = {}
+@export_range(1.0, 15.0) var radio_blend_distance: float = 6.0
 
 func stage_for(completion: float) -> int:
 	var result: int = 0

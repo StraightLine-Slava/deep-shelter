@@ -11,6 +11,25 @@ func test_room_chutes_optional_archive_and_readers_share_authoritative_state() -
 	room.player.set_physics_process(false)
 	await get_tree().physics_frame
 	await get_tree().physics_frame
+	var sounds: Dictionary[String, bool] = {}
+	for zone: RoomAtmosphere in room.atmospheres.values():
+		var loop: AudioStreamWAV = zone._hum.stream as AudioStreamWAV
+		assert_eq(loop.loop_mode, AudioStreamWAV.LOOP_FORWARD)
+		sounds[loop.resource_path] = true
+		assert_eq(zone._hum.process_mode, Node.PROCESS_MODE_ALWAYS)
+		zone.set_stage(0, true)
+		var before: float = zone._hum.volume_db
+		zone.set_stage(1, true)
+		assert_lt(zone._hum.volume_db, before)
+		zone.set_stage(0, true)
+	assert_eq(sounds.size(), 4)
+	var start: Vector3 = room.player.global_position
+	room.player.global_position = room._receiver.global_position
+	room._update_radio_mix()
+	assert_eq(room._receiver.panning_strength, 1.0)
+	room.player.global_position = start
+	room._update_radio_mix()
+	assert_eq(room._receiver.panning_strength, 0.0)
 	var original: Dictionary[StringName, Color] = {}
 	for room_id: StringName in room.atmospheres:
 		original[room_id] = room.atmospheres[room_id].lights[0].light_color
@@ -70,11 +89,40 @@ func test_room_chutes_optional_archive_and_readers_share_authoritative_state() -
 	assert_eq(room.progression.lore.size(), 24)
 	assert_eq(room.model.storage[&"archive"].ids.size(), 72)
 	assert_eq(room.model.conserved_count(), 7752)
+	var saved: UserPreferences = Settings.snapshot()
+	var changed: UserPreferences = Settings.snapshot()
+	changed.music_volume = 0.4
+	changed.ambience_volume = 0.0
+	var music: int = AudioServer.get_bus_index(&"Music")
+	var ambient: int = AudioServer.get_bus_index(&"Ambience")
+	room.open_panel(&"tapes")
+	var recording: Button = room.panel._rows.find_children("*", "Button", true, false)[0] as Button
+	recording.pressed.emit()
+	assert_true(AudioDirector.tape_active)
+	assert_eq(room._lore_audio.bus, &"SFX")
+	assert_almost_eq(AudioServer.get_bus_volume_linear(ambient), saved.ambience_volume * 0.25, 0.001)
+	Settings.apply(changed)
+	assert_almost_eq(AudioServer.get_bus_volume_linear(music), 0.1, 0.001)
+	room._lore_audio.finished.emit()
+	assert_false(AudioDirector.tape_active)
+	assert_almost_eq(AudioServer.get_bus_volume_linear(music), 0.4, 0.001)
+	assert_true(AudioServer.is_bus_mute(ambient))
+	recording.pressed.emit()
+	recording.pressed.emit()
+	assert_true(AudioDirector.tape_active)
+	room.open_panel(&"logs")
+	assert_false(AudioDirector.tape_active)
+	room.close_panel()
+	Settings.apply(saved)
 	for mode: StringName in [&"tapes", &"logs"]:
 		room.open_panel(mode)
 		assert_true(room.panel.visible)
 		assert_gt(room.panel._rows.get_child_count(), 0)
+		if mode == &"tapes":
+			(room.panel._rows.find_children("*", "Button", true, false)[0] as Button).pressed.emit()
+			assert_true(AudioDirector.tape_active)
 		room.close_panel()
+		assert_false(AudioDirector.tape_active)
 	assert_false(get_tree().paused)
 	await get_tree().process_frame
 	await get_tree().process_frame

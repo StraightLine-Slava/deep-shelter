@@ -18,6 +18,7 @@ var elapsed: float = 0.0
 var _from: RestorationStage
 var _current: RestorationStage
 var _relays: int = 0
+var shared_radio: bool = false
 var _radio: AudioStreamPlayer3D
 var _hum: AudioStreamPlayer3D
 var _relay: AudioStreamPlayer3D
@@ -40,7 +41,8 @@ func _ready() -> void:
 	_hum = _audio(profile.ambience, "Ambience", profile.ambience_position)
 	_relay = _audio(profile.relay_sound, "SFX", profile.relay_position)
 	if DisplayServer.get_name() != "headless":
-		_radio.play()
+		if not shared_radio:
+			_radio.play()
 		_hum.play()
 	set_stage(0, true)
 
@@ -48,6 +50,8 @@ func _audio(stream: AudioStream, bus: String, point: Vector3) -> AudioStreamPlay
 	var player: AudioStreamPlayer3D = AudioStreamPlayer3D.new()
 	player.stream = stream
 	player.bus = bus
+	if bus != "SFX":
+		player.process_mode = Node.PROCESS_MODE_ALWAYS
 	player.position = point
 	player.max_distance = profile.audio_distance
 	add_child(player)
@@ -122,8 +126,9 @@ func advance(delta: float) -> void:
 	if crt_material != null:
 		crt_material.set_shader_parameter("power", _current.crt)
 		crt_material.set_shader_parameter("motion", 0.0 if reduced_motion else 1.0)
-	_radio.volume_db = linear_to_db(maxf(0.00001, _current.life * 0.22))
-	_hum.volume_db = linear_to_db(0.12 + (1.0 - _current.life) * 0.08)
+	if not shared_radio:
+		_radio.volume_db = linear_to_db(maxf(0.00001, _current.life * 0.22))
+	_hum.volume_db = linear_to_db(0.12 + _current.dust * 0.08)
 
 	_animate(delta)
 

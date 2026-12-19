@@ -50,6 +50,14 @@ func configure(kit: Node3D, definition: BunkerDef, atmospheres: Dictionary[Strin
 		var height: float = base.y - 0.04
 		_box(Vector3(base.x, height * 0.5, base.z), Vector3(0.17, height, 0.17), paint)
 		_box(device.position + Vector3(0.24, -0.22, 0.2), Vector3(0.09, 0.03, 0.02), amber)
+	# The single shared radio sits on top of the living quarters terminal.
+	var receiver: Vector3 = atmospheres[definition.living_room]._radio.global_position
+	_box(receiver, Vector3(0.49, 0.28, 0.21), paint)
+	for row: int in range(5):
+		_box(receiver + Vector3(-0.091, -0.07 + row * 0.035, 0.11), Vector3(0.22, 0.012, 0.015), amber)
+	_box(receiver + Vector3(0.12, 0.059, 0.11), Vector3(0.15, 0.045, 0.015), amber)
+	for side: float in [0.08, 0.16]:
+		_box(receiver + Vector3(side, -0.045, 0.12), Vector3(0.048, 0.048, 0.042), amber)
 	# Close the overlook beyond the vault, keeping the stairs and door unobstructed.
 	var vista: MeshInstance3D = MeshInstance3D.new()
 	var sky: QuadMesh = QuadMesh.new()

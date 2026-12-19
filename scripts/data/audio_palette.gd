@@ -8,3 +8,5 @@ extends Resource
 @export var pitch_variation: float = 0.08
 @export var place_pitch_step: float = 0.025
 @export var place_pitch_limit: float = 1.3
+@export_range(0.0, 1.0) var tape_duck_gain: float = 0.25
+@export_range(0.0, 1.0) var ui_gain: float = 0.24

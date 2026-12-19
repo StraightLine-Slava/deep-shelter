@@ -4,6 +4,10 @@
 [ext_resource type="AudioStream" path="res://assets/audio/music/radio.wav" id="radio"]
 [ext_resource type="AudioStream" path="res://assets/audio/ambience/hum.wav" id="hum"]
 [ext_resource type="AudioStream" path="res://assets/audio/ambience/relay.wav" id="relay"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/ventilation.wav" id="ventilation"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/generator.wav" id="generator"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/fluorescent.wav" id="fluorescent"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/drips.wav" id="drips"]
 [sub_resource type="Resource" id="stage0"]
 script=ExtResource("stage")
 name_key=&"RESTORE_0"
@@ -65,7 +69,18 @@ script=ExtResource("profile")
 stages=Array[ExtResource("stage")]([SubResource("stage0"),SubResource("stage1"),SubResource("stage2"),SubResource("stage3")])
 relay_sound=ExtResource("relay")
 ambience=ExtResource("hum")
+room_ambience=Dictionary[String, AudioStream]({
+"airlock":ExtResource("ventilation"),
+"armory":ExtResource("fluorescent"),
+"cold":ExtResource("drips"),
+"generator":ExtResource("generator"),
+"infirmary":ExtResource("fluorescent"),
+"library":ExtResource("ventilation"),
+"living":ExtResource("ventilation"),
+"pantry":ExtResource("drips"),
+"workshop":ExtResource("generator")
+})
 radio=ExtResource("radio")
-radio_position=Vector3(2.72,1.07,-2.12)
+radio_position=Vector3(3.22,1.66,-2.14)
 ambience_position=Vector3(0,2.8,0)
 relay_position=Vector3(-3.2,2.5,-3.5)
