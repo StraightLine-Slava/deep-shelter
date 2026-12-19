@@ -1,11 +1,11 @@
 keys,en,ru
 UI_BRAND,DEEP SHELTER / 1986,DEEP SHELTER / 1986
-UI_MILESTONE,M4 · PROGRESSION,M4 · ПРОГРЕССИЯ
+UI_MILESTONE,SECTOR 86   /   NIGHT SHIFT,СЕКТОР 86   /   НОЧНАЯ СМЕНА
 UI_KICKER,AN ORDERLY BEGINNING,НАЧАЛО ПОРЯДКА
 UI_TAGLINE,A place for everything.,Всему найдётся место.
 UI_DESCRIPTION,"A quiet shelter. A fresh start.
-Sixty supplies are waiting for a place.","Тихое убежище. Новое начало.
-Шестьдесят предметов ждут своего места."
+Restore nine rooms at your own pace.","Тихое убежище. Новое начало.
+Приведите в порядок девять комнат."
 UI_INPUT_CHECK,Check controls,Проверить управление
 UI_HIDE_INPUT,Close input check,Закрыть проверку
 UI_LANGUAGE,English / Русский,English / Русский
@@ -20,21 +20,21 @@ UI_SERVICE_SESSION,Session state,Состояние сеанса
 UI_SERVICE_SAVES,Save slot registry,Слоты сохранения
 UI_SERVICE_AUDIO,Audio routing,Звуковые шины
 UI_ONLINE,READY,ГОТОВО
-UI_CONTENT_NOTE,"Three categories. Sixty supplies. No rush.
-Room progress resets when you leave.","Три категории. Шестьдесят предметов. Не спешите.
-При выходе прогресс комнаты сбрасывается."
+UI_CONTENT_NOTE,"Three save slots. Automatic saves.
+Training sessions reset when you leave.","Три слота и автосохранение.
+Тренировка начинается заново при входе."
 UI_INPUT_TITLE,LIVE INPUT,ВВОД В РЕАЛЬНОМ ВРЕМЕНИ
 UI_DEVICE_KEYBOARD,Keyboard + mouse,Клавиатура и мышь
 UI_DEVICE_GAMEPAD,Gamepad,Геймпад
 UI_INPUT_VALUES,"MOVE  %+.2f  %+.2f
 LOOK  %+.2f  %+.2f
-RT / LMB  %.2f
+ACTION  %.2f
 CONTROLLERS  %d","ХОДЬБА  %+.2f  %+.2f
 ОБЗОР   %+.2f  %+.2f
-RT / ЛКМ  %.2f
+ДЕЙСТВИЕ  %.2f
 ГЕЙМПАДЫ  %d"
-UI_PROMPT_KEYBOARD,↑ ↓ Navigate   Enter Select   F3 Monitor,↑ ↓ Выбор   Enter Открыть   F3 Монитор
-UI_PROMPT_GAMEPAD,D-pad Navigate   A Select   Back Monitor,Крестовина Выбор   A Открыть   Back Монитор
+UI_PROMPT_KEYBOARD,↑ ↓ Navigate   Enter Select   %s Monitor,↑ ↓ Выбор   Enter Открыть   %s Монитор
+UI_PROMPT_GAMEPAD,D-pad Navigate   A Select   %s Monitor,Крестовина Выбор   A Открыть   %s Монитор
 UI_FOOTER,A COZY ORGANIZING SIM · DEVELOPMENT BUILD,УЮТНЫЙ СИМУЛЯТОР ПОРЯДКА · В РАЗРАБОТКЕ
 UI_ERROR_SETTINGS,Could not save preferences. Check access to the user data folder.,Не удалось сохранить настройки. Проверьте доступ к папке данных.
 UI_MONITOR,%.0f FPS · %.2f ms/frame,%.0f FPS · %.2f мс/кадр
@@ -77,7 +77,7 @@ SHELF_FULL,This section is already full.,Эта секция уже заполн
 DROP_BLOCKED,Make a little room before dropping.,Найдите свободное место для предметов.
 INVALID_CONTENT,This item cannot be placed here.,Этот предмет нельзя поставить сюда.
 INVALID_FOOTPRINT,This item does not fit this section.,Предмет не помещается в секции.
-UI_PLAY,Enter the sorting room,Войти в комнату порядка
+UI_PLAY,Training room,Тренировочная комната
 GAME_STICK_SENSITIVITY,Gamepad sensitivity,Чувствительность геймпада
 GAME_INSPECT_HINT,Mouse / right stick: rotate · F / X: return,Мышь / правый стик: вращать · F / X: вернуться
 DROP_POOL_FULL,Let the dropped items settle first,Подождите пока упавшие предметы улягутся
@@ -492,3 +492,42 @@ SAVE_DONE,Game saved in slot %d,Игра сохранена в слоте %d
 SAVE_RECOVERED,Slot %d restored from a recovery file,Слот %d восстановлен из резервного файла
 SAVE_ERROR,Slot %d could not be saved. Check disk space and permissions.,Слот %d не сохранён. Проверьте место на диске и права доступа.
 SAVE_LOAD_ERROR,Could not load this slot. Files were preserved.,Не удалось загрузить слот. Файлы сохранены.
+OPTIONS_MORE,Controls and sound,Управление и звук
+OPTIONS_MASTER_VOLUME,Master volume,Общая громкость
+OPTIONS_MUSIC_VOLUME,Music,Музыка
+OPTIONS_AMBIENCE_VOLUME,Ambience,Окружение
+OPTIONS_SFX_VOLUME,Effects,Эффекты
+OPTIONS_UI_VOLUME,Interface,Интерфейс
+OPTIONS_UI_SCALE,HUD text size,Размер текста в игре
+OPTIONS_CONTRAST,High contrast labels and HUD,Контрастные надписи и интерфейс
+OPTIONS_KEYS,Keys / mouse,Клавиши / мышь
+OPTIONS_PAD,Gamepad,Геймпад
+OPTIONS_ACTION,Action,Действие
+OPTIONS_RESET,Reset controls,Сбросить управление
+OPTIONS_HINT,Choose a binding to change it. Assigning a used control swaps the two actions.,Выберите кнопку для замены. Если кнопка занята — действия поменяются местами.
+OPTIONS_CAPTURE,Press a key or gamepad control. Esc cancels.,Нажмите клавишу или кнопку геймпада. Esc отменяет выбор.
+OPTIONS_INSPECT,Rotate with mouse or right stick · %s Return,Вращение мышью или правым стиком · %s Вернуть
+BIND_MOVE_LEFT,Move left,Влево
+BIND_MOVE_RIGHT,Move right,Вправо
+BIND_MOVE_FORWARD,Move forward,Вперёд
+BIND_MOVE_BACK,Move back,Назад
+BIND_LOOK_LEFT,Look left,Поворот влево
+BIND_LOOK_RIGHT,Look right,Поворот вправо
+BIND_LOOK_UP,Look up,Взгляд вверх
+BIND_LOOK_DOWN,Look down,Взгляд вниз
+BIND_SPRINT,Sprint,Бег
+BIND_CROUCH,Crouch,Присесть
+BIND_JUMP,Jump,Прыжок
+BIND_INTERACT,Pick / place,Взять / положить
+BIND_DROP,Drop,Бросить
+BIND_INSPECT,Inspect,Осмотр
+BIND_CLIPBOARD,Clipboard,Планшет
+BIND_PAUSE,Pause,Пауза
+BIND_DEBUG_OVERLAY,Frame monitor,Счётчик кадров
+BIND_SCANNER,Scan,Сканер
+BIND_FLASHLIGHT,Light,Фонарь
+MOUSE_1,LMB,ЛКМ
+MOUSE_2,RMB,ПКМ
+MOUSE_3,MMB,СКМ
+MOUSE_8,Mouse 4,Мышь 4
+MOUSE_9,Mouse 5,Мышь 5

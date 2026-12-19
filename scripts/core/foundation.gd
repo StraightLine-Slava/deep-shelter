@@ -17,18 +17,22 @@ var _tracker: InputDeviceTracker = InputDeviceTracker.new(FoundationBootstrap.IN
 func _ready() -> void:
 	var issues: PackedStringArray = FoundationBootstrap.initialize()
 	initialized = issues.is_empty()
+	EventBus.settings_changed.connect(_refresh_labels)
 	input_button.pressed.connect(toggle_diagnostics)
 	(%LanguageButton as Button).pressed.connect(toggle_language)
 	(%QuitButton as Button).pressed.connect(_quit)
 	(%PlayButton as Button).pressed.connect(_play)
 	if initialized:
+		($Exterior as ShelterEntrance)._changed()
 		_refresh_labels()
 	else:
+		$Margin/Layout/Body/Terminal.show()
 		status_label.text = tr("UI_FAILED")
 		for index: int in range(6):
 			var row: HBoxContainer = get_node("Margin/Layout/Body/Terminal/Readout/Service%d" % index) as HBoxContainer
 			row.hide()
-		error_label.text = "\n".join(issues)
+		printerr("\n".join(issues))
+		error_label.text = tr("UI_FAILED")
 		error_label.show()
 		input_button.disabled = true
 		(%LanguageButton as Button).disabled = true
@@ -37,14 +41,16 @@ func _ready() -> void:
 	pantry_button.text = "PLAY_BUNKER"
 	pantry_button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	(%PlayButton as Button).get_parent().add_child(pantry_button)
-	(%PlayButton as Button).get_parent().move_child(pantry_button, (%PlayButton as Button).get_index() + 1)
+	(%PlayButton as Button).get_parent().move_child(pantry_button, (%PlayButton as Button).get_index())
 	pantry_button.pressed.connect(_select_slot)
 	if SaveManager.load_failed:
 		SaveManager.load_failed = false
 		error_label.text = tr("SAVE_LOAD_ERROR")
 		error_label.show()
 	pantry_button.disabled = not initialized
-	(%PlayButton as Button).grab_focus()
+	GameplayOptions.add_launcher(input_button.get_parent() as VBoxContainer, input_button.get_index(), self).disabled = not initialized
+	if initialized:
+		pantry_button.grab_focus()
 	if "--smoke-test" in OS.get_cmdline_user_args():
 		if initialized:
 			print("FOUNDATION_READY")
@@ -54,6 +60,7 @@ func _ready() -> void:
 
 func toggle_diagnostics() -> void:
 	diagnostics.visible = not diagnostics.visible
+	$Margin/Layout/Body/Terminal.visible = diagnostics.visible
 	_refresh_labels()
 
 func toggle_language() -> void:
@@ -70,10 +77,15 @@ func _refresh_labels() -> void:
 	status_label.text = tr("UI_READY")
 	input_button.text = tr("UI_HIDE_INPUT" if diagnostics.visible else "UI_INPUT_CHECK")
 	device_label.text = tr("UI_DEVICE_GAMEPAD" if _tracker.gamepad else "UI_DEVICE_KEYBOARD")
-	prompt_label.text = tr("UI_PROMPT_GAMEPAD" if _tracker.gamepad else "UI_PROMPT_KEYBOARD")
+	prompt_label.text = tr("UI_PROMPT_GAMEPAD" if _tracker.gamepad else "UI_PROMPT_KEYBOARD") % GameplayBindings.caption(&"debug_overlay", _tracker.gamepad)
 
 func _input(event: InputEvent) -> void:
-	if not initialized:
+	if has_node("SlotPicker") and event.is_action_pressed(&"ui_cancel"):
+		get_node("SlotPicker").queue_free()
+		pantry_button.grab_focus()
+		get_viewport().set_input_as_handled()
+		return
+	if not initialized or has_node("OptionsOverlay"):
 		return
 	if _tracker.observe(event):
 		EventBus.publish_input_device(_tracker.gamepad)
@@ -104,6 +116,7 @@ func _play() -> void:
 	get_tree().change_scene_to_file("res://scenes/rooms/training_room.tscn")
 
 func _select_slot() -> void:
+	AudioDirector.play_ui()
 	var overlay: ColorRect = ColorRect.new()
 	overlay.name = "SlotPicker"
 	overlay.color = Color(0.03, 0.08, 0.07, 0.92)

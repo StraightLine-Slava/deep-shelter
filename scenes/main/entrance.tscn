@@ -1,0 +1,2791 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://scripts/ui/entrance.gd" id="script"]
+[ext_resource type="Shader" path="res://shaders/night_sky.gdshader" id="sky"]
+[ext_resource type="FontFile" path="res://assets/ui/fonts/JetBrainsMono.ttf" id="font"]
+[sub_resource type="ShaderMaterial" id="sky_mat"]
+shader=ExtResource("sky")
+[sub_resource type="Sky" id="sky"]
+sky_material=SubResource("sky_mat")
+[sub_resource type="Environment" id="env"]
+background_mode=2
+sky=SubResource("sky")
+ambient_light_source=3
+ambient_light_color=Color(0.36,0.48,0.61,1)
+ambient_light_sky_contribution=0.0
+ambient_light_energy=0.58
+fog_enabled=true
+fog_density=0.014
+fog_light_color=Color(0.16,0.27,0.33,1)
+fog_sky_affect=0.12
+tonemap_mode=2
+tonemap_exposure=1.12
+[sub_resource type="StandardMaterial3D" id="snow"]
+albedo_color=Color(0.2388279842720483,0.3250369625210763,0.3250369625210763,1)
+[sub_resource type="StandardMaterial3D" id="path"]
+albedo_color=Color(0.05637409755197975,0.07592611945626479,0.08021925873621505,1)
+[sub_resource type="StandardMaterial3D" id="rock"]
+albedo_color=Color(0.030256518852388652,0.04614884242235095,0.05637409755197975,1)
+[sub_resource type="StandardMaterial3D" id="spruce"]
+albedo_color=Color(0.004116177093282753,0.017936433339950233,0.018912983423721504,1)
+[sub_resource type="StandardMaterial3D" id="concrete"]
+albedo_color=Color(0.18698850875884424,0.18354899846495082,0.13609854973720245,1)
+[sub_resource type="StandardMaterial3D" id="rim"]
+albedo_color=Color(0.04943345755590796,0.05459227728176034,0.051122050056493396,1)
+[sub_resource type="StandardMaterial3D" id="frame"]
+albedo_color=Color(0.011881334434813665,0.023103556157921437,0.025371276904734584,1)
+[sub_resource type="StandardMaterial3D" id="door"]
+albedo_color=Color(0.026548682828472916,0.08919350686224782,0.08241420588845923,1)
+[sub_resource type="StandardMaterial3D" id="iron"]
+albedo_color=Color(0.014310519374884064,0.03561436968491877,0.0370285141619602,1)
+[sub_resource type="StandardMaterial3D" id="gold"]
+albedo_color=Color(0.7226724536002546,0.2976526404492112,0.020951131914781092,1)
+[sub_resource type="StandardMaterial3D" id="lamp"]
+albedo_color=Color(1.0,0.505432468828216,0.09151835299891949,1)
+emission_enabled=true
+emission=Color(1.0,0.505432468828216,0.09151835299891949,1)
+emission_energy_multiplier=2.7
+[sub_resource type="StandardMaterial3D" id="red"]
+albedo_color=Color(1.0,0.06381487094867724,0.030256518852388652,1)
+emission_enabled=true
+emission=Color(1.0,0.06381487094867724,0.030256518852388652,1)
+emission_energy_multiplier=2.7
+[sub_resource type="StandardMaterial3D" id="glass"]
+albedo_color=Color(1.0,0.744530171266715,0.25902733248960613,1)
+emission_enabled=true
+emission=Color(1.0,0.744530171266715,0.25902733248960613,1)
+emission_energy_multiplier=2.7
+[sub_resource type="StandardMaterial3D" id="wood"]
+albedo_color=Color(0.12198571316961948,0.09387586652557776,0.06772458968542432,1)
+[sub_resource type="StandardMaterial3D" id="frost"]
+albedo_color=Color(0.4995052766030301,0.5479935021969718,0.5174013674966733,1)
+[sub_resource type="BoxMesh" id="mesh0"]
+material=SubResource("snow")
+[sub_resource type="CylinderMesh" id="mesh1"]
+material=SubResource("wood")
+height=1
+radial_segments=10
+[sub_resource type="CylinderMesh" id="mesh2"]
+material=SubResource("spruce")
+top_radius=0.0
+bottom_radius=0.5
+height=1
+radial_segments=7
+[sub_resource type="SphereMesh" id="mesh3"]
+material=SubResource("rock")
+radial_segments=7
+rings=3
+[sub_resource type="SphereMesh" id="mesh4"]
+material=SubResource("snow")
+radial_segments=7
+rings=3
+[sub_resource type="BoxMesh" id="mesh5"]
+material=SubResource("path")
+[sub_resource type="BoxMesh" id="mesh6"]
+material=SubResource("rim")
+[sub_resource type="BoxMesh" id="mesh7"]
+material=SubResource("iron")
+[sub_resource type="BoxMesh" id="mesh8"]
+material=SubResource("lamp")
+[sub_resource type="BoxMesh" id="mesh9"]
+material=SubResource("frost")
+[sub_resource type="BoxMesh" id="mesh10"]
+material=SubResource("concrete")
+[sub_resource type="BoxMesh" id="mesh11"]
+material=SubResource("gold")
+[sub_resource type="BoxMesh" id="mesh12"]
+material=SubResource("frame")
+[sub_resource type="BoxMesh" id="mesh13"]
+material=SubResource("door")
+[sub_resource type="TorusMesh" id="mesh14"]
+material=SubResource("gold")
+inner_radius=0.405
+outer_radius=0.5
+ring_segments=8
+rings=24
+[sub_resource type="CylinderMesh" id="mesh15"]
+material=SubResource("iron")
+height=1
+radial_segments=10
+[sub_resource type="BoxMesh" id="mesh16"]
+material=SubResource("glass")
+[sub_resource type="BoxMesh" id="mesh17"]
+material=SubResource("red")
+[sub_resource type="CylinderMesh" id="mesh18"]
+material=SubResource("rim")
+height=1
+radial_segments=10
+[node name="Entrance" type="Node3D"]
+script=ExtResource("script")
+[node name="Environment" type="WorldEnvironment" parent="."]
+environment=SubResource("env")
+[node name="Camera" type="Camera3D" parent="."]
+position=Vector3(0,1.64,9.6)
+fov=53.0
+current=true
+[node name="Moonlight" type="DirectionalLight3D" parent="."]
+rotation_degrees=Vector3(-43,-55,0)
+light_color=Color(0.51,0.65,0.89,1)
+light_energy=0.56
+shadow_enabled=true
+[node name="Prop1" type="MeshInstance3D" parent="."]
+position=Vector3(0.00000,-0.18000,-10.00000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(105.00000,0.30000,100.00000)
+mesh=SubResource("mesh0")
+[node name="Prop2" type="MeshInstance3D" parent="."]
+position=Vector3(19.63507,1.71358,-16.77676)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.21000,3.42715,0.21000)
+mesh=SubResource("mesh1")
+[node name="Prop3" type="MeshInstance3D" parent="."]
+position=Vector3(19.63507,1.61566,-16.77676)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.10525,2.59485,2.10525)
+mesh=SubResource("mesh2")
+[node name="Prop4" type="MeshInstance3D" parent="."]
+position=Vector3(19.63507,2.64380,-16.77676)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(1.73806,2.59485,1.73806)
+mesh=SubResource("mesh2")
+[node name="Prop5" type="MeshInstance3D" parent="."]
+position=Vector3(19.63507,3.67195,-16.77676)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(1.37086,2.59485,1.37086)
+mesh=SubResource("mesh2")
+[node name="Prop6" type="MeshInstance3D" parent="."]
+position=Vector3(20.62725,1.82705,-31.08444)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.21000,3.65411,0.21000)
+mesh=SubResource("mesh1")
+[node name="Prop7" type="MeshInstance3D" parent="."]
+position=Vector3(20.62725,1.72265,-31.08444)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.24467,2.76668,2.24467)
+mesh=SubResource("mesh2")
+[node name="Prop8" type="MeshInstance3D" parent="."]
+position=Vector3(20.62725,2.81888,-31.08444)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(1.85316,2.76668,1.85316)
+mesh=SubResource("mesh2")
+[node name="Prop9" type="MeshInstance3D" parent="."]
+position=Vector3(20.62725,3.91512,-31.08444)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(1.46164,2.76668,1.46164)
+mesh=SubResource("mesh2")
+[node name="Prop10" type="MeshInstance3D" parent="."]
+position=Vector3(20.34391,2.27586,-15.16438)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.21000,4.55173,0.21000)
+mesh=SubResource("mesh1")
+[node name="Prop11" type="MeshInstance3D" parent="."]
+position=Vector3(20.34391,2.14582,-15.16438)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.79606,3.44631,2.79606)
+mesh=SubResource("mesh2")
+[node name="Prop12" type="MeshInstance3D" parent="."]
+position=Vector3(20.34391,3.51133,-15.16438)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.30838,3.44631,2.30838)
+mesh=SubResource("mesh2")
+[node name="Prop13" type="MeshInstance3D" parent="."]
+position=Vector3(20.34391,4.87685,-15.16438)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(1.82069,3.44631,1.82069)
+mesh=SubResource("mesh2")
+[node name="Prop14" type="MeshInstance3D" parent="."]
+position=Vector3(-19.66906,2.41191,-13.26776)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.21000,4.82381,0.21000)
+mesh=SubResource("mesh1")
+[node name="Prop15" type="MeshInstance3D" parent="."]
+position=Vector3(-19.66906,2.27408,-13.26776)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.96320,3.65231,2.96320)
+mesh=SubResource("mesh2")
+[node name="Prop16" type="MeshInstance3D" parent="."]
+position=Vector3(-19.66906,3.72123,-13.26776)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.44636,3.65231,2.44636)
+mesh=SubResource("mesh2")
+[node name="Prop17" type="MeshInstance3D" parent="."]
+position=Vector3(-19.66906,5.16837,-13.26776)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(1.92952,3.65231,1.92952)
+mesh=SubResource("mesh2")
+[node name="Prop18" type="MeshInstance3D" parent="."]
+position=Vector3(-23.85216,2.84852,-11.37255)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.21000,5.69703,0.21000)
+mesh=SubResource("mesh1")
+[node name="Prop19" type="MeshInstance3D" parent="."]
+position=Vector3(-23.85216,2.68574,-11.37255)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.49961,4.31347,3.49961)
+mesh=SubResource("mesh2")
+[node name="Prop20" type="MeshInstance3D" parent="."]
+position=Vector3(-23.85216,4.39485,-11.37255)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.88921,4.31347,2.88921)
+mesh=SubResource("mesh2")
+[node name="Prop21" type="MeshInstance3D" parent="."]
+position=Vector3(-23.85216,6.10396,-11.37255)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.27881,4.31347,2.27881)
+mesh=SubResource("mesh2")
+[node name="Prop22" type="MeshInstance3D" parent="."]
+position=Vector3(16.59594,3.17078,-9.29077)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.21000,6.34156,0.21000)
+mesh=SubResource("mesh1")
+[node name="Prop23" type="MeshInstance3D" parent="."]
+position=Vector3(16.59594,2.98959,-9.29077)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.89553,4.80147,3.89553)
+mesh=SubResource("mesh2")
+[node name="Prop24" type="MeshInstance3D" parent="."]
+position=Vector3(16.59594,4.89206,-9.29077)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.21608,4.80147,3.21608)
+mesh=SubResource("mesh2")
+[node name="Prop25" type="MeshInstance3D" parent="."]
+position=Vector3(16.59594,6.79453,-9.29077)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.53662,4.80147,2.53662)
+mesh=SubResource("mesh2")
+[node name="Prop26" type="MeshInstance3D" parent="."]
+position=Vector3(-11.73126,2.08391,-21.46190)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.21000,4.16782,0.21000)
+mesh=SubResource("mesh1")
+[node name="Prop27" type="MeshInstance3D" parent="."]
+position=Vector3(-11.73126,1.96483,-21.46190)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.56023,3.15564,2.56023)
+mesh=SubResource("mesh2")
+[node name="Prop28" type="MeshInstance3D" parent="."]
+position=Vector3(-11.73126,3.21518,-21.46190)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.11368,3.15564,2.11368)
+mesh=SubResource("mesh2")
+[node name="Prop29" type="MeshInstance3D" parent="."]
+position=Vector3(-11.73126,4.46552,-21.46190)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(1.66713,3.15564,1.66713)
+mesh=SubResource("mesh2")
+[node name="Prop30" type="MeshInstance3D" parent="."]
+position=Vector3(6.72160,2.30961,-9.34605)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.21000,4.61923,0.21000)
+mesh=SubResource("mesh1")
+[node name="Prop31" type="MeshInstance3D" parent="."]
+position=Vector3(6.72160,2.17764,-9.34605)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.83753,3.49742,2.83753)
+mesh=SubResource("mesh2")
+[node name="Prop32" type="MeshInstance3D" parent="."]
+position=Vector3(6.72160,3.56340,-9.34605)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.34261,3.49742,2.34261)
+mesh=SubResource("mesh2")
+[node name="Prop33" type="MeshInstance3D" parent="."]
+position=Vector3(6.72160,4.94917,-9.34605)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(1.84769,3.49742,1.84769)
+mesh=SubResource("mesh2")
+[node name="Prop34" type="MeshInstance3D" parent="."]
+position=Vector3(8.50095,1.87982,-10.03841)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.21000,3.75965,0.21000)
+mesh=SubResource("mesh1")
+[node name="Prop35" type="MeshInstance3D" parent="."]
+position=Vector3(8.50095,1.77241,-10.03841)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.30950,2.84659,2.30950)
+mesh=SubResource("mesh2")
+[node name="Prop36" type="MeshInstance3D" parent="."]
+position=Vector3(8.50095,2.90030,-10.03841)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(1.90668,2.84659,1.90668)
+mesh=SubResource("mesh2")
+[node name="Prop37" type="MeshInstance3D" parent="."]
+position=Vector3(8.50095,4.02819,-10.03841)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(1.50386,2.84659,1.50386)
+mesh=SubResource("mesh2")
+[node name="Prop38" type="MeshInstance3D" parent="."]
+position=Vector3(-3.99344,1.52717,-7.82427)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.21000,3.05433,0.21000)
+mesh=SubResource("mesh1")
+[node name="Prop39" type="MeshInstance3D" parent="."]
+position=Vector3(-3.99344,1.43990,-7.82427)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(1.87623,2.31256,1.87623)
+mesh=SubResource("mesh2")
+[node name="Prop40" type="MeshInstance3D" parent="."]
+position=Vector3(-3.99344,2.35620,-7.82427)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(1.54898,2.31256,1.54898)
+mesh=SubResource("mesh2")
+[node name="Prop41" type="MeshInstance3D" parent="."]
+position=Vector3(-3.99344,3.27250,-7.82427)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(1.22173,2.31256,1.22173)
+mesh=SubResource("mesh2")
+[node name="Prop42" type="MeshInstance3D" parent="."]
+position=Vector3(27.95193,2.43684,-31.87658)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.21000,4.87368,0.21000)
+mesh=SubResource("mesh1")
+[node name="Prop43" type="MeshInstance3D" parent="."]
+position=Vector3(27.95193,2.29759,-31.87658)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.99383,3.69007,2.99383)
+mesh=SubResource("mesh2")
+[node name="Prop44" type="MeshInstance3D" parent="."]
+position=Vector3(27.95193,3.75970,-31.87658)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.47165,3.69007,2.47165)
+mesh=SubResource("mesh2")
+[node name="Prop45" type="MeshInstance3D" parent="."]
+position=Vector3(27.95193,5.22180,-31.87658)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(1.94947,3.69007,1.94947)
+mesh=SubResource("mesh2")
+[node name="Prop46" type="MeshInstance3D" parent="."]
+position=Vector3(5.66170,3.76379,-25.48048)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.21000,7.52758,0.21000)
+mesh=SubResource("mesh1")
+[node name="Prop47" type="MeshInstance3D" parent="."]
+position=Vector3(5.66170,3.54871,-25.48048)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(4.62408,5.69945,4.62408)
+mesh=SubResource("mesh2")
+[node name="Prop48" type="MeshInstance3D" parent="."]
+position=Vector3(5.66170,5.80699,-25.48048)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.81756,5.69945,3.81756)
+mesh=SubResource("mesh2")
+[node name="Prop49" type="MeshInstance3D" parent="."]
+position=Vector3(5.66170,8.06526,-25.48048)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.01103,5.69945,3.01103)
+mesh=SubResource("mesh2")
+[node name="Prop50" type="MeshInstance3D" parent="."]
+position=Vector3(-13.55818,2.23049,-30.43715)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.21000,4.46098,0.21000)
+mesh=SubResource("mesh1")
+[node name="Prop51" type="MeshInstance3D" parent="."]
+position=Vector3(-13.55818,2.10303,-30.43715)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.74032,3.37760,2.74032)
+mesh=SubResource("mesh2")
+[node name="Prop52" type="MeshInstance3D" parent="."]
+position=Vector3(-13.55818,3.44133,-30.43715)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.26236,3.37760,2.26236)
+mesh=SubResource("mesh2")
+[node name="Prop53" type="MeshInstance3D" parent="."]
+position=Vector3(-13.55818,4.77962,-30.43715)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(1.78439,3.37760,1.78439)
+mesh=SubResource("mesh2")
+[node name="Prop54" type="MeshInstance3D" parent="."]
+position=Vector3(10.67660,2.13276,-21.14168)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.21000,4.26552,0.21000)
+mesh=SubResource("mesh1")
+[node name="Prop55" type="MeshInstance3D" parent="."]
+position=Vector3(10.67660,2.01089,-21.14168)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.62025,3.22961,2.62025)
+mesh=SubResource("mesh2")
+[node name="Prop56" type="MeshInstance3D" parent="."]
+position=Vector3(10.67660,3.29055,-21.14168)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.16323,3.22961,2.16323)
+mesh=SubResource("mesh2")
+[node name="Prop57" type="MeshInstance3D" parent="."]
+position=Vector3(10.67660,4.57020,-21.14168)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(1.70621,3.22961,1.70621)
+mesh=SubResource("mesh2")
+[node name="Prop58" type="MeshInstance3D" parent="."]
+position=Vector3(6.65534,3.79662,-26.72114)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.21000,7.59324,0.21000)
+mesh=SubResource("mesh1")
+[node name="Prop59" type="MeshInstance3D" parent="."]
+position=Vector3(6.65534,3.57967,-26.72114)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(4.66442,5.74917,4.66442)
+mesh=SubResource("mesh2")
+[node name="Prop60" type="MeshInstance3D" parent="."]
+position=Vector3(6.65534,5.85764,-26.72114)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.85086,5.74917,3.85086)
+mesh=SubResource("mesh2")
+[node name="Prop61" type="MeshInstance3D" parent="."]
+position=Vector3(6.65534,8.13561,-26.72114)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.03730,5.74917,3.03730)
+mesh=SubResource("mesh2")
+[node name="Prop62" type="MeshInstance3D" parent="."]
+position=Vector3(23.93132,2.38635,-26.48277)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.21000,4.77271,0.21000)
+mesh=SubResource("mesh1")
+[node name="Prop63" type="MeshInstance3D" parent="."]
+position=Vector3(23.93132,2.24999,-26.48277)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.93180,3.61362,2.93180)
+mesh=SubResource("mesh2")
+[node name="Prop64" type="MeshInstance3D" parent="."]
+position=Vector3(23.93132,3.68180,-26.48277)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.42044,3.61362,2.42044)
+mesh=SubResource("mesh2")
+[node name="Prop65" type="MeshInstance3D" parent="."]
+position=Vector3(23.93132,5.11361,-26.48277)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(1.90908,3.61362,1.90908)
+mesh=SubResource("mesh2")
+[node name="Prop66" type="MeshInstance3D" parent="."]
+position=Vector3(-15.48518,2.90652,-28.51304)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.21000,5.81304,0.21000)
+mesh=SubResource("mesh1")
+[node name="Prop67" type="MeshInstance3D" parent="."]
+position=Vector3(-15.48518,2.74043,-28.51304)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.57086,4.40130,3.57086)
+mesh=SubResource("mesh2")
+[node name="Prop68" type="MeshInstance3D" parent="."]
+position=Vector3(-15.48518,4.48434,-28.51304)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.94804,4.40130,2.94804)
+mesh=SubResource("mesh2")
+[node name="Prop69" type="MeshInstance3D" parent="."]
+position=Vector3(-15.48518,6.22825,-28.51304)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.32521,4.40130,2.32521)
+mesh=SubResource("mesh2")
+[node name="Prop70" type="MeshInstance3D" parent="."]
+position=Vector3(-14.94668,3.45652,-18.37046)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.21000,6.91304,0.21000)
+mesh=SubResource("mesh1")
+[node name="Prop71" type="MeshInstance3D" parent="."]
+position=Vector3(-14.94668,3.25901,-18.37046)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(4.24658,5.23416,4.24658)
+mesh=SubResource("mesh2")
+[node name="Prop72" type="MeshInstance3D" parent="."]
+position=Vector3(-14.94668,5.33292,-18.37046)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.50590,5.23416,3.50590)
+mesh=SubResource("mesh2")
+[node name="Prop73" type="MeshInstance3D" parent="."]
+position=Vector3(-14.94668,7.40683,-18.37046)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.76522,5.23416,2.76522)
+mesh=SubResource("mesh2")
+[node name="Prop74" type="MeshInstance3D" parent="."]
+position=Vector3(-19.67406,2.73965,-6.43149)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.21000,5.47931,0.21000)
+mesh=SubResource("mesh1")
+[node name="Prop75" type="MeshInstance3D" parent="."]
+position=Vector3(-19.67406,2.58310,-6.43149)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.36586,4.14862,3.36586)
+mesh=SubResource("mesh2")
+[node name="Prop76" type="MeshInstance3D" parent="."]
+position=Vector3(-19.67406,4.22689,-6.43149)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.77879,4.14862,2.77879)
+mesh=SubResource("mesh2")
+[node name="Prop77" type="MeshInstance3D" parent="."]
+position=Vector3(-19.67406,5.87068,-6.43149)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.19172,4.14862,2.19172)
+mesh=SubResource("mesh2")
+[node name="Prop78" type="MeshInstance3D" parent="."]
+position=Vector3(-14.88474,3.71774,-23.39652)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.21000,7.43548,0.21000)
+mesh=SubResource("mesh1")
+[node name="Prop79" type="MeshInstance3D" parent="."]
+position=Vector3(-14.88474,3.50530,-23.39652)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(4.56751,5.62972,4.56751)
+mesh=SubResource("mesh2")
+[node name="Prop80" type="MeshInstance3D" parent="."]
+position=Vector3(-14.88474,5.73595,-23.39652)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.77085,5.62972,3.77085)
+mesh=SubResource("mesh2")
+[node name="Prop81" type="MeshInstance3D" parent="."]
+position=Vector3(-14.88474,7.96659,-23.39652)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.97419,5.62972,2.97419)
+mesh=SubResource("mesh2")
+[node name="Prop82" type="MeshInstance3D" parent="."]
+position=Vector3(26.47246,2.10897,-16.84450)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.21000,4.21795,0.21000)
+mesh=SubResource("mesh1")
+[node name="Prop83" type="MeshInstance3D" parent="."]
+position=Vector3(26.47246,1.98846,-16.84450)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.59102,3.19359,2.59102)
+mesh=SubResource("mesh2")
+[node name="Prop84" type="MeshInstance3D" parent="."]
+position=Vector3(26.47246,3.25384,-16.84450)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.13910,3.19359,2.13910)
+mesh=SubResource("mesh2")
+[node name="Prop85" type="MeshInstance3D" parent="."]
+position=Vector3(26.47246,4.51923,-16.84450)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(1.68718,3.19359,1.68718)
+mesh=SubResource("mesh2")
+[node name="Prop86" type="MeshInstance3D" parent="."]
+position=Vector3(12.19301,3.44136,-26.36296)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.21000,6.88272,0.21000)
+mesh=SubResource("mesh1")
+[node name="Prop87" type="MeshInstance3D" parent="."]
+position=Vector3(12.19301,3.24471,-26.36296)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(4.22796,5.21120,4.22796)
+mesh=SubResource("mesh2")
+[node name="Prop88" type="MeshInstance3D" parent="."]
+position=Vector3(12.19301,5.30952,-26.36296)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.49052,5.21120,3.49052)
+mesh=SubResource("mesh2")
+[node name="Prop89" type="MeshInstance3D" parent="."]
+position=Vector3(12.19301,7.37434,-26.36296)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.75309,5.21120,2.75309)
+mesh=SubResource("mesh2")
+[node name="Prop90" type="MeshInstance3D" parent="."]
+position=Vector3(-18.50055,2.53406,-16.67325)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.21000,5.06813,0.21000)
+mesh=SubResource("mesh1")
+[node name="Prop91" type="MeshInstance3D" parent="."]
+position=Vector3(-18.50055,2.38926,-16.67325)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.11328,3.83730,3.11328)
+mesh=SubResource("mesh2")
+[node name="Prop92" type="MeshInstance3D" parent="."]
+position=Vector3(-18.50055,3.90970,-16.67325)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.57026,3.83730,2.57026)
+mesh=SubResource("mesh2")
+[node name="Prop93" type="MeshInstance3D" parent="."]
+position=Vector3(-18.50055,5.43014,-16.67325)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.02725,3.83730,2.02725)
+mesh=SubResource("mesh2")
+[node name="Prop94" type="MeshInstance3D" parent="."]
+position=Vector3(-12.73091,4.00521,-11.37010)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.21000,8.01041,0.21000)
+mesh=SubResource("mesh1")
+[node name="Prop95" type="MeshInstance3D" parent="."]
+position=Vector3(-12.73091,3.77634,-11.37010)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(4.92068,6.06503,4.92068)
+mesh=SubResource("mesh2")
+[node name="Prop96" type="MeshInstance3D" parent="."]
+position=Vector3(-12.73091,6.17946,-11.37010)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(4.06242,6.06503,4.06242)
+mesh=SubResource("mesh2")
+[node name="Prop97" type="MeshInstance3D" parent="."]
+position=Vector3(-12.73091,8.58259,-11.37010)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.20417,6.06503,3.20417)
+mesh=SubResource("mesh2")
+[node name="Prop98" type="MeshInstance3D" parent="."]
+position=Vector3(-16.11856,3.50034,-15.50955)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.21000,7.00069,0.21000)
+mesh=SubResource("mesh1")
+[node name="Prop99" type="MeshInstance3D" parent="."]
+position=Vector3(-16.11856,3.30033,-15.50955)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(4.30042,5.30052,4.30042)
+mesh=SubResource("mesh2")
+[node name="Prop100" type="MeshInstance3D" parent="."]
+position=Vector3(-16.11856,5.40053,-15.50955)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.55035,5.30052,3.55035)
+mesh=SubResource("mesh2")
+[node name="Prop101" type="MeshInstance3D" parent="."]
+position=Vector3(-16.11856,7.50074,-15.50955)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.80028,5.30052,2.80028)
+mesh=SubResource("mesh2")
+[node name="Prop102" type="MeshInstance3D" parent="."]
+position=Vector3(26.34297,2.15314,-12.77200)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.21000,4.30627,0.21000)
+mesh=SubResource("mesh1")
+[node name="Prop103" type="MeshInstance3D" parent="."]
+position=Vector3(26.34297,2.03010,-12.77200)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.64528,3.26046,2.64528)
+mesh=SubResource("mesh2")
+[node name="Prop104" type="MeshInstance3D" parent="."]
+position=Vector3(26.34297,3.32198,-12.77200)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.18390,3.26046,2.18390)
+mesh=SubResource("mesh2")
+[node name="Prop105" type="MeshInstance3D" parent="."]
+position=Vector3(26.34297,4.61386,-12.77200)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(1.72251,3.26046,1.72251)
+mesh=SubResource("mesh2")
+[node name="Prop106" type="MeshInstance3D" parent="."]
+position=Vector3(5.42354,2.98030,-23.05483)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.21000,5.96060,0.21000)
+mesh=SubResource("mesh1")
+[node name="Prop107" type="MeshInstance3D" parent="."]
+position=Vector3(5.42354,2.81000,-23.05483)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.66151,4.51303,3.66151)
+mesh=SubResource("mesh2")
+[node name="Prop108" type="MeshInstance3D" parent="."]
+position=Vector3(5.42354,4.59818,-23.05483)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.02288,4.51303,3.02288)
+mesh=SubResource("mesh2")
+[node name="Prop109" type="MeshInstance3D" parent="."]
+position=Vector3(5.42354,6.38636,-23.05483)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.38424,4.51303,2.38424)
+mesh=SubResource("mesh2")
+[node name="Prop110" type="MeshInstance3D" parent="."]
+position=Vector3(22.58175,3.35320,-17.48833)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.21000,6.70641,0.21000)
+mesh=SubResource("mesh1")
+[node name="Prop111" type="MeshInstance3D" parent="."]
+position=Vector3(22.58175,3.16159,-17.48833)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(4.11965,5.07771,4.11965)
+mesh=SubResource("mesh2")
+[node name="Prop112" type="MeshInstance3D" parent="."]
+position=Vector3(22.58175,5.17351,-17.48833)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.40111,5.07771,3.40111)
+mesh=SubResource("mesh2")
+[node name="Prop113" type="MeshInstance3D" parent="."]
+position=Vector3(22.58175,7.18544,-17.48833)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.68256,5.07771,2.68256)
+mesh=SubResource("mesh2")
+[node name="Prop114" type="MeshInstance3D" parent="."]
+position=Vector3(-8.13687,2.43631,-32.89086)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.21000,4.87262,0.21000)
+mesh=SubResource("mesh1")
+[node name="Prop115" type="MeshInstance3D" parent="."]
+position=Vector3(-8.13687,2.29709,-32.89086)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.99318,3.68927,2.99318)
+mesh=SubResource("mesh2")
+[node name="Prop116" type="MeshInstance3D" parent="."]
+position=Vector3(-8.13687,3.75888,-32.89086)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.47111,3.68927,2.47111)
+mesh=SubResource("mesh2")
+[node name="Prop117" type="MeshInstance3D" parent="."]
+position=Vector3(-8.13687,5.22067,-32.89086)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(1.94905,3.68927,1.94905)
+mesh=SubResource("mesh2")
+[node name="Prop118" type="MeshInstance3D" parent="."]
+position=Vector3(-14.14695,2.77728,-27.41591)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.21000,5.55456,0.21000)
+mesh=SubResource("mesh1")
+[node name="Prop119" type="MeshInstance3D" parent="."]
+position=Vector3(-14.14695,2.61858,-27.41591)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.41209,4.20560,3.41209)
+mesh=SubResource("mesh2")
+[node name="Prop120" type="MeshInstance3D" parent="."]
+position=Vector3(-14.14695,4.28495,-27.41591)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.81696,4.20560,2.81696)
+mesh=SubResource("mesh2")
+[node name="Prop121" type="MeshInstance3D" parent="."]
+position=Vector3(-14.14695,5.95132,-27.41591)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.22183,4.20560,2.22183)
+mesh=SubResource("mesh2")
+[node name="Prop122" type="MeshInstance3D" parent="."]
+position=Vector3(-23.04247,1.76436,-16.81545)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.21000,3.52873,0.21000)
+mesh=SubResource("mesh1")
+[node name="Prop123" type="MeshInstance3D" parent="."]
+position=Vector3(-23.04247,1.66354,-16.81545)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.16765,2.67175,2.16765)
+mesh=SubResource("mesh2")
+[node name="Prop124" type="MeshInstance3D" parent="."]
+position=Vector3(-23.04247,2.72216,-16.81545)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(1.78957,2.67175,1.78957)
+mesh=SubResource("mesh2")
+[node name="Prop125" type="MeshInstance3D" parent="."]
+position=Vector3(-23.04247,3.78078,-16.81545)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(1.41149,2.67175,1.41149)
+mesh=SubResource("mesh2")
+[node name="Prop126" type="MeshInstance3D" parent="."]
+position=Vector3(-0.64650,2.40867,-25.02853)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.21000,4.81734,0.21000)
+mesh=SubResource("mesh1")
+[node name="Prop127" type="MeshInstance3D" parent="."]
+position=Vector3(-0.64650,2.27103,-25.02853)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.95922,3.64741,2.95922)
+mesh=SubResource("mesh2")
+[node name="Prop128" type="MeshInstance3D" parent="."]
+position=Vector3(-0.64650,3.71623,-25.02853)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.44308,3.64741,2.44308)
+mesh=SubResource("mesh2")
+[node name="Prop129" type="MeshInstance3D" parent="."]
+position=Vector3(-0.64650,5.16143,-25.02853)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(1.92694,3.64741,1.92694)
+mesh=SubResource("mesh2")
+[node name="Prop130" type="MeshInstance3D" parent="."]
+position=Vector3(22.98114,3.73398,-26.31999)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.21000,7.46796,0.21000)
+mesh=SubResource("mesh1")
+[node name="Prop131" type="MeshInstance3D" parent="."]
+position=Vector3(22.98114,3.52061,-26.31999)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(4.58746,5.65431,4.58746)
+mesh=SubResource("mesh2")
+[node name="Prop132" type="MeshInstance3D" parent="."]
+position=Vector3(22.98114,5.76100,-26.31999)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.78732,5.65431,3.78732)
+mesh=SubResource("mesh2")
+[node name="Prop133" type="MeshInstance3D" parent="."]
+position=Vector3(22.98114,8.00139,-26.31999)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.98719,5.65431,2.98719)
+mesh=SubResource("mesh2")
+[node name="Prop134" type="MeshInstance3D" parent="."]
+position=Vector3(-19.50834,2.35011,-12.04592)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.21000,4.70022,0.21000)
+mesh=SubResource("mesh1")
+[node name="Prop135" type="MeshInstance3D" parent="."]
+position=Vector3(-19.50834,2.21582,-12.04592)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.88728,3.55873,2.88728)
+mesh=SubResource("mesh2")
+[node name="Prop136" type="MeshInstance3D" parent="."]
+position=Vector3(-19.50834,3.62588,-12.04592)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.38368,3.55873,2.38368)
+mesh=SubResource("mesh2")
+[node name="Prop137" type="MeshInstance3D" parent="."]
+position=Vector3(-19.50834,5.03595,-12.04592)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(1.88009,3.55873,1.88009)
+mesh=SubResource("mesh2")
+[node name="Prop138" type="MeshInstance3D" parent="."]
+position=Vector3(18.74109,3.01876,-26.91856)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.21000,6.03752,0.21000)
+mesh=SubResource("mesh1")
+[node name="Prop139" type="MeshInstance3D" parent="."]
+position=Vector3(18.74109,2.84626,-26.91856)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.70876,4.57127,3.70876)
+mesh=SubResource("mesh2")
+[node name="Prop140" type="MeshInstance3D" parent="."]
+position=Vector3(18.74109,4.65752,-26.91856)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.06189,4.57127,3.06189)
+mesh=SubResource("mesh2")
+[node name="Prop141" type="MeshInstance3D" parent="."]
+position=Vector3(18.74109,6.46877,-26.91856)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.41501,4.57127,2.41501)
+mesh=SubResource("mesh2")
+[node name="Prop142" type="MeshInstance3D" parent="."]
+position=Vector3(-17.46443,3.30357,-15.40980)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.21000,6.60714,0.21000)
+mesh=SubResource("mesh1")
+[node name="Prop143" type="MeshInstance3D" parent="."]
+position=Vector3(-17.46443,3.11480,-15.40980)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(4.05867,5.00255,4.05867)
+mesh=SubResource("mesh2")
+[node name="Prop144" type="MeshInstance3D" parent="."]
+position=Vector3(-17.46443,5.09694,-15.40980)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.35077,5.00255,3.35077)
+mesh=SubResource("mesh2")
+[node name="Prop145" type="MeshInstance3D" parent="."]
+position=Vector3(-17.46443,7.07908,-15.40980)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.64286,5.00255,2.64286)
+mesh=SubResource("mesh2")
+[node name="Prop146" type="MeshInstance3D" parent="."]
+position=Vector3(-2.10259,2.75514,-18.80439)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.21000,5.51028,0.21000)
+mesh=SubResource("mesh1")
+[node name="Prop147" type="MeshInstance3D" parent="."]
+position=Vector3(-2.10259,2.59771,-18.80439)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.38489,4.17207,3.38489)
+mesh=SubResource("mesh2")
+[node name="Prop148" type="MeshInstance3D" parent="."]
+position=Vector3(-2.10259,4.25079,-18.80439)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.79450,4.17207,2.79450)
+mesh=SubResource("mesh2")
+[node name="Prop149" type="MeshInstance3D" parent="."]
+position=Vector3(-2.10259,5.90388,-18.80439)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.20411,4.17207,2.20411)
+mesh=SubResource("mesh2")
+[node name="Prop150" type="MeshInstance3D" parent="."]
+position=Vector3(-5.15379,1.60957,-29.10741)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.21000,3.21914,0.21000)
+mesh=SubResource("mesh1")
+[node name="Prop151" type="MeshInstance3D" parent="."]
+position=Vector3(-5.15379,1.51759,-29.10741)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(1.97747,2.43735,1.97747)
+mesh=SubResource("mesh2")
+[node name="Prop152" type="MeshInstance3D" parent="."]
+position=Vector3(-5.15379,2.48333,-29.10741)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(1.63256,2.43735,1.63256)
+mesh=SubResource("mesh2")
+[node name="Prop153" type="MeshInstance3D" parent="."]
+position=Vector3(-5.15379,3.44908,-29.10741)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(1.28766,2.43735,1.28766)
+mesh=SubResource("mesh2")
+[node name="Prop154" type="MeshInstance3D" parent="."]
+position=Vector3(19.91688,2.54284,-19.06204)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.21000,5.08567,0.21000)
+mesh=SubResource("mesh1")
+[node name="Prop155" type="MeshInstance3D" parent="."]
+position=Vector3(19.91688,2.39753,-19.06204)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.12406,3.85058,3.12406)
+mesh=SubResource("mesh2")
+[node name="Prop156" type="MeshInstance3D" parent="."]
+position=Vector3(19.91688,3.92323,-19.06204)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.57916,3.85058,2.57916)
+mesh=SubResource("mesh2")
+[node name="Prop157" type="MeshInstance3D" parent="."]
+position=Vector3(19.91688,5.44894,-19.06204)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.03427,3.85058,2.03427)
+mesh=SubResource("mesh2")
+[node name="Prop158" type="MeshInstance3D" parent="."]
+position=Vector3(-23.81510,3.57884,-31.84629)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.21000,7.15767,0.21000)
+mesh=SubResource("mesh1")
+[node name="Prop159" type="MeshInstance3D" parent="."]
+position=Vector3(-23.81510,3.37433,-31.84629)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(4.39685,5.41938,4.39685)
+mesh=SubResource("mesh2")
+[node name="Prop160" type="MeshInstance3D" parent="."]
+position=Vector3(-23.81510,5.52163,-31.84629)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.62996,5.41938,3.62996)
+mesh=SubResource("mesh2")
+[node name="Prop161" type="MeshInstance3D" parent="."]
+position=Vector3(-23.81510,7.66893,-31.84629)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.86307,5.41938,2.86307)
+mesh=SubResource("mesh2")
+[node name="Prop162" type="MeshInstance3D" parent="."]
+position=Vector3(0.14751,3.08572,-14.33873)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.21000,6.17143,0.21000)
+mesh=SubResource("mesh1")
+[node name="Prop163" type="MeshInstance3D" parent="."]
+position=Vector3(0.14751,2.90939,-14.33873)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.79102,4.67266,3.79102)
+mesh=SubResource("mesh2")
+[node name="Prop164" type="MeshInstance3D" parent="."]
+position=Vector3(0.14751,4.76082,-14.33873)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.12980,4.67266,3.12980)
+mesh=SubResource("mesh2")
+[node name="Prop165" type="MeshInstance3D" parent="."]
+position=Vector3(0.14751,6.61225,-14.33873)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.46857,4.67266,2.46857)
+mesh=SubResource("mesh2")
+[node name="Prop166" type="MeshInstance3D" parent="."]
+position=Vector3(8.56461,2.71817,-12.17067)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.21000,5.43633,0.21000)
+mesh=SubResource("mesh1")
+[node name="Prop167" type="MeshInstance3D" parent="."]
+position=Vector3(8.56461,2.56284,-12.17067)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.33946,4.11608,3.33946)
+mesh=SubResource("mesh2")
+[node name="Prop168" type="MeshInstance3D" parent="."]
+position=Vector3(8.56461,4.19374,-12.17067)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.75700,4.11608,2.75700)
+mesh=SubResource("mesh2")
+[node name="Prop169" type="MeshInstance3D" parent="."]
+position=Vector3(8.56461,5.82464,-12.17067)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.17453,4.11608,2.17453)
+mesh=SubResource("mesh2")
+[node name="Prop170" type="MeshInstance3D" parent="."]
+position=Vector3(25.45323,1.84152,-16.96827)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.21000,3.68303,0.21000)
+mesh=SubResource("mesh1")
+[node name="Prop171" type="MeshInstance3D" parent="."]
+position=Vector3(25.45323,1.73629,-16.96827)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.26243,2.78858,2.26243)
+mesh=SubResource("mesh2")
+[node name="Prop172" type="MeshInstance3D" parent="."]
+position=Vector3(25.45323,2.84120,-16.96827)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(1.86782,2.78858,1.86782)
+mesh=SubResource("mesh2")
+[node name="Prop173" type="MeshInstance3D" parent="."]
+position=Vector3(25.45323,3.94611,-16.96827)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(1.47321,2.78858,1.47321)
+mesh=SubResource("mesh2")
+[node name="Prop174" type="MeshInstance3D" parent="."]
+position=Vector3(18.53164,3.59351,-16.16927)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.21000,7.18702,0.21000)
+mesh=SubResource("mesh1")
+[node name="Prop175" type="MeshInstance3D" parent="."]
+position=Vector3(18.53164,3.38817,-16.16927)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(4.41488,5.44160,4.41488)
+mesh=SubResource("mesh2")
+[node name="Prop176" type="MeshInstance3D" parent="."]
+position=Vector3(18.53164,5.54427,-16.16927)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.64485,5.44160,3.64485)
+mesh=SubResource("mesh2")
+[node name="Prop177" type="MeshInstance3D" parent="."]
+position=Vector3(18.53164,7.70038,-16.16927)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.87481,5.44160,2.87481)
+mesh=SubResource("mesh2")
+[node name="Prop178" type="MeshInstance3D" parent="."]
+position=Vector3(5.79911,2.87605,-6.57831)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.21000,5.75209,0.21000)
+mesh=SubResource("mesh1")
+[node name="Prop179" type="MeshInstance3D" parent="."]
+position=Vector3(5.79911,2.71170,-6.57831)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.53343,4.35516,3.53343)
+mesh=SubResource("mesh2")
+[node name="Prop180" type="MeshInstance3D" parent="."]
+position=Vector3(5.79911,4.43733,-6.57831)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.91713,4.35516,2.91713)
+mesh=SubResource("mesh2")
+[node name="Prop181" type="MeshInstance3D" parent="."]
+position=Vector3(5.79911,6.16296,-6.57831)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.30084,4.35516,2.30084)
+mesh=SubResource("mesh2")
+[node name="Prop182" type="MeshInstance3D" parent="."]
+position=Vector3(-17.77871,3.04284,-18.73691)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.21000,6.08569,0.21000)
+mesh=SubResource("mesh1")
+[node name="Prop183" type="MeshInstance3D" parent="."]
+position=Vector3(-17.77871,2.86897,-18.73691)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.73835,4.60774,3.73835)
+mesh=SubResource("mesh2")
+[node name="Prop184" type="MeshInstance3D" parent="."]
+position=Vector3(-17.77871,4.69467,-18.73691)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.08631,4.60774,3.08631)
+mesh=SubResource("mesh2")
+[node name="Prop185" type="MeshInstance3D" parent="."]
+position=Vector3(-17.77871,6.52038,-18.73691)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.43428,4.60774,2.43428)
+mesh=SubResource("mesh2")
+[node name="Prop186" type="MeshInstance3D" parent="."]
+position=Vector3(-21.99242,1.54195,-29.30891)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.21000,3.08390,0.21000)
+mesh=SubResource("mesh1")
+[node name="Prop187" type="MeshInstance3D" parent="."]
+position=Vector3(-21.99242,1.45384,-29.30891)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(1.89439,2.33495,1.89439)
+mesh=SubResource("mesh2")
+[node name="Prop188" type="MeshInstance3D" parent="."]
+position=Vector3(-21.99242,2.37901,-29.30891)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(1.56398,2.33495,1.56398)
+mesh=SubResource("mesh2")
+[node name="Prop189" type="MeshInstance3D" parent="."]
+position=Vector3(-21.99242,3.30418,-29.30891)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(1.23356,2.33495,1.23356)
+mesh=SubResource("mesh2")
+[node name="Prop190" type="MeshInstance3D" parent="."]
+position=Vector3(0.47694,1.88613,-9.06633)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.21000,3.77226,0.21000)
+mesh=SubResource("mesh1")
+[node name="Prop191" type="MeshInstance3D" parent="."]
+position=Vector3(0.47694,1.77835,-9.06633)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.31725,2.85614,2.31725)
+mesh=SubResource("mesh2")
+[node name="Prop192" type="MeshInstance3D" parent="."]
+position=Vector3(0.47694,2.91003,-9.06633)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(1.91307,2.85614,1.91307)
+mesh=SubResource("mesh2")
+[node name="Prop193" type="MeshInstance3D" parent="."]
+position=Vector3(0.47694,4.04171,-9.06633)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(1.50890,2.85614,1.50890)
+mesh=SubResource("mesh2")
+[node name="Prop194" type="MeshInstance3D" parent="."]
+position=Vector3(-3.78808,2.61295,-27.46617)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.21000,5.22590,0.21000)
+mesh=SubResource("mesh1")
+[node name="Prop195" type="MeshInstance3D" parent="."]
+position=Vector3(-3.78808,2.46364,-27.46617)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.21019,3.95675,3.21019)
+mesh=SubResource("mesh2")
+[node name="Prop196" type="MeshInstance3D" parent="."]
+position=Vector3(-3.78808,4.03141,-27.46617)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.65028,3.95675,2.65028)
+mesh=SubResource("mesh2")
+[node name="Prop197" type="MeshInstance3D" parent="."]
+position=Vector3(-3.78808,5.59918,-27.46617)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.09036,3.95675,2.09036)
+mesh=SubResource("mesh2")
+[node name="Prop198" type="MeshInstance3D" parent="."]
+position=Vector3(-8.24685,2.79802,-27.71666)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.21000,5.59603,0.21000)
+mesh=SubResource("mesh1")
+[node name="Prop199" type="MeshInstance3D" parent="."]
+position=Vector3(-8.24685,2.63813,-27.71666)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.43756,4.23699,3.43756)
+mesh=SubResource("mesh2")
+[node name="Prop200" type="MeshInstance3D" parent="."]
+position=Vector3(-8.24685,4.31694,-27.71666)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.83799,4.23699,2.83799)
+mesh=SubResource("mesh2")
+[node name="Prop201" type="MeshInstance3D" parent="."]
+position=Vector3(-8.24685,5.99575,-27.71666)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.23841,4.23699,2.23841)
+mesh=SubResource("mesh2")
+[node name="Prop202" type="MeshInstance3D" parent="."]
+position=Vector3(12.66955,1.48154,-10.79412)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.21000,2.96308,0.21000)
+mesh=SubResource("mesh1")
+[node name="Prop203" type="MeshInstance3D" parent="."]
+position=Vector3(12.66955,1.39688,-10.79412)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(1.82018,2.24347,1.82018)
+mesh=SubResource("mesh2")
+[node name="Prop204" type="MeshInstance3D" parent="."]
+position=Vector3(12.66955,2.28580,-10.79412)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(1.50270,2.24347,1.50270)
+mesh=SubResource("mesh2")
+[node name="Prop205" type="MeshInstance3D" parent="."]
+position=Vector3(12.66955,3.17473,-10.79412)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(1.18523,2.24347,1.18523)
+mesh=SubResource("mesh2")
+[node name="Prop206" type="MeshInstance3D" parent="."]
+position=Vector3(-18.70454,2.20506,-28.72773)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.21000,4.41012,0.21000)
+mesh=SubResource("mesh1")
+[node name="Prop207" type="MeshInstance3D" parent="."]
+position=Vector3(-18.70454,2.07906,-28.72773)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.70907,3.33909,2.70907)
+mesh=SubResource("mesh2")
+[node name="Prop208" type="MeshInstance3D" parent="."]
+position=Vector3(-18.70454,3.40209,-28.72773)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.23656,3.33909,2.23656)
+mesh=SubResource("mesh2")
+[node name="Prop209" type="MeshInstance3D" parent="."]
+position=Vector3(-18.70454,4.72513,-28.72773)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(1.76405,3.33909,1.76405)
+mesh=SubResource("mesh2")
+[node name="Prop210" type="MeshInstance3D" parent="."]
+position=Vector3(-15.95125,2.79443,-30.91212)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.21000,5.58886,0.21000)
+mesh=SubResource("mesh1")
+[node name="Prop211" type="MeshInstance3D" parent="."]
+position=Vector3(-15.95125,2.63475,-30.91212)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.43315,4.23156,3.43315)
+mesh=SubResource("mesh2")
+[node name="Prop212" type="MeshInstance3D" parent="."]
+position=Vector3(-15.95125,4.31140,-30.91212)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.83435,4.23156,2.83435)
+mesh=SubResource("mesh2")
+[node name="Prop213" type="MeshInstance3D" parent="."]
+position=Vector3(-15.95125,5.98806,-30.91212)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.23554,4.23156,2.23554)
+mesh=SubResource("mesh2")
+[node name="Prop214" type="MeshInstance3D" parent="."]
+position=Vector3(-23.64317,4.02037,-15.70851)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.21000,8.04074,0.21000)
+mesh=SubResource("mesh1")
+[node name="Prop215" type="MeshInstance3D" parent="."]
+position=Vector3(-23.64317,3.79063,-15.70851)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(4.93931,6.08799,4.93931)
+mesh=SubResource("mesh2")
+[node name="Prop216" type="MeshInstance3D" parent="."]
+position=Vector3(-23.64317,6.20285,-15.70851)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(4.07780,6.08799,4.07780)
+mesh=SubResource("mesh2")
+[node name="Prop217" type="MeshInstance3D" parent="."]
+position=Vector3(-23.64317,8.61508,-15.70851)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.21629,6.08799,3.21629)
+mesh=SubResource("mesh2")
+[node name="Prop218" type="MeshInstance3D" parent="."]
+position=Vector3(11.63016,3.62161,-10.18743)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.21000,7.24323,0.21000)
+mesh=SubResource("mesh1")
+[node name="Prop219" type="MeshInstance3D" parent="."]
+position=Vector3(11.63016,3.41466,-10.18743)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(4.44941,5.48416,4.44941)
+mesh=SubResource("mesh2")
+[node name="Prop220" type="MeshInstance3D" parent="."]
+position=Vector3(11.63016,5.58763,-10.18743)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.67335,5.48416,3.67335)
+mesh=SubResource("mesh2")
+[node name="Prop221" type="MeshInstance3D" parent="."]
+position=Vector3(11.63016,7.76060,-10.18743)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.89729,5.48416,2.89729)
+mesh=SubResource("mesh2")
+[node name="Prop222" type="MeshInstance3D" parent="."]
+position=Vector3(-0.58124,1.95639,-19.73129)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.21000,3.91279,0.21000)
+mesh=SubResource("mesh1")
+[node name="Prop223" type="MeshInstance3D" parent="."]
+position=Vector3(-0.58124,1.84460,-19.73129)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.40357,2.96254,2.40357)
+mesh=SubResource("mesh2")
+[node name="Prop224" type="MeshInstance3D" parent="."]
+position=Vector3(-0.58124,3.01844,-19.73129)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(1.98434,2.96254,1.98434)
+mesh=SubResource("mesh2")
+[node name="Prop225" type="MeshInstance3D" parent="."]
+position=Vector3(-0.58124,4.19227,-19.73129)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(1.56511,2.96254,1.56511)
+mesh=SubResource("mesh2")
+[node name="Prop226" type="MeshInstance3D" parent="."]
+position=Vector3(-2.43210,1.49593,-21.66154)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.21000,2.99186,0.21000)
+mesh=SubResource("mesh1")
+[node name="Prop227" type="MeshInstance3D" parent="."]
+position=Vector3(-2.43210,1.41045,-21.66154)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(1.83786,2.26527,1.83786)
+mesh=SubResource("mesh2")
+[node name="Prop228" type="MeshInstance3D" parent="."]
+position=Vector3(-2.43210,2.30801,-21.66154)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(1.51730,2.26527,1.51730)
+mesh=SubResource("mesh2")
+[node name="Prop229" type="MeshInstance3D" parent="."]
+position=Vector3(-2.43210,3.20557,-21.66154)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(1.19674,2.26527,1.19674)
+mesh=SubResource("mesh2")
+[node name="Prop230" type="MeshInstance3D" parent="."]
+position=Vector3(-18.12865,2.15857,-25.25668)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.21000,4.31715,0.21000)
+mesh=SubResource("mesh1")
+[node name="Prop231" type="MeshInstance3D" parent="."]
+position=Vector3(-18.12865,2.03523,-25.25668)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.65196,3.26870,2.65196)
+mesh=SubResource("mesh2")
+[node name="Prop232" type="MeshInstance3D" parent="."]
+position=Vector3(-18.12865,3.33037,-25.25668)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.18941,3.26870,2.18941)
+mesh=SubResource("mesh2")
+[node name="Prop233" type="MeshInstance3D" parent="."]
+position=Vector3(-18.12865,4.62551,-25.25668)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(1.72686,3.26870,1.72686)
+mesh=SubResource("mesh2")
+[node name="Prop234" type="MeshInstance3D" parent="."]
+position=Vector3(-20.90958,2.93852,-16.66437)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.21000,5.87703,0.21000)
+mesh=SubResource("mesh1")
+[node name="Prop235" type="MeshInstance3D" parent="."]
+position=Vector3(-20.90958,2.77060,-16.66437)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.61018,4.44975,3.61018)
+mesh=SubResource("mesh2")
+[node name="Prop236" type="MeshInstance3D" parent="."]
+position=Vector3(-20.90958,4.53371,-16.66437)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.98050,4.44975,2.98050)
+mesh=SubResource("mesh2")
+[node name="Prop237" type="MeshInstance3D" parent="."]
+position=Vector3(-20.90958,6.29682,-16.66437)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.35081,4.44975,2.35081)
+mesh=SubResource("mesh2")
+[node name="Prop238" type="MeshInstance3D" parent="."]
+position=Vector3(-11.72855,2.02230,-19.06832)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.21000,4.04460,0.21000)
+mesh=SubResource("mesh1")
+[node name="Prop239" type="MeshInstance3D" parent="."]
+position=Vector3(-11.72855,1.90674,-19.06832)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.48454,3.06234,2.48454)
+mesh=SubResource("mesh2")
+[node name="Prop240" type="MeshInstance3D" parent="."]
+position=Vector3(-11.72855,3.12012,-19.06832)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.05119,3.06234,2.05119)
+mesh=SubResource("mesh2")
+[node name="Prop241" type="MeshInstance3D" parent="."]
+position=Vector3(-11.72855,4.33350,-19.06832)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(1.61784,3.06234,1.61784)
+mesh=SubResource("mesh2")
+[node name="Prop242" type="MeshInstance3D" parent="."]
+position=Vector3(-4.36510,2.61556,-6.77287)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.21000,5.23112,0.21000)
+mesh=SubResource("mesh1")
+[node name="Prop243" type="MeshInstance3D" parent="."]
+position=Vector3(-4.36510,2.46610,-6.77287)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.21340,3.96071,3.21340)
+mesh=SubResource("mesh2")
+[node name="Prop244" type="MeshInstance3D" parent="."]
+position=Vector3(-4.36510,4.03544,-6.77287)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.65293,3.96071,2.65293)
+mesh=SubResource("mesh2")
+[node name="Prop245" type="MeshInstance3D" parent="."]
+position=Vector3(-4.36510,5.60477,-6.77287)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.09245,3.96071,2.09245)
+mesh=SubResource("mesh2")
+[node name="Prop246" type="MeshInstance3D" parent="."]
+position=Vector3(-5.21433,2.48257,-10.21983)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.21000,4.96513,0.21000)
+mesh=SubResource("mesh1")
+[node name="Prop247" type="MeshInstance3D" parent="."]
+position=Vector3(-5.21433,2.34070,-10.21983)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.05001,3.75931,3.05001)
+mesh=SubResource("mesh2")
+[node name="Prop248" type="MeshInstance3D" parent="."]
+position=Vector3(-5.21433,3.83024,-10.21983)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.51803,3.75931,2.51803)
+mesh=SubResource("mesh2")
+[node name="Prop249" type="MeshInstance3D" parent="."]
+position=Vector3(-5.21433,5.31978,-10.21983)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(1.98605,3.75931,1.98605)
+mesh=SubResource("mesh2")
+[node name="Prop250" type="MeshInstance3D" parent="."]
+position=Vector3(0.78122,3.23191,-12.10980)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.21000,6.46381,0.21000)
+mesh=SubResource("mesh1")
+[node name="Prop251" type="MeshInstance3D" parent="."]
+position=Vector3(0.78122,3.04723,-12.10980)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.97063,4.89403,3.97063)
+mesh=SubResource("mesh2")
+[node name="Prop252" type="MeshInstance3D" parent="."]
+position=Vector3(0.78122,4.98637,-12.10980)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.27808,4.89403,3.27808)
+mesh=SubResource("mesh2")
+[node name="Prop253" type="MeshInstance3D" parent="."]
+position=Vector3(0.78122,6.92551,-12.10980)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.58553,4.89403,2.58553)
+mesh=SubResource("mesh2")
+[node name="Prop254" type="MeshInstance3D" parent="."]
+position=Vector3(27.27395,3.18702,-12.89215)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.21000,6.37404,0.21000)
+mesh=SubResource("mesh1")
+[node name="Prop255" type="MeshInstance3D" parent="."]
+position=Vector3(27.27395,3.00491,-12.89215)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.91548,4.82606,3.91548)
+mesh=SubResource("mesh2")
+[node name="Prop256" type="MeshInstance3D" parent="."]
+position=Vector3(27.27395,4.91712,-12.89215)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.23255,4.82606,3.23255)
+mesh=SubResource("mesh2")
+[node name="Prop257" type="MeshInstance3D" parent="."]
+position=Vector3(27.27395,6.82933,-12.89215)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.54962,4.82606,2.54962)
+mesh=SubResource("mesh2")
+[node name="Prop258" type="MeshInstance3D" parent="."]
+position=Vector3(6.34110,3.03443,-16.03869)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.21000,6.06887,0.21000)
+mesh=SubResource("mesh1")
+[node name="Prop259" type="MeshInstance3D" parent="."]
+position=Vector3(6.34110,2.86104,-16.03869)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.72802,4.59500,3.72802)
+mesh=SubResource("mesh2")
+[node name="Prop260" type="MeshInstance3D" parent="."]
+position=Vector3(6.34110,4.68170,-16.03869)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.07778,4.59500,3.07778)
+mesh=SubResource("mesh2")
+[node name="Prop261" type="MeshInstance3D" parent="."]
+position=Vector3(6.34110,6.50236,-16.03869)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.42755,4.59500,2.42755)
+mesh=SubResource("mesh2")
+[node name="Prop262" type="MeshInstance3D" parent="."]
+position=Vector3(11.59415,2.64178,-7.22145)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.21000,5.28356,0.21000)
+mesh=SubResource("mesh1")
+[node name="Prop263" type="MeshInstance3D" parent="."]
+position=Vector3(11.59415,2.49082,-7.22145)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.24561,4.00041,3.24561)
+mesh=SubResource("mesh2")
+[node name="Prop264" type="MeshInstance3D" parent="."]
+position=Vector3(11.59415,4.07589,-7.22145)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.67952,4.00041,2.67952)
+mesh=SubResource("mesh2")
+[node name="Prop265" type="MeshInstance3D" parent="."]
+position=Vector3(11.59415,5.66096,-7.22145)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.11342,4.00041,2.11342)
+mesh=SubResource("mesh2")
+[node name="Prop266" type="MeshInstance3D" parent="."]
+position=Vector3(26.71336,1.50615,-10.18634)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.21000,3.01230,0.21000)
+mesh=SubResource("mesh1")
+[node name="Prop267" type="MeshInstance3D" parent="."]
+position=Vector3(26.71336,1.42008,-10.18634)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(1.85041,2.28074,1.85041)
+mesh=SubResource("mesh2")
+[node name="Prop268" type="MeshInstance3D" parent="."]
+position=Vector3(26.71336,2.32377,-10.18634)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(1.52767,2.28074,1.52767)
+mesh=SubResource("mesh2")
+[node name="Prop269" type="MeshInstance3D" parent="."]
+position=Vector3(26.71336,3.22746,-10.18634)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(1.20492,2.28074,1.20492)
+mesh=SubResource("mesh2")
+[node name="Prop270" type="MeshInstance3D" parent="."]
+position=Vector3(-22.47626,3.60848,-11.60939)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.21000,7.21696,0.21000)
+mesh=SubResource("mesh1")
+[node name="Prop271" type="MeshInstance3D" parent="."]
+position=Vector3(-22.47626,3.40228,-11.60939)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(4.43327,5.46427,4.43327)
+mesh=SubResource("mesh2")
+[node name="Prop272" type="MeshInstance3D" parent="."]
+position=Vector3(-22.47626,5.56737,-11.60939)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.66003,5.46427,3.66003)
+mesh=SubResource("mesh2")
+[node name="Prop273" type="MeshInstance3D" parent="."]
+position=Vector3(-22.47626,7.73245,-11.60939)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.88678,5.46427,2.88678)
+mesh=SubResource("mesh2")
+[node name="Prop274" type="MeshInstance3D" parent="."]
+position=Vector3(15.57354,2.36528,-28.55690)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.21000,4.73055,0.21000)
+mesh=SubResource("mesh1")
+[node name="Prop275" type="MeshInstance3D" parent="."]
+position=Vector3(15.57354,2.23012,-28.55690)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.90591,3.58170,2.90591)
+mesh=SubResource("mesh2")
+[node name="Prop276" type="MeshInstance3D" parent="."]
+position=Vector3(15.57354,3.64928,-28.55690)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.39907,3.58170,2.39907)
+mesh=SubResource("mesh2")
+[node name="Prop277" type="MeshInstance3D" parent="."]
+position=Vector3(15.57354,5.06845,-28.55690)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(1.89222,3.58170,1.89222)
+mesh=SubResource("mesh2")
+[node name="Prop278" type="MeshInstance3D" parent="."]
+position=Vector3(-12.75958,3.25092,-27.52882)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.21000,6.50185,0.21000)
+mesh=SubResource("mesh1")
+[node name="Prop279" type="MeshInstance3D" parent="."]
+position=Vector3(-12.75958,3.06516,-27.52882)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.99399,4.92283,3.99399)
+mesh=SubResource("mesh2")
+[node name="Prop280" type="MeshInstance3D" parent="."]
+position=Vector3(-12.75958,5.01571,-27.52882)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.29737,4.92283,3.29737)
+mesh=SubResource("mesh2")
+[node name="Prop281" type="MeshInstance3D" parent="."]
+position=Vector3(-12.75958,6.96627,-27.52882)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.60074,4.92283,2.60074)
+mesh=SubResource("mesh2")
+[node name="Prop282" type="MeshInstance3D" parent="."]
+position=Vector3(-2.77886,0.00000,-0.78748)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.00000,2.64416,3.00000)
+mesh=SubResource("mesh3")
+[node name="Prop283" type="MeshInstance3D" parent="."]
+position=Vector3(-2.77886,0.86376,-0.78748)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.92000,1.11055,2.97000)
+mesh=SubResource("mesh4")
+[node name="Prop284" type="MeshInstance3D" parent="."]
+position=Vector3(-4.59764,0.00000,-0.34834)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.00000,3.56525,3.00000)
+mesh=SubResource("mesh3")
+[node name="Prop285" type="MeshInstance3D" parent="."]
+position=Vector3(-4.59764,1.16465,-0.34834)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.92000,1.49741,2.97000)
+mesh=SubResource("mesh4")
+[node name="Prop286" type="MeshInstance3D" parent="."]
+position=Vector3(-4.15682,0.00000,2.29855)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.00000,2.72665,3.00000)
+mesh=SubResource("mesh3")
+[node name="Prop287" type="MeshInstance3D" parent="."]
+position=Vector3(-4.15682,0.89071,2.29855)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.92000,1.14519,2.97000)
+mesh=SubResource("mesh4")
+[node name="Prop288" type="MeshInstance3D" parent="."]
+position=Vector3(-3.21736,0.00000,1.66026)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.00000,3.06670,3.00000)
+mesh=SubResource("mesh3")
+[node name="Prop289" type="MeshInstance3D" parent="."]
+position=Vector3(-3.21736,1.00179,1.66026)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.92000,1.28801,2.97000)
+mesh=SubResource("mesh4")
+[node name="Prop290" type="MeshInstance3D" parent="."]
+position=Vector3(-3.94937,0.00000,-3.34303)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.00000,3.77944,3.00000)
+mesh=SubResource("mesh3")
+[node name="Prop291" type="MeshInstance3D" parent="."]
+position=Vector3(-3.94937,1.23462,-3.34303)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.92000,1.58736,2.97000)
+mesh=SubResource("mesh4")
+[node name="Prop292" type="MeshInstance3D" parent="."]
+position=Vector3(-9.92615,0.00000,-0.70845)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.00000,2.11795,3.00000)
+mesh=SubResource("mesh3")
+[node name="Prop293" type="MeshInstance3D" parent="."]
+position=Vector3(-9.92615,0.69186,-0.70845)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.92000,0.88954,2.97000)
+mesh=SubResource("mesh4")
+[node name="Prop294" type="MeshInstance3D" parent="."]
+position=Vector3(-1.79720,0.00000,-2.33534)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.00000,4.00407,3.00000)
+mesh=SubResource("mesh3")
+[node name="Prop295" type="MeshInstance3D" parent="."]
+position=Vector3(-1.79720,1.30800,-2.33534)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.92000,1.68171,2.97000)
+mesh=SubResource("mesh4")
+[node name="Prop296" type="MeshInstance3D" parent="."]
+position=Vector3(-7.85360,0.00000,-0.71930)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.00000,3.41980,3.00000)
+mesh=SubResource("mesh3")
+[node name="Prop297" type="MeshInstance3D" parent="."]
+position=Vector3(-7.85360,1.11714,-0.71930)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.92000,1.43632,2.97000)
+mesh=SubResource("mesh4")
+[node name="Prop298" type="MeshInstance3D" parent="."]
+position=Vector3(-7.81264,0.00000,-2.08344)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.00000,4.29846,3.00000)
+mesh=SubResource("mesh3")
+[node name="Prop299" type="MeshInstance3D" parent="."]
+position=Vector3(-7.81264,1.40416,-2.08344)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.92000,1.80535,2.97000)
+mesh=SubResource("mesh4")
+[node name="Prop300" type="MeshInstance3D" parent="."]
+position=Vector3(-9.41915,0.00000,-1.68530)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.00000,4.10682,3.00000)
+mesh=SubResource("mesh3")
+[node name="Prop301" type="MeshInstance3D" parent="."]
+position=Vector3(-9.41915,1.34156,-1.68530)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.92000,1.72486,2.97000)
+mesh=SubResource("mesh4")
+[node name="Prop302" type="MeshInstance3D" parent="."]
+position=Vector3(-8.22307,0.00000,1.04036)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.00000,3.41438,3.00000)
+mesh=SubResource("mesh3")
+[node name="Prop303" type="MeshInstance3D" parent="."]
+position=Vector3(-8.22307,1.11537,1.04036)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.92000,1.43404,2.97000)
+mesh=SubResource("mesh4")
+[node name="Prop304" type="MeshInstance3D" parent="."]
+position=Vector3(-7.47615,0.00000,0.13051)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.00000,2.34082,3.00000)
+mesh=SubResource("mesh3")
+[node name="Prop305" type="MeshInstance3D" parent="."]
+position=Vector3(-7.47615,0.76467,0.13051)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.92000,0.98314,2.97000)
+mesh=SubResource("mesh4")
+[node name="Prop306" type="MeshInstance3D" parent="."]
+position=Vector3(-2.21686,0.00000,1.87557)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.00000,2.88083,3.00000)
+mesh=SubResource("mesh3")
+[node name="Prop307" type="MeshInstance3D" parent="."]
+position=Vector3(-2.21686,0.94107,1.87557)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.92000,1.20995,2.97000)
+mesh=SubResource("mesh4")
+[node name="Prop308" type="MeshInstance3D" parent="."]
+position=Vector3(-6.34370,0.00000,-1.61011)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.00000,3.61938,3.00000)
+mesh=SubResource("mesh3")
+[node name="Prop309" type="MeshInstance3D" parent="."]
+position=Vector3(-6.34370,1.18233,-1.61011)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.92000,1.52014,2.97000)
+mesh=SubResource("mesh4")
+[node name="Prop310" type="MeshInstance3D" parent="."]
+position=Vector3(-9.68885,0.00000,-0.67155)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.00000,4.21853,3.00000)
+mesh=SubResource("mesh3")
+[node name="Prop311" type="MeshInstance3D" parent="."]
+position=Vector3(-9.68885,1.37805,-0.67155)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.92000,1.77178,2.97000)
+mesh=SubResource("mesh4")
+[node name="Prop312" type="MeshInstance3D" parent="."]
+position=Vector3(-10.50786,0.00000,-1.97753)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.00000,4.30827,3.00000)
+mesh=SubResource("mesh3")
+[node name="Prop313" type="MeshInstance3D" parent="."]
+position=Vector3(-10.50786,1.40737,-1.97753)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.92000,1.80947,2.97000)
+mesh=SubResource("mesh4")
+[node name="Prop314" type="MeshInstance3D" parent="."]
+position=Vector3(-6.88348,0.00000,-1.47248)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.00000,4.46132,3.00000)
+mesh=SubResource("mesh3")
+[node name="Prop315" type="MeshInstance3D" parent="."]
+position=Vector3(-6.88348,1.45737,-1.47248)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.92000,1.87376,2.97000)
+mesh=SubResource("mesh4")
+[node name="Prop316" type="MeshInstance3D" parent="."]
+position=Vector3(-2.03498,0.00000,-3.16823)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.00000,1.85830,3.00000)
+mesh=SubResource("mesh3")
+[node name="Prop317" type="MeshInstance3D" parent="."]
+position=Vector3(-2.03498,0.60705,-3.16823)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.92000,0.78049,2.97000)
+mesh=SubResource("mesh4")
+[node name="Prop318" type="MeshInstance3D" parent="."]
+position=Vector3(-5.14785,0.00000,2.01009)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.00000,2.90548,3.00000)
+mesh=SubResource("mesh3")
+[node name="Prop319" type="MeshInstance3D" parent="."]
+position=Vector3(-5.14785,0.94912,2.01009)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.92000,1.22030,2.97000)
+mesh=SubResource("mesh4")
+[node name="Prop320" type="MeshInstance3D" parent="."]
+position=Vector3(-2.65629,0.00000,-0.64269)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.00000,3.50999,3.00000)
+mesh=SubResource("mesh3")
+[node name="Prop321" type="MeshInstance3D" parent="."]
+position=Vector3(-2.65629,1.14660,-0.64269)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.92000,1.47419,2.97000)
+mesh=SubResource("mesh4")
+[node name="Prop322" type="MeshInstance3D" parent="."]
+position=Vector3(-8.18113,0.00000,1.65762)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.00000,4.38695,3.00000)
+mesh=SubResource("mesh3")
+[node name="Prop323" type="MeshInstance3D" parent="."]
+position=Vector3(-8.18113,1.43307,1.65762)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.92000,1.84252,2.97000)
+mesh=SubResource("mesh4")
+[node name="Prop324" type="MeshInstance3D" parent="."]
+position=Vector3(-3.89290,0.00000,-1.49818)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.00000,3.21975,3.00000)
+mesh=SubResource("mesh3")
+[node name="Prop325" type="MeshInstance3D" parent="."]
+position=Vector3(-3.89290,1.05178,-1.49818)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.92000,1.35229,2.97000)
+mesh=SubResource("mesh4")
+[node name="Prop326" type="MeshInstance3D" parent="."]
+position=Vector3(-8.34616,0.00000,-2.38919)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.00000,1.98811,3.00000)
+mesh=SubResource("mesh3")
+[node name="Prop327" type="MeshInstance3D" parent="."]
+position=Vector3(-8.34616,0.64945,-2.38919)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.92000,0.83501,2.97000)
+mesh=SubResource("mesh4")
+[node name="Prop328" type="MeshInstance3D" parent="."]
+position=Vector3(-0.82814,0.00000,-0.55400)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.00000,3.82712,3.00000)
+mesh=SubResource("mesh3")
+[node name="Prop329" type="MeshInstance3D" parent="."]
+position=Vector3(-0.82814,1.25019,-0.55400)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.92000,1.60739,2.97000)
+mesh=SubResource("mesh4")
+[node name="Prop330" type="MeshInstance3D" parent="."]
+position=Vector3(-9.69024,0.00000,2.40853)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.00000,4.23797,3.00000)
+mesh=SubResource("mesh3")
+[node name="Prop331" type="MeshInstance3D" parent="."]
+position=Vector3(-9.69024,1.38440,2.40853)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.92000,1.77995,2.97000)
+mesh=SubResource("mesh4")
+[node name="Prop332" type="MeshInstance3D" parent="."]
+position=Vector3(-5.47154,0.00000,0.79611)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.00000,4.35172,3.00000)
+mesh=SubResource("mesh3")
+[node name="Prop333" type="MeshInstance3D" parent="."]
+position=Vector3(-5.47154,1.42156,0.79611)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.92000,1.82772,2.97000)
+mesh=SubResource("mesh4")
+[node name="Prop334" type="MeshInstance3D" parent="."]
+position=Vector3(-4.30299,0.00000,-1.84489)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.00000,2.26534,3.00000)
+mesh=SubResource("mesh3")
+[node name="Prop335" type="MeshInstance3D" parent="."]
+position=Vector3(-4.30299,0.74001,-1.84489)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.92000,0.95144,2.97000)
+mesh=SubResource("mesh4")
+[node name="Prop336" type="MeshInstance3D" parent="."]
+position=Vector3(-8.44888,0.00000,1.17142)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.00000,1.88130,3.00000)
+mesh=SubResource("mesh3")
+[node name="Prop337" type="MeshInstance3D" parent="."]
+position=Vector3(-8.44888,0.61456,1.17142)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.92000,0.79014,2.97000)
+mesh=SubResource("mesh4")
+[node name="Prop338" type="MeshInstance3D" parent="."]
+position=Vector3(-10.03928,0.00000,-0.86825)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.00000,2.81335,3.00000)
+mesh=SubResource("mesh3")
+[node name="Prop339" type="MeshInstance3D" parent="."]
+position=Vector3(-10.03928,0.91903,-0.86825)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.92000,1.18161,2.97000)
+mesh=SubResource("mesh4")
+[node name="Prop340" type="MeshInstance3D" parent="."]
+position=Vector3(-3.15061,0.00000,-0.96380)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.00000,2.70394,3.00000)
+mesh=SubResource("mesh3")
+[node name="Prop341" type="MeshInstance3D" parent="."]
+position=Vector3(-3.15061,0.88329,-0.96380)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.92000,1.13565,2.97000)
+mesh=SubResource("mesh4")
+[node name="Prop342" type="MeshInstance3D" parent="."]
+position=Vector3(-3.83546,0.00000,-0.11052)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.00000,2.97610,3.00000)
+mesh=SubResource("mesh3")
+[node name="Prop343" type="MeshInstance3D" parent="."]
+position=Vector3(-3.83546,0.97219,-0.11052)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.92000,1.24996,2.97000)
+mesh=SubResource("mesh4")
+[node name="Prop344" type="MeshInstance3D" parent="."]
+position=Vector3(-6.90569,0.00000,1.94695)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.00000,4.37314,3.00000)
+mesh=SubResource("mesh3")
+[node name="Prop345" type="MeshInstance3D" parent="."]
+position=Vector3(-6.90569,1.42856,1.94695)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.92000,1.83672,2.97000)
+mesh=SubResource("mesh4")
+[node name="Prop346" type="MeshInstance3D" parent="."]
+position=Vector3(-2.16457,0.00000,-2.37290)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.00000,2.94489,3.00000)
+mesh=SubResource("mesh3")
+[node name="Prop347" type="MeshInstance3D" parent="."]
+position=Vector3(-2.16457,0.96200,-2.37290)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.92000,1.23685,2.97000)
+mesh=SubResource("mesh4")
+[node name="Prop348" type="MeshInstance3D" parent="."]
+position=Vector3(-7.45393,0.00000,1.28645)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.00000,3.20721,3.00000)
+mesh=SubResource("mesh3")
+[node name="Prop349" type="MeshInstance3D" parent="."]
+position=Vector3(-7.45393,1.04769,1.28645)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.92000,1.34703,2.97000)
+mesh=SubResource("mesh4")
+[node name="Prop350" type="MeshInstance3D" parent="."]
+position=Vector3(9.51277,0.00000,-3.02224)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.00000,2.77636,3.00000)
+mesh=SubResource("mesh3")
+[node name="Prop351" type="MeshInstance3D" parent="."]
+position=Vector3(9.51277,0.90694,-3.02224)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.92000,1.16607,2.97000)
+mesh=SubResource("mesh4")
+[node name="Prop352" type="MeshInstance3D" parent="."]
+position=Vector3(7.42335,0.00000,0.35772)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.00000,4.40766,3.00000)
+mesh=SubResource("mesh3")
+[node name="Prop353" type="MeshInstance3D" parent="."]
+position=Vector3(7.42335,1.43984,0.35772)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.92000,1.85122,2.97000)
+mesh=SubResource("mesh4")
+[node name="Prop354" type="MeshInstance3D" parent="."]
+position=Vector3(10.13940,0.00000,0.28363)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.00000,3.03961,3.00000)
+mesh=SubResource("mesh3")
+[node name="Prop355" type="MeshInstance3D" parent="."]
+position=Vector3(10.13940,0.99294,0.28363)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.92000,1.27664,2.97000)
+mesh=SubResource("mesh4")
+[node name="Prop356" type="MeshInstance3D" parent="."]
+position=Vector3(10.17907,0.00000,1.63721)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.00000,1.81972,3.00000)
+mesh=SubResource("mesh3")
+[node name="Prop357" type="MeshInstance3D" parent="."]
+position=Vector3(10.17907,0.59444,1.63721)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.92000,0.76428,2.97000)
+mesh=SubResource("mesh4")
+[node name="Prop358" type="MeshInstance3D" parent="."]
+position=Vector3(11.66726,0.00000,2.24048)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.00000,3.29295,3.00000)
+mesh=SubResource("mesh3")
+[node name="Prop359" type="MeshInstance3D" parent="."]
+position=Vector3(11.66726,1.07570,2.24048)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.92000,1.38304,2.97000)
+mesh=SubResource("mesh4")
+[node name="Prop360" type="MeshInstance3D" parent="."]
+position=Vector3(11.49138,0.00000,1.70760)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.00000,2.60154,3.00000)
+mesh=SubResource("mesh3")
+[node name="Prop361" type="MeshInstance3D" parent="."]
+position=Vector3(11.49138,0.84984,1.70760)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.92000,1.09265,2.97000)
+mesh=SubResource("mesh4")
+[node name="Prop362" type="MeshInstance3D" parent="."]
+position=Vector3(15.30892,0.00000,1.30421)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.00000,4.25323,3.00000)
+mesh=SubResource("mesh3")
+[node name="Prop363" type="MeshInstance3D" parent="."]
+position=Vector3(15.30892,1.38939,1.30421)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.92000,1.78636,2.97000)
+mesh=SubResource("mesh4")
+[node name="Prop364" type="MeshInstance3D" parent="."]
+position=Vector3(9.14200,0.00000,2.26472)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.00000,4.45993,3.00000)
+mesh=SubResource("mesh3")
+[node name="Prop365" type="MeshInstance3D" parent="."]
+position=Vector3(9.14200,1.45691,2.26472)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.92000,1.87317,2.97000)
+mesh=SubResource("mesh4")
+[node name="Prop366" type="MeshInstance3D" parent="."]
+position=Vector3(13.02697,0.00000,2.66885)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.00000,3.41175,3.00000)
+mesh=SubResource("mesh3")
+[node name="Prop367" type="MeshInstance3D" parent="."]
+position=Vector3(13.02697,1.11450,2.66885)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.92000,1.43293,2.97000)
+mesh=SubResource("mesh4")
+[node name="Prop368" type="MeshInstance3D" parent="."]
+position=Vector3(11.48509,0.00000,-2.78042)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.00000,3.98631,3.00000)
+mesh=SubResource("mesh3")
+[node name="Prop369" type="MeshInstance3D" parent="."]
+position=Vector3(11.48509,1.30220,-2.78042)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.92000,1.67425,2.97000)
+mesh=SubResource("mesh4")
+[node name="Prop370" type="MeshInstance3D" parent="."]
+position=Vector3(13.44372,0.00000,2.20018)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.00000,4.42484,3.00000)
+mesh=SubResource("mesh3")
+[node name="Prop371" type="MeshInstance3D" parent="."]
+position=Vector3(13.44372,1.44545,2.20018)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.92000,1.85843,2.97000)
+mesh=SubResource("mesh4")
+[node name="Prop372" type="MeshInstance3D" parent="."]
+position=Vector3(13.99037,0.00000,-0.83940)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.00000,4.61474,3.00000)
+mesh=SubResource("mesh3")
+[node name="Prop373" type="MeshInstance3D" parent="."]
+position=Vector3(13.99037,1.50748,-0.83940)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.92000,1.93819,2.97000)
+mesh=SubResource("mesh4")
+[node name="Prop374" type="MeshInstance3D" parent="."]
+position=Vector3(15.42943,0.00000,-2.69034)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.00000,2.07392,3.00000)
+mesh=SubResource("mesh3")
+[node name="Prop375" type="MeshInstance3D" parent="."]
+position=Vector3(15.42943,0.67748,-2.69034)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.92000,0.87105,2.97000)
+mesh=SubResource("mesh4")
+[node name="Prop376" type="MeshInstance3D" parent="."]
+position=Vector3(16.47512,0.00000,1.09076)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.00000,3.66110,3.00000)
+mesh=SubResource("mesh3")
+[node name="Prop377" type="MeshInstance3D" parent="."]
+position=Vector3(16.47512,1.19596,1.09076)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.92000,1.53766,2.97000)
+mesh=SubResource("mesh4")
+[node name="Prop378" type="MeshInstance3D" parent="."]
+position=Vector3(11.29250,0.00000,-1.27642)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.00000,2.99960,3.00000)
+mesh=SubResource("mesh3")
+[node name="Prop379" type="MeshInstance3D" parent="."]
+position=Vector3(11.29250,0.97987,-1.27642)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.92000,1.25983,2.97000)
+mesh=SubResource("mesh4")
+[node name="Prop380" type="MeshInstance3D" parent="."]
+position=Vector3(9.87620,0.00000,0.30761)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.00000,4.59589,3.00000)
+mesh=SubResource("mesh3")
+[node name="Prop381" type="MeshInstance3D" parent="."]
+position=Vector3(9.87620,1.50133,0.30761)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.92000,1.93028,2.97000)
+mesh=SubResource("mesh4")
+[node name="Prop382" type="MeshInstance3D" parent="."]
+position=Vector3(14.93968,0.00000,2.68416)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.00000,3.70082,3.00000)
+mesh=SubResource("mesh3")
+[node name="Prop383" type="MeshInstance3D" parent="."]
+position=Vector3(14.93968,1.20893,2.68416)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.92000,1.55434,2.97000)
+mesh=SubResource("mesh4")
+[node name="Prop384" type="MeshInstance3D" parent="."]
+position=Vector3(12.64547,0.00000,1.44328)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.00000,3.70317,3.00000)
+mesh=SubResource("mesh3")
+[node name="Prop385" type="MeshInstance3D" parent="."]
+position=Vector3(12.64547,1.20970,1.44328)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.92000,1.55533,2.97000)
+mesh=SubResource("mesh4")
+[node name="Prop386" type="MeshInstance3D" parent="."]
+position=Vector3(9.94552,0.00000,1.90195)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.00000,3.30010,3.00000)
+mesh=SubResource("mesh3")
+[node name="Prop387" type="MeshInstance3D" parent="."]
+position=Vector3(9.94552,1.07803,1.90195)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.92000,1.38604,2.97000)
+mesh=SubResource("mesh4")
+[node name="Prop388" type="MeshInstance3D" parent="."]
+position=Vector3(14.62401,0.00000,1.10337)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.00000,4.35868,3.00000)
+mesh=SubResource("mesh3")
+[node name="Prop389" type="MeshInstance3D" parent="."]
+position=Vector3(14.62401,1.42384,1.10337)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.92000,1.83065,2.97000)
+mesh=SubResource("mesh4")
+[node name="Prop390" type="MeshInstance3D" parent="."]
+position=Vector3(12.22023,0.00000,1.93746)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.00000,3.01176,3.00000)
+mesh=SubResource("mesh3")
+[node name="Prop391" type="MeshInstance3D" parent="."]
+position=Vector3(12.22023,0.98384,1.93746)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.92000,1.26494,2.97000)
+mesh=SubResource("mesh4")
+[node name="Prop392" type="MeshInstance3D" parent="."]
+position=Vector3(15.85564,0.00000,1.75465)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.00000,4.34089,3.00000)
+mesh=SubResource("mesh3")
+[node name="Prop393" type="MeshInstance3D" parent="."]
+position=Vector3(15.85564,1.41802,1.75465)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.92000,1.82317,2.97000)
+mesh=SubResource("mesh4")
+[node name="Prop394" type="MeshInstance3D" parent="."]
+position=Vector3(14.41762,0.00000,1.17105)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.00000,2.56243,3.00000)
+mesh=SubResource("mesh3")
+[node name="Prop395" type="MeshInstance3D" parent="."]
+position=Vector3(14.41762,0.83706,1.17105)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.92000,1.07622,2.97000)
+mesh=SubResource("mesh4")
+[node name="Prop396" type="MeshInstance3D" parent="."]
+position=Vector3(16.56967,0.00000,0.03038)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.00000,2.14406,3.00000)
+mesh=SubResource("mesh3")
+[node name="Prop397" type="MeshInstance3D" parent="."]
+position=Vector3(16.56967,0.70039,0.03038)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.92000,0.90050,2.97000)
+mesh=SubResource("mesh4")
+[node name="Prop398" type="MeshInstance3D" parent="."]
+position=Vector3(14.55277,0.00000,1.72958)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.00000,3.79423,3.00000)
+mesh=SubResource("mesh3")
+[node name="Prop399" type="MeshInstance3D" parent="."]
+position=Vector3(14.55277,1.23945,1.72958)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.92000,1.59358,2.97000)
+mesh=SubResource("mesh4")
+[node name="Prop400" type="MeshInstance3D" parent="."]
+position=Vector3(12.97950,0.00000,1.39766)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.00000,2.75361,3.00000)
+mesh=SubResource("mesh3")
+[node name="Prop401" type="MeshInstance3D" parent="."]
+position=Vector3(12.97950,0.89951,1.39766)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.92000,1.15652,2.97000)
+mesh=SubResource("mesh4")
+[node name="Prop402" type="MeshInstance3D" parent="."]
+position=Vector3(12.99602,0.00000,-3.31831)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.00000,4.07008,3.00000)
+mesh=SubResource("mesh3")
+[node name="Prop403" type="MeshInstance3D" parent="."]
+position=Vector3(12.99602,1.32956,-3.31831)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.92000,1.70944,2.97000)
+mesh=SubResource("mesh4")
+[node name="Prop404" type="MeshInstance3D" parent="."]
+position=Vector3(14.46989,0.00000,-0.70911)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.00000,3.52928,3.00000)
+mesh=SubResource("mesh3")
+[node name="Prop405" type="MeshInstance3D" parent="."]
+position=Vector3(14.46989,1.15290,-0.70911)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.92000,1.48230,2.97000)
+mesh=SubResource("mesh4")
+[node name="Prop406" type="MeshInstance3D" parent="."]
+position=Vector3(11.20306,0.00000,1.30423)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.00000,2.41956,3.00000)
+mesh=SubResource("mesh3")
+[node name="Prop407" type="MeshInstance3D" parent="."]
+position=Vector3(11.20306,0.79039,1.30423)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.92000,1.01621,2.97000)
+mesh=SubResource("mesh4")
+[node name="Prop408" type="MeshInstance3D" parent="."]
+position=Vector3(13.17849,0.00000,0.85376)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.00000,2.76390,3.00000)
+mesh=SubResource("mesh3")
+[node name="Prop409" type="MeshInstance3D" parent="."]
+position=Vector3(13.17849,0.90287,0.85376)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.92000,1.16084,2.97000)
+mesh=SubResource("mesh4")
+[node name="Prop410" type="MeshInstance3D" parent="."]
+position=Vector3(14.18567,0.00000,-3.42999)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.00000,3.37779,3.00000)
+mesh=SubResource("mesh3")
+[node name="Prop411" type="MeshInstance3D" parent="."]
+position=Vector3(14.18567,1.10341,-3.42999)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.92000,1.41867,2.97000)
+mesh=SubResource("mesh4")
+[node name="Prop412" type="MeshInstance3D" parent="."]
+position=Vector3(9.04830,0.00000,-1.56872)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.00000,4.02884,3.00000)
+mesh=SubResource("mesh3")
+[node name="Prop413" type="MeshInstance3D" parent="."]
+position=Vector3(9.04830,1.31609,-1.56872)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.92000,1.69211,2.97000)
+mesh=SubResource("mesh4")
+[node name="Prop414" type="MeshInstance3D" parent="."]
+position=Vector3(16.53404,0.00000,-3.23633)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.00000,4.10232,3.00000)
+mesh=SubResource("mesh3")
+[node name="Prop415" type="MeshInstance3D" parent="."]
+position=Vector3(16.53404,1.34009,-3.23633)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.92000,1.72297,2.97000)
+mesh=SubResource("mesh4")
+[node name="Prop416" type="MeshInstance3D" parent="."]
+position=Vector3(14.50830,0.00000,2.14337)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.00000,3.09281,3.00000)
+mesh=SubResource("mesh3")
+[node name="Prop417" type="MeshInstance3D" parent="."]
+position=Vector3(14.50830,1.01032,2.14337)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.92000,1.29898,2.97000)
+mesh=SubResource("mesh4")
+[node name="Prop418" type="MeshInstance3D" parent="."]
+position=Vector3(3.20000,0.00000,1.00000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.18000,0.09000,0.82000)
+mesh=SubResource("mesh5")
+[node name="Prop419" type="MeshInstance3D" parent="."]
+position=Vector3(1.58000,0.08000,1.00000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.15000,0.19000,0.84000)
+mesh=SubResource("mesh6")
+[node name="Prop420" type="MeshInstance3D" parent="."]
+position=Vector3(4.82000,0.08000,1.00000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.15000,0.19000,0.84000)
+mesh=SubResource("mesh6")
+[node name="Prop421" type="MeshInstance3D" parent="."]
+position=Vector3(3.20000,0.00000,1.86000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.18000,0.09000,0.82000)
+mesh=SubResource("mesh5")
+[node name="Prop422" type="MeshInstance3D" parent="."]
+position=Vector3(1.58000,0.08000,1.86000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.15000,0.19000,0.84000)
+mesh=SubResource("mesh6")
+[node name="Prop423" type="MeshInstance3D" parent="."]
+position=Vector3(4.82000,0.08000,1.86000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.15000,0.19000,0.84000)
+mesh=SubResource("mesh6")
+[node name="Prop424" type="MeshInstance3D" parent="."]
+position=Vector3(3.20000,0.00000,2.72000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.18000,0.09000,0.82000)
+mesh=SubResource("mesh5")
+[node name="Prop425" type="MeshInstance3D" parent="."]
+position=Vector3(1.58000,0.08000,2.72000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.15000,0.19000,0.84000)
+mesh=SubResource("mesh6")
+[node name="Prop426" type="MeshInstance3D" parent="."]
+position=Vector3(1.58000,0.45000,2.72000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.16000,0.85000,0.16000)
+mesh=SubResource("mesh7")
+[node name="Prop427" type="MeshInstance3D" parent="."]
+position=Vector3(1.58000,0.76000,2.72000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.17000,0.13000,0.17000)
+mesh=SubResource("mesh8")
+[node name="Prop428" type="MeshInstance3D" parent="."]
+position=Vector3(1.58000,0.89000,2.72000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.22000,0.04000,0.22000)
+mesh=SubResource("mesh9")
+[node name="Bulb429" type="OmniLight3D" parent="."]
+position=Vector3(1.58000,0.76000,2.72000)
+light_color=Color(1,0.58,0.24,1)
+light_energy=1.5
+omni_range=2
+shadow_enabled=true
+[node name="Prop430" type="MeshInstance3D" parent="."]
+position=Vector3(4.82000,0.08000,2.72000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.15000,0.19000,0.84000)
+mesh=SubResource("mesh6")
+[node name="Prop431" type="MeshInstance3D" parent="."]
+position=Vector3(4.82000,0.45000,2.72000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.16000,0.85000,0.16000)
+mesh=SubResource("mesh7")
+[node name="Prop432" type="MeshInstance3D" parent="."]
+position=Vector3(4.82000,0.76000,2.72000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.17000,0.13000,0.17000)
+mesh=SubResource("mesh8")
+[node name="Prop433" type="MeshInstance3D" parent="."]
+position=Vector3(4.82000,0.89000,2.72000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.22000,0.04000,0.22000)
+mesh=SubResource("mesh9")
+[node name="Bulb434" type="OmniLight3D" parent="."]
+position=Vector3(4.82000,0.76000,2.72000)
+light_color=Color(1,0.58,0.24,1)
+light_energy=1.5
+omni_range=2
+shadow_enabled=true
+[node name="Prop435" type="MeshInstance3D" parent="."]
+position=Vector3(3.20000,0.00000,3.58000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.18000,0.09000,0.82000)
+mesh=SubResource("mesh5")
+[node name="Prop436" type="MeshInstance3D" parent="."]
+position=Vector3(1.58000,0.08000,3.58000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.15000,0.19000,0.84000)
+mesh=SubResource("mesh6")
+[node name="Prop437" type="MeshInstance3D" parent="."]
+position=Vector3(4.82000,0.08000,3.58000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.15000,0.19000,0.84000)
+mesh=SubResource("mesh6")
+[node name="Prop438" type="MeshInstance3D" parent="."]
+position=Vector3(3.20000,0.00000,4.44000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.18000,0.09000,0.82000)
+mesh=SubResource("mesh5")
+[node name="Prop439" type="MeshInstance3D" parent="."]
+position=Vector3(1.58000,0.08000,4.44000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.15000,0.19000,0.84000)
+mesh=SubResource("mesh6")
+[node name="Prop440" type="MeshInstance3D" parent="."]
+position=Vector3(4.82000,0.08000,4.44000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.15000,0.19000,0.84000)
+mesh=SubResource("mesh6")
+[node name="Prop441" type="MeshInstance3D" parent="."]
+position=Vector3(3.20000,0.00000,5.30000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.18000,0.09000,0.82000)
+mesh=SubResource("mesh5")
+[node name="Prop442" type="MeshInstance3D" parent="."]
+position=Vector3(1.58000,0.08000,5.30000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.15000,0.19000,0.84000)
+mesh=SubResource("mesh6")
+[node name="Prop443" type="MeshInstance3D" parent="."]
+position=Vector3(1.58000,0.45000,5.30000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.16000,0.85000,0.16000)
+mesh=SubResource("mesh7")
+[node name="Prop444" type="MeshInstance3D" parent="."]
+position=Vector3(1.58000,0.76000,5.30000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.17000,0.13000,0.17000)
+mesh=SubResource("mesh8")
+[node name="Prop445" type="MeshInstance3D" parent="."]
+position=Vector3(1.58000,0.89000,5.30000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.22000,0.04000,0.22000)
+mesh=SubResource("mesh9")
+[node name="Prop446" type="MeshInstance3D" parent="."]
+position=Vector3(4.82000,0.08000,5.30000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.15000,0.19000,0.84000)
+mesh=SubResource("mesh6")
+[node name="Prop447" type="MeshInstance3D" parent="."]
+position=Vector3(4.82000,0.45000,5.30000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.16000,0.85000,0.16000)
+mesh=SubResource("mesh7")
+[node name="Prop448" type="MeshInstance3D" parent="."]
+position=Vector3(4.82000,0.76000,5.30000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.17000,0.13000,0.17000)
+mesh=SubResource("mesh8")
+[node name="Prop449" type="MeshInstance3D" parent="."]
+position=Vector3(4.82000,0.89000,5.30000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.22000,0.04000,0.22000)
+mesh=SubResource("mesh9")
+[node name="Prop450" type="MeshInstance3D" parent="."]
+position=Vector3(3.20000,0.00000,6.16000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.18000,0.09000,0.82000)
+mesh=SubResource("mesh5")
+[node name="Prop451" type="MeshInstance3D" parent="."]
+position=Vector3(1.58000,0.08000,6.16000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.15000,0.19000,0.84000)
+mesh=SubResource("mesh6")
+[node name="Prop452" type="MeshInstance3D" parent="."]
+position=Vector3(4.82000,0.08000,6.16000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.15000,0.19000,0.84000)
+mesh=SubResource("mesh6")
+[node name="Prop453" type="MeshInstance3D" parent="."]
+position=Vector3(3.20000,0.00000,7.02000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.18000,0.09000,0.82000)
+mesh=SubResource("mesh5")
+[node name="Prop454" type="MeshInstance3D" parent="."]
+position=Vector3(1.58000,0.08000,7.02000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.15000,0.19000,0.84000)
+mesh=SubResource("mesh6")
+[node name="Prop455" type="MeshInstance3D" parent="."]
+position=Vector3(4.82000,0.08000,7.02000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.15000,0.19000,0.84000)
+mesh=SubResource("mesh6")
+[node name="Prop456" type="MeshInstance3D" parent="."]
+position=Vector3(3.20000,0.00000,7.88000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.18000,0.09000,0.82000)
+mesh=SubResource("mesh5")
+[node name="Prop457" type="MeshInstance3D" parent="."]
+position=Vector3(1.58000,0.08000,7.88000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.15000,0.19000,0.84000)
+mesh=SubResource("mesh6")
+[node name="Prop458" type="MeshInstance3D" parent="."]
+position=Vector3(1.58000,0.45000,7.88000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.16000,0.85000,0.16000)
+mesh=SubResource("mesh7")
+[node name="Prop459" type="MeshInstance3D" parent="."]
+position=Vector3(1.58000,0.76000,7.88000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.17000,0.13000,0.17000)
+mesh=SubResource("mesh8")
+[node name="Prop460" type="MeshInstance3D" parent="."]
+position=Vector3(1.58000,0.89000,7.88000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.22000,0.04000,0.22000)
+mesh=SubResource("mesh9")
+[node name="Prop461" type="MeshInstance3D" parent="."]
+position=Vector3(4.82000,0.08000,7.88000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.15000,0.19000,0.84000)
+mesh=SubResource("mesh6")
+[node name="Prop462" type="MeshInstance3D" parent="."]
+position=Vector3(4.82000,0.45000,7.88000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.16000,0.85000,0.16000)
+mesh=SubResource("mesh7")
+[node name="Prop463" type="MeshInstance3D" parent="."]
+position=Vector3(4.82000,0.76000,7.88000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.17000,0.13000,0.17000)
+mesh=SubResource("mesh8")
+[node name="Prop464" type="MeshInstance3D" parent="."]
+position=Vector3(4.82000,0.89000,7.88000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.22000,0.04000,0.22000)
+mesh=SubResource("mesh9")
+[node name="Prop465" type="MeshInstance3D" parent="."]
+position=Vector3(3.20000,0.00000,8.74000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.18000,0.09000,0.82000)
+mesh=SubResource("mesh5")
+[node name="Prop466" type="MeshInstance3D" parent="."]
+position=Vector3(1.58000,0.08000,8.74000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.15000,0.19000,0.84000)
+mesh=SubResource("mesh6")
+[node name="Prop467" type="MeshInstance3D" parent="."]
+position=Vector3(4.82000,0.08000,8.74000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.15000,0.19000,0.84000)
+mesh=SubResource("mesh6")
+[node name="Prop468" type="MeshInstance3D" parent="."]
+position=Vector3(3.20000,0.00000,9.60000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.18000,0.09000,0.82000)
+mesh=SubResource("mesh5")
+[node name="Prop469" type="MeshInstance3D" parent="."]
+position=Vector3(1.58000,0.08000,9.60000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.15000,0.19000,0.84000)
+mesh=SubResource("mesh6")
+[node name="Prop470" type="MeshInstance3D" parent="."]
+position=Vector3(4.82000,0.08000,9.60000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.15000,0.19000,0.84000)
+mesh=SubResource("mesh6")
+[node name="Prop471" type="MeshInstance3D" parent="."]
+position=Vector3(3.20000,0.00000,10.46000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.18000,0.09000,0.82000)
+mesh=SubResource("mesh5")
+[node name="Prop472" type="MeshInstance3D" parent="."]
+position=Vector3(1.58000,0.08000,10.46000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.15000,0.19000,0.84000)
+mesh=SubResource("mesh6")
+[node name="Prop473" type="MeshInstance3D" parent="."]
+position=Vector3(4.82000,0.08000,10.46000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.15000,0.19000,0.84000)
+mesh=SubResource("mesh6")
+[node name="Prop474" type="MeshInstance3D" parent="."]
+position=Vector3(3.20000,1.86000,-1.50000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(7.00000,3.72000,3.00000)
+mesh=SubResource("mesh10")
+[node name="Prop475" type="MeshInstance3D" parent="."]
+position=Vector3(3.20000,3.66000,-1.49000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(7.40000,0.29000,3.65000)
+mesh=SubResource("mesh6")
+[node name="Prop476" type="MeshInstance3D" parent="."]
+position=Vector3(3.20000,3.87000,-1.48000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(7.48000,0.18000,3.70000)
+mesh=SubResource("mesh0")
+[node name="Prop477" type="MeshInstance3D" parent="."]
+position=Vector3(-0.12000,1.73000,0.16000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.29000,3.46000,0.50000)
+mesh=SubResource("mesh6")
+[node name="Prop478" type="MeshInstance3D" parent="."]
+position=Vector3(-0.12000,3.45000,0.18000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.30000,0.09000,0.56000)
+mesh=SubResource("mesh0")
+[node name="Prop479" type="MeshInstance3D" parent="."]
+position=Vector3(0.90000,1.73000,0.16000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.29000,3.46000,0.50000)
+mesh=SubResource("mesh6")
+[node name="Prop480" type="MeshInstance3D" parent="."]
+position=Vector3(0.90000,3.45000,0.18000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.30000,0.09000,0.56000)
+mesh=SubResource("mesh0")
+[node name="Prop481" type="MeshInstance3D" parent="."]
+position=Vector3(5.50000,1.73000,0.16000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.29000,3.46000,0.50000)
+mesh=SubResource("mesh6")
+[node name="Prop482" type="MeshInstance3D" parent="."]
+position=Vector3(5.50000,3.45000,0.18000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.30000,0.09000,0.56000)
+mesh=SubResource("mesh0")
+[node name="Prop483" type="MeshInstance3D" parent="."]
+position=Vector3(6.52000,1.73000,0.16000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.29000,3.46000,0.50000)
+mesh=SubResource("mesh6")
+[node name="Prop484" type="MeshInstance3D" parent="."]
+position=Vector3(6.52000,3.45000,0.18000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.30000,0.09000,0.56000)
+mesh=SubResource("mesh0")
+[node name="Prop485" type="MeshInstance3D" parent="."]
+position=Vector3(3.20000,0.38000,0.01000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(7.00000,0.04500,0.04000)
+mesh=SubResource("mesh6")
+[node name="Prop486" type="MeshInstance3D" parent="."]
+position=Vector3(3.20000,2.95000,0.01000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(7.00000,0.04500,0.04000)
+mesh=SubResource("mesh6")
+[node name="Prop487" type="MeshInstance3D" parent="."]
+position=Vector3(1.44000,1.60000,0.38000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.42000,3.20000,0.84000)
+mesh=SubResource("mesh10")
+[node name="Prop488" type="MeshInstance3D" parent="."]
+position=Vector3(1.44000,1.20000,0.81000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.37000,0.18000,0.04000)
+mesh=SubResource("mesh11")
+[node name="Prop489" type="MeshInstance3D" parent="."]
+position=Vector3(4.96000,1.60000,0.38000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.42000,3.20000,0.84000)
+mesh=SubResource("mesh10")
+[node name="Prop490" type="MeshInstance3D" parent="."]
+position=Vector3(4.96000,1.20000,0.81000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.37000,0.18000,0.04000)
+mesh=SubResource("mesh11")
+[node name="Prop491" type="MeshInstance3D" parent="."]
+position=Vector3(3.20000,3.23000,0.42000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(4.05000,0.27000,1.20000)
+mesh=SubResource("mesh6")
+[node name="Prop492" type="MeshInstance3D" parent="."]
+position=Vector3(3.20000,3.42000,0.42000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(4.14000,0.14000,1.26000)
+mesh=SubResource("mesh0")
+[node name="Prop493" type="MeshInstance3D" parent="."]
+position=Vector3(3.20000,1.45000,0.20000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(3.00000,2.90000,0.39000)
+mesh=SubResource("mesh12")
+[node name="Prop494" type="MeshInstance3D" parent="."]
+position=Vector3(3.20000,1.41000,0.41000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.72000,2.76000,0.04000)
+mesh=SubResource("mesh8")
+[node name="Prop495" type="MeshInstance3D" parent="."]
+position=Vector3(3.15000,1.41000,0.50000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.60000,2.72000,0.13000)
+mesh=SubResource("mesh13")
+[node name="Prop496" type="MeshInstance3D" parent="."]
+position=Vector3(2.05000,1.44000,0.60000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.12000,2.61000,0.12000)
+mesh=SubResource("mesh7")
+[node name="Prop497" type="MeshInstance3D" parent="."]
+position=Vector3(2.05000,0.44000,0.68000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.45000,0.22000,0.18000)
+mesh=SubResource("mesh6")
+[node name="Prop498" type="MeshInstance3D" parent="."]
+position=Vector3(2.05000,2.38000,0.68000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.45000,0.22000,0.18000)
+mesh=SubResource("mesh6")
+[node name="Prop499" type="MeshInstance3D" parent="."]
+position=Vector3(4.25000,1.44000,0.60000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.12000,2.61000,0.12000)
+mesh=SubResource("mesh7")
+[node name="Prop500" type="MeshInstance3D" parent="."]
+position=Vector3(4.25000,0.44000,0.68000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.45000,0.22000,0.18000)
+mesh=SubResource("mesh6")
+[node name="Prop501" type="MeshInstance3D" parent="."]
+position=Vector3(4.25000,2.38000,0.68000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.45000,0.22000,0.18000)
+mesh=SubResource("mesh6")
+[node name="Prop502" type="MeshInstance3D" parent="."]
+position=Vector3(3.15000,0.25000,0.62000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.15000,0.11000,0.11000)
+mesh=SubResource("mesh7")
+[node name="Prop503" type="MeshInstance3D" parent="."]
+position=Vector3(3.15000,0.79000,0.62000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.15000,0.11000,0.11000)
+mesh=SubResource("mesh7")
+[node name="Prop504" type="MeshInstance3D" parent="."]
+position=Vector3(3.15000,1.96000,0.62000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.15000,0.11000,0.11000)
+mesh=SubResource("mesh7")
+[node name="Prop505" type="MeshInstance3D" parent="."]
+position=Vector3(3.15000,2.53000,0.62000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(2.15000,0.11000,0.11000)
+mesh=SubResource("mesh7")
+[node name="Prop506" type="MeshInstance3D" parent="."]
+position=Vector3(3.15000,1.39000,0.74000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.06000,0.74000,0.04500)
+mesh=SubResource("mesh11")
+[node name="Prop507" type="MeshInstance3D" parent="."]
+position=Vector3(3.15000,1.39000,0.74000)
+rotation_degrees=Vector3(0.00000,0.00000,60.00000)
+scale=Vector3(0.06000,0.74000,0.04500)
+mesh=SubResource("mesh11")
+[node name="Prop508" type="MeshInstance3D" parent="."]
+position=Vector3(3.15000,1.39000,0.74000)
+rotation_degrees=Vector3(0.00000,0.00000,120.00000)
+scale=Vector3(0.06000,0.74000,0.04500)
+mesh=SubResource("mesh11")
+[node name="Prop509" type="MeshInstance3D" parent="."]
+position=Vector3(3.15000,1.39000,0.77000)
+rotation_degrees=Vector3(90.00000,0.00000,0.00000)
+scale=Vector3(0.82000,0.82000,0.82000)
+mesh=SubResource("mesh14")
+[node name="Prop510" type="MeshInstance3D" parent="."]
+position=Vector3(3.15000,1.39000,0.80000)
+rotation_degrees=Vector3(90.00000,0.00000,0.00000)
+scale=Vector3(0.18000,0.22000,0.18000)
+mesh=SubResource("mesh15")
+[node name="Prop511" type="MeshInstance3D" parent="."]
+position=Vector3(3.20000,3.02000,0.74000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(1.48000,0.19000,0.32000)
+mesh=SubResource("mesh12")
+[node name="Prop512" type="MeshInstance3D" parent="."]
+position=Vector3(3.20000,2.96000,0.79000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(1.32000,0.15000,0.32000)
+mesh=SubResource("mesh16")
+[node name="Bulb513" type="OmniLight3D" parent="."]
+position=Vector3(3.20000,2.72000,1.22000)
+light_color=Color(1,0.58,0.24,1)
+light_energy=7.2
+omni_range=5.6
+shadow_enabled=true
+[node name="Bulb514" type="OmniLight3D" parent="."]
+position=Vector3(4.77000,0.45000,1.07000)
+light_color=Color(1,0.58,0.24,1)
+light_energy=1.4
+omni_range=2.1
+shadow_enabled=true
+[node name="Prop515" type="MeshInstance3D" parent="."]
+position=Vector3(0.43000,1.35000,0.10000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.59000,0.07000,0.12000)
+mesh=SubResource("mesh7")
+[node name="Prop516" type="MeshInstance3D" parent="."]
+position=Vector3(0.43000,1.46500,0.10000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.59000,0.07000,0.12000)
+mesh=SubResource("mesh7")
+[node name="Prop517" type="MeshInstance3D" parent="."]
+position=Vector3(0.43000,1.58000,0.10000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.59000,0.07000,0.12000)
+mesh=SubResource("mesh7")
+[node name="Prop518" type="MeshInstance3D" parent="."]
+position=Vector3(0.43000,1.69500,0.10000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.59000,0.07000,0.12000)
+mesh=SubResource("mesh7")
+[node name="Prop519" type="MeshInstance3D" parent="."]
+position=Vector3(0.43000,1.81000,0.10000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.59000,0.07000,0.12000)
+mesh=SubResource("mesh7")
+[node name="Prop520" type="MeshInstance3D" parent="."]
+position=Vector3(0.43000,1.92500,0.10000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.59000,0.07000,0.12000)
+mesh=SubResource("mesh7")
+[node name="Prop521" type="MeshInstance3D" parent="."]
+position=Vector3(0.43000,2.04000,0.10000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.59000,0.07000,0.12000)
+mesh=SubResource("mesh7")
+[node name="Prop522" type="MeshInstance3D" parent="."]
+position=Vector3(5.96000,1.55000,0.10000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.61000,0.83000,0.17000)
+mesh=SubResource("mesh12")
+[node name="Prop523" type="MeshInstance3D" parent="."]
+position=Vector3(5.96000,1.74000,0.20000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.36000,0.09000,0.05000)
+mesh=SubResource("mesh17")
+[node name="Prop524" type="MeshInstance3D" parent="."]
+position=Vector3(5.96000,1.31000,0.19000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.36000,0.03000,0.04000)
+mesh=SubResource("mesh7")
+[node name="Prop525" type="MeshInstance3D" parent="."]
+position=Vector3(5.96000,1.40000,0.19000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.36000,0.03000,0.04000)
+mesh=SubResource("mesh7")
+[node name="Prop526" type="MeshInstance3D" parent="."]
+position=Vector3(5.96000,1.49000,0.19000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.36000,0.03000,0.04000)
+mesh=SubResource("mesh7")
+[node name="Prop527" type="MeshInstance3D" parent="."]
+position=Vector3(6.12000,3.96000,-1.20000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.19000,2.10000,0.19000)
+mesh=SubResource("mesh15")
+[node name="Prop528" type="MeshInstance3D" parent="."]
+position=Vector3(6.12000,5.00000,-1.20000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.31000,0.11000,0.31000)
+mesh=SubResource("mesh18")
+[node name="Prop529" type="MeshInstance3D" parent="."]
+position=Vector3(6.35000,3.96000,-1.20000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.19000,2.10000,0.19000)
+mesh=SubResource("mesh15")
+[node name="Prop530" type="MeshInstance3D" parent="."]
+position=Vector3(6.35000,5.00000,-1.20000)
+rotation_degrees=Vector3(0.00000,0.00000,0.00000)
+scale=Vector3(0.31000,0.11000,0.31000)
+mesh=SubResource("mesh18")
+[node name="Mark" type="Label3D" parent="."]
+position=Vector3(3.15,2.25,0.58)
+font=ExtResource("font")
+pixel_size=0.006
+font_size=64
+outline_size=0
+modulate=Color(0.91,0.77,0.49,1)
+text="–  86  –"

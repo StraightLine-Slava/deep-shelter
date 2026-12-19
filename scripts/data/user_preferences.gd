@@ -4,6 +4,8 @@ extends Resource
 @export_range(70.0, 110.0) var fov: float = 85.0
 @export_range(0.01, 2.0) var mouse_sensitivity: float = 0.15
 @export_range(0.1, 5.0) var gamepad_sensitivity: float = 1.0
+@export var bindings: Dictionary = {}
+@export var high_contrast: bool = false
 @export var invert_y: bool = false
 @export var head_bob: bool = true
 @export var motion_reduction: bool = false
@@ -40,4 +42,6 @@ func validate() -> PackedStringArray:
 		elif property.hint == PROPERTY_HINT_ENUM:
 			if not String(property.hint_string).split(",").has(str(value)):
 				issues.append("settings: invalid %s" % property.name)
+	if not GameplayBindings.valid(bindings):
+		issues.append("settings: invalid or conflicting input bindings")
 	return issues

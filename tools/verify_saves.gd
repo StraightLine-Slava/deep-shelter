@@ -21,6 +21,22 @@ func _run() -> void:
 	get_tree().change_scene_to_file("res://scenes/main/foundation.tscn")
 	await get_tree().scene_changed
 	var shell: FoundationShell = get_tree().current_scene as FoundationShell
+	var key: InputEventKey = InputEventKey.new()
+	key.physical_keycode = KEY_G
+	var pad: InputEventJoypadButton = InputEventJoypadButton.new()
+	pad.button_index = JOY_BUTTON_LEFT_STICK
+	if mode == "create":
+		var prefs: UserPreferences = Settings.snapshot()
+		if not GameplayBindings.reassign(prefs.bindings, &"drop", false, key) or not GameplayBindings.reassign(prefs.bindings, &"drop", true, pad):
+			_fail("Bindings")
+			return
+		if not Settings.apply(prefs).is_empty() or Settings.persist() != OK:
+			_fail("Settings write")
+			return
+	if not InputMap.event_is_action(key, &"drop") or not InputMap.event_is_action(pad, &"drop"):
+		_fail("Controls did not survive restart")
+		return
+	print("CONTROLS_OK ", mode, " drop=G/L3")
 	shell.pantry_button.pressed.emit()
 	var buttons: Array[Node] = shell.get_node("SlotPicker").find_children("*", "Button", true, false)
 	if buttons.size() != 4:

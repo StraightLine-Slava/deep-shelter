@@ -6,7 +6,7 @@ const SCHEMA_VERSION: int = 1
 var preferences: UserPreferences
 
 func _init(defaults: UserPreferences) -> void:
-	preferences = defaults.duplicate() as UserPreferences
+	preferences = defaults.duplicate(true) as UserPreferences
 
 func read_file(path: String) -> PackedStringArray:
 	if not FileAccess.file_exists(path):
@@ -18,7 +18,7 @@ func read_file(path: String) -> PackedStringArray:
 	var version: Variant = config.get_value("meta", "version", null)
 	if typeof(version) != TYPE_INT or version != SCHEMA_VERSION:
 		return ["%s: unsupported settings version" % path]
-	var candidate: UserPreferences = preferences.duplicate() as UserPreferences
+	var candidate: UserPreferences = preferences.duplicate(true) as UserPreferences
 	for property: Dictionary in candidate.fields():
 		var value: Variant = config.get_value("preferences", property.name, candidate.get(property.name))
 		if typeof(value) != int(property.type):

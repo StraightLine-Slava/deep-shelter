@@ -10,7 +10,7 @@ func initialize(defaults: UserPreferences, path: String = SETTINGS_PATH) -> Pack
 	var issues: PackedStringArray = defaults.validate()
 	if not issues.is_empty():
 		return issues
-	var initial: UserPreferences = defaults.duplicate() as UserPreferences
+	var initial: UserPreferences = defaults.duplicate(true) as UserPreferences
 	var vendor: String = ""
 	var product: String = ""
 	if OS.get_name() == "Linux":
@@ -24,11 +24,12 @@ func initialize(defaults: UserPreferences, path: String = SETTINGS_PATH) -> Pack
 	if not issues.is_empty():
 		return issues
 	initialized = true
+	GameplayBindings.apply(_store.preferences.bindings)
 	TranslationServer.set_locale(_store.preferences.language)
 	return []
 
 func snapshot() -> UserPreferences:
-	return _store.preferences.duplicate() as UserPreferences
+	return _store.preferences.duplicate(true) as UserPreferences
 
 func apply(candidate: UserPreferences) -> PackedStringArray:
 	var issues: PackedStringArray = candidate.validate()
@@ -36,7 +37,9 @@ func apply(candidate: UserPreferences) -> PackedStringArray:
 		return issues
 	if not initialized:
 		return ["settings: service is not initialized"]
-	_store.preferences = candidate.duplicate() as UserPreferences
+	if candidate.bindings != _store.preferences.bindings:
+		GameplayBindings.apply(candidate.bindings)
+	_store.preferences = candidate.duplicate(true) as UserPreferences
 	TranslationServer.set_locale(candidate.language)
 	EventBus.publish_settings()
 	return []

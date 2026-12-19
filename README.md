@@ -2,6 +2,8 @@
 
 A cozy first-person organizing game in a 1986 bunker. **M5 full-bunker content is implemented:** nine rooms on two connected floors, 200 item definitions, 7,680 supplies, 48 collectible robots, 24 optional records and a daylight ending. Shared hands, cart, room sorting chutes, upgrades and restoration work across the bunker. The M1–M4 fixtures remain available. See the [M5 report](docs/M5_REPORT.md) for verification and open acceptance gates. The [screenshot gallery](docs/screens/m5/index.html) includes the ending behind a spoiler control.
 
+![Deep Shelter entrance at night](docs/screens/m6/entrance-en.png)
+
 ## Play
 
 Use **Godot 4.7.2 stable**, standard edition. Open `project.godot`, press **F5**, then select **Enter the bunker — full content** and pick a save slot. Choose **English / Русский** before entering to change language.
@@ -21,7 +23,7 @@ The project default remains Forward+ with Jolt. Compatibility on the Cloud softw
 
 | Action | Keyboard/mouse | Gamepad |
 | --- | --- | --- |
-| Move / look | WASD / mouse | Left / right stick |
+| Move / look | WASD / mouse or arrow keys | Left / right stick |
 | Pick up / place | LMB; hold to repeat | RT; hold to repeat |
 | Drop stack | Q | B |
 | Inspect / return | F; mouse rotates item | X; right stick rotates item |
@@ -40,7 +42,9 @@ Carry identical items, aim at the matching labeled section, and hold to place th
 
 **Start through the main menu to save progress.** Choose one of three slots. Empty slots start a new game and existing ones continue from disk. Automatic saves run every two minutes of play, when a room is completed, when returning to the menu and on graceful window close. A failed write leaves the game open. For recovery and file locations see the [M6 report](docs/M6_REPORT.md). Training and direct scene runs with F6 are separate unsaved sessions.
 
-Pause exposes FOV, separate mouse/gamepad sensitivity, invert Y, head bob and reduced motion. Preferences are shared across slots.
+Choose **Controls and sound** in the main menu or pause screen to set the five volumes, HUD text size, contrast and gameplay controls. Pick a binding in either column, then press the new key, mouse button, pad button or stick direction. An occupied control swaps with the previous one. Escape or ten seconds of inactivity cancels capture. **Reset controls** restores both columns. Menu navigation stays available independently of gameplay bindings. Use **Back** to save.
+
+Pause also exposes FOV, separate mouse and gamepad sensitivity, invert Y, head bob and reduced motion. Reduced motion stops camera drift in the menu. In the bunker, open the graphics panel to choose a preset or individual effects. Preferences are shared across slots.
 
 ## Bunker progression
 

@@ -127,7 +127,7 @@ Acceptance: full start-to-finish playthrough, zero content validator errors, acc
 
 ## M6 — Audio, UI, saves, settings and localization
 
-Implemented three explicit bunker slots, worker writes, migration, backup recovery and an isolated restart test. See [M6 evidence](M6_REPORT.md).
+Implemented three explicit bunker slots, worker writes, migration, backup recovery, restart tests, night entrance, localized control remapping, HUD accessibility, room audio and tape ducking. See [M6 evidence](M6_REPORT.md).
 
 Deliver full ambience/music/SFX and tape ducking; polished HUD/clipboard/upgrade UI; 3D main menu; all settings and key rebinding; full English/Russian localization and glyph coverage.
 

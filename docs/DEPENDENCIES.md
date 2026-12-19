@@ -36,3 +36,9 @@ Headless checks seed only their temporary GUT update cache from the vendored `ve
 The 200 bunker placeholder visuals, bilingual labels, 48 robot combinations, 24 lore texts, eight cassette tones, procedural architecture and original offset-cube glTF fixture are authored in this project. Studio icons are actual engine renders of those visuals. No purchased asset pack or new external runtime addon was added. Item Workshop and bunker generators are first-party code. The separately imported example catalog is a workflow fixture, not an additional production item.
 
 Cloud graphics inspection used Debian Mesa 25.0.7-2+deb13u1 / LLVM 19.1.7 with a documented CPU-model interposer to avoid an unsupported AVX512-FP16 instruction. The small source is retained as verification evidence; driver binaries/debugger downloads are excluded in `.tools/`. This host-only workaround is not a game dependency. See M5_REPORT.md for the exact failure and remaining diagnostics.
+
+## M6 menu, font and audio
+
+- The entrance uses original Godot primitives and shaders. Rebuild the serialized set with `python3 tools/build_entrance.py`.
+- `assets/ui/fonts/ShelterSymbols.ttf` contains one original five-point star. `tools/build_star_font.py` uses the Python fontTools package only to regenerate it. The JetBrains Mono files remain unchanged.
+- `tools/build_bunker_audio.py` synthesizes four original eight-second, 16 kHz mono PCM loops from oscillators, envelopes and seeded noise. The WAV imports enable forward looping. Runtime playback requires only Godot. The station, tape and material placeholders retain their previous provenance.

@@ -1,6 +1,6 @@
 # Backlog
 
-M0–M5 systems and content are implemented. [M5_REPORT.md](M5_REPORT.md) records automated completion, access checks and software rendering measurements. Physical input, a human playthrough and target hardware checks remain open. Earlier limitations are tracked below.
+M0–M6 systems and content are implemented. [M5_REPORT.md](M5_REPORT.md) records automated completion, access checks and software rendering measurements. Physical input, a human playthrough and target hardware checks remain open. Earlier limitations are tracked below.
 
 ## Hardware/manual validation still needed
 
@@ -9,7 +9,7 @@ M0–M5 systems and content are implemented. [M5_REPORT.md](M5_REPORT.md) record
 - The full game's performance budgets remain later acceptance gates; the M1 room does not represent full-bunker scale.
 - M1 now has a playable room. Verify ≥60 FPS, readable labels at 1.5 m, actual mouse/controller comfort and a 30-minute session on target hardware. Cloud Compatibility renders it but uses slow software rasterization; it is not acceptance evidence for the reference GPU.
 
-## Scheduled scope, not implemented yet
+## Remaining checks and scheduled work
 
 | Milestone | Work |
 | --- | --- |
@@ -17,10 +17,10 @@ M0–M5 systems and content are implemented. [M5_REPORT.md](M5_REPORT.md) record
 | M3 acceptance | Actual Steam Deck measurements, physical input/comfort session, renderer shutdown diagnostics and hardware preset inspection |
 | M4 acceptance | Human pacing/purchase strategy playtests, physical-input proof of every upgrade, extended comfort session |
 | M5 acceptance | Human full sorting/accessibility, physical input, purchased-asset review and target-GPU performance; automated evidence is in M5_REPORT.md |
-| M6 | Target save-time and recovery checks, full settings and remapping UI, audio polish, final menus and complete localization |
+| M6 acceptance | Target storage timings, physical pad remapping, listening and bilingual layout checks on hardware |
 | M7 | Steam integration, exports, photo mode, crash fault injection, platform and shipping validation |
 
-M6 now includes three independent save slots. The [M6 report](M6_REPORT.md) covers persistence, validation and remaining limits. Preferences persist separately. Only menu-launched bunker sessions write world data.
+M6 includes three independent save slots, controls, audio settings and localized menus. The [M6 report](M6_REPORT.md) covers persistence, validation and remaining limits. Preferences persist separately. Only menu-launched bunker sessions write world data.
 
 M2 replaced per-item viewports with shared PNG labels and descriptors, converted world/shelf rendering to MultiMesh, and recycles sleeping dropped bodies. Stable IDs and transactional ownership remain tested. The geometry-table/material-atlas follow-up now passes the strengthened draw-count audit; see `PERF_ATLAS.md`. Full target-hardware performance remains open. The simpler legacy renderer is retained for materials outside the atlas contract and controlled GPU comparisons.
 

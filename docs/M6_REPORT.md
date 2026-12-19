@@ -36,6 +36,37 @@ One headless debug run with 7,677 placed items measured the following first writ
 | JSON | 3.986 ms | 11.161 ms | 62,229 |
 | Zstandard | 3.831 ms | 22.607 ms | 21,422 |
 
+## Controls and presentation
+
+Open **Controls and sound** from the entrance or pause menu. Both use the same settings layer. It covers 19 gameplay actions with one keyboard or mouse binding and one gamepad binding each. Selecting a used control swaps the assignments within that column. Escape cancels capture. The prompt also times out after ten seconds, so a pad-only player can leave capture without assigning a button. Menu navigation remains fixed. The four arrow keys now provide keyboard look so L can operate the flashlight independently. Reset restores project bindings. Back writes the preferences.
+
+The HUD uses translated action names and the current device's bindings. Text scales from 80% to 120% in the HUD. High contrast increases text outlines and highlights shelf labels. Shape symbols remain visible in every mode. After five seconds of inactivity with empty hands the HUD dims. Input, feedback and pause restore it. High contrast and reduced motion keep it visible. Reduced motion also parks the entrance camera.
+
+The English and Russian catalogs contain 514 keys each. Tests check unique keys, imported messages and printable character coverage using the bundled theme fonts. The reward star comes from a small original font. A separate source audit compared format placeholders in both columns. Hardware control names such as L3 and the keyboard names reported by Godot are independent of the language catalog.
+
+| Main menu | Settings and slots |
+| --- | --- |
+| [English entrance](screens/m6/entrance-en.png) | [Bus volumes, text and contrast](screens/m6/options-ru.png) |
+| [Russian entrance](screens/m6/entrance-ru.png) | [Control bindings](screens/m6/controls-ru.png) |
+| | [Slot picker](screens/m6/slots-ru.png) |
+
+The images were rendered at 1280 × 800 with Godot Compatibility on Mesa llvmpipe. The [renderer log](verification/m6/interface/menu.log) records the driver's unsupported VSync switch. The [M5 host workaround](M5_REPORT.md) was used for LLVM. On a supported graphical desktop, run the following command with a disposable profile. The scene writes PNGs to the ignored `.artifacts/m6` folder.
+
+```sh
+XDG_DATA_HOME="$(mktemp -d)" godot --path . --rendering-method gl_compatibility \
+  --audio-driver Dummy res://tools/capture_menu.tscn
+```
+
+## Audio
+
+Four generated loops cover the nine rooms. Generator and workshop share an engine sound, cold storage and pantry use drips, infirmary and armory use fluorescent buzz, and the other rooms use ventilation. Their gain falls with the dust value at each restoration stage. The radio above the living quarters CRT uses one stream, positional close to the receiver and centred six metres away. Two additional station loops are available through progression. The existing short synthesized tracks, effects and tape recordings remain placeholders.
+
+The mixer exposes Master, Music, Ambience, SFX and UI. While a cassette plays, Music and Ambience use 25% of their configured gains. The player remains audible on SFX unless muted. Ending a tape, switching readers, closing the panel or leaving the scene clears the attenuation. Tests trigger the actual playback button, replay it, simulate the finished signal, switch panels and check the effective gains after changing volume and mute during playback. These checks use the dummy audio driver and cannot establish perceived loudness, positioning or recording quality.
+
+## Interface regression suite
+
+The [GUT report](verification/m6/interface/junit.xml) records 116 tests and 6,313 assertions. The scene tests cover modal focus, keyboard and simulated gamepad remapping, conflicts, cancellation, settings reload, reduced motion, idle HUD recovery, the reward glyph and tape interruptions. They also verify that assigning pause to the primary mouse button leaves menu clicks usable. The controller events are synthetic.
+
 ## Open acceptance gates
 
-Physical controller, GPU and Steam Deck measurements, manual sorting and earlier M2–M5 limits remain open. Full M6 interface and audio polish, localization audit and interruption tests are still in progress. Release and target storage latency, hard power-loss behavior and platform export checks remain unverified.
+Physical controller, GPU and Steam Deck measurements, manual sorting and earlier M2–M5 limits remain open. Physical remapping, layout on other resolutions and listening checks remain open. Release and target storage latency, hard power-loss behavior and platform export checks remain unverified.

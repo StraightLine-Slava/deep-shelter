@@ -19,5 +19,8 @@ extends Resource
 @export var sway_speed: float = 8.0
 @export var drop_distance: float = 0.8
 @export var drop_spacing: float = 0.3
+@export_range(1.0, 60.0) var hud_idle_seconds: float = 5.0
+@export_range(0.1, 5.0) var hud_fade_seconds: float = 0.8
+@export_range(0.0, 1.0) var hud_idle_opacity: float = 0.2
 @export var feedback_seconds: float = 1.4
 @export var section_star_reward: int = 1

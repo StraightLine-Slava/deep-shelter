@@ -32,7 +32,7 @@ func _ready() -> void:
 	if progression_tuning == null or not progression_tuning.validate().is_empty():
 		initialized = false
 		player.controls_enabled = false
-		feedback.text = "Invalid progression tuning"
+		feedback.text = tr("UI_FAILED")
 		push_error("Invalid progression tuning")
 		return
 	var registered: bool = _configure_progression()
@@ -41,8 +41,8 @@ func _ready() -> void:
 	if not registered or not cart_registered or not chute_registered:
 		initialized = false
 		player.controls_enabled = false
-		feedback.text = "Invalid progression room/storage layout"
-		push_error(feedback.text)
+		feedback.text = tr("UI_FAILED")
+		push_error("Invalid progression room/storage layout")
 		return
 	_base_player = player.tuning.duplicate() as PlayerTuning
 	player.tuning = player.tuning.duplicate() as PlayerTuning
@@ -69,7 +69,9 @@ func _ready() -> void:
 
 func _input(event: InputEvent) -> void:
 	if panel != null and panel.visible:
-		if event.is_action_pressed(&"pause") or event.is_action_pressed(&"clipboard"):
+		if _menu_owns(event):
+			return
+		if event.is_action_pressed(&"pause") or event.is_action_pressed(&"clipboard") or event.is_action_pressed(&"ui_cancel"):
 			close_panel()
 			get_viewport().set_input_as_handled()
 		return
@@ -113,7 +115,7 @@ func _update_target(delta: float) -> void:
 	if not hit.is_empty() and (hit.collider as Node).has_meta("progression_action"):
 		_utility_target = StringName((hit.collider as Node).get_meta("progression_action"))
 		_target = null
-		target_text.text = tr("USE_" + String(_utility_target).to_upper())
+		target_text.text = tr("USE_" + String(_utility_target).to_upper()).get_slice(" · ", 0) + " · " + GameplayBindings.caption(&"interact", _tracker.gamepad)
 	elif _target == null and progression.level(&"label") > 0:
 		var to: Vector3 = from - player.camera.global_basis.z * progression.effect(&"label").amount
 		if piles.prepare_ray(from, to):
@@ -394,7 +396,6 @@ func _refresh_hud() -> void:
 	if progression != null:
 		GameState.session.stars = progression.stars
 		counter.text = tr("GAME_COUNTER") % [model.placed_count, model.instances.size(), model.completed_sections, model.sections.size(), progression.stars]
-		prompt.text = tr("M4_PAD_PROMPT" if _tracker.gamepad else "M4_KEY_PROMPT")
 		var types: Dictionary[StringName, bool] = {}
 		for id: int in model.inventory:
 			types[model.instances[id]] = true

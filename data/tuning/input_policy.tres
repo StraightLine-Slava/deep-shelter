@@ -4,4 +4,4 @@
 script=ExtResource("1")
 device_switch_threshold=0.25
 mouse_switch_distance=2.0
-required_actions=Array[StringName]([&"move_left", &"move_right", &"move_forward", &"move_back", &"look_left", &"look_right", &"look_up", &"look_down", &"sprint", &"crouch", &"jump", &"interact", &"drop", &"inspect", &"clipboard", &"pause", &"debug_overlay", &"ui_accept", &"ui_cancel", &"ui_left", &"ui_right", &"ui_up", &"ui_down", &"ui_focus_next", &"ui_focus_prev"])
+required_actions=Array[StringName]([&"move_left", &"move_right", &"move_forward", &"move_back", &"look_left", &"look_right", &"look_up", &"look_down", &"sprint", &"crouch", &"jump", &"interact", &"drop", &"inspect", &"clipboard", &"scanner", &"flashlight", &"pause", &"debug_overlay", &"ui_accept", &"ui_cancel", &"ui_left", &"ui_right", &"ui_up", &"ui_down", &"ui_focus_next", &"ui_focus_prev"])

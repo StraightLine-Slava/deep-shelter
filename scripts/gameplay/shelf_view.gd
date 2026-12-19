@@ -19,6 +19,8 @@ var _plate_material: ShaderMaterial
 var _flash: Tween
 var _frame_body: StaticBody3D
 
+var high_contrast: bool = false
+
 func _ready() -> void:
 	_frame_body = StaticBody3D.new()
 	add_child(_frame_body)
@@ -78,7 +80,7 @@ func set_count(count: int) -> void:
 	if _plate_material != null:
 		_plate_material.set_shader_parameter("complete", 1.0 if count == definition.capacity() else 0.0)
 	label.text = "%s %s\n%d / %d" % [definition.accepted_category.symbol(), tr(definition.accepted_category.name_key), count, definition.capacity()]
-	label.modulate = definition.complete_color if count == definition.capacity() else definition.accepted_category.color
+	label.modulate = Color.WHITE if high_contrast else (definition.complete_color if count == definition.capacity() else definition.accepted_category.color)
 
 func refresh(state: SectionState, model: OrganizingSession, hidden_instance: int = -1) -> void:
 	var grouped: Dictionary[StringName, Array] = {}

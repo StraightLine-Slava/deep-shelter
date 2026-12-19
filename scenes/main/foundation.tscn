@@ -1,6 +1,10 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://scenes/main/entrance.tscn" id="entrance"]
+[ext_resource type="Shader" path="res://shaders/menu_shade.gdshader" id="shade"]
 [ext_resource type="Script" path="res://scripts/core/foundation.gd" id="1"]
 [ext_resource type="Theme" path="res://assets/ui/foundation_theme.tres" id="2"]
+[sub_resource type="ShaderMaterial" id="gradient"]
+shader=ExtResource("shade")
 [node name="Foundation" type="Control"]
 layout_mode=3
 anchors_preset=15
@@ -11,6 +15,14 @@ grow_vertical=2
 theme=ExtResource("2")
 script=ExtResource("1")
 
+
+[node name="Exterior" parent="." instance=ExtResource("entrance")]
+
+[node name="Shade" type="ColorRect" parent="."]
+material=SubResource("gradient")
+anchor_right=1.0
+anchor_bottom=1.0
+mouse_filter=2
 
 [node name="Margin" type="MarginContainer" parent="."]
 layout_mode=1
@@ -25,7 +37,7 @@ offset_bottom=-28.0
 
 [node name="Layout" type="VBoxContainer" parent="Margin"]
 layout_mode=2
-theme_override_constants/separation=24
+theme_override_constants/separation=14
 
 
 [node name="Header" type="HBoxContainer" parent="Margin/Layout"]
@@ -57,13 +69,13 @@ theme_override_constants/separation=48
 
 [node name="Welcome" type="VBoxContainer" parent="Margin/Layout/Body"]
 layout_mode=2
-size_flags_horizontal=3
-size_flags_stretch_ratio=1.0
-theme_override_constants/separation=10
+custom_minimum_size=Vector2(445,0)
+theme_override_constants/separation=8
 
 
 [node name="Kicker" type="Label" parent="Margin/Layout/Body/Welcome"]
 layout_mode=2
+visible=false
 text="UI_KICKER"
 theme_override_font_sizes/font_size=13
 theme_override_colors/font_color=Color(0.65,0.72,0.59,1)
@@ -123,6 +135,7 @@ alignment=0
 
 
 [node name="Terminal" type="PanelContainer" parent="Margin/Layout/Body"]
+visible=false
 layout_mode=2
 size_flags_horizontal=3
 size_flags_stretch_ratio=1.15
@@ -326,6 +339,7 @@ theme_override_font_sizes/font_size=13
 
 [node name="Footer" type="Label" parent="Margin/Layout"]
 layout_mode=2
+visible=false
 text="UI_FOOTER"
 theme_override_font_sizes/font_size=11
 theme_override_colors/font_color=Color(0.52,0.63,0.54,1)

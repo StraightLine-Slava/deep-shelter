@@ -1,5 +1,9 @@
-[gd_resource type="Theme" load_steps=7 format=3]
+[gd_resource type="Theme" load_steps=9 format=3]
 [ext_resource type="FontFile" path="res://assets/ui/fonts/JetBrainsMono.ttf" id="1"]
+[ext_resource type="FontFile" path="res://assets/ui/fonts/ShelterSymbols.ttf" id="star"]
+[sub_resource type="FontVariation" id="mono"]
+base_font=ExtResource("1")
+fallbacks=Array[Font]([ExtResource("star")])
 [sub_resource type="StyleBoxFlat" id="Panel"]
 bg_color=Color(0.08, 0.13, 0.115, 1)
 border_width_left=1
@@ -38,7 +42,7 @@ border_color=Color(0.88, 0.69, 0.38, 1)
 color=Color(0.25, 0.35, 0.29, 1)
 thickness=1
 [resource]
-default_font=ExtResource("1")
+default_font=SubResource("mono")
 default_font_size=16
 Label/colors/font_color=Color(0.83, 0.83, 0.72, 1)
 Button/colors/font_color=Color(0.88, 0.87, 0.75, 1)

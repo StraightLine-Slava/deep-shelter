@@ -179,3 +179,36 @@ func test_gamepad_soft_snap_reduces_angle_to_visible_item() -> void:
 	await wait_physics_frames(12)
 	var after: float = (-_room.player.camera.global_basis.z).angle_to(direction)
 	assert_lt(after, before)
+
+func test_idle_hud_returns_for_motion_and_pause() -> void:
+	_room.player.velocity = Vector3.ZERO
+	_room.feedback.hide()
+	_room._update_idle_hud(_room.tuning.hud_idle_seconds + 1.0)
+	assert_almost_eq(_room.hud.modulate.a, _room.tuning.hud_idle_opacity, 0.001)
+	var motion: InputEventMouseMotion = InputEventMouseMotion.new()
+	motion.relative = Vector2(3.0, 0.0)
+	_room._input(motion)
+	assert_eq(_room.hud.modulate.a, 1.0)
+	_room._update_idle_hud(_room.tuning.hud_idle_seconds + 1.0)
+	_room.set_paused(true)
+	assert_eq(_room.hud.modulate.a, 1.0)
+	_room.set_paused(false)
+
+func test_rebound_pause_cannot_intercept_menu_clicks() -> void:
+	var before: UserPreferences = Settings.snapshot()
+	var prefs: UserPreferences = Settings.snapshot()
+	var click: InputEventMouseButton = InputEventMouseButton.new()
+	click.button_index = MOUSE_BUTTON_LEFT
+	click.pressed = true
+	assert_true(GameplayBindings.reassign(prefs.bindings, &"pause", false, click))
+	assert_true(Settings.apply(prefs).is_empty())
+	_room._input(click)
+	assert_true(_room.pause_menu.visible)
+	_room._input(click)
+	assert_true(_room.pause_menu.visible, "Click belongs to a pause menu control")
+	var cancel: InputEventJoypadButton = InputEventJoypadButton.new()
+	cancel.button_index = JOY_BUTTON_B
+	cancel.pressed = true
+	_room._input(cancel)
+	assert_false(_room.pause_menu.visible, "The fixed menu escape route remains available")
+	Settings.apply(before)

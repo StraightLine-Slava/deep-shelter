@@ -15,6 +15,7 @@ extends Node3D
 @onready var pause_menu: PanelContainer = %PauseMenu
 @onready var monitor: Label = %Monitor
 
+var _idle_seconds: float = 0.0
 var model: OrganizingSession
 var initialized: bool = false
 var piles: PileWorld
@@ -43,9 +44,9 @@ func _enter_tree() -> void:
 
 func _ready() -> void:
 	if not _startup_issues.is_empty():
-		feedback.text = "\n".join(_startup_issues)
+		feedback.text = tr("UI_FAILED")
+		printerr("\n".join(_startup_issues))
 		if "--room-smoke" in OS.get_cmdline_user_args():
-			printerr(feedback.text)
 			get_tree().quit(1)
 		return
 	model = _create_model()
@@ -98,13 +99,26 @@ func _exit_tree() -> void:
 	if initialized:
 		GameState.end_session()
 
+func _menu_owns(event: InputEvent) -> bool:
+	# Gameplay bindings may overlap fixed menu controls.
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		return true
+	for action: StringName in [&"ui_accept", &"ui_left", &"ui_right", &"ui_up", &"ui_down"]:
+		if event.is_action(action):
+			return true
+	return false
+
 func _input(event: InputEvent) -> void:
-	if not initialized:
+	if not initialized or has_node("OptionsOverlay"):
 		return
+	if event.is_pressed() or (event is InputEventMouseMotion and not event.relative.is_zero_approx()) or (event is InputEventJoypadMotion and absf(event.axis_value) >= FoundationBootstrap.INPUT_POLICY.device_switch_threshold):
+		_wake_hud()
 	if _tracker.observe(event):
 		player.gamepad = _tracker.gamepad
 		_refresh_hud()
-	if event.is_action_pressed(&"pause"):
+	if pause_menu.visible and _menu_owns(event):
+		return
+	if event.is_action_pressed(&"pause") or (pause_menu.visible and event.is_action_pressed(&"ui_cancel")):
 		set_paused(not pause_menu.visible)
 		get_viewport().set_input_as_handled()
 		return
@@ -134,11 +148,24 @@ func _physics_process(delta: float) -> void:
 	elif not player.inspecting and _next_action <= 0.0 and not _repeat_blocked:
 		interact()
 
+func _wake_hud() -> void:
+	_idle_seconds = 0.0
+	hud.modulate.a = 1.0
+
+func _update_idle_hud(delta: float) -> void:
+	if _preferences.motion_reduction or _preferences.high_contrast or feedback.visible or monitor.visible or not model.inventory.is_empty() or player.velocity.length_squared() > 0.01:
+		_wake_hud()
+		return
+	_idle_seconds += delta
+	if _idle_seconds >= tuning.hud_idle_seconds:
+		hud.modulate.a = move_toward(hud.modulate.a, tuning.hud_idle_opacity, delta / tuning.hud_fade_seconds)
+
 func _process(delta: float) -> void:
 	if not initialized or get_tree().paused:
 		return
 	_feedback_left = maxf(0.0, _feedback_left - delta)
 	feedback.visible = _feedback_left > 0.0
+	_update_idle_hud(delta)
 	_held_rejection = maxf(0.0, _held_rejection - delta)
 	var goal: Vector3 = tuning.inspect_offset if player.inspecting else tuning.carry_offset
 	var local_velocity: Vector3 = player.global_basis.inverse() * player.velocity
@@ -170,7 +197,7 @@ func _update_target(delta: float) -> void:
 		piles.set_hovered(-1)
 		_target = null
 		_ghost.hide()
-		target_text.text = tr("GAME_INSPECT_HINT")
+		target_text.text = tr("OPTIONS_INSPECT") % GameplayBindings.caption(&"inspect", _tracker.gamepad)
 		return
 	var from: Vector3 = player.camera.global_position
 	var to: Vector3 = from - player.camera.global_basis.z * tuning.reach
@@ -378,10 +405,18 @@ func _message(key: String, amount: int = -1) -> void:
 func _refresh_hud() -> void:
 	counter.text = tr("GAME_COUNTER") % [model.placed_count, model.instances.size(), model.completed_sections, model.sections.size(), model.completed_sections * tuning.section_star_reward]
 	carry_text.text = tr("GAME_EMPTY") if model.inventory.is_empty() else "%s × %d / %d" % [tr(model.definitions[model.instances[model.inventory[0]]].display_name_key), model.inventory.size(), model.carry_capacity]
-	prompt.text = tr("GAME_PAD_PROMPT" if _tracker.gamepad else "GAME_KEY_PROMPT")
+	prompt.text = _control_prompt()
 	(%CarryIcon as TextureRect).texture = null if model.inventory.is_empty() else model.definitions[model.instances[model.inventory[0]]].icon
 	if model.placed_count == model.instances.size():
 		_message("GAME_ROOM_COMPLETE")
+
+func _control_prompt() -> String:
+	var parts: PackedStringArray = []
+	for action: StringName in [&"interact", &"drop", &"inspect", &"clipboard", &"scanner", &"flashlight", &"pause"]:
+		if action in [&"clipboard", &"scanner", &"flashlight"] and not self is ProgressionRoom:
+			continue
+		parts.append(GameplayBindings.caption(action, _tracker.gamepad) + " " + tr("BIND_" + String(action).to_upper()))
+	return " · ".join(parts)
 
 func _puff(point: Vector3) -> void:
 	if DisplayServer.get_name() == "headless":
@@ -418,6 +453,7 @@ func _star() -> void:
 	tween.tween_callback(star.queue_free)
 
 func set_paused(paused: bool) -> void:
+	_wake_hud()
 	pause_menu.visible = paused
 	player.controls_enabled = not paused
 	get_tree().paused = paused
@@ -426,6 +462,10 @@ func set_paused(paused: bool) -> void:
 		(%Resume as Button).grab_focus()
 
 func _setup_pause() -> void:
+	var options: VBoxContainer = pause_menu.get_node("Options") as VBoxContainer
+	options.add_theme_constant_override("separation", 7)
+	GameplayOptions.add_launcher(options, 2, self)
+	_apply_readability()
 	(%Fov as HSlider).value = _preferences.fov
 	(%Sensitivity as HSlider).value = _preferences.mouse_sensitivity
 	(%StickSensitivity as HSlider).value = _preferences.gamepad_sensitivity
@@ -455,6 +495,26 @@ func _apply_menu_settings() -> void:
 
 func _settings_changed() -> void:
 	_preferences = Settings.snapshot()
+	if initialized:
+		_apply_readability()
+		_refresh_hud()
+
+func _apply_readability() -> void:
+	for label: Label in [target_text, prompt, carry_text, counter, feedback]:
+		var base: int = 13 if label == prompt else (18 if label == target_text else 16)
+		label.add_theme_font_size_override("font_size", roundi(float(base) * _preferences.ui_scale))
+		label.add_theme_constant_override("outline_size", 5 if _preferences.high_contrast else 0)
+		if _preferences.high_contrast:
+			label.add_theme_color_override("font_color", Color.WHITE)
+		elif label != feedback:
+			label.remove_theme_color_override("font_color")
+		else:
+			label.add_theme_color_override("font_color", Color(1.0, 0.8, 0.43))
+	prompt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	prompt.offset_top = -62
+	for shelf: ShelfView in shelves.values():
+		shelf.high_contrast = _preferences.high_contrast
+		shelf.set_count(model.sections[shelf.definition.id].layout.occupied_cells)
 
 func _return_to_menu() -> void:
 	get_tree().paused = false
