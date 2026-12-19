@@ -1,0 +1,287 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="GutTests" failures="0" tests="116" >
+  <testsuite name="tests/integration/test_bootstrap.gd" tests="2" failures="0" skipped="0" time="0.023746" >
+      <testcase name="test_all_services_initialize_before_ready_event" assertions="9" status="pass" classname="tests/integration/test_bootstrap.gd" time="0.013128" >
+      </testcase>
+      <testcase name="test_jolt_is_configured_and_advances_a_body" assertions="2" status="pass" classname="tests/integration/test_bootstrap.gd" time="0.010618" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/integration/test_bunker_save.gd" tests="2" failures="0" skipped="0" time="9.03753" >
+      <testcase name="test_rejected_candidates_leave_scene_intact_then_v1_can_resume" assertions="41" status="pass" classname="tests/integration/test_bunker_save.gd" time="4.069973" >
+      </testcase>
+      <testcase name="test_roundtrip_while_flying_settled_and_moving" assertions="95" status="pass" classname="tests/integration/test_bunker_save.gd" time="4.967557" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/integration/test_core_loop.gd" tests="12" failures="0" skipped="0" time="6.947798" >
+      <testcase name="test_real_raycast_pickup_preview_wrong_shelf_and_place" assertions="10" status="pass" classname="tests/integration/test_core_loop.gd" time="0.577992" >
+      </testcase>
+      <testcase name="test_complete_authored_room_through_scene_transactions" assertions="36" status="pass" classname="tests/integration/test_core_loop.gd" time="1.87153" >
+      </testcase>
+      <testcase name="test_drop_creates_repickable_physics_body_without_changing_identity" assertions="5" status="pass" classname="tests/integration/test_core_loop.gd" time="0.613797" >
+      </testcase>
+      <testcase name="test_movement_accelerates_decelerates_and_jumps" assertions="5" status="pass" classname="tests/integration/test_core_loop.gd" time="0.778544" >
+      </testcase>
+      <testcase name="test_crouch_cannot_stand_inside_low_beam" assertions="2" status="pass" classname="tests/integration/test_core_loop.gd" time="0.279905" >
+      </testcase>
+      <testcase name="test_step_up_climbs_authored_low_crate" assertions="1" status="pass" classname="tests/integration/test_core_loop.gd" time="0.586052" >
+      </testcase>
+      <testcase name="test_pause_freezes_player_and_settings_apply_to_camera" assertions="3" status="pass" classname="tests/integration/test_core_loop.gd" time="0.101858" >
+      </testcase>
+      <testcase name="test_hold_sweeps_identical_items_and_places_the_stack" assertions="5" status="pass" classname="tests/integration/test_core_loop.gd" time="1.266907" >
+      </testcase>
+      <testcase name="test_inspection_rotates_item_without_rotating_camera" assertions="3" status="pass" classname="tests/integration/test_core_loop.gd" time="0.337432" >
+      </testcase>
+      <testcase name="test_gamepad_soft_snap_reduces_angle_to_visible_item" assertions="1" status="pass" classname="tests/integration/test_core_loop.gd" time="0.358259" >
+      </testcase>
+      <testcase name="test_idle_hud_returns_for_motion_and_pause" assertions="3" status="pass" classname="tests/integration/test_core_loop.gd" time="0.094586" >
+      </testcase>
+      <testcase name="test_rebound_pause_cannot_intercept_menu_clicks" assertions="5" status="pass" classname="tests/integration/test_core_loop.gd" time="0.080936" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/integration/test_pantry.gd" tests="3" failures="0" skipped="0" time="2.17588" >
+      <testcase name="test_pantry_stage_interruption_and_debug_return_to_progress" assertions="18" status="pass" classname="tests/integration/test_pantry.gd" time="0.067852" >
+      </testcase>
+      <testcase name="test_pantry_completes_via_real_rays_and_reaches_restored_stage" assertions="65" status="pass" classname="tests/integration/test_pantry.gd" time="1.926415" >
+      </testcase>
+      <testcase name="test_quality_switch_restores_authored_shadow_and_isolates_materials" assertions="17" status="pass" classname="tests/integration/test_pantry.gd" time="0.181613" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/integration/test_pile_runtime.gd" tests="8" failures="0" skipped="0" time="4.616754" >
+      <testcase name="test_swap_removal_growth_and_custom_data_keep_stable_identity" assertions="47" status="pass" classname="tests/integration/test_pile_runtime.gd" time="0.001526" >
+      </testcase>
+      <testcase name="test_pool_is_bounded_amortized_and_rebinds_after_removal" assertions="9" status="pass" classname="tests/integration/test_pile_runtime.gd" time="0.465912" >
+      </testcase>
+      <testcase name="test_saturated_ray_waits_for_occluders_instead_of_picking_through" assertions="2" status="pass" classname="tests/integration/test_pile_runtime.gd" time="0.152245" >
+      </testcase>
+      <testcase name="test_drop_pool_exhaustion_and_sleep_recycle_keep_identity" assertions="11" status="pass" classname="tests/integration/test_pile_runtime.gd" time="0.047681" >
+      </testcase>
+      <testcase name="test_settle_interruption_does_not_resurrect_removed_item" assertions="5" status="pass" classname="tests/integration/test_pile_runtime.gd" time="0.45105" >
+      </testcase>
+      <testcase name="test_baker_waits_for_real_sleep_and_preserves_valid_transforms" assertions="22" status="pass" classname="tests/integration/test_pile_runtime.gd" time="1.367069" >
+      </testcase>
+      <testcase name="test_baker_cancellation_and_timeout_return_no_partial_data" assertions="4" status="pass" classname="tests/integration/test_pile_runtime.gd" time="0.032425" >
+      </testcase>
+      <testcase name="test_real_ray_resolves_swap_survivor_and_natural_sleep_recycles" assertions="7" status="pass" classname="tests/integration/test_pile_runtime.gd" time="2.098846" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/integration/test_progression_room.gd" tests="6" failures="0" skipped="0" time="5.427044" >
+      <testcase name="test_sixty_items_complete_with_actual_rays_and_no_free_upgrades" assertions="133" status="pass" classname="tests/integration/test_progression_room.gd" time="4.066333" >
+      </testcase>
+      <testcase name="test_purchases_apply_effects_without_compounding_and_ui_pauses" assertions="80" status="pass" classname="tests/integration/test_progression_room.gd" time="0.266296" >
+      </testcase>
+      <testcase name="test_cart_storage_scanner_compass_and_magnet_share_real_items" assertions="79" status="pass" classname="tests/integration/test_progression_room.gd" time="0.420862" >
+      </testcase>
+      <testcase name="test_chute_requires_completed_category_and_preserves_unknown_items" assertions="57" status="pass" classname="tests/integration/test_progression_room.gd" time="0.220648" >
+      </testcase>
+      <testcase name="test_physical_terminal_target_and_long_range_label_do_not_pick_from_afar" assertions="6" status="pass" classname="tests/integration/test_progression_room.gd" time="0.174414" >
+      </testcase>
+      <testcase name="test_terminal_button_uses_expected_level_to_reject_double_activation" assertions="4" status="pass" classname="tests/integration/test_progression_room.gd" time="0.278491" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/integration/test_shared_batches.gd" tests="3" failures="0" skipped="0" time="0.027844" >
+      <testcase name="test_two_types_share_gpu_batch_without_losing_identity_on_swap_and_growth" assertions="13" status="pass" classname="tests/integration/test_shared_batches.gd" time="0.000986" >
+      </testcase>
+      <testcase name="test_explicit_legacy_material_still_works_without_atlas" assertions="4" status="pass" classname="tests/integration/test_shared_batches.gd" time="0.001308" >
+      </testcase>
+      <testcase name="test_room_can_opt_out_of_atlas_without_rebaking_assets" assertions="3" status="pass" classname="tests/integration/test_shared_batches.gd" time="0.02555" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/integration/test_shell.gd" tests="7" failures="0" skipped="0" time="0.437846" >
+      <testcase name="test_navigation_has_initial_focus_and_input_panel_toggles" assertions="4" status="pass" classname="tests/integration/test_shell.gd" time="0.06212" >
+      </testcase>
+      <testcase name="test_controller_navigation_moves_focus_and_updates_prompts" assertions="4" status="pass" classname="tests/integration/test_shell.gd" time="0.052413" >
+      </testcase>
+      <testcase name="test_controller_accept_activates_focused_button" assertions="1" status="pass" classname="tests/integration/test_shell.gd" time="0.040862" >
+      </testcase>
+      <testcase name="test_language_switch_persists_and_russian_translation_exists" assertions="5" status="pass" classname="tests/integration/test_shell.gd" time="0.059344" >
+      </testcase>
+      <testcase name="test_both_locales_cover_every_csv_key" assertions="3231" status="pass" classname="tests/integration/test_shell.gd" time="0.098853" >
+      </testcase>
+      <testcase name="test_modal_capture_cancel_and_reopen_on_disk" assertions="12" status="pass" classname="tests/integration/test_shell.gd" time="0.081639" >
+      </testcase>
+      <testcase name="test_exterior_stops_drifting_with_reduced_motion" assertions="2" status="pass" classname="tests/integration/test_shell.gd" time="0.042615" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/integration/test_stress_room.gd" tests="3" failures="0" skipped="0" time="1.444689" >
+      <testcase name="test_10000_baked_instances_use_bounded_nodes_and_distinct_stable_ids" assertions="35" status="pass" classname="tests/integration/test_stress_room.gd" time="1.054049" >
+      </testcase>
+      <testcase name="test_full_section_rebuild_is_canonical_and_has_no_per_item_visuals" assertions="249" status="pass" classname="tests/integration/test_stress_room.gd" time="0.10101" >
+      </testcase>
+      <testcase name="test_pool_exhaustion_keeps_carried_ownership_and_exit_cancels_flights" assertions="6" status="pass" classname="tests/integration/test_stress_room.gd" time="0.28963" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/unit/test_authored_assets.gd" tests="2" failures="0" skipped="0" time="0.00303" >
+      <testcase name="test_ten_authored_types_have_meshes_contained_by_declared_footprints" assertions="26" status="pass" classname="tests/unit/test_authored_assets.gd" time="0.000956" >
+      </testcase>
+      <testcase name="test_material_banks_have_four_pickup_and_place_variants" assertions="71" status="pass" classname="tests/unit/test_authored_assets.gd" time="0.002074" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/unit/test_bindings.gd" tests="3" failures="0" skipped="0" time="0.019758" >
+      <testcase name="test_defaults_cover_distinct_actions_and_axes" assertions="99" status="pass" classname="tests/unit/test_bindings.gd" time="0.006099" >
+      </testcase>
+      <testcase name="test_conflicts_swap_per_device_and_survive_settings_reload" assertions="16" status="pass" classname="tests/unit/test_bindings.gd" time="0.010236" >
+      </testcase>
+      <testcase name="test_invalid_bindings_and_stick_noise_cannot_replace_a_control" assertions="9" status="pass" classname="tests/unit/test_bindings.gd" time="0.003423" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/unit/test_bunker_runtime.gd" tests="1" failures="0" skipped="0" time="2.825824" >
+      <testcase name="test_room_chutes_optional_archive_and_readers_share_authoritative_state" assertions="451" status="pass" classname="tests/unit/test_bunker_runtime.gd" time="2.825824" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/unit/test_bunker_session.gd" tests="3" failures="0" skipped="0" time="0.01305" >
+      <testcase name="test_global_hands_cross_room_boundaries_without_losing_ownership_or_rewards" assertions="21" status="pass" classname="tests/unit/test_bunker_session.gd" time="0.005696" >
+      </testcase>
+      <testcase name="test_ending_requires_all_required_placements_but_neither_optional_find" assertions="41" status="pass" classname="tests/unit/test_bunker_session.gd" time="0.002276" >
+      </testcase>
+      <testcase name="test_archive_does_not_consume_carried_required_items_and_storage_cannot_misroute" assertions="20" status="pass" classname="tests/unit/test_bunker_session.gd" time="0.005078" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/unit/test_catalog.gd" tests="5" failures="0" skipped="0" time="0.003553" >
+      <testcase name="test_valid_catalog_and_intentionally_empty_foundation" assertions="2" status="pass" classname="tests/unit/test_catalog.gd" time="0.00069" >
+      </testcase>
+      <testcase name="test_duplicate_ids_and_null_references_are_rejected" assertions="4" status="pass" classname="tests/unit/test_catalog.gd" time="0.000646" >
+      </testcase>
+      <testcase name="test_category_identity_and_localization_are_checked" assertions="2" status="pass" classname="tests/unit/test_catalog.gd" time="0.000641" >
+      </testcase>
+      <testcase name="test_invalid_geometry_and_missing_assets_are_rejected" assertions="2" status="pass" classname="tests/unit/test_catalog.gd" time="0.000599" >
+      </testcase>
+      <testcase name="test_database_sorts_ids_and_fails_closed_on_invalid_reload" assertions="7" status="pass" classname="tests/unit/test_catalog.gd" time="0.000977" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/unit/test_input.gd" tests="5" failures="0" skipped="0" time="0.004641" >
+      <testcase name="test_all_semantic_actions_have_keyboard_and_controller_bindings" assertions="113" status="pass" classname="tests/unit/test_input.gd" time="0.003546" >
+      </testcase>
+      <testcase name="test_rt_mouse_and_drop_buttons_resolve_to_correct_actions" assertions="5" status="pass" classname="tests/unit/test_input.gd" time="0.000241" >
+      </testcase>
+      <testcase name="test_stick_deadzone_and_analog_strength_reach_input_map" assertions="2" status="pass" classname="tests/unit/test_input.gd" time="0.000447" >
+      </testcase>
+      <testcase name="test_device_switch_ignores_drift_and_released_buttons" assertions="7" status="pass" classname="tests/unit/test_input.gd" time="0.000224" >
+      </testcase>
+      <testcase name="test_missing_action_is_reported_with_its_name" assertions="1" status="pass" classname="tests/unit/test_input.gd" time="0.000183" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/unit/test_item_atlas.gd" tests="5" failures="0" skipped="0" time="0.045644" >
+      <testcase name="test_baked_table_matches_source_geometry_normals_and_bounds" assertions="72" status="pass" classname="tests/unit/test_item_atlas.gd" time="0.009351" >
+      </testcase>
+      <testcase name="test_compiler_rejects_unsupported_material_without_mutating_source" assertions="4" status="pass" classname="tests/unit/test_item_atlas.gd" time="0.001106" >
+      </testcase>
+      <testcase name="test_invalid_atlas_reference_is_a_validation_error_not_silent_fallback" assertions="2" status="pass" classname="tests/unit/test_item_atlas.gd" time="0.000356" >
+      </testcase>
+      <testcase name="test_catalog_requires_explicit_choice_of_legacy_rendering" assertions="2" status="pass" classname="tests/unit/test_item_atlas.gd" time="0.000665" >
+      </testcase>
+      <testcase name="test_compiler_limits_bucket_count_and_minimizes_catalog_padding" assertions="3" status="pass" classname="tests/unit/test_item_atlas.gd" time="0.034166" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/unit/test_item_workshop.gd" tests="4" failures="0" skipped="0" time="0.014054" >
+      <testcase name="test_imported_gltf_is_centered_scaled_and_does_not_change_source" assertions="8" status="pass" classname="tests/unit/test_item_workshop.gd" time="0.011968" >
+      </testcase>
+      <testcase name="test_import_outputs_cannot_alias_another_catalog" assertions="6" status="pass" classname="tests/unit/test_item_workshop.gd" time="0.000624" >
+      </testcase>
+      <testcase name="test_explicit_pile_sequence_rejects_bad_length_and_indices" assertions="3" status="pass" classname="tests/unit/test_item_workshop.gd" time="0.00029" >
+      </testcase>
+      <testcase name="test_validator_rejects_visual_footprint_and_duplicate_cabinet_slots" assertions="2" status="pass" classname="tests/unit/test_item_workshop.gd" time="0.001172" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/unit/test_lifecycle.gd" tests="1" failures="0" skipped="0" time="0.02938" >
+      <testcase name="test_foundation_enters_tree_and_initializes" assertions="2" status="pass" classname="tests/unit/test_lifecycle.gd" time="0.02938" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/unit/test_organizing_session.gd" tests="4" failures="0" skipped="0" time="0.008486" >
+      <testcase name="test_pickup_drop_and_repeated_commands_preserve_ownership" assertions="13" status="pass" classname="tests/unit/test_organizing_session.gd" time="0.004522" >
+      </testcase>
+      <testcase name="test_wrong_category_and_full_section_leave_inventory_unchanged" assertions="14" status="pass" classname="tests/unit/test_organizing_session.gd" time="0.00186" >
+      </testcase>
+      <testcase name="test_capacity_and_identical_stack_rules_are_enforced" assertions="9" status="pass" classname="tests/unit/test_organizing_session.gd" time="0.000926" >
+      </testcase>
+      <testcase name="test_preview_does_not_mutate_and_matches_committed_layout" assertions="9" status="pass" classname="tests/unit/test_organizing_session.gd" time="0.001178" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/unit/test_pile_data.gd" tests="4" failures="0" skipped="0" time="0.006521" >
+      <testcase name="test_spatial_hash_handles_negative_cells_moves_and_deletes" assertions="6" status="pass" classname="tests/unit/test_pile_data.gd" time="0.000581" >
+      </testcase>
+      <testcase name="test_bake_validation_rejects_bad_mix_and_duplicate_ids" assertions="5" status="pass" classname="tests/unit/test_pile_data.gd" time="0.001656" >
+      </testcase>
+      <testcase name="test_static_render_baker_preserves_parts_and_rejects_dynamic_nodes" assertions="5" status="pass" classname="tests/unit/test_pile_data.gd" time="0.001404" >
+      </testcase>
+      <testcase name="test_incremental_nearest_scan_is_bounded_and_handles_changes_between_steps" assertions="6" status="pass" classname="tests/unit/test_pile_data.gd" time="0.00288" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/unit/test_progression.gd" tests="10" failures="0" skipped="0" time="11.925109" >
+      <testcase name="test_rewards_are_verified_idempotent_and_include_shelves_and_room" assertions="222" status="pass" classname="tests/unit/test_progression.gd" time="0.014045" >
+      </testcase>
+      <testcase name="test_tier_boundaries_and_purchase_replay_are_transactional" assertions="121" status="pass" classname="tests/unit/test_progression.gd" time="0.004372" >
+      </testcase>
+      <testcase name="test_storage_preserves_ownership_on_capacity_and_wrong_section" assertions="48" status="pass" classname="tests/unit/test_progression.gd" time="0.001216" >
+      </testcase>
+      <testcase name="test_trickle_and_grouped_shelf_rewards_use_actual_placements" assertions="8" status="pass" classname="tests/unit/test_progression.gd" time="0.124824" >
+      </testcase>
+      <testcase name="test_catalog_rejects_cycles_duplicates_and_nonfinite_effects" assertions="5" status="pass" classname="tests/unit/test_progression.gd" time="0.00484" >
+      </testcase>
+      <testcase name="test_mixed_capacity_counts_each_type_stack_separately" assertions="7" status="pass" classname="tests/unit/test_progression.gd" time="0.002291" >
+      </testcase>
+      <testcase name="test_pacing_meets_targets_with_real_rewards_in_both_scenarios" assertions="12" status="pass" classname="tests/unit/test_progression.gd" time="11.765537" >
+      </testcase>
+      <testcase name="test_mixed_placement_selects_matching_type_without_reordering_failure" assertions="40" status="pass" classname="tests/unit/test_progression.gd" time="0.003342" >
+      </testcase>
+      <testcase name="test_clipboard_archives_discovered_collectible_and_lore_only_once" assertions="38" status="pass" classname="tests/unit/test_progression.gd" time="0.001517" >
+      </testcase>
+      <testcase name="test_playable_tuning_rejects_invalid_cooldown_and_missing_radio" assertions="3" status="pass" classname="tests/unit/test_progression.gd" time="0.003125" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/unit/test_restoration.gd" tests="5" failures="0" skipped="0" time="0.008664" >
+      <testcase name="test_restoration_thresholds_and_profile_contract" assertions="9" status="pass" classname="tests/unit/test_restoration.gd" time="0.000633" >
+      </testcase>
+      <testcase name="test_quality_profiles_have_distinct_valid_budgets" assertions="14" status="pass" classname="tests/unit/test_restoration.gd" time="0.003712" >
+      </testcase>
+      <testcase name="test_graphics_preferences_roundtrip_and_validation" assertions="6" status="pass" classname="tests/unit/test_restoration.gd" time="0.002697" >
+      </testcase>
+      <testcase name="test_deck_detection_does_not_misclassify_other_handhelds" assertions="4" status="pass" classname="tests/unit/test_restoration.gd" time="0.001169" >
+      </testcase>
+      <testcase name="test_restoration_rejects_null_and_nonfinite_content" assertions="2" status="pass" classname="tests/unit/test_restoration.gd" time="0.000453" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/unit/test_save_file.gd" tests="4" failures="0" skipped="0" time="0.028053" >
+      <testcase name="test_migration_and_both_encodings_preserve_container_identity" assertions="16" status="pass" classname="tests/unit/test_save_file.gd" time="0.013026" >
+      </testcase>
+      <testcase name="test_rejects_truncation_tampering_and_unknown_versions" assertions="8" status="pass" classname="tests/unit/test_save_file.gd" time="0.001677" >
+      </testcase>
+      <testcase name="test_backup_and_interrupted_first_promotion" assertions="11" status="pass" classname="tests/unit/test_save_file.gd" time="0.010483" >
+      </testcase>
+      <testcase name="test_future_slot_survives_even_if_a_backup_exists" assertions="4" status="pass" classname="tests/unit/test_save_file.gd" time="0.002867" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/unit/test_session.gd" tests="2" failures="0" skipped="0" time="0.000797" >
+      <testcase name="test_new_session_resets_progress_and_playtime" assertions="8" status="pass" classname="tests/unit/test_session.gd" time="0.000374" >
+      </testcase>
+      <testcase name="test_save_slots_are_bounded_and_storage_is_available" assertions="6" status="pass" classname="tests/unit/test_session.gd" time="0.000423" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/unit/test_settings.gd" tests="6" failures="0" skipped="0" time="0.024796" >
+      <testcase name="test_missing_file_uses_independent_defaults" assertions="2" status="pass" classname="tests/unit/test_settings.gd" time="0.005711" >
+      </testcase>
+      <testcase name="test_round_trip_preserves_all_preferences_and_replaces_existing_file" assertions="24" status="pass" classname="tests/unit/test_settings.gd" time="0.007069" >
+      </testcase>
+      <testcase name="test_invalid_file_types_and_versions_do_not_mutate_live_settings" assertions="5" status="pass" classname="tests/unit/test_settings.gd" time="0.003354" >
+      </testcase>
+      <testcase name="test_out_of_range_nonfinite_and_unknown_language_are_rejected" assertions="3" status="pass" classname="tests/unit/test_settings.gd" time="0.003877" >
+      </testcase>
+      <testcase name="test_apply_is_transactional_and_snapshots_are_isolated" assertions="5" status="pass" classname="tests/unit/test_settings.gd" time="0.003369" >
+      </testcase>
+      <testcase name="test_audio_uses_gains_and_mutes_zero_without_duplicate_connections" assertions="6" status="pass" classname="tests/unit/test_settings.gd" time="0.001416" >
+      </testcase>
+  </testsuite>
+  <testsuite name="tests/unit/test_slot_allocator.gd" tests="6" failures="0" skipped="0" time="0.012264" >
+      <testcase name="test_front_rows_fill_before_back_rows_and_capacity_is_geometric" assertions="7" status="pass" classname="tests/unit/test_slot_allocator.gd" time="0.001738" >
+      </testcase>
+      <testcase name="test_pyramid_rows_taper_and_leaning_books_reserve_rotated_bounds" assertions="57" status="pass" classname="tests/unit/test_slot_allocator.gd" time="0.000959" >
+      </testcase>
+      <testcase name="test_mixed_footprints_use_multiple_cells_and_ignore_dictionary_order" assertions="27" status="pass" classname="tests/unit/test_slot_allocator.gd" time="0.002707" >
+      </testcase>
+      <testcase name="test_wrong_category_invalid_geometry_and_oversized_items_are_rejected" assertions="4" status="pass" classname="tests/unit/test_slot_allocator.gd" time="0.000785" >
+      </testcase>
+      <testcase name="test_hooks_hang_from_cell_top_and_reject_hidden_depth_rows" assertions="40" status="pass" classname="tests/unit/test_slot_allocator.gd" time="0.003219" >
+      </testcase>
+      <testcase name="test_crate_fills_columns_with_deterministic_nonoverlapping_bounds" assertions="110" status="pass" classname="tests/unit/test_slot_allocator.gd" time="0.002856" >
+      </testcase>
+  </testsuite>
+</testsuites>

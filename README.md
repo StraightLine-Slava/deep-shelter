@@ -129,4 +129,4 @@ Settings live at `user://settings.cfg` (Linux default `~/.local/share/DeepShelte
 
 Read [M5_REPORT](docs/M5_REPORT.md) for the full bunker, [M4_REPORT](docs/M4_REPORT.md) for progression and [M3_REPORT](docs/M3_REPORT.md) for the earlier visual slice, self-audit and remaining acceptance gaps, and [PERF_M3](docs/PERF_M3.md) for measurements. Historical M2 results remain in `docs/M2_ATLAS_REPORT.md` / `docs/PERF_ATLAS.md`; original M1/M2 reports are retained. M3 evidence is under `docs/screens/m3/` and `docs/verification/m3/`.
 
-Architecture, milestone boundaries, deferred work and dependency provenance are in `docs/ARCHITECTURE.md`, `docs/MILESTONE_PLAN.md`, `docs/BACKLOG.md` and `docs/DEPENDENCIES.md`. M6 is in progress. See [M6_REPORT](docs/M6_REPORT.md) for the current work and open checks.
+Architecture, milestone boundaries, deferred work and dependency provenance are in `docs/ARCHITECTURE.md`, `docs/MILESTONE_PLAN.md`, `docs/BACKLOG.md` and `docs/DEPENDENCIES.md`. M6 is ready for manual testing. See [M6_REPORT](docs/M6_REPORT.md) for the current work and open checks.

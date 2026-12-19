@@ -1,0 +1,17 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+CONTROLS_OK create drop=G/L3
+STATE placed=7677 earned=283 stars=206 conserved=7752
+SAVE_SAMPLE compressed=false capture_us=8368 total_us=24148 bytes=62229
+SAVE_SAMPLE compressed=true capture_us=6846 total_us=85297 bytes=21422
+SAVE_CHECK_OK create
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+CONTROLS_OK resume drop=G/L3
+STATE placed=7677 earned=283 stars=206 conserved=7752
+SAVE_CHECK_OK resume
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+CONTROLS_OK recover drop=G/L3
+STATE placed=7677 earned=283 stars=206 conserved=7752
+SAVE_CHECK_OK recover

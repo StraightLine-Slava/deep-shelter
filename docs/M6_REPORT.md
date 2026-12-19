@@ -1,6 +1,6 @@
 # M6 — Persistence, controls, sound and interface
 
-M6 is in progress. M7 has not started. The [M5 report](M5_REPORT.md) remains the baseline for the bunker, early renderer diagnostics and hardware checks.
+M6 implementation is ready for manual testing. M7 has not started. The [M5 report](M5_REPORT.md) remains the baseline for the bunker, early renderer diagnostics and hardware checks.
 
 ## Save slots
 
@@ -23,6 +23,7 @@ Run the following from the repository root with the pinned standard engine and G
 ```sh
 ./tools/check.sh
 ./tools/check_saves.sh
+./tools/check_failure_paths.sh
 ```
 
 The second command uses a disposable Linux XDG profile and real menu selection in three separate Godot processes. It advances the autosave timer, completes rooms through scripted domain transactions, leaves one supply in each of hands, cart and a chute, and archives all 72 finds. The next process resumes, places the final three items and verifies a reload of the ending. The third process recovers from intentional primary truncation. Slots 1 and 2 stay untouched. See [creation](verification/m6/storage/create.log), [restart](verification/m6/storage/resume.log) and [recovery](verification/m6/storage/recover.log).
@@ -66,6 +67,19 @@ The mixer exposes Master, Music, Ambience, SFX and UI. While a cassette plays, M
 ## Interface regression suite
 
 The [GUT report](verification/m6/interface/junit.xml) records 116 tests and 6,313 assertions. The scene tests cover modal focus, keyboard and simulated gamepad remapping, conflicts, cancellation, settings reload, reduced motion, idle HUD recovery, the reward glyph and tape interruptions. They also verify that assigning pause to the primary mouse button leaves menu clicks usable. The controller events are synthetic.
+
+The [replay after the interface changes](verification/m6/interface/restart.log) used the third slot in three separate processes. The G key and L3 button were mapped to drop before creating the session. Both survived resume and recovery along with the original 7,752 instances and the balance of 206 stars. With a cold editor import running concurrently, JSON took 8.368 ms to capture and 24.148 ms in total. Zstandard took 6.846 ms to capture and 85.297 ms in total. Both individual first writes were below 200 ms. The sample does not establish a latency bound on player hardware.
+
+The final headless run also checked [script validity](verification/m6/interface/scripts.log), [all 7,680 required placements](verification/m6/interface/bunker_content.log), [44 movement checkpoints](verification/m6/interface/bunker_navigation.log) and [access to 7,752 items, 80 sections and three devices](verification/m6/interface/bunker_access.log). The placement test drives the domain model programmatically. Human reach, legibility and comfort still need playtesting.
+
+The [isolated harness](verification/m6/failure-paths/summary.log) copied project inputs without the engine cache. Its [clean run](verification/m6/failure-paths/clean-junit.xml) passed the same 116 tests. The harness then rejected [one intentional failed assertion](verification/m6/failure-paths/rejected-assertion-junit.xml) and [an untyped variable](verification/m6/failure-paths/rejected-untyped.log). These two failures were confined to disposable copies. An earlier concurrent graphics capture, editor import and test run hit the 180-second test timeout and 360-second cold import timeout on the two-CPU host. The reruns passed with the same limits after separating graphics capture.
+
+## Manual test route
+
+1. Launch with F5. Switch language. Use **Controls and sound** to swap two controls, set text to 120%, enable contrast and lower Music. Close with **Back**. Reopen to check the labels and focus order.
+2. Choose an empty slot. Pick up a supply. Switch between keyboard and a physical pad and compare the prompts with your bindings. Return to the menu and relaunch Godot. Resume the same slot and place the supply.
+3. Turn off contrast and reduced motion. Stand still with empty hands for five seconds, move the mouse and open the clipboard. Check the HUD, discovered categories, robot grid and archive. Enable reduced motion and return to the entrance to verify the stationary camera.
+4. Walk up to the living quarters radio and away from it. Try another station after unlocking it. Find a cassette and play it at the reader. Compare the mix during playback, after a recording ends and after closing the panel early. Check mute and independent volume changes with headphones.
 
 ## Open acceptance gates
 
