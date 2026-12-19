@@ -38,7 +38,11 @@ func _ready() -> void:
 	pantry_button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	(%PlayButton as Button).get_parent().add_child(pantry_button)
 	(%PlayButton as Button).get_parent().move_child(pantry_button, (%PlayButton as Button).get_index() + 1)
-	pantry_button.pressed.connect(func() -> void: get_tree().change_scene_to_file("res://scenes/rooms/bunker.tscn"))
+	pantry_button.pressed.connect(_select_slot)
+	if SaveManager.load_failed:
+		SaveManager.load_failed = false
+		error_label.text = tr("SAVE_LOAD_ERROR")
+		error_label.show()
 	pantry_button.disabled = not initialized
 	(%PlayButton as Button).grab_focus()
 	if "--smoke-test" in OS.get_cmdline_user_args():
@@ -98,3 +102,56 @@ func _quit() -> void:
 
 func _play() -> void:
 	get_tree().change_scene_to_file("res://scenes/rooms/training_room.tscn")
+
+func _select_slot() -> void:
+	var overlay: ColorRect = ColorRect.new()
+	overlay.name = "SlotPicker"
+	overlay.color = Color(0.03, 0.08, 0.07, 0.92)
+	add_child(overlay)
+	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var center: CenterContainer = CenterContainer.new()
+	overlay.add_child(center)
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var stack: VBoxContainer = VBoxContainer.new()
+	center.add_child(stack)
+	stack.add_theme_constant_override("separation", 16)
+	stack.custom_minimum_size.x = 440
+	var title: Label = Label.new()
+	title.text = "SAVE_SELECT"
+	stack.add_child(title)
+	var buttons: Array[Button] = []
+	for slot: int in range(1, SaveManager.SLOT_COUNT + 1):
+		var button: Button = Button.new()
+		var used: bool = SaveFile.exists(SaveManager.slot_path(slot))
+		button.text = tr("SAVE_CONTINUE" if used else "SAVE_NEW") % slot
+		stack.add_child(button)
+		buttons.append(button)
+		button.pressed.connect(func() -> void:
+			if not SaveManager.select(slot):
+				title.text = tr("SAVE_ERROR") % slot
+				return
+			if get_tree().change_scene_to_file("res://scenes/rooms/bunker.tscn") != OK:
+				SaveManager.pending_slot = 0
+				title.text = "SAVE_LOAD_ERROR"
+		)
+	var back: Button = Button.new()
+	back.text = "SAVE_BACK"
+	stack.add_child(back)
+	buttons.append(back)
+	back.pressed.connect(func() -> void:
+		overlay.queue_free()
+		pantry_button.grab_focus()
+	)
+	overlay.gui_input.connect(func(event: InputEvent) -> void:
+		if event.is_action_pressed("ui_cancel"):
+			back.pressed.emit()
+	)
+	for index: int in range(buttons.size()):
+		var button: Button = buttons[index]
+		button.focus_previous = button.get_path_to(buttons[index - 1])
+		button.focus_next = button.get_path_to(buttons[(index + 1) % buttons.size()])
+		button.focus_neighbor_top = button.focus_previous
+		button.focus_neighbor_bottom = button.focus_next
+		button.focus_neighbor_left = NodePath(".")
+		button.focus_neighbor_right = NodePath(".")
+	buttons.front().grab_focus()

@@ -17,10 +17,10 @@ M0–M5 systems and content are implemented. [M5_REPORT.md](M5_REPORT.md) record
 | M3 acceptance | Actual Steam Deck measurements, physical input/comfort session, renderer shutdown diagnostics and hardware preset inspection |
 | M4 acceptance | Human pacing/purchase strategy playtests, physical-input proof of every upgrade, extended comfort session |
 | M5 acceptance | Human full sorting/accessibility, physical input, purchased-asset review and target-GPU performance; automated evidence is in M5_REPORT.md |
-| M6 | World save/load/migrations/backups, full settings and remapping UI, audio polish, final menus and complete localization |
+| M6 | Target save-time and recovery checks, full settings and remapping UI, audio polish, final menus and complete localization |
 | M7 | Steam integration, exports, photo mode, crash fault injection, platform and shipping validation |
 
-`SaveManager` owns valid slot paths and explicitly reports persistence unavailable. `InputBinding` is a typed data contract for future remapping; there is no rebinding screen yet. The production bunker catalog contains 200 types; the ten-type fixture catalog remains separate. Settings persistence is implemented separately from world saves; returning to the menu resets the room.
+M6 now includes three independent save slots. The [M6 report](M6_REPORT.md) covers persistence, validation and remaining limits. Preferences persist separately. Only menu-launched bunker sessions write world data.
 
 M2 replaced per-item viewports with shared PNG labels and descriptors, converted world/shelf rendering to MultiMesh, and recycles sleeping dropped bodies. Stable IDs and transactional ownership remain tested. The geometry-table/material-atlas follow-up now passes the strengthened draw-count audit; see `PERF_ATLAS.md`. Full target-hardware performance remains open. The simpler legacy renderer is retained for materials outside the atlas contract and controlled GPU comparisons.
 

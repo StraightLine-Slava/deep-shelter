@@ -483,3 +483,12 @@ USE_LOGS,Read terminal archive · LMB / RT,Архив терминала · ЛК
 PLAY_RECORDING,Play tape / read transcript,Слушать кассету / читать текст
 PLAY_BUNKER,Enter the bunker — full content,Войти в бункер — все комнаты
 ITEM_IMPORT_CASE,Imported metal case,Импортированный металлический ящик
+SAVE_SELECT,CHOOSE A SAVE SLOT,ВЫБЕРИТЕ СЛОТ СОХРАНЕНИЯ
+SAVE_CONTINUE,Slot %d   ·   Continue,Слот %d   ·   Продолжить
+SAVE_NEW,Slot %d   ·   New game,Слот %d   ·   Новая игра
+SAVE_BACK,Back,Назад
+SAVE_RETURN,Save and return to menu,Сохранить и выйти в меню
+SAVE_DONE,Game saved in slot %d,Игра сохранена в слоте %d
+SAVE_RECOVERED,Slot %d restored from a recovery file,Слот %d восстановлен из резервного файла
+SAVE_ERROR,Slot %d could not be saved. Check disk space and permissions.,Слот %d не сохранён. Проверьте место на диске и права доступа.
+SAVE_LOAD_ERROR,Could not load this slot. Files were preserved.,Не удалось загрузить слот. Файлы сохранены.

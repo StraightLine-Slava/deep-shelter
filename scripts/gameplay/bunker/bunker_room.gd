@@ -3,6 +3,7 @@ extends ProgressionRoom
 
 @export var bunker_definition: BunkerDef
 var bunker: BunkerSession
+var saves: BunkerSaves
 var atmospheres: Dictionary[StringName, RoomAtmosphere] = {}
 var current_room: StringName = &""
 var _chutes: Dictionary[StringName, Node3D] = {}
@@ -114,6 +115,21 @@ func _ready() -> void:
 	_ending.hide()
 	_update_room_context()
 	_refresh_hud()
+
+	if SaveManager.pending_slot != 0:
+		var slot: int = SaveManager.pending_slot
+		SaveManager.pending_slot = 0
+		saves = BunkerSaves.new()
+		if not saves.attach(self, slot):
+			saves.free()
+			saves = null
+			SaveManager.load_failed = true
+			player.controls_enabled = false
+			_return_to_menu.call_deferred()
+
+func _return_to_menu() -> void:
+	if saves == null or saves.flush():
+		super._return_to_menu()
 
 func _add_reader(parent: Node3D, action: StringName) -> void:
 	var area: Area3D = Area3D.new()

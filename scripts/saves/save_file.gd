@@ -1,0 +1,136 @@
+class_name SaveFile
+extends RefCounted
+## Disk operations run on a worker. No Resource loading or scene references.
+const MAX_BYTES: int = 16 * 1024 * 1024
+const MAGIC: String = "DSZ2"
+const HEADER: String = '{"sha256":"'
+const SEPARATOR: String = '","snapshot":\n'
+const VERSION: int = 2
+const CONTENT: String = "bunker-1"
+
+static func _digest(bytes: PackedByteArray) -> PackedByteArray:
+	var context: HashingContext = HashingContext.new()
+	context.start(HashingContext.HASH_SHA256)
+	context.update(bytes)
+	return context.finish()
+
+static func _parse(source: String) -> Dictionary:
+	var parser: JSON = JSON.new()
+	if parser.parse(source) != OK or not parser.data is Dictionary:
+		return {}
+	return parser.data
+
+static func encode(snapshot: Dictionary, compressed: bool) -> PackedByteArray:
+	var body: String = JSON.stringify(snapshot, "", true, true)
+	var raw: PackedByteArray = (HEADER + body.sha256_text() + SEPARATOR + body + "}").to_utf8_buffer()
+	if raw.size() > MAX_BYTES:
+		return PackedByteArray()
+	if not compressed:
+		return raw
+	var result: PackedByteArray = MAGIC.to_ascii_buffer()
+	result.resize(8)
+	result.encode_u32(4, raw.size())
+	var packed: PackedByteArray = raw.compress(FileAccess.COMPRESSION_ZSTD)
+	result.append_array(_digest(result + packed))
+	result.append_array(packed)
+	return result
+
+static func decode(bytes: PackedByteArray, inspect_version: bool = false) -> Dictionary:
+	if bytes.size() < 8 or bytes.size() > MAX_BYTES:
+		return {}
+	if bytes.slice(0, 4) == MAGIC.to_ascii_buffer():
+		var size: int = bytes.decode_u32(4)
+		if size < 8 or size > MAX_BYTES or bytes.size() <= 40 or _digest(bytes.slice(0, 8) + bytes.slice(40)) != bytes.slice(8, 40):
+			return {}
+		bytes = bytes.slice(40).decompress(size, FileAccess.COMPRESSION_ZSTD)
+		if bytes.size() != size:
+			return {}
+	if bytes.slice(0, HEADER.length()) == HEADER.to_ascii_buffer():
+		var offset: int = HEADER.length() + 64
+		if bytes.size() <= offset + SEPARATOR.length() or bytes.slice(offset, offset + SEPARATOR.length()) != SEPARATOR.to_ascii_buffer() or bytes[-1] != 125:
+			return {}
+		var body: PackedByteArray = bytes.slice(offset + SEPARATOR.length(), -1)
+		if body.is_empty() or _digest(body).hex_encode().to_ascii_buffer() != bytes.slice(HEADER.length(), offset):
+			return {}
+		var parsed: Dictionary = _parse(body.get_string_from_utf8())
+		if inspect_version or (parsed.get("version") == VERSION and parsed.get("content") == CONTENT):
+			return parsed
+		return {}
+	# The v1 fixture used whole seconds and one combined container table.
+	if bytes[0] != 123:
+		return {}
+	var legacy: Dictionary = _parse(bytes.get_string_from_utf8())
+	if inspect_version:
+		return legacy
+	if legacy.get("version") != 1 or legacy.get("content") != CONTENT:
+		return {}
+	if not whole(legacy.get("seconds")) or not legacy.get("containers") is Dictionary:
+		return {}
+	var containers: Dictionary = legacy.containers
+	if not containers.has("hands") or not containers.has("archive"):
+		return {}
+	legacy["inventory"] = containers.hands
+	legacy["archive"] = containers.archive
+	containers.erase("hands")
+	containers.erase("archive")
+	legacy["storage"] = containers
+	legacy["play_ms"] = int(legacy.seconds) * 1000
+	legacy.erase("seconds")
+	legacy.erase("containers")
+	legacy["version"] = VERSION
+	return legacy
+
+static func whole(value: Variant, maximum: int = 2147483647) -> bool:
+	return (value is int or value is float) and is_finite(float(value)) and value >= 0 and value <= maximum and value == int(value)
+
+static func read(path: String, inspect_version: bool = false) -> Dictionary:
+	var file: FileAccess = FileAccess.open(path, FileAccess.READ)
+	if file == null or file.get_length() > MAX_BYTES:
+		return {}
+	return decode(file.get_buffer(file.get_length()), inspect_version)
+
+static func incompatible(path: String) -> bool:
+	var header: Dictionary = read(path, true)
+	return header.has("version") and ((header.version != 1 and header.version != VERSION) or header.get("content") != CONTENT)
+
+static func exists(path: String) -> bool:
+	for suffix: String in ["", ".bak", ".tmp"]:
+		if FileAccess.file_exists(path + suffix):
+			return true
+	return false
+
+static func write(path: String, snapshot: Dictionary, compressed: bool, preserve_backup: bool = false) -> Error:
+	if path.is_empty() or snapshot.get("version") != VERSION or snapshot.get("content") != CONTENT:
+		return ERR_INVALID_DATA
+	if FileAccess.file_exists(path) and incompatible(path):
+		return ERR_FILE_UNRECOGNIZED
+	var error: Error = DirAccess.make_dir_recursive_absolute(path.get_base_dir())
+	if error != OK:
+		return error
+	var bytes: PackedByteArray = encode(snapshot, compressed)
+	if bytes.is_empty():
+		return ERR_INVALID_DATA
+	# Do not truncate an interrupted first save if it is the recovery source.
+	var temp: String = path + ".tmp"
+	if preserve_backup and FileAccess.file_exists(temp):
+		temp = path + ".next"
+	var file: FileAccess = FileAccess.open(temp, FileAccess.WRITE)
+	if file == null:
+		return FileAccess.get_open_error()
+	file.store_buffer(bytes)
+	file.flush()
+	error = file.get_error()
+	file.close()
+	if error != OK or read(temp).is_empty():
+		return ERR_FILE_CANT_WRITE
+	if not preserve_backup and FileAccess.file_exists(path):
+		if read(path).is_empty():
+			return ERR_FILE_CORRUPT
+		var backup: String = path + ".bak"
+		error = DirAccess.copy_absolute(path, backup + ".next")
+		if error != OK or read(backup + ".next").is_empty():
+			return ERR_FILE_CANT_WRITE
+		error = DirAccess.rename_absolute(backup + ".next", backup)
+		if error != OK:
+			return error
+	return DirAccess.rename_absolute(temp, path)

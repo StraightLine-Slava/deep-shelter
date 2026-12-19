@@ -307,6 +307,14 @@ func magnet_pickup() -> bool:
 func activate_scanner() -> bool:
 	if progression == null or progression.level(&"scanner") == 0 or scanner_cooldown > 0.0:
 		return false
+	_scan_nearby()
+	scanner_remaining = progression_tuning.scanner_duration
+	scanner_cooldown = progression_tuning.scanner_cooldown
+	progression.record_utility(&"scanner")
+	AudioDirector.play_feedback(true)
+	return true
+
+func _scan_nearby() -> void:
 	_clear_scanner()
 	var radius: float = progression.effect(&"scanner").amount
 	var nearby: Array[int] = piles.spatial.query(player.global_position, radius)
@@ -318,11 +326,6 @@ func activate_scanner() -> bool:
 		if record.global_position.distance_to(player.global_position) <= radius and record.definition.slot_footprint.length() <= progression_tuning.scanner_max_extent:
 			_set_scan(record, true)
 			_scanned_ids.append(id)
-	scanner_remaining = progression_tuning.scanner_duration
-	scanner_cooldown = progression_tuning.scanner_cooldown
-	progression.record_utility(&"scanner")
-	AudioDirector.play_feedback(true)
-	return true
 
 func _set_scan(record: PileRecord, enabled: bool) -> void:
 	if record.batch != null and record.batch.shared_pool != null:

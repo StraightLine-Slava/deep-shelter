@@ -4,7 +4,7 @@ A cozy first-person organizing game in a 1986 bunker. **M5 full-bunker content i
 
 ## Play
 
-Use **Godot 4.7.2 stable**, standard edition. Open `project.godot`, press **F5**, then select **Enter the bunker — full content**. Choose **English / Русский** before entering to change language.
+Use **Godot 4.7.2 stable**, standard edition. Open `project.godot`, press **F5**, then select **Enter the bunker — full content** and pick a save slot. Choose **English / Русский** before entering to change language.
 
 ```sh
 godot --editor --path /workspace
@@ -36,7 +36,11 @@ The project default remains Forward+ with Jolt. Compatibility on the Cloud softw
 
 Carry identical items, aim at the matching labeled section, and hold to place the stack. A ghost marks the next slot. Wrong-category placement preserves the item and flashes amber. The pantry stacks cans in a pyramid, supplies fill front-to-back, and books stand with a leaning end book. In the bunker you start in the airlock. Sort 7,680 supplies into 80 sections across nine rooms. Look for hooks and open crates as well as ordinary shelves. Walk through the vault at the far end of the lower corridor once all required sections are complete. Sweep pickup and mixed carrying become available after purchase. There is no timer or penalty.
 
-Pause exposes FOV, separate mouse/gamepad sensitivity, invert Y, head bob and reduced motion. Preferences persist; **returning to the menu or restarting resets the whole session**. World saves are scheduled for M6. Full rebinding UI is also M6; input actions already live in editable project data.
+### Saves and settings
+
+**Start through the main menu to save progress.** Choose one of three slots. Empty slots start a new game and existing ones continue from disk. Automatic saves run every two minutes of play, when a room is completed, when returning to the menu and on graceful window close. A failed write leaves the game open. For recovery and file locations see the [M6 report](docs/M6_REPORT.md). Training and direct scene runs with F6 are separate unsaved sessions.
+
+Pause exposes FOV, separate mouse/gamepad sensitivity, invert Y, head bob and reduced motion. Preferences are shared across slots.
 
 ## Bunker progression
 
@@ -75,6 +79,7 @@ Linux, Bash, Python 3 and GNU `timeout`:
 ```sh
 cd /workspace
 ./tools/check.sh
+./tools/check_saves.sh
 ./tools/check_failure_paths.sh
 ```
 
@@ -120,4 +125,4 @@ Settings live at `user://settings.cfg` (Linux default `~/.local/share/DeepShelte
 
 Read [M5_REPORT](docs/M5_REPORT.md) for the full bunker, [M4_REPORT](docs/M4_REPORT.md) for progression and [M3_REPORT](docs/M3_REPORT.md) for the earlier visual slice, self-audit and remaining acceptance gaps, and [PERF_M3](docs/PERF_M3.md) for measurements. Historical M2 results remain in `docs/M2_ATLAS_REPORT.md` / `docs/PERF_ATLAS.md`; original M1/M2 reports are retained. M3 evidence is under `docs/screens/m3/` and `docs/verification/m3/`.
 
-Architecture, milestone boundaries, deferred work and dependency provenance are in `docs/ARCHITECTURE.md`, `docs/MILESTONE_PLAN.md`, `docs/BACKLOG.md` and `docs/DEPENDENCIES.md`. M5 is the current milestone; M6 has not started. World saves, full rebinding and final audio/UI remain later milestones.
+Architecture, milestone boundaries, deferred work and dependency provenance are in `docs/ARCHITECTURE.md`, `docs/MILESTONE_PLAN.md`, `docs/BACKLOG.md` and `docs/DEPENDENCIES.md`. M6 is in progress. See [M6_REPORT](docs/M6_REPORT.md) for the current work and open checks.

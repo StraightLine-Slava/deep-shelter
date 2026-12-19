@@ -189,6 +189,17 @@ func record_for(collider: Node) -> PileRecord:
 		id = (collider as WorldItem).instance_id
 	return records.get(id)
 
+## Restore a committed removal without triggering another pickup or settle.
+func remove_baked(id: int) -> void:
+	var record: PileRecord = records[id]
+	record.batch.remove(id)
+	spatial.remove(id)
+	_release_collider(id)
+	if _settles.has(id):
+		_settles[id].kill()
+		_settles.erase(id)
+	records.erase(id)
+
 func take(id: int) -> Node3D:
 	if not records.has(id):
 		return null
@@ -202,13 +213,7 @@ func take(id: int) -> Node3D:
 		visual = record.definition.scene.instantiate() as Node3D
 		add_child(visual)
 		visual.global_transform = record.pose
-		record.batch.remove(id)
-		spatial.remove(id)
-		_release_collider(id)
-		if _settles.has(id):
-			_settles[id].kill()
-			_settles.erase(id)
-		records.erase(id)
+		remove_baked(id)
 		_settle_above(record)
 	records.erase(id)
 	_scan_left = 0.0

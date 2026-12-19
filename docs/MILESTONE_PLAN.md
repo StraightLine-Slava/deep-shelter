@@ -1,6 +1,6 @@
 # Deep Shelter — Milestone Plan
 
-M0–M5 are implemented. The current handoff is [M5 full bunker](M5_REPORT.md). Manual gameplay, M2 timing and M3 hardware/graphics acceptance remain open. M6 awaits the next instruction.
+M0–M5 are implemented. [M6](M6_REPORT.md) is in progress after the M5 handoff. Manual gameplay, M2 timing and M3 hardware/graphics acceptance remain open. M7 has not started.
 
 ## Working agreement
 
@@ -117,7 +117,7 @@ Acceptance: first purchase under seven minutes (aiming for five to seven), no in
 
 ## M5 — Full bunker content
 
-Implemented: nine rooms/two floors, 200 production ItemDefs, 7,752 instances, 80 sections, 48 robots/24 optional records, daylight ending, final patterns and import/validation/icon tools. Current verification and unresolved acceptance are recorded in `M5_REPORT.md`. M6 has not started.
+Implemented: nine rooms/two floors, 200 production ItemDefs, 7,752 instances, 80 sections, 48 robots/24 optional records, daylight ending, final patterns and import/validation/icon tools. Current verification and unresolved acceptance are recorded in `M5_REPORT.md`. The user authorized M6 after this handoff.
 
 Complete the hub/spoke bunker, all rooms, two floors and the sealed final chamber. Generate at least 150 ItemDefs, author 7,000–9,000 placed/scattered items and bake piles. Keep section sizes within the content budget. Add all 48 distinct placeholder tin robots, cabinet progression, 24 lore entries, optional playback/reading and the daylight ending.
 
@@ -126,6 +126,8 @@ Complete remaining hanging-hook/crate-bin allocator patterns, ItemImporter, Item
 Acceptance: full start-to-finish playthrough, zero content validator errors, accessible required items, reachable ending without optional lore, representative performance regression checks and reproducible content counts. Stop before M6.
 
 ## M6 — Audio, UI, saves, settings and localization
+
+Implemented three explicit bunker slots, worker writes, migration, backup recovery and an isolated restart test. See [M6 evidence](M6_REPORT.md).
 
 Deliver full ambience/music/SFX and tape ducking; polished HUD/clipboard/upgrade UI; 3D main menu; all settings and key rebinding; full English/Russian localization and glyph coverage.
 

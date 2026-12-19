@@ -22,10 +22,10 @@ func test_new_session_resets_progress_and_playtime() -> void:
 	assert_eq(session.completed_sections, 0)
 	assert_eq(session.playtime_seconds, 0.0)
 
-func test_save_slots_are_bounded_and_persistence_is_honestly_unavailable() -> void:
+func test_save_slots_are_bounded_and_storage_is_available() -> void:
 	SaveManager.initialize()
 	assert_true(SaveManager.initialized)
-	assert_false(SaveManager.is_available())
+	assert_true(SaveManager.is_available())
 	assert_eq(SaveManager.slot_path(1), "user://saves/slot_1.save")
 	assert_ne(SaveManager.slot_path(2), SaveManager.slot_path(3))
 	assert_eq(SaveManager.slot_path(0), "")

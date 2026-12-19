@@ -1,6 +1,6 @@
 # Deep Shelter — Architecture
 
-M0–M5 are implemented. The [M5 report](M5_REPORT.md) covers the full bunker and automated verification. Physical input, GPU timing, renderer shutdown diagnostics and manual playthrough acceptance remain open. M6–M7 describe planned work.
+M0–M5 are implemented. The [M5 report](M5_REPORT.md) covers the full bunker and automated verification. Physical input, GPU timing, renderer shutdown diagnostics and manual playthrough acceptance remain open. [M6](M6_REPORT.md) is in progress. M7 remains planned.
 
 M1 was authorized on 2026-12-11. Its implemented allocator uses a section-local integer cell grid: multi-cell footprints reserve contiguous cells, stacking tapers by layer, and leaning books reserve their conservative rotated bounds. Visual scenes use center pivots, meters and +Z label-facing direction. An isolated organizing session owns stable integer instance IDs across world, inventory and sections; animation only presents committed transactions. GameState exposes the resulting progress counters; the room's OrganizingSession owns item identity and placement state.
 
@@ -144,7 +144,9 @@ AudioDirector routes material-based variants, bounded pitch variation, rhythmic 
 
 HUD observes state and displays placed/total, section count, stars and carry state. Input device changes switch prompts. Settings support separate mouse/stick sensitivity, invert Y, FOV 70–110, head bob and motion reduction; later menus expose quality, UI scale, audio, language and remapping. Shape icons are always present. Localization keys start with M0 UI; M6 verifies full English/Russian coverage and font glyphs.
 
-## 9. Persistence boundary (implemented M6)
+## 9. Persistence boundary (M6)
+
+`BunkerSaves` attaches only to the explicitly selected bunker run. `BunkerSnapshot` copies ownership and presentation values. `SaveManager` serializes `SaveFile` worker operations. `BunkerRestore` validates a detached session before replacing the live model, rebuilding the shelf layouts and reattaching the UI. The disk format preserves the ordered instance IDs in addition to the per-type counts so that the exact ownership partition can be verified before loading. Layout still depends only on the counts. See [M6_REPORT.md](M6_REPORT.md) for the full schema and replay procedure.
 
 Use versioned DTOs independent of live nodes. Debug saves are inspectable JSON; release saves use a documented compressed encoding of the same validated schema. Store pile removal bitsets, section counts, loose transforms, inventory, currency, purchases, discovered/completed IDs, collectibles, lore, restoration, playtime and relevant content version. Settings have their own versioned file. Three save slots have explicit selection; no slot is overwritten by inference.
 
