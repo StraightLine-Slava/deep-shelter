@@ -40,7 +40,8 @@ func _bake() -> void:
 			push_error(baker.error)
 			quit(1)
 			return
-		if ResourceSaver.save(atlas, output_path.path_join("catalog_atlas.res"), ResourceSaver.FLAG_CHANGE_PATH | ResourceSaver.FLAG_COMPRESS) != OK:
+		# The catalog may still own the previous atlas. Claim its path only after a successful save.
+		if ResourceSaver.save(atlas, output_path.path_join("catalog_atlas.res"), ResourceSaver.FLAG_COMPRESS) != OK:
 			quit(1)
 			return
 		atlas.take_over_path(output_path.path_join("catalog_atlas.res"))

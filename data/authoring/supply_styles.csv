@@ -1,0 +1,129 @@
+id,model,enamel,caption
+b_survival_01,torch,amber,Pocket torch
+b_survival_02,matches,rust,Storm matches
+b_survival_03,compass,pine,Compass
+b_survival_04,whistle,yellow,Whistle
+b_survival_05,reel,blue,Cord reel
+b_survival_06,bottle,ice,Water tablets
+b_survival_07,mirror,teal,Signal mirror
+b_survival_08,map,sand,Pocket map
+b_survival_09,candle,ivory,Emergency candle
+b_survival_10,pouch,olive,Poncho pouch
+b_survival_11,starter,rust,Fire starter
+b_survival_12,soap,mint,Travel soap
+b_tools_01,wrench,blue,Spanner
+b_tools_02,pliers,rust,Pliers
+b_tools_03,driver,amber,Screwdriver
+b_tools_04,hammer,wood,Small hammer
+b_tools_05,ruler,yellow,Steel rule
+b_tools_06,measure,amber,Measuring tape
+b_tools_07,fasteners,red,Wood screws
+b_tools_08,fasteners,teal,Hex bolts
+b_tools_09,fasteners,blue,Washers
+b_tools_10,fasteners,olive,Wing nuts
+b_tools_11,paper,rust,Sandpaper
+b_tools_12,nozzle,ivory,Wood glue
+b_tools_13,brush,wood,Brush
+b_tools_14,oiler,red,Oil can
+b_tools_15,file,pine,File
+b_tools_16,tape,black,Insulating tape
+b_tech_01,fuse,amber,Fuse cartridge
+b_tech_02,relay,blue,Relay
+b_tech_03,switch,rust,Switch
+b_tech_04,reel,copper,Copper wire
+b_tech_05,meter,olive,Test meter
+b_tech_06,reel,steel,Solder reel
+b_tech_07,tube,teal,Valve tube
+b_tech_08,plug,blue,Connector
+b_tech_09,jack,black,Headphone plug
+b_tech_10,reel,rust,Cable reel
+b_tech_11,circuit,pine,Circuit box
+b_tech_12,dial,teal,Spare dial
+b_books_01,book,red,First aid handbook
+b_books_02,book,pine,Field botany
+b_books_03,book,blue,Radio manual
+b_books_04,book,teal,Electrical tables
+b_books_05,book,rust,Repair notebook
+b_books_06,book,marine,World atlas
+b_books_07,book,plum,Poetry volume
+b_books_08,book,ice,Sea stories
+b_books_09,book,black,Chess guide
+b_books_10,book,marine,Night sky atlas
+b_books_11,book,amber,Kitchen handbook
+b_books_12,book,olive,Weather records
+b_medicine_01,roll,ivory,Cotton bandage
+b_medicine_02,kit,mint,Gauze pack
+b_medicine_03,tape,ivory,Medical tape
+b_medicine_04,bottle,wood,Antiseptic bottle
+b_medicine_05,flask,ice,Saline bottle
+b_medicine_06,can,amber,Vitamin tin
+b_medicine_07,case,teal,Thermometer case
+b_medicine_08,pouch,blue,Glove packet
+b_medicine_09,roll,mint,Cotton wool
+b_medicine_10,pump,mint,Hand soap
+b_medicine_11,paste,blue,Toothpaste
+b_medicine_12,roll,ice,Towel roll
+b_household_01,mug,blue,Enamel cup
+b_household_02,strainer,steel,Tea strainer
+b_household_03,spoons,teal,Spoon bundle
+b_household_04,sponge,yellow,Kitchen sponge
+b_household_05,pump,pine,Dish soap
+b_household_06,roll,rust,Cloth roll
+b_household_07,case,plum,Sewing kit
+b_household_08,tin,teal,Button tin
+b_household_09,yarn,red,Wool ball
+b_household_10,soap,ivory,Laundry soap
+b_household_11,scrub,amber,Cleaning brush
+b_household_12,pegs,wood,Clothes pegs
+b_household_13,can,blue,Cat food tin
+b_household_14,bowl,rust,Pet bowl
+b_household_15,ball,amber,Toy ball
+b_household_16,bundle,teal,Blanket bundle
+b_food_01,can,pine,Garden peas
+b_food_02,can,rust,White beans
+b_food_03,can,red,Tomato tin
+b_food_04,can,yellow,Sweet corn
+b_food_05,jar,amber,Sliced peaches
+b_food_06,jar,olive,Pear halves
+b_food_07,jar,mint,Apple preserve
+b_food_08,jar,plum,Berry preserve
+b_food_09,carton,blue,Rice carton
+b_food_10,box,rust,Oat flakes
+b_food_11,box,teal,Buckwheat
+b_food_12,carton,yellow,Pasta carton
+b_food_13,can,copper,Soup tin
+b_food_14,tin,marine,Fish tin
+b_food_15,can,wood,Cocoa tin
+b_food_16,box,pine,Tea carton
+b_drinks_01,flask,ice,Spring water
+b_drinks_02,bottle,blue,Mineral water
+b_drinks_03,carton,pine,Apple juice
+b_drinks_04,carton,red,Tomato juice
+b_drinks_05,flask,plum,Berry drink
+b_drinks_06,carton,olive,Pear juice
+b_drinks_07,bottle,plum,Grape juice
+b_drinks_08,syrup,yellow,Lemon syrup
+b_drinks_09,syrup,teal,Mint syrup
+b_drinks_10,bottle,rust,Rosehip drink
+b_drinks_11,flask,wood,Malted drink
+b_drinks_12,syrup,marine,Coffee concentrate
+b_protection_01,goggles,amber,Safety goggles
+b_protection_02,muffs,red,Ear defenders
+b_protection_03,filter,olive,Filter cartridge
+b_protection_04,pouch,pine,Respirator pouch
+b_protection_05,gloves,wood,Canvas gloves
+b_protection_06,box,blue,Dust mask box
+b_protection_07,case,rust,Training flare case
+b_protection_08,signal,amber,Inert signal pistol
+b_protection_09,case,olive,Cleaning rod kit
+b_protection_10,bundle,sand,Maintenance cloth
+b_protection_11,roll,pine,Sling roll
+b_protection_12,lockbox,blue,Safety lock box
+b_energy_01,cell,amber,Dry cell
+b_energy_02,battery,red,Battery pack
+b_energy_03,battery,olive,Lamp battery
+b_energy_04,cell,teal,Starter cell
+b_energy_05,can,marine,Lubricant tin
+b_energy_06,nozzle,rust,Fuel additive
+b_energy_07,pouch,pine,Gasket pack
+b_energy_08,box,yellow,Spare fuse box

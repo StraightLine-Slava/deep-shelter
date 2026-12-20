@@ -1,7 +1,8 @@
 [gd_scene format=3]
 [ext_resource type="Texture2D" path="res://assets/placeholder/bunker/labels/b_drinks_11.png" id="label"]
+[ext_resource type="ArrayMesh" path="res://assets/placeholder/bunker/sleeve.obj" id="wrap"]
 [sub_resource type="StandardMaterial3D" id="bodymat"]
-albedo_color=Color(0.32,0.54,0.59,1)
+albedo_color=Color(0.5922,0.3412,0.2157,1)
 roughness=0.72
 [sub_resource type="StandardMaterial3D" id="metal"]
 albedo_color=Color(0.48,0.52,0.46,1)
@@ -10,36 +11,79 @@ roughness=0.5
 [sub_resource type="StandardMaterial3D" id="paper"]
 albedo_texture=ExtResource("label")
 roughness=0.9
+[sub_resource type="StandardMaterial3D" id="trim"]
+albedo_color=Color(0.9451,0.8863,0.7137,1)
+roughness=0.51
+[sub_resource type="StandardMaterial3D" id="rubber"]
+albedo_color=Color(0.2196,0.251,0.2863,1)
+roughness=0.51
+[sub_resource type="StandardMaterial3D" id="brass"]
+albedo_color=Color(0.949,0.5961,0.2157,1)
+roughness=0.51
 [sub_resource type="CylinderMesh" id="p1"]
-top_radius=0.05460000000000001
-bottom_radius=0.05460000000000001
-height=0.204
+top_radius=0.059500000000000004
+bottom_radius=0.059500000000000004
+height=0.16799999999999998
 radial_segments=12
-rings=1
+rings=0
 [sub_resource type="CylinderMesh" id="p2"]
-top_radius=0.038500000000000006
-bottom_radius=0.038500000000000006
-height=0.036
+top_radius=0.035
+bottom_radius=0.059500000000000004
+height=0.024
 radial_segments=12
-rings=1
-[sub_resource type="QuadMesh" id="p3"]
-size=Vector2(0.11200000000000002,0.144)
+rings=0
+[sub_resource type="CylinderMesh" id="p3"]
+top_radius=0.035
+bottom_radius=0.035
+height=0.028800000000000017
+radial_segments=12
+rings=0
+[sub_resource type="CylinderMesh" id="p4"]
+top_radius=0.03780000000000001
+bottom_radius=0.03780000000000001
+height=0.0192
+radial_segments=12
+rings=0
+[sub_resource type="CylinderMesh" id="p5"]
+top_radius=0.06160000000000001
+bottom_radius=0.06160000000000001
+height=0.0132
+radial_segments=12
+rings=0
 [node name="b_drinks_11" type="Node3D"]
 [node name="Part1" type="MeshInstance3D" parent="."]
 gi_mode=2
-position=Vector3(0,-0.018,0)
+position=Vector3(0.0,-0.036000000000000004,0.0)
 rotation=Vector3(0,0,0)
 mesh=SubResource("p1")
 material_override=SubResource("bodymat")
 [node name="Part2" type="MeshInstance3D" parent="."]
 gi_mode=2
-position=Vector3(0,0.102,0)
+position=Vector3(0.0,0.06,0.0)
 rotation=Vector3(0,0,0)
 mesh=SubResource("p2")
-material_override=SubResource("metal")
+material_override=SubResource("bodymat")
 [node name="Part3" type="MeshInstance3D" parent="."]
 gi_mode=2
-position=Vector3(0,0,0.07300000000000001)
+position=Vector3(0.0,0.08639999999999999,0.0)
 rotation=Vector3(0,0,0)
 mesh=SubResource("p3")
+material_override=SubResource("bodymat")
+[node name="Part4" type="MeshInstance3D" parent="."]
+gi_mode=2
+position=Vector3(0.0,0.11039999999999998,0.0)
+rotation=Vector3(0,0,0)
+mesh=SubResource("p4")
+material_override=SubResource("trim")
+[node name="Part5" type="MeshInstance3D" parent="."]
+gi_mode=2
+position=Vector3(0.0,-0.10439999999999999,0.0)
+rotation=Vector3(0,0,0)
+mesh=SubResource("p5")
+material_override=SubResource("trim")
+[node name="Sleeve" type="MeshInstance3D" parent="."]
+position=Vector3(0,-0.029279999999999997,0)
+scale=Vector3(0.06010000000000001,0.10751999999999999,0.06010000000000001)
+gi_mode=2
+mesh=ExtResource("wrap")
 material_override=SubResource("paper")

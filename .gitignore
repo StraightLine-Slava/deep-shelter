@@ -6,3 +6,5 @@ library-files/
 scratch/
 shared/
 *.tmp
+
+__pycache__/

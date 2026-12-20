@@ -1,7 +1,7 @@
 [gd_scene format=3]
 [ext_resource type="Texture2D" path="res://assets/placeholder/bunker/labels/b_household_07.png" id="label"]
 [sub_resource type="StandardMaterial3D" id="bodymat"]
-albedo_color=Color(0.59,0.45,0.32,1)
+albedo_color=Color(0.5686,0.3216,0.4235,1)
 roughness=0.72
 [sub_resource type="StandardMaterial3D" id="metal"]
 albedo_color=Color(0.48,0.52,0.46,1)
@@ -10,36 +10,53 @@ roughness=0.5
 [sub_resource type="StandardMaterial3D" id="paper"]
 albedo_texture=ExtResource("label")
 roughness=0.9
-[sub_resource type="CylinderMesh" id="p1"]
-top_radius=0.09
-bottom_radius=0.09
-height=0.153
-radial_segments=12
-rings=1
-[sub_resource type="CylinderMesh" id="p2"]
-top_radius=0.08549999999999999
-bottom_radius=0.08549999999999999
-height=0.027
-radial_segments=12
-rings=1
-[sub_resource type="QuadMesh" id="p3"]
-size=Vector2(0.168,0.108)
+[sub_resource type="StandardMaterial3D" id="trim"]
+albedo_color=Color(0.9451,0.8863,0.7137,1)
+roughness=0.51
+[sub_resource type="StandardMaterial3D" id="rubber"]
+albedo_color=Color(0.2196,0.251,0.2863,1)
+roughness=0.51
+[sub_resource type="StandardMaterial3D" id="brass"]
+albedo_color=Color(0.949,0.5961,0.2157,1)
+roughness=0.51
+[sub_resource type="BoxMesh" id="p1"]
+size=Vector3(0.1974,0.153,0.10619999999999999)
+[sub_resource type="BoxMesh" id="p2"]
+size=Vector3(0.20664,0.0135,0.11412)
+[sub_resource type="BoxMesh" id="p3"]
+size=Vector3(0.0231,0.0315,0.009899999999999999)
+[sub_resource type="BoxMesh" id="p4"]
+size=Vector3(0.0231,0.0315,0.009899999999999999)
+[sub_resource type="QuadMesh" id="p5"]
+size=Vector2(0.13817999999999997,0.09026999999999999)
 [node name="b_household_07" type="Node3D"]
 [node name="Part1" type="MeshInstance3D" parent="."]
 gi_mode=2
-position=Vector3(0,-0.0135,0)
+position=Vector3(0.0,-0.013500000000000002,0.0)
 rotation=Vector3(0,0,0)
 mesh=SubResource("p1")
 material_override=SubResource("bodymat")
 [node name="Part2" type="MeshInstance3D" parent="."]
 gi_mode=2
-position=Vector3(0,0.0765,0)
+position=Vector3(0.0,0.03851999999999999,0.0)
 rotation=Vector3(0,0,0)
 mesh=SubResource("p2")
 material_override=SubResource("metal")
 [node name="Part3" type="MeshInstance3D" parent="."]
 gi_mode=2
-position=Vector3(0,0,0.093)
+position=Vector3(-0.075012,0.03851999999999999,0.053099999999999994)
 rotation=Vector3(0,0,0)
 mesh=SubResource("p3")
+material_override=SubResource("rubber")
+[node name="Part4" type="MeshInstance3D" parent="."]
+gi_mode=2
+position=Vector3(0.075012,0.03851999999999999,0.053099999999999994)
+rotation=Vector3(0,0,0)
+mesh=SubResource("p4")
+material_override=SubResource("rubber")
+[node name="Part5" type="MeshInstance3D" parent="."]
+gi_mode=2
+position=Vector3(0.0,-0.02115,0.053899999999999997)
+rotation=Vector3(0,0,0)
+mesh=SubResource("p5")
 material_override=SubResource("paper")

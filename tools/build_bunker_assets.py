@@ -2,6 +2,7 @@
 """Generate M5 visual/content Resources from authored JSON. Does not overwrite M1–M4."""
 import csv, json, math, struct, wave
 from pathlib import Path
+import supply_models
 from PIL import Image, ImageDraw, ImageFont
 ROOT=Path(__file__).resolve().parents[1]
 DATA=json.loads((ROOT/'data/authoring/m5.json').read_text())
@@ -33,13 +34,13 @@ class Visual:
         self.id=ident;self.resources=[ext('Texture2D',label,'label')]
         self.resources+=['[sub_resource type="StandardMaterial3D" id="bodymat"]',f'albedo_color={color(tint)}','roughness=0.72','[sub_resource type="StandardMaterial3D" id="metal"]','albedo_color=Color(0.48,0.52,0.46,1)','metallic=0.55','roughness=0.5','[sub_resource type="StandardMaterial3D" id="paper"]','albedo_texture=ExtResource("label")','roughness=0.9']
         self.nodes=[f'[node name="{ident}" type="Node3D"]'];self.count=0
-    def part(self,kind,size,point=(0,0,0),material='bodymat',angle=(0,0,0)):
+    def part(self,kind,size,point=(0,0,0),material='bodymat',angle=(0,0,0),taper=1):
         self.count+=1;id=f'p{self.count}'
         typ={'box':'BoxMesh','cylinder':'CylinderMesh','sphere':'SphereMesh','quad':'QuadMesh'}[kind]
         self.resources+=[f'[sub_resource type="{typ}" id="{id}"]']
         if kind=='box':self.resources+=['size='+vec(size)]
         elif kind=='quad':self.resources+=[f'size=Vector2({size[0]},{size[1]})']
-        elif kind=='cylinder':self.resources += [f'top_radius={size[0]/2}',f'bottom_radius={size[0]/2}',f'height={size[1]}','radial_segments=12','rings=1']
+        elif kind=='cylinder':self.resources += [f'top_radius={size[0]*taper/2}',f'bottom_radius={size[0]/2}',f'height={size[1]}','radial_segments=12','rings=0' if self.id in supply_models.STYLES else 'rings=1']
         else:self.resources += [f'radius={size[0]/2}',f'height={size[1]}','radial_segments=8','rings=4']
         self.nodes += [f'[node name="Part{self.count}" type="MeshInstance3D" parent="."]','gi_mode=2',f'position={vec(point)}',f'rotation={vec(angle)}',f'mesh=SubResource("{id}")',f'material_override=SubResource("{material}")']
     def text(self,size,z):self.part('quad',(size[0]*.8,size[1]*.6),(0,0,z),'paper')
@@ -58,13 +59,20 @@ def label(item):
     p=ROOT/path;p.parent.mkdir(parents=True,exist_ok=True);image.save(p);return path
 
 items=list(DATA['items'])
+if set(supply_models.STYLES) != {i['id'] for i in items}:
+    raise ValueError('Update supply_styles.csv to match the production supply IDs')
 for robot in DATA['robots']:
     items.append(dict(robot,category='b_household',subcategory='tin_robots',kind='robot',sound=0,collectible=True))
 for entry in DATA['lore']:
     items.append(dict(id='find_'+entry['id'],en=entry['en'],ru=entry['ru'],category='b_books',subcategory='personal_records',kind=['note','cassette','log'][entry['medium']],size=[.18,.12,.035],color=[.43,.49,.39],sound=3,lore=entry['id']))
 for item in items:
     ident=item['id'];x,y,z=item['size'];kind=item['kind'];key='ITEM_'+ident.upper();translations[key]=[item['en'],item['ru']]
-    texture=label(item);visual=Visual(ident,item['color'],texture)
+    if ident in supply_models.STYLES:
+        supply_models.build(item,Visual)
+        texture=f'assets/placeholder/bunker/labels/{ident}.png'
+        visual=None
+    else:
+        texture=label(item);visual=Visual(ident,item['color'],texture)
     if kind=='robot':
         b=item['body'];h=item['head'];a=item['arms']
         visual.part('box' if b%2==0 else 'cylinder',(.10+b*.008,.14,.08),(0,-.025,0))
@@ -76,26 +84,13 @@ for item in items:
             visual.part('box',(.014,.012,.01),(side*.021,.105,.042),'paper')
         visual.part('box',(.012,.04,.012),((h-1)*.02,.147,0),'metal')
         if b>=2:visual.part('box',(.12,.022,.09),(0,.035,0),'metal')
-    elif kind in ['can','bottle','battery','roll','reel','cup']:
-        visual.part('cylinder',(min(x,z)*(.78 if kind=='bottle' else 1),y*.85,z),(0,-y*.075,0))
-        visual.part('cylinder',(min(x,z)*(.55 if kind=='bottle' else .95),y*.15,z),(0,y*.425,0),'metal')
-        if kind in ['reel','cup']:visual.part('box',(x*.18,y*.65,z*.8),(x*.36,0,0),'metal')
-        visual.text((x,y),z*.5+.003)
-    elif kind=='tool':
-        visual.part('box',(x*.28,y*.85,z*.55),(0,-y*.075,0))
-        visual.part('box',(x,y*.25,z),(0,y*.375,0),'metal')
-        visual.text((x*.6,y*.4),z*.5+.003)
-    elif kind=='torch':
-        visual.part('cylinder',(x*.45,y*.8,z),(0,-y*.1,0))
-        visual.part('cylinder',(min(x,z),y*.2,z),(0,y*.4,0),'metal')
-        visual.text((x*.7,y*.5),z*.5+.003)
-    else:
+    elif kind in ('note','log','cassette'):
         visual.part('box',(x,y,z))
-        if kind in ['book','note','log']:visual.part('box',(x*.88,y*.94,z*.95),(x*.035,0,z*.04),'metal')
-        if kind=='radio':
-            for side in [-1,1]:visual.part('cylinder',(x*.14,z*.12,x*.14),(side*x*.3,-y*.25,z*.5),'metal',(math.pi/2,0,0))
+        if kind in ['note','log']:visual.part('box',(x*.88,y*.94,z*.95),(x*.035,0,z*.04),'metal')
         visual.text((x,y),z*.5+.004)
-    visual.save()
+    elif visual is not None:
+        raise ValueError(f'Missing style for {ident}')
+    if visual is not None: visual.save()
     icon=f'assets/placeholder/bunker/icons/{ident}.png';icon=icon if (ROOT/icon).exists() else texture
     refs=[ext('Resource',f'data/categories/bunker/{item["category"]}.tres','cat'),ext('PackedScene',item.get('scene_override',f'scenes/props/bunker/{ident}.tscn'),'visual'),ext('Texture2D',icon,'icon'),'[sub_resource type="BoxShape3D" id="shape"]','size='+vec([x,y,z+.03])]
     props=[f'id=&"{ident}"',f'display_name_key=&"{key}"','category=ExtResource("cat")',f'subcategory=&"{item["subcategory"]}"','scene=ExtResource("visual")','icon=ExtResource("icon")','collision_shape=SubResource("shape")','slot_footprint='+vec([x,y,z+.03]),'max_stack=20',f'material_sound={item["sound"]}','weight_feel=0.3']
