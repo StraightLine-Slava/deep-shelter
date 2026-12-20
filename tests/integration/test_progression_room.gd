@@ -215,3 +215,97 @@ func test_terminal_button_uses_expected_level_to_reject_double_activation() -> v
 	buy.pressed.emit()
 	assert_eq(room.progression.level(&"capacity"), 1)
 	assert_eq(room.progression.stars, remaining)
+
+func test_photo_unlock_free_camera_and_return_preserve_the_run() -> void:
+	room.set_paused(true)
+	room.open_photo()
+	assert_null(room.photo)
+	assert_false(room._photo_button.visible)
+	room.set_paused(false)
+	_unlock()
+	assert_true(room._pickup_record(room.items[40]))
+	room.open_photo()
+	assert_null(room.photo, "Photo mode requires the pause menu")
+	var player_pose: Transform3D = room.player.global_transform
+	var view: Transform3D = room.player.camera.global_transform
+	var fov: float = room.player.camera.fov
+	room._update_compass()
+	var guides: Array[MeshInstance3D] = []
+	for guide: MeshInstance3D in room._compass:
+		if guide.visible:
+			guides.append(guide)
+	assert_false(guides.is_empty())
+	var inventory: Array[int] = room.model.inventory.duplicate()
+	var stars: int = room.progression.stars
+	room.set_paused(true)
+	room._photo_button.pressed.emit()
+	var mode: PhotoMode = room.photo
+	assert_not_null(mode)
+	if mode == null:
+		room.set_paused(false)
+		return
+	assert_eq(get_viewport().get_camera_3d(), mode.camera)
+	assert_false(room.hud.is_visible_in_tree())
+	assert_false((room.get_node("HUD") as CanvasLayer).visible)
+	for guide: MeshInstance3D in guides:
+		assert_false(guide.visible)
+	assert_false(room.hand.visible)
+	assert_eq(mode.camera.global_transform, view)
+	mode._sliders["PHOTO_FOV"].value = 40.0
+	mode._sliders["PHOTO_EV"].value = 0.5
+	mode.filters.item_selected.emit(3)
+	assert_eq(mode.camera.fov, 40.0)
+	assert_eq(mode.grade.get_shader_parameter("preset"), 3)
+	assert_eq(mode.grade.get_shader_parameter("ev"), 0.5)
+	assert_eq(room.player.camera.fov, fov)
+	mode.set_flying(true)
+	assert_false(mode.panel.visible)
+	mode._travel(Vector3(0, 0.1, 0))
+	assert_gt(mode.camera.global_position.y, view.origin.y)
+	mode._travel(Vector3.DOWN * 100.0)
+	assert_gt(mode.camera.global_position.y, 0.0, "Walls and floors stop flight")
+	mode._turn(Vector2(0.4, 5.0))
+	assert_lt(absf(mode.camera.rotation.x), PI / 2.0)
+	var drop: InputEventAction = InputEventAction.new()
+	drop.action = &"drop"
+	drop.pressed = true
+	room._input(drop)
+	assert_eq(room.model.inventory, inventory)
+	var cancel: InputEventJoypadButton = InputEventJoypadButton.new()
+	cancel.button_index = JOY_BUTTON_B
+	cancel.pressed = true
+	room._input(cancel)
+	assert_true(mode.panel.visible)
+	mode.reset()
+	assert_eq(mode.camera.global_transform, view)
+	assert_eq(mode.grade.get_shader_parameter("preset"), 0)
+	assert_eq(mode.grade.get_shader_parameter("ev"), 0.0)
+	room._input(cancel)
+	assert_null(room.photo)
+	assert_true(get_tree().paused)
+	assert_true(room.pause_menu.is_visible_in_tree())
+	assert_true(room.hand.visible)
+	for guide: MeshInstance3D in guides:
+		assert_true(guide.visible)
+	assert_eq(get_viewport().get_camera_3d(), room.player.camera)
+	assert_eq(room.player.global_transform, player_pose)
+	assert_eq(room.player.camera.global_transform, view)
+	assert_eq(room.progression.stars, stars)
+	assert_eq(room.model.conserved_count(), 60)
+	room.set_paused(false)
+	assert_true(room.player.controls_enabled)
+
+func test_photo_png_write_keeps_both_shots_in_one_second() -> void:
+	var path: String = "user://photo-check-" + str(Time.get_ticks_usec())
+	var image: Image = Image.create_empty(4, 2, false, Image.FORMAT_RGB8)
+	image.fill(Color.RED)
+	var first: String = PhotoMode.write_photo(image, path, "same")
+	image.fill(Color.BLUE)
+	var second: String = PhotoMode.write_photo(image, path, "same")
+	assert_eq(first, path.path_join("same.png"))
+	assert_eq(second, path.path_join("same-2.png"))
+	assert_eq(Image.load_from_file(first).get_pixel(0, 0), Color.RED)
+	assert_eq(Image.load_from_file(second).get_pixel(0, 0), Color.BLUE)
+	assert_eq(DirAccess.remove_absolute(first), OK)
+	assert_eq(DirAccess.remove_absolute(second), OK)
+	assert_eq(DirAccess.remove_absolute(path), OK)

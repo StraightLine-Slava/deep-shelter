@@ -78,3 +78,20 @@ func test_audio_uses_gains_and_mutes_zero_without_duplicate_connections() -> voi
 	assert_true(Settings.apply(candidate).is_empty())
 	assert_true(AudioServer.is_bus_mute(AudioServer.get_bus_index(&"Music")))
 	assert_almost_eq(AudioServer.get_bus_volume_linear(AudioServer.get_bus_index(&"SFX")), 0.4, 0.001)
+
+func test_deck_first_run_and_manual_override_survive_restart() -> void:
+	var present: bool = OS.has_environment("SteamDeck")
+	var previous: String = OS.get_environment("SteamDeck")
+	OS.set_environment("SteamDeck", "1")
+	assert_true(Settings.initialize(DEFAULTS, PATH).is_empty())
+	assert_eq(Settings.snapshot().quality, "deck")
+	var manual: UserPreferences = Settings.snapshot()
+	manual.quality = "medium"
+	assert_true(Settings.apply(manual).is_empty())
+	assert_eq(Settings.persist(PATH), OK)
+	assert_true(Settings.initialize(DEFAULTS, PATH).is_empty())
+	assert_eq(Settings.snapshot().quality, "medium")
+	if present:
+		OS.set_environment("SteamDeck", previous)
+	else:
+		OS.unset_environment("SteamDeck")

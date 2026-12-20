@@ -45,7 +45,7 @@ func _setup_pause() -> void:
 	pause_menu.offset_bottom = 370.0
 	_normal_options = pause_menu.get_node("Options") as VBoxContainer
 	var open: Button = Button.new()
-	open.text = tr("VISUAL_OPTIONS")
+	open.text = "VISUAL_OPTIONS"
 	_normal_options.add_child(open)
 	_normal_options.move_child(open, 2)
 	_graphics = VBoxContainer.new()
@@ -60,7 +60,7 @@ func _setup_pause() -> void:
 	_add_label("VISUAL_OPTIONS")
 	var quality: OptionButton = OptionButton.new()
 	for key: String in ["low", "medium", "high", "ultra", "deck"]:
-		quality.add_item(tr("QUALITY_" + key.to_upper()))
+		quality.add_item("QUALITY_" + key.to_upper())
 	quality.selected = ["low", "medium", "high", "ultra", "deck"].find(_preferences.quality)
 	_graphics.add_child(quality)
 	quality.item_selected.connect(func(index: int) -> void:
@@ -84,21 +84,21 @@ func _setup_pause() -> void:
 	)
 	_add_label("RESTORE_DEBUG")
 	var stage_select: OptionButton = OptionButton.new()
-	stage_select.add_item(tr("RESTORE_AUTO"))
+	stage_select.add_item("RESTORE_AUTO")
 	for index: int in range(4):
-		stage_select.add_item(tr("RESTORE_%d" % index))
+		stage_select.add_item("RESTORE_%d" % index)
 	_graphics.add_child(stage_select)
 	stage_select.item_selected.connect(func(index: int) -> void: atmosphere.force_stage(index - 1))
 	var scanner: CheckButton = CheckButton.new()
-	scanner.text = tr("SCANNER_PREVIEW")
+	scanner.text = "SCANNER_PREVIEW"
 	_graphics.add_child(scanner)
 	scanner.toggled.connect(set_scanner_preview)
 	var compass: CheckButton = CheckButton.new()
-	compass.text = tr("COMPASS_PREVIEW")
+	compass.text = "COMPASS_PREVIEW"
 	_graphics.add_child(compass)
 	compass.toggled.connect(set_compass_preview)
 	var back: Button = Button.new()
-	back.text = tr("GAME_RESUME")
+	back.text = "GAME_RESUME"
 	_graphics.add_child(back)
 	back.pressed.connect(func() -> void:
 		_graphics.hide()
@@ -108,12 +108,12 @@ func _setup_pause() -> void:
 
 func _add_label(key: String) -> void:
 	var label_node: Label = Label.new()
-	label_node.text = tr(key)
+	label_node.text = key
 	_graphics.add_child(label_node)
 
 func _toggle(key: String, value: bool, field: String) -> void:
 	var toggle: CheckButton = CheckButton.new()
-	toggle.text = tr(key)
+	toggle.text = key
 	toggle.button_pressed = value
 	_graphics.add_child(toggle)
 	toggle.toggled.connect(func(enabled: bool) -> void:

@@ -1,0 +1,77 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/photo_mode.gd" id="1"]
+[ext_resource type="Theme" path="res://assets/ui/foundation_theme.tres" id="2"]
+[ext_resource type="Shader" path="res://shaders/photo_filter.gdshader" id="3"]
+
+[sub_resource type="ShaderMaterial" id="Grade"]
+resource_local_to_scene = true
+shader = ExtResource("3")
+
+[node name="PhotoMode" type="CanvasLayer"]
+layer = 40
+process_mode = 3
+script = ExtResource("1")
+flight_speed = 1.8
+fast_multiplier = 2.5
+radius = 7.0
+turn_speed = 90.0
+clearance = 0.09
+focus_width = 0.25
+blur_transition = 1.4
+
+[node name="Camera" type="Camera3D" parent="."]
+near = 0.035
+
+[node name="ColorGrade" type="ColorRect" parent="."]
+material = SubResource("Grade")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="."]
+theme = ExtResource("2")
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 24.0
+offset_right = 384.0
+grow_vertical = 2
+
+[node name="Controls" type="VBoxContainer" parent="Panel"]
+theme_override_constants/separation = 9
+
+[node name="Title" type="Label" parent="Panel/Controls"]
+text = "PHOTO_TITLE"
+theme_override_colors/font_color = Color(1, 0.79, 0.46, 1)
+theme_override_font_sizes/font_size = 23
+
+[node name="Rule" type="HSeparator" parent="Panel/Controls"]
+
+[node name="Filter" type="OptionButton" parent="Panel/Controls"]
+
+[node name="Optics" type="VBoxContainer" parent="Panel/Controls"]
+theme_override_constants/separation = 6
+
+[node name="Hint" type="Label" parent="Panel/Controls"]
+autowrap_mode = 3
+theme_override_colors/font_color = Color(0.68, 0.78, 0.71, 1)
+theme_override_font_sizes/font_size = 14
+
+[node name="Fly" type="Button" parent="Panel/Controls"]
+text = "PHOTO_FLY"
+
+[node name="Save" type="Button" parent="Panel/Controls"]
+text = "PHOTO_SAVE"
+theme_override_colors/font_color = Color(1, 0.79, 0.46, 1)
+
+[node name="Reset" type="Button" parent="Panel/Controls"]
+text = "PHOTO_RESET"
+
+[node name="Back" type="Button" parent="Panel/Controls"]
+text = "PHOTO_BACK"
+
+[node name="Status" type="Label" parent="Panel/Controls"]
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(1, 0.79, 0.46, 1)

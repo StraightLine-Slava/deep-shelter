@@ -135,7 +135,7 @@ UP_CAT_DESC,A quiet companion follows you through the room.,Спокойный �
 UP_FLASHLIGHT,Flashlight Tint,Цвет фонарика
 UP_FLASHLIGHT_DESC,A warm amber flashlight beam.,Тёплый янтарный луч фонарика.
 UP_PHOTO,Photo Mode Access,Доступ к фоторежиму
-UP_PHOTO_DESC,Unlock the photo-camera entitlement.,Откройте доступ к фотокамере.
+UP_PHOTO_DESC,Open Photo mode from the pause menu to take pictures.,Снимайте бункер в фоторежиме через меню паузы.
 ACH_FIRST_ITEM,A place for everything,Всему своё место
 ACH_HUNDRED,A hundred small steps,Сто маленьких шагов
 ACH_THOUSAND,A thousand things,Тысяча вещей
@@ -178,7 +178,7 @@ TOGGLE_LAMPS,Next lamp theme,Следующая палитра ламп
 TOGGLE_POSTER,Show / hide poster,Показать / убрать плакат
 TOGGLE_CAT,Call / rest the cat,Позвать / отпустить кота
 TOGGLE_FLASHLIGHT,Toggle flashlight,Включить / выключить фонарик
-PHOTO_ENTITLEMENT,Photo camera access unlocked,Доступ к фотокамере открыт
+PHOTO_ENTITLEMENT,Photo mode is in the pause menu,Фоторежим доступен в меню паузы
 CLIPBOARD_ROOMS,ROOMS,КОМНАТЫ
 CLIPBOARD_CATEGORIES,DISCOVERED CATEGORIES,ОТКРЫТЫЕ КАТЕГОРИИ
 CLIPBOARD_COLLECTIBLES,TIN ROBOTS · %d / 48,ЖЕСТЯНЫЕ РОБОТЫ · %d / 48
@@ -531,3 +531,20 @@ MOUSE_2,RMB,ПКМ
 MOUSE_3,MMB,СКМ
 MOUSE_8,Mouse 4,Мышь 4
 MOUSE_9,Mouse 5,Мышь 5
+PHOTO_TITLE,Photo mode,Фоторежим
+PHOTO_FLY,Fly camera · hide panel,Полёт без интерфейса
+PHOTO_SAVE,Save photo,Сохранить снимок
+PHOTO_RESET,Reset camera,Сбросить настройки
+PHOTO_BACK,Back to pause menu,В меню паузы
+PHOTO_FOV,Field of view,Угол обзора
+PHOTO_EV,Exposure,Экспозиция
+PHOTO_FOCUS,Focus distance,Фокус
+PHOTO_BLUR,Depth blur,Размытие
+PHOTO_NO_DOF,Depth blur requires Forward+.,Размытие доступно в Forward+.
+PHOTO_NATURAL,Natural,Без фильтра
+PHOTO_AMBER,Amber film,Янтарная плёнка
+PHOTO_COOL,Cold steel,Холодная сталь
+PHOTO_MONO,Black and white,Чёрно-белый
+PHOTO_HINT,"Fly with movement and look controls. Up / down: %s / %s. Shoot: %s. Esc / B brings back the panel.","Полёт — движение и обзор. Вверх / вниз — %s / %s. Снимок — %s. Esc / B вернёт панель."
+PHOTO_SAVED,Saved in photos/ · %s,Снимок в photos/ · %s
+PHOTO_FAILED,Could not save photo,Не удалось сохранить снимок

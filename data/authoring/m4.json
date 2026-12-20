@@ -396,8 +396,8 @@
         "Доступ к фоторежиму"
       ],
       "description": [
-        "Unlock the photo-camera entitlement.",
-        "Откройте доступ к фотокамере."
+        "Open Photo mode from the pause menu to take pictures.",
+        "Снимайте бункер в фоторежиме через меню паузы."
       ],
       "prerequisites": []
     }

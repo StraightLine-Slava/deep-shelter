@@ -216,3 +216,9 @@ First-party editor tooling lives in `addons/item_workshop/`; import/validation/i
 The supply style table maps stable IDs to original geometry recipes and package artwork. Scene meshes, the shared atlas and studio icons use the same generator. Gameplay continues to use the original ItemDefs and pickup boxes. The [art guide](ART_GUIDE.md) describes the rebuild path.
 
 Each production room receives batched fittings, a procedural surface finish and localized practical lights at runtime. Restoration profiles supply their colors and energies. The structural lightmap remains the ambient base. PileContacts groups soft floor shadows by room for the original pile records. It derives the display transform from the saved pose and mesh bounds. Settling and save restoration share the same movement path. Removing a record also removes its contact. Loose rigid bodies and shelves use their existing drawing paths. See the [visual comparison](VISUAL_REVIEW.md).
+
+## M6 and M7 session boundaries
+
+The three menu slots use validated snapshots of the production bunker. Worker writes, recovery, migration, settings and their limitations are detailed in [M6](M6_REPORT.md). The first startup derives the graphics default from the Steam Deck environment flag or Valve DMI identity. The settings file then overrides that default.
+
+A purchased camera unlocks a temporary PhotoMode layer inside the paused ProgressionRoom. The layer owns an independent Camera3D, a private screen material and Forward+ lens attributes. Only the temporary camera moves. The room hides the gameplay canvas and suppresses hand, placement, hover, scanner and compass visuals. The shutter hides the controls through the next completed draw and writes a PNG outside slot storage. Returning to pause restores the player camera and active guides. Camera state and photos do not enter save snapshots.

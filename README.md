@@ -56,7 +56,13 @@ On the upper floor, visit the living quarters and use the CRT with LMB/RT. Categ
 
 Open the clipboard with **Tab / Y** to review rooms, categories, collectibles, lore and achievements. The 48 tin robots appear in the living-room cabinet. The 24 records include notes, cassettes and terminal logs. Visit the library/radio room for the tape player and log reader. All finds are optional, including after the vault opens.
 
-After purchasing the cart, interact with it to deposit/retrieve held items and start/stop pushing. After purchasing the chute, choose a room at the terminal and deposit items in the tray at that entrance. It routes only categories whose section you have already completed, retaining unknown/full-category items for later retrieval. Radio/lamp themes, poster, cat and flashlight choices are in the terminal after purchase. Radio follows the restored room’s audio stage. Photo unlock records entitlement only; the full photo camera is M7.
+After purchasing the cart, interact with it to deposit/retrieve held items and start/stop pushing. After purchasing the chute, choose a room at the terminal and deposit items in the tray at that entrance. It routes only categories whose section you have already completed, retaining unknown/full-category items for later retrieval. Radio/lamp themes, poster, cat and flashlight choices are in the terminal after purchase. Radio follows the restored room’s audio stage. The tier 3 camera upgrade unlocks **Photo mode** in the pause menu.
+
+### Photo mode
+
+Buy the camera at the terminal for 10 stars and open it from pause. Choose **Fly camera** to hide the controls. Use your movement and look bindings to frame the shot, jump and crouch to change height, and sprint to move faster. Interact saves a PNG. Esc or B returns to the controls, then to pause. Change the field of view, exposure and film look or reset the camera. Forward+ also provides focus distance and depth blur.
+
+Images stay in `user://photos/` (Linux default `~/.local/share/DeepShelter/photos/`, Windows `%APPDATA%\DeepShelter\photos\`). The camera has a seven-metre radius. Moving it leaves the player at the original position. [Photo examples and verification](docs/M7_REPORT.md).
 
 ### Separate M4 fixture
 

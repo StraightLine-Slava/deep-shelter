@@ -1,6 +1,6 @@
 # Deep Shelter — Milestone Plan
 
-M0–M5 are implemented. [M6](M6_REPORT.md) is in progress after the M5 handoff. Manual gameplay, M2 timing and M3 hardware/graphics acceptance remain open. M7 has not started.
+M0–M6 are implemented. [M7](M7_REPORT.md) is in progress. Manual gameplay, hardware measurements and the previous acceptance limits remain open.
 
 ## Working agreement
 
@@ -138,6 +138,8 @@ Acceptance: save round-trip/migration/corruption/recovery tests, inventory and w
 The [visual follow-up](VISUAL_REVIEW.md) covers the requested lighting, surface and supply revisions to existing rooms. M6 manual and target-hardware checks remain open.
 
 ## M7 — Ship preparation
+
+Work started after the M6 visual follow-up. Photo mode is playable. A startup test verifies the existing Deck default and manual quality override. See [current evidence](M7_REPORT.md).
 
 Integrate version-compatible GodotSteam achievements, cloud saves and rich presence. Add Deck preset detection/override, full photo mode, crash-safe save fault-injection checks, Windows/Linux export presets and build automation. Audit licenses, input glyphs, fonts, optional effects defaults and asset provenance.
 

@@ -8,6 +8,9 @@ var panel: ProgressionPanel
 var scanner_remaining: float = 0.0
 var scanner_cooldown: float = 0.0
 var photo_access: bool = false
+var photo: PhotoMode
+var _photo_button: Button
+var _hidden_guides: Array[MeshInstance3D] = []
 var _scanned_ids: Array[int] = []
 var _base_player: PlayerTuning
 var _utility_target: StringName = &""
@@ -57,17 +60,62 @@ func _ready() -> void:
 	panel.purchase_requested.connect(purchase_upgrade)
 	panel.command_requested.connect(_command)
 	panel.closed.connect(close_panel)
+	_photo_button = Button.new()
+	_photo_button.text = "PHOTO_TITLE"
+	_photo_button.hide()
+	_normal_options.add_child(_photo_button)
+	_normal_options.move_child(_photo_button, 2)
+	_photo_button.pressed.connect(open_photo)
 	_arrow = Label.new()
 	hud.add_child(_arrow)
 	_arrow.position = Vector2(32, 100)
 	_arrow.hide()
 	var budget: Button = Button.new()
-	budget.text = tr("TEST_BUDGET")
+	budget.text = "TEST_BUDGET"
 	_graphics.add_child(budget)
 	budget.pressed.connect(grant_test_stars)
 	_refresh_hud()
 
+func open_photo() -> void:
+	if photo != null or not photo_access or not pause_menu.is_visible_in_tree() or not _normal_options.visible or has_node("OptionsOverlay"):
+		return
+	photo = preload("res://scenes/ui/photo_mode.tscn").instantiate() as PhotoMode
+	add_child(photo)
+	photo.closed.connect(_leave_photo)
+	($HUD as CanvasLayer).hide()
+	hand.hide()
+	for guide: MeshInstance3D in _compass:
+		if guide.visible:
+			guide.hide()
+			_hidden_guides.append(guide)
+	_ghost.hide()
+	piles.set_hovered(-1)
+	_show_scan_marks(false)
+	photo.open(player.camera, _preferences, _tracker.gamepad)
+
+func _show_scan_marks(enabled: bool) -> void:
+	for id: int in _scanned_ids:
+		if items.has(id):
+			_set_scan(items[id], enabled)
+
+func _leave_photo() -> void:
+	photo = null
+	_show_scan_marks(true)
+	hand.show()
+	for guide: MeshInstance3D in _hidden_guides:
+		if is_instance_valid(guide):
+			guide.show()
+	_hidden_guides.clear()
+	($HUD as CanvasLayer).show()
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	_photo_button.grab_focus()
+
 func _input(event: InputEvent) -> void:
+	if photo != null:
+		if not photo.flying and _menu_owns(event):
+			return
+		photo.handle(event)
+		return
 	if panel != null and panel.visible:
 		if _menu_owns(event):
 			return
@@ -191,6 +239,7 @@ func apply_upgrades(changed: StringName = &"") -> void:
 	if progression.level(&"flashlight") > 0:
 		props.flashlight.light_color = progression.effect(&"flashlight").color
 	photo_access = progression.level(&"photo") > 0
+	_photo_button.visible = photo_access
 	if progression.level(&"lamps") > 0 and changed in [&"", &"lamps"]:
 		_lamp_choice = progression.level(&"lamps")
 		_apply_lamp_theme()
@@ -341,9 +390,7 @@ func _set_scan(record: PileRecord, enabled: bool) -> void:
 			(child as MeshInstance3D).ignore_occlusion_culling = enabled
 
 func _clear_scanner() -> void:
-	for id: int in _scanned_ids:
-		if items.has(id):
-			_set_scan(items[id], false)
+	_show_scan_marks(false)
 	_scanned_ids.clear()
 
 func _update_compass() -> void:
