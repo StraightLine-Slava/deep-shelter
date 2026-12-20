@@ -2,6 +2,8 @@
 
 M6 implementation is ready for manual testing. M7 has not started. The [M5 report](M5_REPORT.md) remains the baseline for the bunker, early renderer diagnostics and hardware checks.
 
+The later [visual follow-up](VISUAL_REVIEW.md) compares the original M6 presentation with revised lighting and supply models. Save compatibility and content IDs are unchanged.
+
 ## Save slots
 
 Launch Godot 4.7.2 with F5 and select **Enter the bunker — full content**. Pick one of three independent slots. Empty slots start a new session. Occupied slots resume it. Returning to the menu writes the slot first. Direct F6 room fixtures, including the bunker itself, run without an associated slot and leave player saves alone. There is no implicit quick-load or slot reset.

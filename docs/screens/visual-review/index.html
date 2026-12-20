@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deep Shelter · Свет и предметы</title>
+<style>
+:root{color-scheme:dark;--gold:#ffd183;--cut:38%}
+*{box-sizing:border-box}
+body{max-width:1352px;margin:auto;background:#102120;color:#f5ecd8;font:1rem/1.5 system-ui,sans-serif;padding:clamp(12px,3vw,36px)}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+h1{margin:0;font-size:clamp(24px,4vw,42px);letter-spacing:-.04em}
+b,small{font:600 .84rem/1.5 monospace;letter-spacing:.08em;color:var(--gold)}
+nav{margin:20px 0 12px;display:flex;flex-wrap:wrap;gap:6px}
+button{background:#1e3533;border:1px solid #536860;color:inherit;padding:9px 14px;font:inherit;border-radius:5px;cursor:pointer}
+button:hover{border-color:var(--gold)}
+[aria-pressed=true]{background:var(--gold);color:#162523;border-color:var(--gold)}
+figure{position:relative;margin:0;aspect-ratio:8/5;overflow:hidden;background:#071010;border-radius:6px}
+figure img{width:100%;display:block;position:absolute;inset:0}
+.old{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+i{position:absolute;inset:0 auto 0 var(--cut);width:2px;background:#fff0c9;box-shadow:0 0 6px #0009}
+i::after{content:"◀  ▶";position:absolute;top:50%;transform:translate(-50%,-50%);background:var(--gold);padding:7px 10px;border-radius:20px;color:#172120;font:13px monospace;white-space:pre}
+input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:ew-resize;touch-action:pan-y}
+figure:focus-within{outline:3px solid var(--gold);outline-offset:3px}
+span{position:absolute;top:10px;background:#0c1718df;border-radius:4px;padding:4px 10px;left:10px}
+span+span{left:auto;right:10px}
+p{color:#ccdad5;margin:12px 0}
+[hidden]{display:none}
+</style>
+<header><div><b>DEEP SHELTER / 1986</b><h1>Свет и предметы</h1></div><small>GODOT 4.7.2 · LOW · 1280 × 800</small></header>
+<nav aria-label="Ракурсы">
+<button data-scene="airlock" aria-pressed="true">Шлюз</button>
+<button data-scene="workshop-detail">Мастерская</button>
+<button data-scene="pantry-detail">Продукты</button>
+<button data-scene="pantry">Кладовая</button>
+<button data-scene="pantry-restored">Кладовая с полным светом</button>
+</nav>
+<figure>
+<div id="frames"></div>
+<i aria-hidden="true"></i><span>До</span><span>После</span>
+<input type="range" min="0" max="100" value="38" aria-label="Доля старого кадра в процентах">
+</figure>
+<p id="note" aria-live="polite"></p>
+<p>Двигайте разделитель мышью, пальцем или стрелками. Клавиша Home покажет новый кадр целиком, End вернёт старый.</p>
+<script>
+const notes = {
+  'airlock':'Вход в бункер. Запасы и дальняя дверь видны уже при первом включении света.',
+  'workshop-detail':'В мастерской у ключей, отвёрток и плоскогубцев разные силуэты. Под предметами на полу появились мягкие тени.',
+  'pantry-detail':'Банки, коробки и бутылки отличаются формой, цветом крышек и рисунком этикеток.',
+  'pantry':'В кладовой тёплая лампа выделяет рабочий стол. Над полками свет холоднее.',
+  'pantry-restored':'Для сравнения включена последняя стадия освещения. Предметы специально оставлены на полу.'
+};
+const frames = document.querySelector('#frames');
+const slider = document.querySelector('input');
+const buttons = [...document.querySelectorAll('button')];
+function select(button) {
+  const scene = button.dataset.scene;
+  buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+  const pair = ['after','before'].map((stage, index) => {
+    const image = new Image();
+    image.src = stage + '/' + scene + '.png';
+    image.alt = button.textContent + (index ? ' до изменений' : ' после изменений');
+    if (index) image.className = 'old';
+    return image;
+  });
+  frames.replaceChildren(...pair);
+  document.querySelector('#note').textContent = notes[scene];
+}
+buttons.forEach(button => button.addEventListener('click', () => select(button)));
+slider.addEventListener('input', () => document.documentElement.style.setProperty('--cut', slider.value + '%'));
+select(buttons[0]);
+</script>
+</html>

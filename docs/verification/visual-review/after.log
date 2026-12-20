@@ -1,0 +1,14 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+CAPTURE_INIT occlusion=true
+CAPTURE_LOADED
+CAPTURE_READY
+CAPTURE airlock draws=2019
+CAPTURE workshop-detail draws=788
+CAPTURE pantry-detail draws=130
+CAPTURE pantry draws=405
+CAPTURE pantry-restored draws=269
+BUNKER_CAPTURE_OK renderer=gl_compatibility

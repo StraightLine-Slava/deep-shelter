@@ -135,6 +135,8 @@ Implement three save slots, versioned JSON/debug and compressed/release encoding
 
 Acceptance: save round-trip/migration/corruption/recovery tests, inventory and world conservation across reload, localized strings, functioning keyboard/gamepad rebinding and restart persistence, safe interrupted audio/UI flows, and measured save-time evidence. Stop before M7.
 
+The [visual follow-up](VISUAL_REVIEW.md) covers the requested lighting, surface and supply revisions to existing rooms. M6 manual and target-hardware checks remain open.
+
 ## M7 — Ship preparation
 
 Integrate version-compatible GodotSteam achievements, cloud saves and rich presence. Add Deck preset detection/override, full photo mode, crash-safe save fault-injection checks, Windows/Linux export presets and build automation. Audit licenses, input glyphs, fonts, optional effects defaults and asset provenance.

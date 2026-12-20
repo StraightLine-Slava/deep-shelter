@@ -4,6 +4,10 @@ A cozy first-person organizing game in a 1986 bunker. **M5 full-bunker content i
 
 ![Deep Shelter entrance at night](docs/screens/m6/entrance-en.png)
 
+[Lighting and supply comparison](docs/VISUAL_REVIEW.md) · [Offline comparison slider](docs/screens/visual-review/index.html) · [Save slots and controls](docs/M6_REPORT.md)
+
+![Workbench lighting in the bunker pantry](docs/screens/visual-review/after/pantry.png)
+
 ## Play
 
 Use **Godot 4.7.2 stable**, standard edition. Open `project.godot`, press **F5**, then select **Enter the bunker — full content** and pick a save slot. Choose **English / Русский** before entering to change language.
