@@ -3,6 +3,7 @@ extends Node3D
 ## Presentation/query adapter. OrganizingSession remains the ownership authority.
 
 @export var tuning: PileTuning = preload("res://data/tuning/piles.tres")
+var contacts: PileContacts
 var records: Dictionary[int, PileRecord] = {}
 var spatial: SpatialHash
 var batches: Dictionary[String, ItemBatch] = {}
@@ -192,6 +193,8 @@ func record_for(collider: Node) -> PileRecord:
 ## Restore a committed removal without triggering another pickup or settle.
 func remove_baked(id: int) -> void:
 	var record: PileRecord = records[id]
+	if contacts != null:
+		contacts.remove(id)
 	record.batch.remove(id)
 	spatial.remove(id)
 	_release_collider(id)
@@ -212,7 +215,7 @@ func take(id: int) -> Node3D:
 	else:
 		visual = record.definition.scene.instantiate() as Node3D
 		add_child(visual)
-		visual.global_transform = record.pose
+		visual.global_transform = contacts.visual_pose(record) if contacts != null else record.pose
 		remove_baked(id)
 		_settle_above(record)
 	records.erase(id)
@@ -238,7 +241,10 @@ func set_hovered(id: int) -> void:
 		return
 	_hover_visual = record.definition.scene.instantiate() as Node3D
 	add_child(_hover_visual)
-	_hover_visual.global_transform = record.body.global_transform if record.body != null else record.pose
+	if record.body != null:
+		_hover_visual.global_transform = record.body.global_transform
+	else:
+		_hover_visual.global_transform = contacts.visual_pose(record) if contacts != null else record.pose
 	if _hover_visual is MeshInstance3D:
 		(_hover_visual as MeshInstance3D).material_override = WorldItem.OUTLINE
 	for child: Node in _hover_visual.find_children("*", "MeshInstance3D", true, false):
@@ -335,15 +341,18 @@ func _move(pose: Transform3D, id: int) -> void:
 		return
 	var record: PileRecord = records[id]
 	record.pose = pose
-	record.batch.set_pose(id, record.batch.global_transform.affine_inverse() * pose)
+	if contacts != null:
+		contacts.move_record(record)
+	var display_pose: Transform3D = contacts.visual_pose(record) if contacts != null else pose
+	record.batch.set_pose(id, record.batch.global_transform.affine_inverse() * display_pose)
 	spatial.put(id, pose.origin)
 	if bound.has(id):
 		bound[id].global_transform = pose
 	if _hover_id == id and is_instance_valid(_hover_visual):
-		_hover_visual.global_transform = pose
+		_hover_visual.global_transform = display_pose
 
 func item_surface_count() -> int:
-	var count: int = 0
+	var count: int = contacts.get_child_count() if contacts != null else 0
 	for pool: AtlasBatchPool in render_pools.values():
 		count += pool.draw_count()
 	for batch: ItemBatch in batches.values():
@@ -352,6 +361,8 @@ func item_surface_count() -> int:
 	return count
 
 func set_items_visible(value: bool) -> void:
+	if contacts != null:
+		contacts.visible = value
 	for pool: AtlasBatchPool in render_pools.values():
 		pool.visible = value
 	for batch: ItemBatch in batches.values():

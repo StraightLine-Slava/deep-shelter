@@ -11,8 +11,26 @@ func test_room_chutes_optional_archive_and_readers_share_authoritative_state() -
 	room.player.set_physics_process(false)
 	await get_tree().physics_frame
 	await get_tree().physics_frame
+	var contacts: PileContacts = room.piles.contacts
+	assert_eq(contacts.get_child_count(), room.bunker_definition.rooms.size())
+	for wing: BunkerRoomDef in room.bunker_definition.rooms:
+		var pile_id: int = wing.room.piles[0].data.ids[0]
+		var batch: ItemBatch = contacts._batches[pile_id]
+		assert_almost_eq(batch.poses[batch.indices[pile_id]].origin.y, wing.origin.y + 0.003, 0.0001)
+		var item: PileRecord = room.piles.records[pile_id]
+		var baked_pose: Transform3D = item.pose
+		var lifted: Transform3D = baked_pose.translated(Vector3(0.1, 0.4, 0))
+		room.piles._move(lifted, pile_id)
+		assert_eq(contacts.visual_pose(item), lifted, "Do not ground items supported above the floor")
+		var contact: Transform3D = batch.poses[batch.indices[pile_id]]
+		assert_almost_eq(contact.origin.x, contacts._model_bounds(item).get_center().x, 0.0001)
+		room.piles._move(baked_pose, pile_id)
+		assert_eq(item.pose, baked_pose, "Visual alignment must preserve the saved pose")
+		assert_eq(item.batch.poses[item.batch.indices[pile_id]], contacts.visual_pose(item))
 	var sounds: Dictionary[String, bool] = {}
 	for zone: RoomAtmosphere in room.atmospheres.values():
+		assert_ne(zone.lights[0].light_color, zone.lights[1].light_color)
+		assert_eq(zone.environment.ambient_light_source, Environment.AMBIENT_SOURCE_COLOR)
 		var loop: AudioStreamWAV = zone._hum.stream as AudioStreamWAV
 		assert_eq(loop.loop_mode, AudioStreamWAV.LOOP_FORWARD)
 		sounds[loop.resource_path] = true
@@ -68,6 +86,7 @@ func test_room_chutes_optional_archive_and_readers_share_authoritative_state() -
 		var item: ItemDef = room.model.definitions[room.model.instances[chosen]]
 		room.progression.completed_categories[item.category.id] = true
 		assert_true(room._pickup_record(room.piles.records[chosen]))
+		assert_false(contacts._batches.has(chosen), "Pickup clears its floor shadow")
 		room._command(&"store_chute")
 		assert_true(room.advance_chute(), "room routes its own queue")
 		assert_eq(room.bunker.rooms[room_id].placed_count, 1)

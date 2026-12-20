@@ -10,6 +10,11 @@ extends Resource
 @export var fog_size: Vector3 = Vector3(7, 2, 7)
 @export var fog_position: Vector3 = Vector3(0, 2.3, 0)
 @export var fan_speed: float = 2.5
+@export var practical_colors: PackedColorArray = []
+@export var practical_range: float = 7.5
+@export var shadow_channel: int = -1
+@export var task_light_color: Color = Color(1.0, 0.77, 0.46)
+@export_range(0.0, 16.0) var task_light_energy: float = 4.0
 @export var radio_position: Vector3 = Vector3.ZERO
 @export var ambience_position: Vector3 = Vector3.ZERO
 @export var relay_position: Vector3 = Vector3.ZERO
@@ -36,6 +41,8 @@ func validate() -> PackedStringArray:
 			return ["Restoration stage cannot be null"]
 	var previous: float = -1.0
 	var lights: int = stages[0].light_energy.size()
+	if not practical_colors.is_empty() and (practical_colors.size() != lights or practical_range <= 0.0 or shadow_channel < -1 or shadow_channel >= lights):
+		return ["Practical light settings must match restoration channels"]
 	for stage: RestorationStage in stages:
 		if not is_finite(stage.threshold) or stage.threshold < 0.0 or stage.threshold <= previous or stage.threshold > 1.0 or stage.light_energy.size() != lights or lights == 0:
 			return ["Restoration thresholds and light channels must be consistent"]

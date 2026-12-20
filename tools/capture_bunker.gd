@@ -37,11 +37,24 @@ func _run() -> void:
 	preferences.quality = "low"
 	preferences.language = "en"
 	root.get_node("Settings").call("apply", preferences)
-	await _capture("hub", Vector3(3.5, 0, 12), Vector3(0, -1.5, -8))
-	for data: BunkerRoomDef in room.bunker_definition.rooms:
-		await _capture(String(data.room.id), data.origin + Vector3(5.8, 0, 6.4), data.origin + Vector3(-1, 1.3, -4))
-	await _capture("stairs", Vector3(0, -5, -15), Vector3(0, -1, 3))
-	await _capture("vault-locked", Vector3(0, -5, -28), Vector3(0, -3, -32))
+	if "--art-review" in OS.get_cmdline_user_args():
+		room.hud.hide()
+		for data: BunkerRoomDef in room.bunker_definition.rooms:
+			var origin: Vector3 = data.origin
+			if data.room.id in [&"pantry", &"workshop"]:
+				await _capture(String(data.room.id) + "-detail", origin + Vector3(0.6, 0, 2.3), origin + Vector3(0, 0.3, 0.7))
+			if data.room.id == &"pantry":
+				await _capture("pantry", origin + Vector3(5.8, 0, 6.4), origin + Vector3(-1, 1.3, -4))
+				room.atmospheres[data.room.id].set_stage(3, true)
+				await _capture("pantry-restored", origin + Vector3(5.8, 0, 6.4), origin + Vector3(-1, 1.3, -4))
+			if data.room.id == &"airlock":
+				await _capture("airlock", origin + Vector3(0.1, 0, 5.8), origin + Vector3(-1, 0.6, -4))
+	else:
+		await _capture("hub", Vector3(3.5, 0, 12), Vector3(0, -1.5, -8))
+		for data: BunkerRoomDef in room.bunker_definition.rooms:
+			await _capture(String(data.room.id), data.origin + Vector3(5.8, 0, 6.4), data.origin + Vector3(-1, 1.3, -4))
+		await _capture("stairs", Vector3(0, -5, -15), Vector3(0, -1, 3))
+		await _capture("vault-locked", Vector3(0, -5, -28), Vector3(0, -3, -32))
 	print("BUNKER_CAPTURE_OK renderer=", RenderingServer.get_current_rendering_method())
 	room.queue_free()
 	for frame: int in range(5):

@@ -12,6 +12,8 @@ func configure(kit: Node3D, definition: BunkerDef, atmospheres: Dictionary[Strin
 		var id: StringName = data.room.id
 		var atmosphere: RoomAtmosphere = atmospheres[id]
 		var wing: Node3D = kit.get_node("Rooms/%s" % id) as Node3D
+		_surface_finish(wing, data)
+		BunkerFittings.new().install(wing, data)
 		# Keep room names above the entry instead of behind the supplies.
 		var title: Label3D = wing.get_node("Name") as Label3D
 		title.pixel_size = 0.006
@@ -22,7 +24,7 @@ func configure(kit: Node3D, definition: BunkerDef, atmospheres: Dictionary[Strin
 			var fixture: MeshInstance3D = wing.get_node("Fixture%d" % index) as MeshInstance3D
 			var bulb: StandardMaterial3D = StandardMaterial3D.new()
 			bulb.emission_enabled = true
-			bulb.emission = data.light_color
+			bulb.emission = atmosphere.lights[index].light_color
 			bulb.albedo_color = INK
 			var strip: MeshInstance3D = _box(fixture.position + data.origin - Vector3.UP * 0.05, Vector3(1.48, 0.035, 0.14), bulb)
 			atmosphere.bulbs.append(strip)
@@ -112,3 +114,16 @@ func _sign(point: Vector3, yaw: float, key: String) -> void:
 	label.position = point
 	label.rotation.y = yaw
 	add_child(label)
+
+func _surface_finish(wing: Node3D, data: BunkerRoomDef) -> void:
+	var finish: ShaderMaterial = ShaderMaterial.new()
+	finish.shader = preload("res://shaders/bunker_finish.gdshader")
+	finish.set_shader_parameter("room_center", data.origin)
+	finish.set_shader_parameter("room_half_width", data.size.x * 0.5)
+	for block: Node in wing.get_node("Architecture").get_children():
+		var surface: MeshInstance3D = block as MeshInstance3D
+		if surface == null:
+			continue
+		var paint: StandardMaterial3D = surface.material_override as StandardMaterial3D
+		if paint != null and paint.transparency == BaseMaterial3D.TRANSPARENCY_DISABLED:
+			surface.material_override = finish

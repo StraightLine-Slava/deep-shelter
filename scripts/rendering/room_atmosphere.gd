@@ -30,6 +30,16 @@ var _phase: float = 0.0
 func _ready() -> void:
 	assert(profile.validate().is_empty())
 	assert(lights.size() == profile.stages[0].light_energy.size())
+	if not profile.practical_colors.is_empty():
+		for index: int in lights.size():
+			var light: OmniLight3D = lights[index] as OmniLight3D
+			light.light_color = profile.practical_colors[index].lerp(light.light_color, 0.18)
+			light.omni_range = profile.practical_range
+			light.shadow_enabled = index == profile.shadow_channel
+			light.distance_fade_enabled = true
+			light.distance_fade_begin = 14.0
+			light.distance_fade_shadow = 9.0
+			light.distance_fade_length = 5.0
 	_forward = RenderingServer.get_current_rendering_method() == "forward_plus" and DisplayServer.get_name() != "headless"
 	if _forward:
 		fog_volume = FogVolume.new()

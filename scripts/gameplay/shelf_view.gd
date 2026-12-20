@@ -20,6 +20,7 @@ var _flash: Tween
 var _frame_body: StaticBody3D
 
 var high_contrast: bool = false
+var wide_sign: bool = false
 
 func _ready() -> void:
 	_frame_body = StaticBody3D.new()
@@ -56,7 +57,11 @@ func _ready() -> void:
 	label.font = preload("res://assets/ui/fonts/JetBrainsMono.ttf")
 	label.font_size = definition.label_font_size
 	label.pixel_size = definition.label_pixel_size
-	label.outline_size = 2
+	if wide_sign:
+		label.pixel_size = definition.label_pixel_size * 1.85
+		label.outline_size = 5
+	else:
+		label.outline_size = 2
 	label.position = Vector3(volume.x * 0.5, volume.y + definition.plate_offset, thickness * 0.3)
 	add_child(label)
 	set_count(0)
@@ -80,6 +85,11 @@ func set_count(count: int) -> void:
 	if _plate_material != null:
 		_plate_material.set_shader_parameter("complete", 1.0 if count == definition.capacity() else 0.0)
 	label.text = "%s %s\n%d / %d" % [definition.accepted_category.symbol(), tr(definition.accepted_category.name_key), count, definition.capacity()]
+	if wide_sign:
+		label.text = label.text.replace("\n", "   ")
+		var width: float = maxf(definition.plate_min_width, definition.grid_size.x * definition.cell_size.x)
+		var pixels: float = label.font.get_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, label.font_size).x
+		label.pixel_size = minf(definition.label_pixel_size * 1.85, (width - 0.12) / maxf(pixels, 1.0))
 	label.modulate = Color.WHITE if high_contrast else (definition.complete_color if count == definition.capacity() else definition.accepted_category.color)
 
 func refresh(state: SectionState, model: OrganizingSession, hidden_instance: int = -1) -> void:

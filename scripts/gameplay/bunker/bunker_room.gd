@@ -26,6 +26,7 @@ func _enter_tree() -> void:
 			view.name = String(data.room.sections[index].id)
 			view.definition = data.room.sections[index]
 			view.tuning = tuning
+			view.wide_sign = true
 			view.support_base_y = data.origin.y
 			view.transform = Transform3D(Basis.IDENTITY, data.origin) * data.shelf_poses[index]
 			$Shelves.add_child(view)
@@ -43,7 +44,10 @@ func _enter_tree() -> void:
 	_startup_issues.append_array(BunkerValidator.validate(bunker_definition))
 
 func _bind_atmosphere() -> void:
-	_hub_environment = (get_node("Kit/Environment") as WorldEnvironment).environment
+	_hub_environment = (get_node("Kit/Environment") as WorldEnvironment).environment.duplicate(true) as Environment
+	_hub_environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	_hub_environment.ambient_light_color = Color(0.61, 0.72, 0.77)
+	(get_node("Kit/Environment") as WorldEnvironment).environment = _hub_environment
 	for data: BunkerRoomDef in bunker_definition.rooms:
 		var room_atmosphere: RoomAtmosphere = get_node("Kit/Rooms/%s/Atmosphere" % data.room.id) as RoomAtmosphere
 		room_atmosphere.profile = data.room.restoration.duplicate(true) as RestorationProfile
@@ -76,6 +80,10 @@ func _ready() -> void:
 	if not initialized:
 		return
 	player.position = bunker_definition.start_position
+	piles.contacts = PileContacts.new()
+	piles.add_child(piles.contacts)
+	for wing: BunkerRoomDef in bunker_definition.rooms:
+		piles.contacts.add_room(wing, piles.records)
 	var dressing: BunkerDressing = BunkerDressing.new()
 	$Kit.add_child(dressing)
 	dressing.configure($Kit, bunker_definition, atmospheres)
