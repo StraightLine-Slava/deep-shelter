@@ -62,7 +62,7 @@ After purchasing the cart, interact with it to deposit/retrieve held items and s
 
 ### Photo mode
 
-Buy the camera at the terminal for 10 stars and open it from pause. Choose **Fly camera** to hide the controls. Use your movement and look bindings to frame the shot, jump and crouch to change height, and sprint to move faster. Interact saves a PNG. Esc or B returns to the controls, then to pause. Change the field of view, exposure and film look or reset the camera. Forward+ also provides focus distance and depth blur.
+Buy the camera at the terminal for 10 stars and open it from pause. Choose **Fly camera** to hide the controls. Use your movement and look bindings to frame the shot, jump and crouch to change height, and sprint to move faster. Interact saves a PNG. The camera panel updates its hints when you switch between mouse and gamepad. Esc or B normally returns to the panel. If you assigned that button to a flight control, use your pause binding to return instead. From the panel, Esc or B always returns to the pause menu. Change the field of view, exposure and film look or reset the camera. Forward+ also provides focus distance and depth blur.
 
 Images stay in `user://photos/` (Linux default `~/.local/share/DeepShelter/photos/`, Windows `%APPDATA%\DeepShelter\photos\`). The camera has a seven-metre radius. Moving it leaves the player at the original position. [Photo examples and verification](docs/M7_REPORT.md).
 

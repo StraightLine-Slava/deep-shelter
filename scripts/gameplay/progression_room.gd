@@ -113,6 +113,10 @@ func _leave_photo() -> void:
 
 func _input(event: InputEvent) -> void:
 	if photo != null:
+		if _tracker.observe(event):
+			player.gamepad = _tracker.gamepad
+			photo.refresh_hint(_tracker.gamepad)
+			prompt.text = _control_prompt()
 		if not photo.flying and _menu_owns(event):
 			return
 		photo.handle(event)

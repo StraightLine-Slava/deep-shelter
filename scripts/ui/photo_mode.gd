@@ -6,6 +6,11 @@ signal closed
 signal captured(path: String)
 
 const DIRECTORY: String = "user://photos"
+const FLIGHT_ACTIONS: Array[StringName] = [
+	&"move_left", &"move_right", &"move_forward", &"move_back",
+	&"look_left", &"look_right", &"look_up", &"look_down",
+	&"sprint", &"jump", &"crouch", &"interact",
+]
 @export var flight_speed: float
 @export var fast_multiplier: float
 @export var radius: float
@@ -51,15 +56,31 @@ func open(source: Camera3D, prefs: UserPreferences, pad: bool) -> void:
 		note.text = "PHOTO_NO_DOF"
 		note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		controls.get_node("Optics").add_child(note)
-	(controls.get_node("Hint") as Label).text = tr("PHOTO_HINT") % [
-		GameplayBindings.caption(&"jump", pad), GameplayBindings.caption(&"crouch", pad),
-		GameplayBindings.caption(&"interact", pad)]
+	refresh_hint(pad)
 	(controls.get_node("Fly") as Button).pressed.connect(set_flying.bind(true))
 	(controls.get_node("Save") as Button).pressed.connect(shoot)
 	(controls.get_node("Reset") as Button).pressed.connect(reset)
 	(controls.get_node("Back") as Button).pressed.connect(close)
 	_update_lens()
 	set_flying(false)
+
+# A fixed menu cancel button may have been rebound to a camera control.
+# In flight that binding wins, and the player's pause binding still exits.
+func _flight_back_action(pad: bool) -> StringName:
+	for binding: InputEvent in InputMap.action_get_events(&"ui_cancel"):
+		if GameplayBindings.is_pad(binding) != pad:
+			continue
+		for action: StringName in FLIGHT_ACTIONS:
+			if InputMap.event_is_action(binding, action):
+				return &"pause"
+	return &"ui_cancel"
+
+func refresh_hint(pad: bool) -> void:
+	var hint: String = tr("PHOTO_HINT") % [
+		GameplayBindings.caption(&"jump", pad), GameplayBindings.caption(&"crouch", pad),
+		GameplayBindings.caption(&"interact", pad)]
+	var back: String = GameplayBindings.caption(_flight_back_action(pad), pad)
+	(controls.get_node("Hint") as Label).text = hint.replace("Esc / B", back)
 
 func _slider(key: String, lower: float, upper: float, step: float, initial: float, format: String) -> void:
 	var label: Label = Label.new()
@@ -118,7 +139,10 @@ func handle(event: InputEvent) -> void:
 	if busy:
 		get_viewport().set_input_as_handled()
 		return
-	if event.is_action_pressed(&"ui_cancel") or event.is_action_pressed(&"pause"):
+	var cancel: bool = event.is_action_pressed(&"ui_cancel")
+	if flying and cancel:
+		cancel = _flight_back_action(GameplayBindings.is_pad(event)) == &"ui_cancel"
+	if cancel or event.is_action_pressed(&"pause"):
 		if flying:
 			set_flying(false)
 		else:

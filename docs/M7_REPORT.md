@@ -14,6 +14,14 @@ The tier 3 photo upgrade costs 10 stars. Buy it at the terminal, open pause and 
 
 The camera offers natural, amber, cool and monochrome looks. Exposure is a screen-space adjustment. Forward+ supplies native depth blur. Compatibility explains the unavailable control. The mode hides the whole gameplay canvas including save notices. Capturing from flight returns to the panel with a filename or error. Repeated captures in the same second use numbered suffixes.
 
+## Camera controls and language checks
+
+The panel tracks the latest input device, including D-pad navigation and mouse movement above the configured threshold. During flight, a custom camera action on B or Esc takes priority over the fixed menu binding. The hint then displays the user's pause binding for returning to the panel. Inside the panel the fixed cancel button still returns to pause.
+
+An independent check of the tracked resources on `1f3fb20` found 531 unique keys. All 531 English and 531 Russian values decoded from the two OptimizedTranslation resources matched the CSV. The placeholder sequences agreed across languages. The 19 gameplay action captions and five mouse captions were present. The two bundled TrueType character maps covered all 149 distinct printable characters checked across the localized values, controller labels, axis signs and reward star. The check excludes arbitrary OS key names and dynamic player data.
+
+The new [binding tests](../tests/unit/test_bindings.gd) compare the imported messages with the CSV, check the localized button token and report missing font characters. The [room test](../tests/integration/test_progression_room.gd) assigns B to jump, switches devices, checks that B keeps flight active, returns with Start and closes the panel with B. Run `./tools/check.sh` on Godot 4.7.2. These new tests still need an engine run. Test text fit at maximum UI scale in both languages on a physical controller and Deck. Earlier screenshots and build results below predate this change.
+
 ## Verification
 
 Godot 4.7.2 standard, GUT 9.7.1. Run `./tools/check.sh` and `./tools/check_saves.sh`. The [test report](verification/m7/photo/junit.xml) records 120 passing cases and 7,495 assertions. Checks include a real upgrade purchase in the progression fixture, locked access, blocking a drop during flight, obstruction by the floor, B navigation, lens reset, inventory and player pose, same-second PNG preservation and a first launch with a simulated SteamDeck flag followed by a saved manual override. [Navigation](verification/m7/photo/bunker_navigation.log), [content](verification/m7/photo/bunker_content.log), [access](verification/m7/photo/bunker_access.log) and [three-process save recovery](verification/m7/photo/restart.log) passed.
