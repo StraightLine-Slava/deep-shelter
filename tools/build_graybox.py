@@ -53,7 +53,6 @@ for i,s in enumerate(D['sections']):
     pos=s['position'].copy();pos[0]-=s['grid'][0]*s['cell'][0]/2
     node('Shelf'+str(i),'Node3D','Shelves',f'position={v(pos)}\nscript=ExtResource("shelfscript")\ndefinition=ExtResource("section{i}")\ntuning=ExtResource("tuning")')
 nodes.append('[node name="Player" parent="." instance=ExtResource("player")]\nposition='+v(D['room']['player']))
-node('Hand','Node3D','Player/Camera','position=Vector3(0.32,-0.32,-0.65)')
 node('HUD','CanvasLayer','.')
 node('Layout','Control','HUD','layout_mode=3\nanchors_preset=15\nanchor_right=1.0\nanchor_bottom=1.0\ngrow_horizontal=2\ngrow_vertical=2\nmouse_filter=2\ntheme=ExtResource("theme")')
 def label(name,text,props):node(name,'Label','HUD/Layout','unique_name_in_owner=true\nmouse_filter=2\ntext="'+text+'"\n'+props)

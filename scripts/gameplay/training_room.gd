@@ -97,6 +97,7 @@ func _exit_tree() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	get_tree().paused = false
 	if initialized:
+		AudioDirector.stop_feedback()
 		GameState.end_session()
 
 func _menu_owns(event: InputEvent) -> bool:

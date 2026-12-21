@@ -19,3 +19,6 @@ rotation=Vector3(-0.24,0,0)
 near=0.03
 current=true
 fov=85.0
+
+[node name="Hand" type="Node3D" parent="Camera"]
+position=Vector3(0.32,-0.32,-0.65)

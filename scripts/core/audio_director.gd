@@ -53,6 +53,17 @@ func play_feedback(completed: bool) -> void:
 	if initialized:
 		_play(_palette.completion if completed else _palette.rejection, 1.0)
 
+func feedback_playing() -> bool:
+	for voice: AudioStreamPlayer in _voices:
+		if voice.playing:
+			return true
+	return false
+
+func stop_feedback() -> void:
+	for voice: AudioStreamPlayer in _voices:
+		voice.stop()
+		voice.stream = null
+
 func _play(stream: AudioStream, pitch: float) -> void:
 	var voice: AudioStreamPlayer = _voices[_next_voice]
 	_next_voice = (_next_voice + 1) % _voices.size()

@@ -95,3 +95,17 @@ func test_deck_first_run_and_manual_override_survive_restart() -> void:
 		OS.set_environment("SteamDeck", previous)
 	else:
 		OS.unset_environment("SteamDeck")
+
+func test_stop_feedback_releases_active_pickup_streams_and_allows_reuse() -> void:
+	assert_true(Settings.initialize(DEFAULTS, PATH).is_empty())
+	assert_true(AudioDirector.initialize().is_empty())
+	AudioDirector.play_feedback(true)
+	AudioDirector.play_feedback(false)
+	assert_true(AudioDirector.feedback_playing())
+	AudioDirector.stop_feedback()
+	assert_false(AudioDirector.feedback_playing())
+	for player: AudioStreamPlayer in AudioDirector._voices:
+		assert_null(player.stream)
+	AudioDirector.play_feedback(true)
+	assert_true(AudioDirector.feedback_playing())
+	AudioDirector.stop_feedback()

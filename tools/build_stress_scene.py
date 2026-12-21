@@ -32,7 +32,7 @@ scene+='[node name="Items" type="Node3D" parent="."]\n[node name="Shelves" type=
 for s in d['sections']:scene+=f'[node name="{s["id"]}" type="Node3D" parent="Shelves"]\nscript=ExtResource("shelfscript")\ndefinition=ExtResource("{s["id"]}")\ntuning=ExtResource("tuning")\nposition='+vec(s['position'])+'\n'
 scene+='[node name="Bakers" type="Node3D" parent="."]\n'
 for p in d['piles']:scene+=f'[node name="{p["id"]}" type="Node3D" parent="Bakers"]\nscript=ExtResource("spawner")\nsettings=ExtResource("{p["id"]}")\noutput_path="res://data/piles/{p["id"]}.tres"\nposition='+vec(p['position'])+'\n'
-scene+='[node name="Player" parent="." instance=ExtResource("player")]\nposition='+vec(d['player'])+'\n[node name="Hand" type="Node3D" parent="Player/Camera"]\nposition=Vector3(0.32,-0.32,-0.65)\n'
+scene+='[node name="Player" parent="." instance=ExtResource("player")]\nposition='+vec(d['player'])+'\n'
 hud=(ROOT/'scenes/rooms/training_room.tscn').read_text().split('[node name="HUD"',1)[1]
 scene+='[node name="HUD"'+hud.replace('ROOM_TRAINING','ROOM_STRESS')
 (ROOT/'scenes/rooms/stress_room.tscn').write_text(scene)

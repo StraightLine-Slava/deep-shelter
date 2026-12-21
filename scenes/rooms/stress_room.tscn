@@ -86,8 +86,6 @@ output_path="res://data/piles/stress3.tres"
 position=Vector3(4.5,0,4.5)
 [node name="Player" parent="." instance=ExtResource("player")]
 position=Vector3(0,0.05,9)
-[node name="Hand" type="Node3D" parent="Player/Camera"]
-position=Vector3(0.32,-0.32,-0.65)
 [node name="HUD" type="CanvasLayer" parent="."]
 
 
