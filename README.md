@@ -10,6 +10,8 @@ A cozy first-person organizing game in a 1986 bunker. **M5 full-bunker content i
 
 ## Play
 
+**Testing a downloaded ZIP?** [Windows and Linux startup, packaging and troubleshooting](docs/DESKTOP_BUILDS.md). Extract the executable and its matching PCK together. See [M7 progress](docs/M7_REPORT.md) for current desktop checks and limitations.
+
 Use **Godot 4.7.2 stable**, standard edition. Open `project.godot`, press **F5**, then select **Enter the bunker — full content** and pick a save slot. Choose **English / Русский** before entering to change language.
 
 ```sh
@@ -72,7 +74,7 @@ Run `scenes/rooms/progression_room.tscn` with **F6** for the 60-item workshop. I
 
 Press **Esc → Graphics / restoration** to select Low, Medium, High, Ultra or Deck; toggle screen effects, MSAA 2×, experimental SDFGI and sharpening. Graphics preferences persist. Deck is selected automatically when the SteamDeck environment or Valve Jupiter/Galileo DMI identifies the device; this detection has unit tests but has not been tested on a physical Deck.
 
-Placing items drives restoration at 30%, 70% and 100%, with four-second staged light transitions. The same panel can force stages or preview scanner/compass shaders. **Automatic** returns to actual progress; stage/shader debug controls do not grant upgrades; the separately labeled M4 test-budget button grants test stars only. Reduced motion disables the fluorescent flicker and CRT animation. The default uses baked LightmapGI; SDFGI is experimental.
+Placing items drives restoration at 30%, 70% and 100%, with four-second staged light transitions. In debug builds the same panel can force stages or preview scanner/compass shaders. **Automatic** returns to actual progress; stage/shader debug controls do not grant upgrades; the separately labeled M4 test-budget button grants test stars only. Reduced motion disables the fluorescent flicker and CRT animation. The default uses baked LightmapGI; SDFGI is experimental.
 
 Compare the four actual renderer captures in [the stage gallery](docs/screens/m3/index.html). [ART_GUIDE](docs/ART_GUIDE.md) describes kit regeneration and baking. [PERF_M3](docs/PERF_M3.md) distinguishes software-renderer measurements from hardware acceptance.
 

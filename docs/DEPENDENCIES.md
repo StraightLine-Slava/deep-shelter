@@ -42,3 +42,9 @@ Cloud graphics inspection used Debian Mesa 25.0.7-2+deb13u1 / LLVM 19.1.7 with a
 - The entrance uses original Godot primitives and shaders. Rebuild the serialized set with `python3 tools/build_entrance.py`.
 - `assets/ui/fonts/ShelterSymbols.ttf` contains one original five-point star. `tools/build_star_font.py` uses the Python fontTools package only to regenerate it. The JetBrains Mono files remain unchanged.
 - `tools/build_bunker_audio.py` synthesizes four original eight-second, 16 kHz mono PCM loops from oscillators, envelopes and seeded noise. The WAV imports enable forward looping. Runtime playback requires only Godot. The station, tape and material placeholders retain their previous provenance.
+
+## Desktop exports
+
+The official [standard 4.7.2 export templates](https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_export_templates.tpz) are distributed separately by Godot. The SHA-512 from the release manifest is pinned in `tools/dependencies.lock.json`. The desktop installer verifies the complete archive before extracting the four x86_64 templates it needs. Downloaded templates and binaries stay outside Git.
+
+The packaging script generates `Godot-Notices.txt` from the pinned engine's MIT text, copyright data and bundled license texts. It includes `JetBrainsMono-OFL.txt` alongside the executable. The Godot license applies to the engine. This build contains no Steam SDK binaries or commercial asset packs. Release signing and a final distribution review remain pending.

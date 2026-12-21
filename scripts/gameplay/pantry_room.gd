@@ -82,21 +82,22 @@ func _setup_pause() -> void:
 		candidate.sharpness = value
 		_save_graphics(candidate)
 	)
-	_add_label("RESTORE_DEBUG")
-	var stage_select: OptionButton = OptionButton.new()
-	stage_select.add_item("RESTORE_AUTO")
-	for index: int in range(4):
-		stage_select.add_item("RESTORE_%d" % index)
-	_graphics.add_child(stage_select)
-	stage_select.item_selected.connect(func(index: int) -> void: atmosphere.force_stage(index - 1))
-	var scanner: CheckButton = CheckButton.new()
-	scanner.text = "SCANNER_PREVIEW"
-	_graphics.add_child(scanner)
-	scanner.toggled.connect(set_scanner_preview)
-	var compass: CheckButton = CheckButton.new()
-	compass.text = "COMPASS_PREVIEW"
-	_graphics.add_child(compass)
-	compass.toggled.connect(set_compass_preview)
+	if OS.is_debug_build():
+		_add_label("RESTORE_DEBUG")
+		var stage_select: OptionButton = OptionButton.new()
+		stage_select.add_item("RESTORE_AUTO")
+		for index: int in range(4):
+			stage_select.add_item("RESTORE_%d" % index)
+		_graphics.add_child(stage_select)
+		stage_select.item_selected.connect(func(index: int) -> void: atmosphere.force_stage(index - 1))
+		var scanner: CheckButton = CheckButton.new()
+		scanner.text = "SCANNER_PREVIEW"
+		_graphics.add_child(scanner)
+		scanner.toggled.connect(set_scanner_preview)
+		var compass: CheckButton = CheckButton.new()
+		compass.text = "COMPASS_PREVIEW"
+		_graphics.add_child(compass)
+		compass.toggled.connect(set_compass_preview)
 	var back: Button = Button.new()
 	back.text = "GAME_RESUME"
 	_graphics.add_child(back)

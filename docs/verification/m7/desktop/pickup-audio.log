@@ -1,0 +1,3 @@
+Leaked instance: AudioStreamWAV:9223372128357714537 - Reference count: 1
+Leaked instance: AudioStreamPlaybackWAV:9223372795822499450 - Reference count: 1
+Resource still in use: res://assets/audio/sfx/0_pickup_3.wav (AudioStreamWAV)

@@ -8,6 +8,10 @@ The tier 3 photo upgrade costs 10 stars. Buy it at the terminal, open pause and 
 | --- | --- |
 | ![Camera controls](screens/m7/photo-ru.png) | ![Warm pantry photograph](screens/m7/amber.png) |
 
+| Forward+ controls in English | Forward+ depth of field at 1.6 m |
+| --- | --- |
+| ![Focus controls](screens/m7/photo-en.png) | ![Selective focus in the pantry](screens/m7/depth-of-field.png) |
+
 The camera offers natural, amber, cool and monochrome looks. Exposure is a screen-space adjustment. Forward+ supplies native depth blur. Compatibility explains the unavailable control. The mode hides the whole gameplay canvas including save notices. Capturing from flight returns to the panel with a filename or error. Repeated captures in the same second use numbered suffixes.
 
 ## Verification
@@ -21,7 +25,21 @@ XDG_DATA_HOME="$PWD/.artifacts/photo/home" godot --path . --audio-driver Dummy \
   --rendering-method gl_compatibility --fixed-fps 60 res://tools/capture_photo.tscn -- ru
 ```
 
-The Cloud host uses Mesa llvmpipe and the [M5 CPU workaround](M5_REPORT.md#graphics-host-limitation-and-workaround). Compatibility still reports unsupported V-Sync. These scripted captures cannot establish physical device performance or comfort.
+The Cloud host uses Mesa llvmpipe and the [M5 CPU workaround](M5_REPORT.md#graphics-host-limitation-and-workaround). Compatibility still reports unsupported V-Sync. The initial English Forward+ run reached a natural capture before the 490-second timeout. A [repeat in Russian](verification/m7/photo/forward-plus.log) with `GALLIVM_PERF=nopt` completed both PNG writes and returned to gameplay. Software Vulkan reported seven leaked texture RIDs at shutdown, a diagnostic also seen in M5. The cause remains open. These scripted captures cannot establish physical device performance or comfort.
+
+## Desktop test builds
+
+[Download prerequisites and instructions](DESKTOP_BUILDS.md) cover the two unsigned x86_64 exports. The [checksums](verification/m7/desktop/SHA256SUMS) identify the archives produced in this run. The archives are separate deliverables. No binary or engine cache is tracked in Git.
+
+| Check | Observed result |
+| --- | --- |
+| Godot templates | Verified the standard 4.7.2 TPZ against its release SHA-512. A mismatched file was rejected. |
+| Package contents | The [Linux](verification/m7/desktop/Linux-pack.log) and [Windows](verification/m7/desktop/Windows-pack.log) packs mounted outside the source tree. Both include the bunker, camera, English and Russian resources, catalog, atlas and Deck profile. |
+| Linux x86_64 | The [extracted archive](verification/m7/desktop/extracted-linux.log) passed menu startup and three independent headless bunker launches in an isolated profile. Each run had one held model, one item in inventory, 80 shelf sections and 7,752 items conserved. |
+| Windows x86_64 | The [extracted EXE under Wine 10](verification/m7/desktop/wine-windows.log) passed headless menu startup and the bunker pickup check. Wine reported a Bluetooth driver failure and an unimplemented window ghosting function. Native Windows, controller and graphical compatibility remain unverified. |
+| Final project checks | [121 tests with 7,508 assertions](verification/m7/desktop/junit.xml), [content](verification/m7/desktop/bunker_content.log), [navigation](verification/m7/desktop/bunker_navigation.log), [access](verification/m7/desktop/bunker_access.log) and [save restart/recovery](verification/m7/desktop/restart.log) passed. The isolated [failure-path run](verification/m7/desktop/failure-paths.log) passed on the earlier 120-test revision before the hand and audio fixes. |
+
+The [initial Linux export](verification/m7/desktop/initial-missing-hand.log) could enter the menu but failed to find Player/Camera/Hand in the bunker. The hand is now part of player.tscn, with the same pose as in the original five rooms. The release check now waits for a real pickup visual. An [early exit](verification/m7/desktop/early-exit.log) also left a [pickup WAV and its playback](verification/m7/desktop/pickup-audio.log) alive. The check now waits for both audio and animation. Exiting any gameplay room stops and clears pooled effects. These observations do not establish the cause of the separate M6 follow-up shutdown diagnostic.
 
 ## Outstanding acceptance
 

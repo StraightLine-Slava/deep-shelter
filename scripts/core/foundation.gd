@@ -51,12 +51,54 @@ func _ready() -> void:
 	GameplayOptions.add_launcher(input_button.get_parent() as VBoxContainer, input_button.get_index(), self).disabled = not initialized
 	if initialized:
 		pantry_button.grab_focus()
+	if "--verify-bunker" in OS.get_cmdline_user_args():
+		_verify_bunker.call_deferred()
+		return
 	if "--smoke-test" in OS.get_cmdline_user_args():
 		if initialized:
 			print("FOUNDATION_READY")
 		else:
 			printerr("\n".join(issues))
 		get_tree().quit(0 if initialized else 1)
+
+## Release templates disallow scene path overrides. Load the fixed production
+## scene without selecting a slot so a packaging check never writes user saves.
+func _verify_bunker() -> void:
+	if not initialized or SaveManager.pending_slot != 0:
+		get_tree().quit(1)
+		return
+	var scene: PackedScene = load("res://scenes/rooms/bunker.tscn") as PackedScene
+	if scene == null:
+		get_tree().quit(1)
+		return
+	var room: BunkerRoom = scene.instantiate() as BunkerRoom
+	hide()
+	get_tree().root.set_meta("automated_capture", true)
+	get_tree().root.add_child(room)
+	await get_tree().physics_frame
+	await get_tree().process_frame
+	var count: int = room.items.size() if room.initialized else 0
+	var valid: bool = count > 0 and room.hand != null and room.saves == null and room.shelves.size() > 0
+	if valid:
+		var first: int = room.bunker.model.item_rooms.keys()[0]
+		valid = room._pickup_record(room.items[first])
+		# The audio mixer can outlast the hand animation, especially at fixed FPS.
+		var started: bool = AudioDirector.feedback_playing()
+		var deadline: int = Time.get_ticks_msec() + 5000
+		while valid and (room.hand.get_child_count() == 0 or AudioDirector.feedback_playing()) and Time.get_ticks_msec() < deadline:
+			await get_tree().process_frame
+		valid = valid and started and not AudioDirector.feedback_playing()
+		print("PICKUP accepted=%s held=%d visuals=%d conserved=%d" % [valid, room.model.inventory.size(), room.hand.get_child_count(), room.model.conserved_count()])
+		valid = valid and room.hand.get_child_count() == 1 and room.model.inventory.has(first)
+		valid = valid and room.model.conserved_count() == count
+	if valid:
+		print("BUNKER_READY items=%d shelves=%d slot=none held=1" % [count, room.shelves.size()])
+	else:
+		printerr("Bunker verification failed")
+	room.queue_free()
+	for frame: int in range(4):
+		await get_tree().process_frame
+	get_tree().quit(0 if valid else 1)
 
 func toggle_diagnostics() -> void:
 	diagnostics.visible = not diagnostics.visible

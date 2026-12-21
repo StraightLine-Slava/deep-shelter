@@ -70,10 +70,11 @@ func _ready() -> void:
 	hud.add_child(_arrow)
 	_arrow.position = Vector2(32, 100)
 	_arrow.hide()
-	var budget: Button = Button.new()
-	budget.text = "TEST_BUDGET"
-	_graphics.add_child(budget)
-	budget.pressed.connect(grant_test_stars)
+	if OS.is_debug_build():
+		var budget: Button = Button.new()
+		budget.text = "TEST_BUDGET"
+		_graphics.add_child(budget)
+		budget.pressed.connect(grant_test_stars)
 	_refresh_hud()
 
 func open_photo() -> void:

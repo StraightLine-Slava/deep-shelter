@@ -1,0 +1,11 @@
+0150:fixme:win:DisableProcessWindowsGhosting : stub
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FOUNDATION_READY
+00b4:err:ntoskrnl:ZwLoadDriver failed to create driver L"\\Registry\\Machine\\System\\CurrentControlSet\\Services\\winebth": c00000e5
+003c:fixme:service:scmdatabase_autostart_services Auto-start service L"winebth" failed to start: 1359
+0024:fixme:win:DisableProcessWindowsGhosting : stub
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PICKUP accepted=true held=1 visuals=1 conserved=7752
+BUNKER_READY items=7752 shelves=80 slot=none held=1

@@ -222,3 +222,9 @@ Each production room receives batched fittings, a procedural surface finish and 
 The three menu slots use validated snapshots of the production bunker. Worker writes, recovery, migration, settings and their limitations are detailed in [M6](M6_REPORT.md). The first startup derives the graphics default from the Steam Deck environment flag or Valve DMI identity. The settings file then overrides that default.
 
 A purchased camera unlocks a temporary PhotoMode layer inside the paused ProgressionRoom. The layer owns an independent Camera3D, a private screen material and Forward+ lens attributes. Only the temporary camera moves. The room hides the gameplay canvas and suppresses hand, placement, hover, scanner and compass visuals. The shutter hides the controls through the next completed draw and writes a PNG outside slot storage. Returning to pause restores the player camera and active guides. Camera state and photos do not enter save snapshots.
+
+## Desktop packaging
+
+The player scene owns the hand beneath its camera. Rooms instantiate the player without adding a new child below an inherited camera during export. The five editor fixtures share that hierarchy. On room exit the audio director stops pooled feedback and clears the streams.
+
+The [build script](../tools/build_desktop.sh) creates separate unsigned Windows and Linux x86_64 archives from standard Godot templates. It audits each pack in a directory outside the source tree. The Linux executable accepts `-- --verify-bunker` through the normal entry scene, loads the production room without a save slot and checks pickup, model attachment and audio completion. Debug grants and stage previews are absent from the release menu.
