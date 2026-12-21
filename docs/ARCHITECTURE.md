@@ -1,6 +1,6 @@
 # Deep Shelter — Architecture
 
-M0–M5 are implemented. The [M5 report](M5_REPORT.md) covers the full bunker and automated verification. Physical input, GPU timing, renderer shutdown diagnostics and manual playthrough acceptance remain open. [M6](M6_REPORT.md) is in progress. M7 remains planned.
+M0–M6 are implemented. The [M5 report](M5_REPORT.md) covers the full bunker and automated verification. Physical input, GPU timing, renderer shutdown diagnostics and manual playthrough acceptance remain open. [M6 persistence](M6_REPORT.md) is implemented. [M7](M7_REPORT.md) is in progress.
 
 M1 was authorized on 2026-12-11. Its implemented allocator uses a section-local integer cell grid: multi-cell footprints reserve contiguous cells, stacking tapers by layer, and leaning books reserve their conservative rotated bounds. Visual scenes use center pivots, meters and +Z label-facing direction. An isolated organizing session owns stable integer instance IDs across world, inventory and sections; animation only presents committed transactions. GameState exposes the resulting progress counters; the room's OrganizingSession owns item identity and placement state.
 
@@ -150,7 +150,9 @@ AudioDirector routes material variants, bounded pitch variation, rhythmic placem
 
 Use versioned DTOs independent of live nodes. Debug saves are inspectable JSON; release saves use a documented compressed encoding of the same validated schema. Store pile removal bitsets, section counts, loose transforms, inventory, currency, purchases, discovered/completed IDs, collectibles, lore, restoration, playtime and relevant content version. Settings have their own versioned file. Three save slots have explicit selection; no slot is overwritten by inference.
 
-Snapshot authoritative state on the main thread; encode/compress/write the immutable snapshot on a worker. Serialize write requests and check completion on shutdown. Write a temp file on the same filesystem, flush/close, validate and promote with backup handling appropriate to the platform. Preserve the previous known-good save and recover from interrupted promotion. Atomic rename alone is not a guarantee against power loss; M7 validates crash scenarios.
+Snapshot authoritative state on the main thread; encode/compress/write the immutable snapshot on a worker. Serialize write requests and check completion on shutdown. Write a temp file on the same filesystem, flush/close, validate and promote with backup handling appropriate to the platform. Preserve the previous known-good save and recover from interrupted promotion. Atomic rename alone cannot guarantee durability on power loss.
+
+`SaveFile.LOAD_ORDER` lists the primary, `.bak` and `.tmp` in order. A damaged committed file still occupies its slot. An isolated empty or invalid temporary file with the current writer prefix permits a new session. A retry stages through `.next` to protect that fragment or a valid recovery source. Neither `.next` nor `.bak.next` is a load candidate. The [M7 crash harness](M7_REPORT.md#interrupted-slot-writes) exercises a disposable copy of the writer.
 
 Autosave every two minutes, on room completion and on graceful quit. The user-facing save time target is <200 ms; record snapshot stall and total completion separately. Failed writes surface an actionable message and retain recovery data.
 

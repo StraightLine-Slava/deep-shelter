@@ -41,6 +41,32 @@ The Cloud host uses Mesa llvmpipe and the [M5 CPU workaround](M5_REPORT.md#graph
 
 The [initial Linux export](verification/m7/desktop/initial-missing-hand.log) could enter the menu but failed to find Player/Camera/Hand in the bunker. The hand is now part of player.tscn, with the same pose as in the original five rooms. The release check now waits for a real pickup visual. An [early exit](verification/m7/desktop/early-exit.log) also left a [pickup WAV and its playback](verification/m7/desktop/pickup-audio.log) alive. The check now waits for both audio and animation. Exiting any gameplay room stops and clears pooled effects. These observations do not establish the cause of the separate M6 follow-up shutdown diagnostic.
 
+## Interrupted slot writes
+
+A first save can stop after opening the temporary file and leave no usable snapshot. The menu now treats an empty file or a failed decode with a recognized writer prefix as an unused slot **only** when neither the primary nor the backup exists. The retry stages through `.next` and leaves the fragment intact. A complete temporary snapshot remains recoverable. Unknown prefixes, unreadable files and future snapshots keep the slot occupied. The check cannot distinguish all forms of corruption from a truncated write. A rejected write against a damaged primary now returns before opening the temporary file.
+
+Run the ordinary checks and the [crash harness](../tools/check_save_crashes.py) with the pinned engine on Linux. Set `GODOT_BIN` to override the executable.
+
+```sh
+./tools/check.sh
+./tools/check_saves.sh
+python3 tools/check_save_crashes.py
+./tools/check_failure_paths.sh
+```
+
+The harness creates a fresh temporary project for each case. The seed and verification processes load the original writer. Only the middle process runs an instrumented copy. Its worker pauses at a marker so the parent can terminate that child. The final process checks the selected generation, backup contents and a subsequent write. Each row runs in JSON and Zstd.
+
+| Initial disk state | Interruption before primary promotion | Immediately after promotion |
+| --- | --- | --- |
+| First write | Empty after opening or writing 40 bytes. Recover the new temporary snapshot after a full flush. | New primary |
+| Existing primary and backup | Keep the primary. The previous backup changes only after backup rotation. | New primary and previous primary as backup |
+| Damaged primary and valid backup | Recover the backup even with a flushed temporary snapshot. | New primary and unchanged backup |
+| Only a valid temporary save | Keep the original temporary snapshot while staging through `.next`. | New primary |
+
+The replacement case adds stops after copying and rotating the backup. The expected completion marker is `SAVE_CRASH_CHECK_OK 36`. This checks process interruption and disk selection. Power loss and filesystem durability require separate tests. The bunker restart check covers actual scene restoration.
+
+**Verification status** — The checkpoint locations and expected disk states were reviewed with a separate model. The engine checks, new GUT cases and crash harness have not been run on this revision. The desktop archives and results above predate these changes.
+
 ## Outstanding acceptance
 
-Steam application configuration, GodotSteam integration, cloud conflict tests, crash fault injection, fresh-machine startup, a warning-free 30-minute playthrough, and physical GPU, controller and Deck verification remain open. Earlier [backlog](BACKLOG.md) and [visual review](VISUAL_REVIEW.md) limitations still apply.
+Steam application configuration, GodotSteam integration, cloud conflict tests, execution of the crash harness, fresh-machine startup, a warning-free 30-minute playthrough, and physical GPU, controller and Deck verification remain open. Earlier [backlog](BACKLOG.md) and [visual review](VISUAL_REVIEW.md) limitations still apply.

@@ -7,6 +7,7 @@ const HEADER: String = '{"sha256":"'
 const SEPARATOR: String = '","snapshot":\n'
 const VERSION: int = 2
 const CONTENT: String = "bunker-1"
+const LOAD_ORDER: Array[String] = ["", ".bak", ".tmp"]
 
 static func _digest(bytes: PackedByteArray) -> PackedByteArray:
 	var context: HashingContext = HashingContext.new()
@@ -94,25 +95,53 @@ static func incompatible(path: String) -> bool:
 	return header.has("version") and ((header.version != 1 and header.version != VERSION) or header.get("content") != CONTENT)
 
 static func exists(path: String) -> bool:
-	for suffix: String in ["", ".bak", ".tmp"]:
-		if FileAccess.file_exists(path + suffix):
-			return true
-	return false
+	# A committed file always occupies its slot, even if loading must fail.
+	if FileAccess.file_exists(path) or FileAccess.file_exists(path + ".bak"):
+		return true
+	var temp: String = path + ".tmp"
+	if not FileAccess.file_exists(temp):
+		return false
+	# No committed generation exists. A crash may have left only the start of
+	# our first write. Never classify an I/O failure or unknown format as empty.
+	var file: FileAccess = FileAccess.open(temp, FileAccess.READ)
+	if file == null:
+		return true
+	var length: int = file.get_length()
+	if length > MAX_BYTES or file.get_error() != OK:
+		return true
+	if length == 0:
+		return false
+	var bytes: PackedByteArray = file.get_buffer(length)
+	if bytes.size() != length:
+		return true
+	for prefix: String in [MAGIC, HEADER]:
+		var count: int = mini(length, prefix.length())
+		if bytes.slice(0, count) == prefix.to_ascii_buffer().slice(0, count):
+			return not decode(bytes, true).is_empty()
+	return true
 
 static func write(path: String, snapshot: Dictionary, compressed: bool, preserve_backup: bool = false) -> Error:
 	if path.is_empty() or snapshot.get("version") != VERSION or snapshot.get("content") != CONTENT:
 		return ERR_INVALID_DATA
-	if FileAccess.file_exists(path) and incompatible(path):
+	var primary: bool = FileAccess.file_exists(path)
+	var temp: String = path + ".tmp"
+	if primary and incompatible(path):
 		return ERR_FILE_UNRECOGNIZED
+	if primary and not preserve_backup and read(path).is_empty():
+		return ERR_FILE_CORRUPT
+	if not primary:
+		if not FileAccess.file_exists(path + ".bak") and FileAccess.file_exists(temp) and incompatible(temp):
+			return ERR_FILE_UNRECOGNIZED
+		if not preserve_backup and exists(path):
+			return ERR_ALREADY_EXISTS
 	var error: Error = DirAccess.make_dir_recursive_absolute(path.get_base_dir())
 	if error != OK:
 		return error
 	var bytes: PackedByteArray = encode(snapshot, compressed)
 	if bytes.is_empty():
 		return ERR_INVALID_DATA
-	# Do not truncate an interrupted first save if it is the recovery source.
-	var temp: String = path + ".tmp"
-	if preserve_backup and FileAccess.file_exists(temp):
+	# Keep the original first-write fragment or recovery source intact.
+	if (preserve_backup or not primary) and FileAccess.file_exists(temp):
 		temp = path + ".next"
 	var file: FileAccess = FileAccess.open(temp, FileAccess.WRITE)
 	if file == null:
@@ -123,9 +152,7 @@ static func write(path: String, snapshot: Dictionary, compressed: bool, preserve
 	file.close()
 	if error != OK or read(temp).is_empty():
 		return ERR_FILE_CANT_WRITE
-	if not preserve_backup and FileAccess.file_exists(path):
-		if read(path).is_empty():
-			return ERR_FILE_CORRUPT
+	if not preserve_backup and primary:
 		var backup: String = path + ".bak"
 		error = DirAccess.copy_absolute(path, backup + ".next")
 		if error != OK or read(backup + ".next").is_empty():

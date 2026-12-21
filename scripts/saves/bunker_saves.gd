@@ -21,7 +21,7 @@ func attach(room: BunkerRoom, selected: int) -> bool:
 		if SaveFile.incompatible(path):
 			return false
 		var loaded: bool = false
-		for suffix: String in ["", ".bak", ".tmp"]:
+		for suffix: String in SaveFile.LOAD_ORDER:
 			var data: Dictionary = SaveFile.read(path + suffix)
 			if not data.is_empty() and BunkerRestore.new().restore(room, data):
 				loaded = true
