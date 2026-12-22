@@ -73,8 +73,8 @@ The harness creates a fresh temporary project for each case. The seed and verifi
 
 The replacement case adds stops after copying and rotating the backup. The expected completion marker is `SAVE_CRASH_CHECK_OK 36`. This checks process interruption and disk selection. Power loss and filesystem durability require separate tests. The bunker restart check covers actual scene restoration.
 
-**Verification status** — The checkpoint locations and expected disk states were reviewed with a separate model. The engine checks, new GUT cases and crash harness have not been run on this revision. The desktop archives and results above predate these changes.
+**Process recovery verified on Linux** — The [36 interruptions](verification/m7/integration/crash.log) passed on the pinned Godot 4.7.2 build with both encodings. The separate [four-process bunker check](verification/m7/integration/restart.log) went through the slot picker on every launch. A four-byte DSZ2 prefix offered a new session. A normal save, damaged primary with intact backup, and a sole complete temporary snapshot each offered Continue. Each restored session had 7,677 placements and conserved 7,752 items. The checks also covered hand, cart, chute, progression, remapped controls, ending reload, slot isolation and preservation of the recovery file during the next save.
 
 ## Outstanding acceptance
 
-Steam application configuration, GodotSteam integration, cloud conflict tests, execution of the crash harness, fresh-machine startup, a warning-free 30-minute playthrough, and physical GPU, controller and Deck verification remain open. Earlier [backlog](BACKLOG.md) and [visual review](VISUAL_REVIEW.md) limitations still apply.
+Steam application configuration, GodotSteam integration, cloud conflict tests, native Windows recovery and fresh-machine startup, a warning-free 30-minute playthrough, and physical GPU, controller and Deck verification remain open. Earlier [backlog](BACKLOG.md) and [visual review](VISUAL_REVIEW.md) limitations still apply.

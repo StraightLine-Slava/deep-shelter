@@ -96,10 +96,13 @@ Linux, Bash, Python 3 and GNU `timeout`:
 cd /workspace
 ./tools/check.sh
 ./tools/check_saves.sh
+python3 tools/check_save_crashes.py
 ./tools/check_failure_paths.sh
 ```
 
 Set `GODOT_BIN` if the exact pinned engine is elsewhere. The harness runs headless import, all first-party scripts, GUT, menu startup, sorting-room startup, 10,000-item stress startup, pantry/workshop/bunker startups and both lightmap checks. It also runs the full content validator, required-only playthrough, 44 navigation checkpoints and an access audit of 7,752 items, 80 section targets and three readers. It isolates user preferences, rejects engine errors/warnings and deprecated GUT calls, and requires a nonempty successful JUnit report. Reports go to `.artifacts/check/`.
+
+The [save checks](docs/M7_REPORT.md#interrupted-slot-writes) use disposable profiles. Four independent launches check the menu and bunker, then the crash harness interrupts 36 separate writer processes.
 
 For an accelerated playthrough using the game scene and for graphics measurements, run the following separately. Both write to `.artifacts/`. See [M5_REPORT](docs/M5_REPORT.md) for what they measure.
 

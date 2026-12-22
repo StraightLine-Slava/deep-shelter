@@ -1,5 +1,5 @@
 extends Node
-## A real scene change through the slot picker in three independent Godot processes.
+## Exercise the actual slot picker and bunker in four independent Godot processes.
 var room: BunkerRoom
 var mode: String
 
@@ -37,12 +37,35 @@ func _run() -> void:
 		_fail("Controls did not survive restart")
 		return
 	print("CONTROLS_OK ", mode, " drop=G/L3")
+	var path: String = SaveManager.slot_path(3)
+	if mode == "create":
+		if not SaveManager.is_available() or SaveFile.exists(path):
+			_fail("Expected unused slot")
+			return
+		var partial: FileAccess = FileAccess.open(path + ".tmp", FileAccess.WRITE)
+		if partial == null:
+			_fail("Cannot seed interrupted save")
+			return
+		partial.store_string(SaveFile.MAGIC)
+		partial.close()
+	elif mode == "temp":
+		# The preceding process recovered a complete bunker. Leave only its
+		# unpromoted snapshot in the isolated profile, with no backup to mask it.
+		if DirAccess.rename_absolute(path + ".bak", path + ".aside") != OK or DirAccess.rename_absolute(path, path + ".tmp") != OK:
+			_fail("Cannot seed temporary-only recovery")
+			return
 	shell.pantry_button.pressed.emit()
 	var buttons: Array[Node] = shell.get_node("SlotPicker").find_children("*", "Button", true, false)
 	if buttons.size() != 4:
 		_fail("Slot picker")
 		return
-	(buttons[2] as Button).pressed.emit()
+	var selected: Button = buttons[2] as Button
+	var expected: String = "SAVE_NEW" if mode == "create" else "SAVE_CONTINUE"
+	if selected.text != shell.tr(expected) % 3:
+		_fail("Wrong slot label: " + selected.text)
+		return
+	print("SLOT_LABEL_OK ", mode, " ", expected)
+	selected.pressed.emit()
 	await get_tree().scene_changed
 	room = get_tree().current_scene as BunkerRoom
 	if room == null or not room.initialized or room.saves == null or room.saves.slot != 3:
@@ -50,9 +73,8 @@ func _run() -> void:
 		return
 	room.set_physics_process(false)
 	room.player.set_physics_process(false)
-	var path: String = SaveManager.slot_path(3)
 	if mode == "create":
-		if SaveFile.exists(path):
+		if SaveFile.exists(path) or room.saves.recovered:
 			_fail("Expected fresh slot")
 			return
 		room.saves.elapsed = SaveManager.INTERVAL
@@ -91,7 +113,7 @@ func _run() -> void:
 			_fail("Save and return")
 			return
 	else:
-		if not _check_state() or room.saves.recovered != (mode == "recover"):
+		if not _check_state() or room.saves.recovered != (mode in ["recover", "temp"]):
 			_fail("State after restart")
 			return
 		if mode == "resume":
@@ -112,9 +134,10 @@ func _run() -> void:
 			file.store_string("truncated")
 			file.close()
 		else:
-			var hash_before: String = FileAccess.get_sha256(path + ".bak")
-			if not room.saves.flush() or hash_before != FileAccess.get_sha256(path + ".bak") or SaveFile.read(path).is_empty():
-				_fail("Backup rotation on recovery")
+			var source: String = path + (".tmp" if mode == "temp" else ".bak")
+			var hash_before: String = FileAccess.get_sha256(source)
+			if hash_before.is_empty() or not room.saves.flush() or hash_before != FileAccess.get_sha256(source) or SaveFile.read(path).is_empty() or room.saves.recovered:
+				_fail("Recovery did not preserve " + source)
 				return
 	if SaveFile.exists(SaveManager.slot_path(1)) or SaveFile.exists(SaveManager.slot_path(2)):
 		_fail("Slot isolation")
