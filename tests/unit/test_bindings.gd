@@ -97,7 +97,7 @@ func test_ui_fonts_cover_both_languages_and_input_captions() -> void:
 	for index: int in [MOUSE_BUTTON_LEFT, MOUSE_BUTTON_RIGHT, MOUSE_BUTTON_MIDDLE, MOUSE_BUTTON_XBUTTON1, MOUSE_BUTTON_XBUTTON2]:
 		assert_true(keys.has("MOUSE_%d" % index))
 	for language: Translation in [en, ru]:
-		assert_true(String(language.get_message(&"PHOTO_HINT")).contains("Esc / B"))
+		assert_eq(String(language.get_message(&"PHOTO_HINT")).count("%s"), 4, language.locale)
 	var missing: String = ""
 	for glyph: String in required:
 		if glyph not in ["\n", "\r", "\t"] and not supported.contains(glyph) and not missing.contains(glyph):

@@ -20,9 +20,9 @@ The panel tracks the latest input device, including D-pad navigation and mouse m
 
 An independent check of the tracked resources on `1f3fb20` found 531 unique keys. All 531 English and 531 Russian values decoded from the two OptimizedTranslation resources matched the CSV. The placeholder sequences agreed across languages. The 19 gameplay action captions and five mouse captions were present. The two bundled TrueType character maps covered all 149 distinct printable characters checked across the localized values, controller labels, axis signs and reward star. The check excludes arbitrary OS key names and dynamic player data.
 
-The new [binding tests](../tests/unit/test_bindings.gd) compare the imported messages with the CSV, check the localized button token and report missing font characters. The [room test](../tests/integration/test_progression_room.gd) assigns B to jump, switches devices, checks that B keeps flight active, returns with Start and closes the panel with B. Run `./tools/check.sh` on Godot 4.7.2. These new tests still need an engine run. Test text fit at maximum UI scale in both languages on a physical controller and Deck. Earlier screenshots and build results below predate this change.
+The [binding tests](../tests/unit/test_bindings.gd) compare the imported messages with the CSV, check the four localized camera placeholders and report missing font characters. The [room test](../tests/integration/test_progression_room.gd) assigns B to jump, switches devices, checks that B keeps flight active, returns with Start and closes the panel with B. The [Godot 4.7.2 run](verification/m7/integration/junit.xml) passed 127 tests with 7,695 assertions, including these checks. Reproduce with `./tools/check.sh`. The button caption comes from a fourth format argument in both languages. This lets translators change the wording without matching a literal button name. Text fit at maximum UI scale and physical controller and Deck tests remain open. Earlier screenshots and build results below predate this change.
 
-## Verification
+## Earlier photo verification
 
 Godot 4.7.2 standard, GUT 9.7.1. Run `./tools/check.sh` and `./tools/check_saves.sh`. The [test report](verification/m7/photo/junit.xml) records 120 passing cases and 7,495 assertions. Checks include a real upgrade purchase in the progression fixture, locked access, blocking a drop during flight, obstruction by the floor, B navigation, lens reset, inventory and player pose, same-second PNG preservation and a first launch with a simulated SteamDeck flag followed by a saved manual override. [Navigation](verification/m7/photo/bunker_navigation.log), [content](verification/m7/photo/bunker_content.log), [access](verification/m7/photo/bunker_access.log) and [three-process save recovery](verification/m7/photo/restart.log) passed.
 
@@ -35,7 +35,7 @@ XDG_DATA_HOME="$PWD/.artifacts/photo/home" godot --path . --audio-driver Dummy \
 
 The Cloud host uses Mesa llvmpipe and the [M5 CPU workaround](M5_REPORT.md#graphics-host-limitation-and-workaround). Compatibility still reports unsupported V-Sync. The initial English Forward+ run reached a natural capture before the 490-second timeout. A [repeat in Russian](verification/m7/photo/forward-plus.log) with `GALLIVM_PERF=nopt` completed both PNG writes and returned to gameplay. Software Vulkan reported seven leaked texture RIDs at shutdown, a diagnostic also seen in M5. The cause remains open. These scripted captures cannot establish physical device performance or comfort.
 
-## Desktop test builds
+## Earlier desktop test builds
 
 [Download prerequisites and instructions](DESKTOP_BUILDS.md) cover the two unsigned x86_64 exports. The [checksums](verification/m7/desktop/SHA256SUMS) identify the archives produced in this run. The archives are separate deliverables. No binary or engine cache is tracked in Git.
 
@@ -77,4 +77,4 @@ The replacement case adds stops after copying and rotating the backup. The expec
 
 ## Outstanding acceptance
 
-Steam application configuration, GodotSteam integration, cloud conflict tests, native Windows recovery and fresh-machine startup, a warning-free 30-minute playthrough, and physical GPU, controller and Deck verification remain open. Earlier [backlog](BACKLOG.md) and [visual review](VISUAL_REVIEW.md) limitations still apply.
+Steam application configuration, GodotSteam integration, cloud conflict tests, native Windows recovery, fresh-machine startup, a warning-free 30-minute playthrough, and physical GPU, controller and Deck verification remain open. Earlier [backlog](BACKLOG.md) and [visual review](VISUAL_REVIEW.md) limitations still apply.

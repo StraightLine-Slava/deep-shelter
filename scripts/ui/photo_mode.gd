@@ -76,11 +76,10 @@ func _flight_back_action(pad: bool) -> StringName:
 	return &"ui_cancel"
 
 func refresh_hint(pad: bool) -> void:
-	var hint: String = tr("PHOTO_HINT") % [
+	(controls.get_node("Hint") as Label).text = tr("PHOTO_HINT") % [
 		GameplayBindings.caption(&"jump", pad), GameplayBindings.caption(&"crouch", pad),
-		GameplayBindings.caption(&"interact", pad)]
-	var back: String = GameplayBindings.caption(_flight_back_action(pad), pad)
-	(controls.get_node("Hint") as Label).text = hint.replace("Esc / B", back)
+		GameplayBindings.caption(&"interact", pad),
+		GameplayBindings.caption(_flight_back_action(pad), pad)]
 
 func _slider(key: String, lower: float, upper: float, step: float, initial: float, format: String) -> void:
 	var label: Label = Label.new()

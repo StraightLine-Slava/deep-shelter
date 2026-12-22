@@ -545,6 +545,6 @@ PHOTO_NATURAL,Natural,Без фильтра
 PHOTO_AMBER,Amber film,Янтарная плёнка
 PHOTO_COOL,Cold steel,Холодная сталь
 PHOTO_MONO,Black and white,Чёрно-белый
-PHOTO_HINT,"Fly with movement and look controls. Up / down: %s / %s. Shoot: %s. Esc / B brings back the panel.","Полёт — движение и обзор. Вверх / вниз — %s / %s. Снимок — %s. Esc / B вернёт панель."
+PHOTO_HINT,"Use movement and look controls to fly. Up / down: %s / %s. Shoot: %s. Show panel: %s.","Двигайтесь и осматривайтесь как обычно. Вверх / вниз — %s / %s. Снимок — %s. Вернуть панель — %s."
 PHOTO_SAVED,Saved in photos/ · %s,Снимок в photos/ · %s
 PHOTO_FAILED,Could not save photo,Не удалось сохранить снимок
