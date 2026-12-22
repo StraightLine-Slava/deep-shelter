@@ -309,3 +309,48 @@ func test_photo_png_write_keeps_both_shots_in_one_second() -> void:
 	assert_eq(DirAccess.remove_absolute(first), OK)
 	assert_eq(DirAccess.remove_absolute(second), OK)
 	assert_eq(DirAccess.remove_absolute(path), OK)
+
+func test_photo_hints_follow_device_and_reassigned_cancel_during_flight() -> void:
+	_unlock()
+	var original: Dictionary = Settings.snapshot().bindings
+	var changes: Dictionary = {}
+	var button: InputEventJoypadButton = InputEventJoypadButton.new()
+	button.button_index = JOY_BUTTON_B
+	button.pressed = true
+	assert_true(GameplayBindings.reassign(changes, &"jump", true, button))
+	GameplayBindings.apply(changes)
+	room.set_paused(true)
+	room.open_photo()
+	var mode: PhotoMode = room.photo
+	assert_not_null(mode)
+	if mode != null:
+		var hint: Label = mode.controls.get_node("Hint") as Label
+		var mouse: InputEventMouseMotion = InputEventMouseMotion.new()
+		mouse.relative = Vector2(12, 0)
+		room._input(mouse)
+		var keyboard_hint: String = hint.text
+		assert_true(keyboard_hint.contains(GameplayBindings.caption(&"interact", false)))
+		var nav: InputEventJoypadButton = InputEventJoypadButton.new()
+		nav.button_index = JOY_BUTTON_DPAD_DOWN
+		nav.pressed = true
+		room._input(nav)
+		assert_ne(hint.text, keyboard_hint)
+		assert_true(hint.text.contains("Start"))
+		assert_true(hint.text.contains("B / R3"))
+		assert_true(hint.text.contains("RT"))
+		assert_true(room.player.gamepad)
+		room._input(mouse)
+		assert_eq(hint.text, keyboard_hint)
+		mode.set_flying(true)
+		room._input(button)
+		assert_true(mode.flying, "Reassigned B must remain available for ascent")
+		assert_true(room.prompt.text.contains("RT"))
+		var pause: InputEventJoypadButton = InputEventJoypadButton.new()
+		pause.button_index = JOY_BUTTON_START
+		pause.pressed = true
+		room._input(pause)
+		assert_true(mode.panel.visible)
+		room._input(button)
+		assert_null(room.photo, "B still returns from the panel to pause")
+	GameplayBindings.apply(original)
+	room.set_paused(false)
