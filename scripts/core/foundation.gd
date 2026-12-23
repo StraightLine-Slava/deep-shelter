@@ -3,6 +3,7 @@ extends Control
 
 var initialized: bool = false
 var pantry_button: Button
+var _cloud_panel: CloudSlots
 var _tracker: InputDeviceTracker = InputDeviceTracker.new(FoundationBootstrap.INPUT_POLICY)
 
 @onready var input_button: Button = %InputButton
@@ -129,8 +130,11 @@ func _refresh_labels() -> void:
 
 func _input(event: InputEvent) -> void:
 	if has_node("SlotPicker") and event.is_action_pressed(&"ui_cancel"):
-		get_node("SlotPicker").queue_free()
-		pantry_button.grab_focus()
+		if _cloud_panel != null:
+			_cloud_panel.cancel()
+		else:
+			get_node("SlotPicker").queue_free()
+			pantry_button.grab_focus()
 		get_viewport().set_input_as_handled()
 		return
 	if not initialized or has_node("OptionsOverlay"):
@@ -188,12 +192,30 @@ func _select_slot() -> void:
 		stack.add_child(button)
 		buttons.append(button)
 		button.pressed.connect(func() -> void:
-			if not SaveManager.select(slot):
+			if not _start_slot(slot):
 				title.text = tr("SAVE_ERROR") % slot
-				return
-			if get_tree().change_scene_to_file("res://scenes/rooms/bunker.tscn") != OK:
-				SaveManager.pending_slot = 0
-				title.text = "SAVE_LOAD_ERROR"
+		)
+	var session: SteamSession = SteamBridge.cloud_session()
+	if session != null:
+		var cloud: Button = Button.new()
+		cloud.text = "CLOUD_MENU"
+		stack.add_child(cloud)
+		buttons.append(cloud)
+		cloud.pressed.connect(func() -> void:
+			stack.hide()
+			_cloud_panel = CloudSlots.new()
+			center.add_child(_cloud_panel)
+			_cloud_panel.dismissed.connect(func() -> void:
+				_cloud_panel.queue_free()
+				_cloud_panel = null
+				stack.show()
+				cloud.grab_focus()
+			)
+			_cloud_panel.play_requested.connect(func(source: SteamCloud) -> void:
+				if not _start_slot(source.slot, source):
+					_cloud_panel.failed()
+			)
+			_cloud_panel.open(session)
 		)
 	var back: Button = Button.new()
 	back.text = "SAVE_BACK"
@@ -216,3 +238,12 @@ func _select_slot() -> void:
 		button.focus_neighbor_left = NodePath(".")
 		button.focus_neighbor_right = NodePath(".")
 	buttons.front().grab_focus()
+
+func _start_slot(slot: int, cloud: SteamCloud = null) -> bool:
+	if not SaveManager.select(slot, cloud):
+		return false
+	if get_tree().change_scene_to_file("res://scenes/rooms/bunker.tscn") == OK:
+		return true
+	SaveManager.pending_slot = 0
+	SaveManager.pending_cloud = null
+	return false

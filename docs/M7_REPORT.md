@@ -1,11 +1,38 @@
 # M7 · Ship preparation in progress
 
+## Manual Steam Cloud backups
+
+The [Steam build guide](steam/README.md#steam-cloud-backups) covers setup and transfer between devices. A configured Steam client can keep two named backups for each of three slots. The player chooses when to make or load a copy. A comparison is discarded on cancel. Local autosaves and ordinary builds remain independent of the service. Back has initial focus on confirmation screens.
+
+| Russian comparison | Resume confirmation |
+| --- | --- |
+| ![Local slot and two backups](screens/m7/cloud-ru.png) | ![Resume from B with Back selected](screens/m7/cloud-confirm.png) |
+
+* On the pinned Godot 4.7.2 engine, `./tools/check.sh` passed [138 tests with 7,934 assertions](verification/m7/cloud/junit.xml), [7,680 required placements](verification/m7/cloud/bunker_content.log), [44 navigation checkpoints](verification/m7/cloud/bunker_navigation.log) and [shelf and reader access](verification/m7/cloud/bunker_access.log). The [four local launches](verification/m7/cloud/restart.log) passed with `./tools/check_saves.sh`.
+* [Six tests](../tests/integration/test_steam_cloud.gd) use two local paths and an in-memory Steam client. They cover stale comparisons, permissions, account changes, short reads, oversized data, denied and truncated writes, unreadable siblings, future schemas, test grants, invalid ownership, backup rotation and synthetic controller cancellation. The first focused run reported mixed numeric assertion types and controls still queued for removal. The tests now check the decoded numbers as floats and wait for deferred deletion. The final suite reported neither issue.
+* In a separate [menu-to-bunker run](verification/m7/cloud/play.log), slot 2 resumed copy B at 942 seconds with 7,752 items. The primary still contained the original 662 seconds until the worker saved. The old primary then became the backup. Slots 1 and 3 stayed empty. The [graphics pass](verification/m7/cloud/gl.log) used Compatibility at 1280 × 800 and default UI scale. The host's software OpenGL driver again warned about unsupported V-Sync.
+* The Linux GodotSteam 4.24 [method probe](verification/m7/cloud/native.log) checked 17 native signatures including the six Cloud methods and the existing callback without starting Steam. In a disposable Godot project with the pinned extension, copy [the probe](verification/m7/cloud/contract.gd.txt) as `cloud_api.gd` alongside `scripts/platform/steam_session.gd` and `scripts/saves/save_file.gd` at the project root. Run `godot --headless --editor --import` followed by `godot --headless --script cloud_api.gd`.
+
+Reproduce the menu check after running the full suite on Linux. Both commands use the test client and fresh profiles. The second command needs a graphics display. This host used the [Mesa workaround](M5_REPORT.md#graphics-host-limitation-and-workaround).
+
+```sh
+mkdir -p .artifacts/cloud
+cp docs/verification/m7/cloud/capture.gd.txt .artifacts/cloud/capture.gd
+cp docs/verification/m7/cloud/capture.tscn.txt .artifacts/cloud/capture.tscn
+XDG_DATA_HOME="$(mktemp -d "$PWD/.artifacts/cloud/profile.XXXXXX")" \
+  godot --path . --headless --fixed-fps 60 res://.artifacts/cloud/capture.tscn
+XDG_DATA_HOME="$(mktemp -d "$PWD/.artifacts/cloud/profile.XXXXXX")" \
+  godot --path . --rendering-method gl_compatibility --audio-driver Dummy --fixed-fps 60 res://.artifacts/cloud/capture.tscn
+```
+
+No credentials or App ID were used. No Steam server transfer, conflict prompt or replication between physical devices was exercised. The earlier packaged builds below predate the backup menu.
+
 ## Optional Steam integration
 
 The [Steam build guide](steam/README.md) covers opt-in exports, App ID handling and remaining service checks. Added GodotSteam 4.24 achievement reconciliation for the [20 production achievements](steam/achievements.csv), localized Rich Presence tokens for English and Russian, and a separate build path. The normal editor and standard exports remain independent of Steam. The game never sends test-budget achievements to Steam. A failed store stays pending until the correct app confirms it or the process exits. A changed Steam identity closes the session.
 
 * [132 GUT tests with 7,743 assertions](verification/m7/steam/junit.xml) passed on Godot 4.7.2. A [clean import](verification/m7/steam/failure-paths.log) passed the same 132 tests. The harness rejected a deliberately failing assertion and an untyped variable. Five tests use an in-memory Steam client to verify offline play, batching, a missed callback, store and lookup failures, an account change, test-grant exclusion and reconciliation. The [four-launch save test](verification/m7/steam/restart.log), [content](verification/m7/steam/bunker_content.log), [navigation](verification/m7/steam/bunker_navigation.log) and [access checks](verification/m7/steam/bunker_access.log) also passed.
-* The [native API probe](verification/m7/steam/native.log) checked the 11 methods and the storage callback on the Linux extension without initializing a Steam account. To reproduce, copy [the probe](verification/m7/steam/contract.gd.txt) as `contract.gd` and `scripts/platform/steam_session.gd` into the root of an imported Godot 4.7.2 scratch project with the pinned extension. Run `godot --headless --path . --script contract.gd` there.
+* The [native API probe](verification/m7/steam/native.log) checked the 11 methods and the storage callback on the Linux extension without initializing a Steam account. To reproduce, copy [the probe](verification/m7/steam/contract.gd.txt) as `contract.gd` and the version of `scripts/platform/steam_session.gd` from `d0a2cb2` into the root of an imported Godot 4.7.2 scratch project with the pinned extension. Run `godot --headless --path . --script contract.gd` there.
 * An initial disposable editor import using paths containing `..` reported an ObjectDB snapshot directory error and aborted after import. A repeat with normalized profile paths exited cleanly. The separate Steam project uses absolute paths. No Steam credentials were supplied and no online state was changed.
 
 ### Disconnected Steam exports
@@ -112,4 +139,4 @@ The replacement case adds stops after copying and rotating the backup. The expec
 
 ## Outstanding acceptance
 
-Steam application configuration, live achievements and presence, Steam Cloud implementation and conflict tests, native Windows recovery, fresh-machine startup, a warning-free 30-minute playthrough, and physical GPU, controller and Deck verification remain open. Earlier [backlog](BACKLOG.md) and [visual review](VISUAL_REVIEW.md) limitations still apply.
+Steam application configuration, live achievements and presence, live Steam Cloud conflict and recovery tests, native Windows recovery, fresh-machine startup, a warning-free 30-minute playthrough, and physical GPU, controller and Deck verification remain open. Earlier [backlog](BACKLOG.md) and [visual review](VISUAL_REVIEW.md) limitations still apply.

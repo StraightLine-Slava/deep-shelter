@@ -12,12 +12,15 @@ var _status: Label
 var _status_left: float = 0.0
 var _prior_quit: bool
 
-func attach(room: BunkerRoom, selected: int) -> bool:
+func attach(room: BunkerRoom, selected: int, cloud: SteamCloud = null) -> bool:
 	slot = selected
 	var path: String = SaveManager.slot_path(slot)
 	if path.is_empty():
 		return false
-	if SaveFile.exists(path):
+	if cloud != null:
+		if not cloud.restore(room, slot, path):
+			return false
+	elif SaveFile.exists(path):
 		if SaveFile.incompatible(path):
 			return false
 		var loaded: bool = false

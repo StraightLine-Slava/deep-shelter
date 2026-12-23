@@ -18,7 +18,7 @@ M0–M6 systems and content are implemented. [M5_REPORT.md](M5_REPORT.md) record
 | M4 acceptance | Human pacing/purchase strategy playtests, physical-input proof of every upgrade, extended comfort session |
 | M5 acceptance | Human full sorting/accessibility, physical input, purchased-asset review and target-GPU performance; automated evidence is in M5_REPORT.md |
 | M6 acceptance | Target storage timings, physical pad remapping, listening and bilingual layout checks on hardware |
-| M7 | Live Steam achievement and presence validation, Steam Cloud conflict handling, native Windows recovery and clean-machine tests, signing and shipping validation. Verify camera controls on a physical gamepad and Deck |
+| M7 | Live Steam achievement and presence validation, two-device Steam Cloud conflict and recovery checks with the real client, native Windows recovery and clean-machine tests, signing and shipping validation. Verify camera controls on a physical gamepad and Deck |
 
 M6 includes three independent save slots, controls, audio settings and localized menus. The [M6 report](M6_REPORT.md) covers persistence, validation and remaining limits. Preferences persist separately. Only menu-launched bunker sessions write world data.
 

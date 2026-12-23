@@ -6,6 +6,7 @@ const INTERVAL: float = 120.0
 
 var initialized: bool = false
 var pending_slot: int = 0
+var pending_cloud: SteamCloud
 var load_failed: bool = false
 var last_write_ms: float = 0.0
 var _started: int
@@ -22,10 +23,11 @@ func slot_path(slot: int) -> String:
 		return ""
 	return "%s/slot_%d.save" % [SAVE_ROOT, slot]
 
-func select(slot: int) -> bool:
+func select(slot: int, cloud: SteamCloud = null) -> bool:
 	if slot_path(slot).is_empty() or not is_available() or _thread != null:
 		return false
 	pending_slot = slot
+	pending_cloud = cloud
 	return true
 
 func writing() -> bool:

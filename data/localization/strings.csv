@@ -548,3 +548,17 @@ PHOTO_MONO,Black and white,Чёрно-белый
 PHOTO_HINT,"Use movement and look controls to fly. Up / down: %s / %s. Shoot: %s. Show panel: %s.","Двигайтесь и осматривайтесь как обычно. Вверх / вниз — %s / %s. Снимок — %s. Вернуть панель — %s."
 PHOTO_SAVED,Saved in photos/ · %s,Снимок в photos/ · %s
 PHOTO_FAILED,Could not save photo,Не удалось сохранить снимок
+CLOUD_MENU,Steam Cloud backups,Резервные копии Steam Cloud
+CLOUD_SLOT,Compare slot %d,Сравнить копии слота %d
+CLOUD_EMPTY,Empty,Пусто
+CLOUD_INVALID,Unreadable or incompatible,Ошибка чтения или несовместимая версия
+CLOUD_PROGRESS,%d min   ·   %d stars,%d мин   ·   Звёзды — %d
+CLOUD_LOCAL,This device   ·   %s,На устройстве   ·   %s
+CLOUD_SAME,Same as this device,Совпадает с локальной
+CLOUD_UPLOAD,Copy this device's save to %s,Записать локальную копию в %s
+CLOUD_PLAY,Play from copy %s,Играть с копии %s
+CLOUD_UNAVAILABLE,Check Steam Cloud and the local slot. Recover any local save first.,Проверьте Steam Cloud и локальный слот. Сначала восстановите локальное сохранение.
+CLOUD_WRITE_NOTICE,Write the local save to Steam Cloud %s? This replaces any data in that copy.,Записать сохранение в Steam Cloud %s? Прежние данные этой копии будут заменены.
+CLOUD_PLAY_NOTICE,The next save will replace local slot %d. The previous local save becomes its backup.,При следующем сохранении локальный слот %d будет заменён. Прежнее сохранение останется в резервном файле.
+CLOUD_SENT,Copy verified in the Steam client. Wait for sync before switching devices.,Копия проверена в клиенте Steam. Дождитесь синхронизации перед сменой устройства.
+CLOUD_FAILED,Could not verify the transfer. Compare the copies again.,Не удалось подтвердить запись. Сравните копии ещё раз.

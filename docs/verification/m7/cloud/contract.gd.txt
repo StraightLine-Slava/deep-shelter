@@ -1,0 +1,33 @@
+extends SceneTree
+const Session = preload("res://steam_session.gd")
+func _initialize() -> void:
+	var api: Object = Engine.get_singleton("Steam")
+	if not Session.compatible(api):
+		quit(1)
+		return
+	var signatures: Dictionary = {
+		"isCloudEnabledForAccount": [0, TYPE_BOOL], "isCloudEnabledForApp": [0, TYPE_BOOL],
+		"fileExists": [1, TYPE_BOOL], "getFileSize": [1, TYPE_INT],
+		"fileRead": [2, TYPE_DICTIONARY], "fileWrite": [3, TYPE_BOOL],
+		"steamInit": [2, TYPE_BOOL], "steamShutdown": [0, TYPE_NIL], "loggedOn": [0, TYPE_BOOL],
+		"getSteamID": [0, TYPE_INT], "getAppID": [0, TYPE_INT], "run_callbacks": [0, TYPE_NIL],
+		"getAchievement": [1, TYPE_DICTIONARY], "setAchievement": [1, TYPE_BOOL],
+		"storeStats": [0, TYPE_BOOL], "setRichPresence": [2, TYPE_BOOL], "clearRichPresence": [0, TYPE_NIL]}
+	for method: Dictionary in api.get_method_list():
+		var key: String = method.name
+		if signatures.has(key):
+			if [method.args.size(), method["return"].type] != signatures[key]:
+				quit(1)
+				return
+			print("NATIVE_METHOD ", key, " ", method.args.size(), " ", type_string(method["return"].type))
+			signatures.erase(key)
+	var seen: bool = false
+	for item: Dictionary in api.get_signal_list():
+		if item.name == "user_stats_stored" and item.args.size() == 2:
+			seen = true
+			print("NATIVE_SIGNAL ", item.name, " ", item.args[0].name, " ", item.args[1].name)
+	if signatures.is_empty() and seen:
+		print("GODOTSTEAM_CONTRACT_OK")
+		quit(0)
+	else:
+		quit(1)

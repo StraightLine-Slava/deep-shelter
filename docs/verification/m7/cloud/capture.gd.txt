@@ -1,0 +1,63 @@
+extends Node
+const CloudTest = preload("res://tests/integration/test_steam_cloud.gd")
+
+func _ready() -> void:
+	_run.call_deferred()
+
+func _capture(label: String) -> void:
+	if DisplayServer.get_name() == "headless":
+		return
+	for frame: int in 4:
+		await RenderingServer.frame_post_draw
+	var image: Image = get_viewport().get_texture().get_image()
+	assert(image.save_png("res://.artifacts/cloud/" + label + ".png") == OK)
+	print("CAPTURE ", label, " ", image.get_size())
+
+func _run() -> void:
+	if not ProjectSettings.globalize_path("user://").begins_with(ProjectSettings.globalize_path("res://.artifacts/cloud/profile.")):
+		get_tree().quit(1)
+		return
+	get_tree().current_scene = null
+	get_tree().change_scene_to_file("res://scenes/main/foundation.tscn")
+	await get_tree().scene_changed
+	var shell: FoundationShell = get_tree().current_scene as FoundationShell
+	var path: String = SaveManager.slot_path(2)
+	assert(not SaveFile.exists(path))
+	var client: CloudTest.Client = CloudTest.Client.new()
+	var session: SteamSession = SteamSession.new()
+	assert(session.start(client, client.app))
+	SteamBridge._session = session
+	var data: Dictionary = SaveFile.read("res://tests/fixtures/saves/v1.json")
+	client.files[CloudTest.A] = SaveFile.encode(data, true)
+	data.play_ms = 942000
+	client.files[CloudTest.B] = SaveFile.encode(data, true)
+	data.play_ms = 662000
+	assert(SaveFile.write(path, data, true) == OK)
+	if Settings.snapshot().language != "ru":
+		shell.toggle_language()
+	shell.pantry_button.pressed.emit()
+	var buttons: Array[Node] = shell.get_node("SlotPicker").find_children("*", "Button", true, false)
+	(buttons[3] as Button).pressed.emit()
+	var panel: CloudSlots = shell._cloud_panel
+	panel._buttons[1].pressed.emit()
+	await _capture("cloud-ru")
+	panel._buttons[3].pressed.emit()
+	await _capture("cloud-confirm")
+	assert(panel._buttons[-1].has_focus())
+	if DisplayServer.get_name() != "headless":
+		get_tree().quit()
+		return
+	panel._buttons[0].pressed.emit()
+	await get_tree().scene_changed
+	var room: BunkerRoom = get_tree().current_scene as BunkerRoom
+	assert(room.saves.slot == 2 and room.model.conserved_count() == 7752)
+	assert(SaveManager.pending_cloud == null and SaveManager.pending_slot == 0)
+	assert(roundi(GameState.session.playtime_seconds) == 942)
+	assert(SaveFile.read(path).play_ms == 662000)
+	assert(room.saves.flush())
+	assert(SaveFile.read(path + ".bak").play_ms == 662000)
+	assert(SaveFile.read(path).play_ms >= 942000)
+	assert(not SaveFile.exists(SaveManager.slot_path(1)) and not SaveFile.exists(SaveManager.slot_path(3)))
+	assert(client.writes == 0)
+	print("CLOUD_PLAY_OK slot=2 bank=B previous_ms=662000 resumed_ms=", SaveFile.read(path).play_ms, " conserved=", room.model.conserved_count())
+	get_tree().quit()

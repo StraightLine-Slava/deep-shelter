@@ -55,3 +55,6 @@ func _sync() -> void:
 func _exit_tree() -> void:
 	if _session != null:
 		_session.close()
+
+func cloud_session() -> SteamSession:
+	return _session if _session != null and _session.cloud_available() else null

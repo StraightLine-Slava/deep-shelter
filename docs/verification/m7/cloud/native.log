@@ -1,0 +1,21 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+NATIVE_METHOD run_callbacks 0 Nil
+NATIVE_METHOD steamInit 2 bool
+NATIVE_METHOD steamShutdown 0 Nil
+NATIVE_METHOD clearRichPresence 0 Nil
+NATIVE_METHOD setRichPresence 2 bool
+NATIVE_METHOD fileExists 1 bool
+NATIVE_METHOD fileRead 2 Dictionary
+NATIVE_METHOD fileWrite 3 bool
+NATIVE_METHOD getFileSize 1 int
+NATIVE_METHOD isCloudEnabledForAccount 0 bool
+NATIVE_METHOD isCloudEnabledForApp 0 bool
+NATIVE_METHOD getSteamID 0 int
+NATIVE_METHOD loggedOn 0 bool
+NATIVE_METHOD getAchievement 1 Dictionary
+NATIVE_METHOD setAchievement 1 bool
+NATIVE_METHOD storeStats 0 bool
+NATIVE_METHOD getAppID 0 int
+NATIVE_SIGNAL user_stats_stored game_id result
+GODOTSTEAM_CONTRACT_OK

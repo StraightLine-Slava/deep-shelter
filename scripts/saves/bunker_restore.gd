@@ -33,12 +33,14 @@ static func _valid_pose(data: Variant) -> bool:
 	return is_equal_approx(basis.determinant(), 1.0) and basis.is_equal_approx(basis.orthonormalized())
 
 func restore(room: BunkerRoom, data: Dictionary) -> bool:
-	if not room.initialized or room.piles.records.size() != room.model.instances.size() or not _stage(room, data):
+	if not validate(room, data):
 		return false
 	_commit(room, data)
 	return true
 
-func _stage(room: BunkerRoom, data: Dictionary) -> bool:
+func validate(room: BunkerRoom, data: Dictionary) -> bool:
+	if not room.initialized or room.piles.records.size() != room.model.instances.size():
+		return false
 	if data.get("version") != SaveFile.VERSION or data.get("content") != SaveFile.CONTENT:
 		return false
 	for key: String in ["removed", "moved", "loose", "sections", "storage", "upgrades", "utilities", "stages"]:

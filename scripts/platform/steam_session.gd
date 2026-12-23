@@ -117,3 +117,28 @@ func close() -> void:
 	_waiting = false
 	_delay = 0.0
 	_presence = ""
+
+func cloud_available() -> bool:
+	if not _same_user() or not _api.call(&"loggedOn"):
+		return false
+	for method: StringName in [&"isCloudEnabledForAccount", &"isCloudEnabledForApp", &"fileExists", &"getFileSize", &"fileRead", &"fileWrite"]:
+		if not _api.has_method(method):
+			return false
+	return _api.call(&"isCloudEnabledForAccount") and _api.call(&"isCloudEnabledForApp")
+
+## An absent file is an empty bank. A failed read must never imply an empty bank.
+func cloud_read(filename: String) -> Dictionary:
+	if not cloud_available():
+		return {}
+	if not _api.call(&"fileExists", filename):
+		return {"bytes": PackedByteArray()}
+	var size: int = _api.call(&"getFileSize", filename)
+	if size <= 0 or size > SaveFile.MAX_BYTES:
+		return {}
+	var result: Dictionary = _api.call(&"fileRead", filename, size)
+	if result.get("ret") != size or not result.get("buf") is PackedByteArray or result.buf.size() != size:
+		return {}
+	return {"bytes": result.buf}
+
+func cloud_write(filename: String, bytes: PackedByteArray) -> bool:
+	return not bytes.is_empty() and bytes.size() <= SaveFile.MAX_BYTES and cloud_available() and _api.call(&"fileWrite", filename, bytes, bytes.size())

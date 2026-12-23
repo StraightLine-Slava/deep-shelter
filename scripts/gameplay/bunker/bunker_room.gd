@@ -138,9 +138,11 @@ func _ready() -> void:
 
 	if SaveManager.pending_slot != 0:
 		var slot: int = SaveManager.pending_slot
+		var cloud: SteamCloud = SaveManager.pending_cloud
 		SaveManager.pending_slot = 0
+		SaveManager.pending_cloud = null
 		saves = BunkerSaves.new()
-		if not saves.attach(self, slot):
+		if not saves.attach(self, slot, cloud):
 			saves.free()
 			saves = null
 			SaveManager.load_failed = true
