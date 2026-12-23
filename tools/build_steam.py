@@ -105,6 +105,12 @@ def build(archive, app_id, targets):
                                  {"XDG_DATA_HOME": str(Path(scratch) / "profile")})
                 if not {"STEAM_EXTENSION_READY", "FOUNDATION_READY"} <= set(report.splitlines()):
                     raise RuntimeError("Missing Steam or game startup confirmation")
+                recovery = checked("Linux-bunker", [str(exe), "--headless", "--", "--verify-bunker"],
+                                   {"XDG_DATA_HOME": str(Path(scratch) / "profile")})
+                expected = {"RECOVERY_OK format=DSZ2 backup=preserved held=1 conserved=7752",
+                            "BUNKER_READY items=7752 shelves=80 slot=none held=1"}
+                if not expected <= set(recovery.splitlines()):
+                    raise RuntimeError("Missing offline bunker or recovery confirmation")
         final = Path(tempfile.mkdtemp(prefix=f"app-{app_id}-", dir=dest))
         for folder in output.iterdir():
             folder.rename(final / folder.name)

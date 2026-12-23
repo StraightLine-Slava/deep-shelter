@@ -21,7 +21,7 @@ To build for the game's actual Steamworks application, supply its decimal App ID
 python3 tools/build_steam.py .tools/steam/godotsteam-4.24.zip --app-id "${DEEP_SHELTER_APP_ID:?Set the game App ID}"
 ```
 
-The command only prepares local files. No Steam password, Web API key or publisher credential is needed. The regular editor, desktop builds, `--smoke-test` and `--verify-bunker` bypass Steam initialization. The Steam smoke check requires both `STEAM_EXTENSION_READY` and `FOUNDATION_READY`. The extension check includes the six Remote Storage methods. Missing configuration, failed initialization, or mismatched app identity leaves local play available.
+The command only prepares local files. No Steam password, Web API key or publisher credential is needed. The regular editor, desktop builds, `--smoke-test` and `--verify-bunker` bypass Steam initialization. The Steam smoke check requires both `STEAM_EXTENSION_READY` and `FOUNDATION_READY`. The extension check includes the six Remote Storage methods. The Linux build also requires the compressed save recovery and item conservation markers from the [bunker check](../DESKTOP_BUILDS.md#local-desktop-smoke-tests). Missing configuration, failed initialization, or mismatched app identity leaves local play available.
 
 ## Steamworks setup
 

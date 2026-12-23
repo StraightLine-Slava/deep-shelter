@@ -31,6 +31,17 @@ The [desktop check](DESKTOP_BUILDS.md#local-desktop-smoke-tests) now confirms th
 * Extracted copies on [Linux](verification/m7/recovery/extracted-linux.log) and [Windows under Wine 10](verification/m7/recovery/wine-windows.log) passed the startup, pickup and compressed recovery checks. Wine logged the Bluetooth driver and window ghosting diagnostics again. The standard archives run independently of Steam and do not show the Cloud menu.
 * The [negative checks](verification/m7/recovery/failure-paths.log) ran the suite from a fresh import and correctly rejected both a deliberately failing assertion and an untyped variable.
 
+### Offline Steam recovery checks
+
+The standalone archives above contain the game at `4a2a04b`. The optional [Steam builder](steam/README.md) now requires Linux recovery to pass before keeping a build. An initial import under concurrent load timed out after 600 seconds. Repeating `python3 tools/build_steam.py .tools/steam/godotsteam-4.24.zip` separately completed without changing the timeout. Both sets of native libraries matched the pinned ZIP byte for byte.
+
+| GodotSteam 4.24 with App ID 0 | Pack | Extension and menu | Pickup and backup recovery |
+| --- | --- | --- | --- |
+| Linux x86_64 | [Audit](verification/m7/recovery/steam/Linux-pack.log) | [Startup](verification/m7/recovery/steam/Linux-start.log) | [Recovered](verification/m7/recovery/steam/Linux-bunker.log) |
+| Windows x86_64 under Wine 10 | [Audit](verification/m7/recovery/steam/Windows-pack.log) | [Startup](verification/m7/recovery/steam/windows-smoke-test.log) | [Recovered](verification/m7/recovery/steam/windows-verify-bunker.log) |
+
+Both binaries passed `--headless -- --smoke-test` and `--headless -- --verify-bunker`. The extension check now includes the six Cloud methods. These checks ran without Steam initialization, server access or player saves. The Windows checks have the same Wine diagnostics as the regular build. Native Windows and live Steam checks remain open.
+
 ## Manual Steam Cloud backups
 
 The [Steam build guide](steam/README.md#steam-cloud-backups) covers setup and transfer between devices. A configured Steam client can keep two named backups for each of three slots. The player chooses when to make or load a copy. A comparison is discarded on cancel. Local autosaves and ordinary builds remain independent of the service. Back has initial focus on confirmation screens.
