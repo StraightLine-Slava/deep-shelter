@@ -1,6 +1,29 @@
 # M7 · Ship preparation in progress
 
-## Integrated desktop builds
+## Optional Steam integration
+
+The [Steam build guide](steam/README.md) covers opt-in exports, App ID handling and remaining service checks. Added GodotSteam 4.24 achievement reconciliation for the [20 production achievements](steam/achievements.csv), localized Rich Presence tokens for English and Russian, and a separate build path. The normal editor and standard exports remain independent of Steam. The game never sends test-budget achievements to Steam. A failed store stays pending until the correct app confirms it or the process exits. A changed Steam identity closes the session.
+
+* [132 GUT tests with 7,743 assertions](verification/m7/steam/junit.xml) passed on Godot 4.7.2. A [clean import](verification/m7/steam/failure-paths.log) passed the same 132 tests. The harness rejected a deliberately failing assertion and an untyped variable. Five tests use an in-memory Steam client to verify offline play, batching, a missed callback, store and lookup failures, an account change, test-grant exclusion and reconciliation. The [four-launch save test](verification/m7/steam/restart.log), [content](verification/m7/steam/bunker_content.log), [navigation](verification/m7/steam/bunker_navigation.log) and [access checks](verification/m7/steam/bunker_access.log) also passed.
+* The [native API probe](verification/m7/steam/native.log) checked the 11 methods and the storage callback on the Linux extension without initializing a Steam account. To reproduce, copy [the probe](verification/m7/steam/contract.gd.txt) as `contract.gd` and `scripts/platform/steam_session.gd` into the root of an imported Godot 4.7.2 scratch project with the pinned extension. Run `godot --headless --path . --script contract.gd` there.
+* An initial disposable editor import using paths containing `..` reported an ObjectDB snapshot directory error and aborted after import. A repeat with normalized profile paths exited cleanly. The separate Steam project uses absolute paths. No Steam credentials were supplied and no online state was changed.
+
+### Disconnected Steam exports
+
+Ran `python3 tools/build_steam.py .tools/steam/godotsteam-4.24.zip` with App ID 0. The [Linux pack](verification/m7/steam/Linux-pack.log) and [Windows pack](verification/m7/steam/Windows-pack.log) contained only GodotSteam under addons. The two native libraries for each platform matched the pinned ZIP byte for byte. Both directories included the engine, font and GodotSteam notices. The builder also rejected a mismatched ZIP and out-of-range App IDs. The ordinary pack passed the standard audit and was rejected in Steam mode.
+
+| Environment | Offline startup | Bunker |
+| --- | --- | --- |
+| Linux x86_64 | [Extension and menu](verification/m7/steam/Linux-start.log) | [Pickup](verification/m7/steam/linux-bunker.log) |
+| Windows x86_64 under Wine 10 | [Extension and menu](verification/m7/steam/windows-smoke-test.log) | [Pickup](verification/m7/steam/windows-verify-bunker.log) |
+
+The startup command was `--headless -- --smoke-test`. Both executables reported `STEAM_EXTENSION_READY` and `FOUNDATION_READY`. With `--headless -- --verify-bunker` each confirmed a held item and conserved 7,752 objects. Wine again reported its Bluetooth driver and window ghosting diagnostics. The Steam builds are local test directories. Neither native Windows operation nor live account behavior is established by these checks.
+
+### Standard builds with the Steam client disabled
+
+The [current archive hashes](verification/m7/steam/SHA256SUMS) identify the ordinary unsigned builds of the game code at `8c5069c`. Ran `./tools/build_desktop.sh`, extracted both ZIPs and checked the hashes. The [Linux executable](verification/m7/steam/extracted-linux.log) and [Windows executable under Wine](verification/m7/steam/wine-windows.log) passed both startup and bunker pickup. Each ZIP contains only the executable, matching PCK, Godot notices and JetBrains Mono license. Use the [desktop launch guide](DESKTOP_BUILDS.md).
+
+## Previous integrated desktop builds
 
 The [archive checksums](verification/m7/integration/SHA256SUMS) identify the unsigned x86_64 builds with both recovery and camera changes. See [launch instructions](DESKTOP_BUILDS.md) for Windows and Linux. The checks under Earlier desktop test builds cover a previous revision.
 
@@ -89,4 +112,4 @@ The replacement case adds stops after copying and rotating the backup. The expec
 
 ## Outstanding acceptance
 
-Steam application configuration, GodotSteam integration, cloud conflict tests, native Windows recovery, fresh-machine startup, a warning-free 30-minute playthrough, and physical GPU, controller and Deck verification remain open. Earlier [backlog](BACKLOG.md) and [visual review](VISUAL_REVIEW.md) limitations still apply.
+Steam application configuration, live achievements and presence, Steam Cloud implementation and conflict tests, native Windows recovery, fresh-machine startup, a warning-free 30-minute playthrough, and physical GPU, controller and Deck verification remain open. Earlier [backlog](BACKLOG.md) and [visual review](VISUAL_REVIEW.md) limitations still apply.

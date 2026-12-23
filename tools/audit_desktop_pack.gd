@@ -2,13 +2,22 @@ extends SceneTree
 ## Run outside the project so a loose source file cannot satisfy a pack check.
 func _initialize() -> void:
 	var args: PackedStringArray = OS.get_cmdline_user_args()
-	if args.size() != 1 or FileAccess.file_exists("res://project.godot") or not ProjectSettings.load_resource_pack(args[0]):
+	var steam_build: bool = args.size() == 2 and args[1] == "steam"
+	if (args.size() != 1 and not steam_build) or FileAccess.file_exists("res://project.godot") or not ProjectSettings.load_resource_pack(args[0]):
 		printerr("Expected a standalone PCK in a clean directory")
 		quit(1)
 		return
 	var pack_root: DirAccess = DirAccess.open("res://")
 	pack_root.include_hidden = true
+	if steam_build:
+		if not FileAccess.file_exists("res://addons/godotsteam/godotsteam.gdextension") or DirAccess.get_directories_at("res://addons") != PackedStringArray(["godotsteam"]):
+			printerr("Expected GodotSteam as the only packaged addon")
+			quit(1)
+			return
+		print("STEAM_PACK_OK")
 	for folder: String in pack_root.get_directories():
+		if steam_build and folder == "addons":
+			continue
 		if folder not in [".godot", "assets", "data", "scenes", "scripts", "shaders"]:
 			printerr("Unexpected directory in export: ", folder)
 			quit(1)

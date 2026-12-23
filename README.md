@@ -12,6 +12,8 @@ A cozy first-person organizing game in a 1986 bunker. **M5 full-bunker content i
 
 **Testing a downloaded ZIP?** [Windows and Linux startup, packaging and troubleshooting](docs/DESKTOP_BUILDS.md). Extract the executable and its matching PCK together. See [M7 progress](docs/M7_REPORT.md) for current desktop checks and limitations.
 
+The regular game runs without Steam. See [optional Steam builds](docs/steam/README.md) for achievements, Rich Presence and service test requirements.
+
 Use **Godot 4.7.2 stable**, standard edition. Open `project.godot`, press **F5**, then select **Enter the bunker — full content** and pick a save slot. Choose **English / Русский** before entering to change language.
 
 ```sh
