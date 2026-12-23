@@ -12,6 +12,16 @@ var _status: Label
 var _status_left: float = 0.0
 var _prior_quit: bool
 
+func restore_local(room: BunkerRoom, path: String) -> bool:
+	if SaveFile.incompatible(path):
+		return false
+	for suffix: String in SaveFile.LOAD_ORDER:
+		var data: Dictionary = SaveFile.read(path + suffix)
+		if not data.is_empty() and BunkerRestore.new().restore(room, data):
+			recovered = not suffix.is_empty()
+			return true
+	return false
+
 func attach(room: BunkerRoom, selected: int, cloud: SteamCloud = null) -> bool:
 	slot = selected
 	var path: String = SaveManager.slot_path(slot)
@@ -20,18 +30,8 @@ func attach(room: BunkerRoom, selected: int, cloud: SteamCloud = null) -> bool:
 	if cloud != null:
 		if not cloud.restore(room, slot, path):
 			return false
-	elif SaveFile.exists(path):
-		if SaveFile.incompatible(path):
-			return false
-		var loaded: bool = false
-		for suffix: String in SaveFile.LOAD_ORDER:
-			var data: Dictionary = SaveFile.read(path + suffix)
-			if not data.is_empty() and BunkerRestore.new().restore(room, data):
-				loaded = true
-				recovered = not suffix.is_empty()
-				break
-		if not loaded:
-			return false
+	elif SaveFile.exists(path) and not restore_local(room, path):
+		return false
 	_room = room
 	_rooms_done = _room.progression.stats.get(&"rooms", 0)
 	process_mode = Node.PROCESS_MODE_ALWAYS

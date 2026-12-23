@@ -229,3 +229,41 @@ func test_cloud_menu_defaults_to_back_and_cancel_returns_to_local_slots() -> voi
 	assert_true(launcher.has_focus())
 	assert_eq(SaveManager.pending_slot, 0)
 	assert_eq(client.writes, 0)
+
+func test_open_cloud_in_free_slot_preserves_protected_source_and_rechecks_destination() -> void:
+	client.files[A] = SaveFile.encode(sample, true)
+	var fragment: PackedByteArray = SaveFile.MAGIC.to_ascii_buffer()
+	var file: FileAccess = FileAccess.open(first, FileAccess.WRITE)
+	file.store_buffer(fragment)
+	file.close()
+	assert_true(desktop.inspect())
+	assert_true(desktop.local_blocked)
+	assert_false(desktop.can_upload(1))
+	assert_false(desktop.select_copy(0))
+	assert_false(desktop.select_empty(0, 2, second))
+	assert_false(desktop.select_empty(0, 4, second))
+	assert_false(desktop.select_empty(0, 1, first))
+	var room: BunkerRoom = (load("res://scenes/rooms/bunker.tscn") as PackedScene).instantiate() as BunkerRoom
+	add_child_autofree(room)
+	var initial: OrganizingSession = room.model
+	for suffix: String in ["", ".bak", ".tmp", ".next", ".bak.next"]:
+		assert_true(desktop.select_empty(0, 1, second))
+		file = FileAccess.open(second + suffix, FileAccess.WRITE)
+		file.store_buffer(fragment)
+		file.close()
+		assert_false(desktop.restore(room, 1, second))
+		assert_false(desktop.select_empty(0, 1, second))
+		assert_eq(FileAccess.get_file_as_bytes(second + suffix), fragment)
+		assert_eq(DirAccess.remove_absolute(second + suffix), OK)
+	assert_true(desktop.select_empty(0, 1, second))
+	assert_false(desktop.restore(room, 3, second))
+	client.online = false
+	assert_false(desktop.restore(room, 1, second))
+	client.online = true
+	assert_same(room.model, initial)
+	assert_true(desktop.restore(room, 1, second))
+	assert_eq(room.model.conserved_count(), 7752)
+	assert_eq(SaveFile.write(second, BunkerSnapshot.capture(room), true), OK)
+	assert_eq(SaveFile.read(second).play_ms, 321000.0)
+	assert_eq(FileAccess.get_file_as_bytes(first), fragment)
+	assert_eq(client.writes, 0)

@@ -66,6 +66,9 @@ func _summary(bytes: PackedByteArray) -> String:
 		return tr("CLOUD_INVALID")
 	return tr("CLOUD_PROGRESS") % [floori(data.play_ms / 60000.0), int(data.stars)]
 
+func _local_summary() -> String:
+	return tr("CLOUD_PROTECTED") if _cloud.local_blocked else _summary(_cloud.local)
+
 func _compare(slot: int, message: String = "") -> void:
 	_clear()
 	_cloud = SteamCloud.new(_session, slot, SaveManager.slot_path(slot))
@@ -76,7 +79,7 @@ func _compare(slot: int, message: String = "") -> void:
 		_label(tr("CLOUD_UNAVAILABLE"))
 		_finish(_slots)
 		return
-	_label(tr("CLOUD_LOCAL") % _summary(_cloud.local))
+	_label(tr("CLOUD_LOCAL") % _local_summary())
 	for index: int in SteamCloud.BANKS.size():
 		var bank: String = SteamCloud.BANKS[index]
 		var copy: PackedByteArray = _cloud.copies[index]
@@ -94,23 +97,34 @@ func _confirm(index: int, uploading: bool) -> void:
 	_clear()
 	_label(tr("CLOUD_SLOT") % _cloud.slot)
 	var bank: String = SteamCloud.BANKS[index]
-	_label(tr("CLOUD_LOCAL") % _summary(_cloud.local))
+	_label(tr("CLOUD_LOCAL") % _local_summary())
 	_label("Steam Cloud %s   ·   %s" % [bank, _summary(_cloud.copies[index])])
 	if uploading:
 		_label(tr("CLOUD_WRITE_NOTICE") % bank)
 		_button(tr("CLOUD_UPLOAD") % bank, _upload.bind(index))
 	else:
-		_label(tr("CLOUD_PLAY_NOTICE") % _cloud.slot)
-		_button(tr("CLOUD_PLAY") % bank, _play.bind(index))
+		if not _cloud.local_blocked:
+			if not _cloud.local.is_empty():
+				_label(tr("CLOUD_PLAY_NOTICE") % _cloud.slot)
+			_button(tr("CLOUD_RESUME_SLOT") % [bank, _cloud.slot], _play.bind(index, _cloud.slot))
+		if _cloud.local_blocked or not _cloud.local.is_empty():
+			for number: int in range(1, SaveManager.SLOT_COUNT + 1):
+				if number != _cloud.slot and SteamCloud.unused(SaveManager.slot_path(number)):
+					_button(tr("CLOUD_NEW_SLOT") % [bank, number], _play.bind(index, number))
+		if _buttons.is_empty():
+			_label(tr("CLOUD_NO_SPACE"))
 	_finish(_compare.bind(_cloud.slot), -1)
 
 func _upload(index: int) -> void:
 	var success: bool = _cloud.upload(index)
 	_compare(_cloud.slot, "CLOUD_SENT" if success else "CLOUD_FAILED")
 
-func _play(index: int) -> void:
-	if _cloud.select_copy(index):
+func _play(index: int, number: int) -> void:
+	var valid: bool = _cloud.select_copy(index) if number == _cloud.slot else _cloud.select_empty(index, number, SaveManager.slot_path(number))
+	if valid:
 		play_requested.emit(_cloud)
+	else:
+		failed()
 
 func failed() -> void:
 	_compare(_cloud.slot, "SAVE_LOAD_ERROR")

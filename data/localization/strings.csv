@@ -562,3 +562,7 @@ CLOUD_WRITE_NOTICE,Write the local save to Steam Cloud %s? This replaces any dat
 CLOUD_PLAY_NOTICE,The next save will replace local slot %d. The previous local save becomes its backup.,При следующем сохранении локальный слот %d будет заменён. Прежнее сохранение останется в резервном файле.
 CLOUD_SENT,Copy verified in the Steam client. Wait for sync before switching devices.,Копия проверена в клиенте Steam. Дождитесь синхронизации перед сменой устройства.
 CLOUD_FAILED,Could not verify the transfer. Compare the copies again.,Не удалось подтвердить запись. Сравните копии ещё раз.
+CLOUD_PROTECTED,Protected · local recovery needed,Защищено · требуется восстановление
+CLOUD_RESUME_SLOT,Use %s in slot %d,Продолжить с копии %s в слоте %d
+CLOUD_NEW_SLOT,Use %s in empty slot %d,Открыть копию %s в пустом слоте %d
+CLOUD_NO_SPACE,No free slots. Recover a local save first.,Свободных слотов нет. Сначала восстановите локальное сохранение.

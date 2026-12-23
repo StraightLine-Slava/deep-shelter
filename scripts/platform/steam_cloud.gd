@@ -3,6 +3,9 @@ extends RefCounted
 ## One menu comparison. Keep the exact bytes the player saw until confirmation.
 const BANKS: Array[String] = ["A", "B"]
 var slot: int
+var destination: int
+var local_blocked: bool = false
+var _destination_path: String
 var local: PackedByteArray
 var copies: Array[PackedByteArray] = []
 var _session: SteamSession
@@ -41,13 +44,13 @@ func _local_file() -> Dictionary:
 func inspect() -> bool:
 	copies.clear()
 	_selected = -1
+	destination = 0
 	_unreadable = -1
 	if slot < 1 or slot > SaveManager.SLOT_COUNT or _path.is_empty() or SaveManager.writing():
 		return false
 	var source: Dictionary = _local_file()
-	if source.is_empty():
-		return false
-	local = source.bytes
+	local_blocked = source.is_empty()
+	local = source.get("bytes", PackedByteArray())
 	for index: int in BANKS.size():
 		var result: Dictionary = _session.cloud_read(_name(index))
 		if result.is_empty():
@@ -59,7 +62,7 @@ func inspect() -> bool:
 		else:
 			copies.append(result.bytes)
 	# A broken file must not strand its readable sibling. Disable all writes.
-	if _unreadable >= 0 and not can_play(1 - _unreadable):
+	if (_unreadable >= 0 or local_blocked) and not can_play(0) and not can_play(1):
 		copies.clear()
 		return false
 	return _session.cloud_available()
@@ -76,8 +79,10 @@ func can_upload(bank: int) -> bool:
 func can_play(bank: int) -> bool:
 	return bank >= 0 and bank < copies.size() and not snapshot(copies[bank]).is_empty() and copies[bank] != local
 
-func _unchanged() -> bool:
-	if SaveManager.writing() or copies.size() != BANKS.size() or _local_file().get("bytes") != local:
+func _unchanged(check_local: bool = true) -> bool:
+	if SaveManager.writing() or copies.size() != BANKS.size():
+		return false
+	if check_local and (local_blocked or _local_file().get("bytes") != local):
 		return false
 	for index: int in BANKS.size():
 		if not unreadable(index) and _session.cloud_read(_name(index)).get("bytes") != copies[index]:
@@ -91,14 +96,42 @@ func upload(bank: int) -> bool:
 		return false
 	return _session.cloud_read(_name(bank)).get("bytes") == local
 
+## A separate destination must have no primary, backup or interrupted write.
+static func unused(path: String) -> bool:
+	if path.is_empty():
+		return false
+	for suffix: String in ["", ".bak", ".tmp", ".next", ".bak.next"]:
+		if FileAccess.file_exists(path + suffix) or DirAccess.dir_exists_absolute(path + suffix):
+			return false
+	return true
+
 func select_copy(bank: int) -> bool:
-	_selected = bank if can_play(bank) else -1
+	_selected = bank if not local_blocked and can_play(bank) else -1
+	destination = slot
+	_destination_path = _path
 	return _selected >= 0
 
-func restore(room: BunkerRoom, number: int, path: String) -> bool:
-	if slot != number or _path != path or not can_play(_selected) or not _unchanged():
+func select_empty(bank: int, number: int, path: String) -> bool:
+	_selected = -1
+	if number < 1 or number > SaveManager.SLOT_COUNT or number == slot or path == _path:
 		return false
+	if not can_play(bank) or not unused(path):
+		return false
+	_selected = bank
+	destination = number
+	_destination_path = path
+	return true
+
+func restore(room: BunkerRoom, number: int, path: String) -> bool:
+	if destination != number or _destination_path != path or not can_play(_selected):
+		return false
+	var same_slot: bool = slot == number
+	if not _unchanged(same_slot):
+		return false
+	if not same_slot:
+		if not unused(path):
+			return false
 	# A bad primary must not displace a known-good local backup on next save.
-	if not local.is_empty() and not BunkerRestore.new().validate(room, snapshot(local)):
+	elif not local.is_empty() and not BunkerRestore.new().validate(room, snapshot(local)):
 		return false
 	return BunkerRestore.new().restore(room, snapshot(copies[_selected]))

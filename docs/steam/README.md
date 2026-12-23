@@ -21,7 +21,7 @@ To build for the game's actual Steamworks application, supply its decimal App ID
 python3 tools/build_steam.py .tools/steam/godotsteam-4.24.zip --app-id "${DEEP_SHELTER_APP_ID:?Set the game App ID}"
 ```
 
-The command only prepares local files. No Steam password, Web API key or publisher credential is needed. The regular editor, desktop builds, `--smoke-test` and `--verify-bunker` bypass Steam initialization. The Steam smoke check requires both `STEAM_EXTENSION_READY` and `FOUNDATION_READY`. Missing configuration, failed initialization, or mismatched app identity leaves local play available.
+The command only prepares local files. No Steam password, Web API key or publisher credential is needed. The regular editor, desktop builds, `--smoke-test` and `--verify-bunker` bypass Steam initialization. The Steam smoke check requires both `STEAM_EXTENSION_READY` and `FOUNDATION_READY`. The extension check includes the six Remote Storage methods. Missing configuration, failed initialization, or mismatched app identity leaves local play available.
 
 ## Steamworks setup
 
@@ -33,8 +33,9 @@ The command only prepares local files. No Steam password, Web API key or publish
 
 1. Save and return to the menu. Open the bunker slot picker and choose **Steam Cloud backups**. Pick the same slot number on each device. The menu shows play time in minutes and the current star balance. A match means the files are byte-identical. Progress totals alone cannot establish which version you want.
 2. Choose **Copy this device's save to A** or **B**, review the two versions and confirm. Fill an empty copy first. With two readable copies, choose which one to replace. Back is focused by default. No background upload takes place.
-3. Wait for Steam to finish syncing after exiting the game. On the other device, open the same comparison and select **Play from copy**. Check the destination and confirm. The game validates the bunker before play. Use Save and return to make the change durable. The next successful save moves any prior local primary to its usual `.bak`. Later saves rotate that backup normally.
-4. If a comparison expires, reopen it. If local recovery is needed, use the ordinary Continue action first and save the recovered game. A damaged primary without a usable fallback requires separate local recovery. For an unreadable cloud copy try the other copy. The menu does not delete damaged files or force writes over a newer schema.
+3. Wait for Steam to finish syncing after exiting the game. On the other device, open the same comparison and select **Play from copy**. Choose a destination. When the local slot has progress you can continue there or use a different empty slot to keep both versions. The destination determines where the next save goes. Cloud files remain under the original slot until you explicitly upload another copy.
+4. If the local file is damaged or awaiting recovery, the game protects it. Try **Continue** first to recover from a local backup. To use a cloud copy instead, choose another free slot. The game excludes destinations containing a primary, backup, temporary file or interrupted write. If all slots are occupied and local recovery fails, preserve the files for separate recovery. The menu never clears a slot for you.
+5. Use **Save and return to menu** to make the change durable. An in-place save moves the prior local primary to its usual `.bak`. Later saves rotate that backup normally. Saving in another slot leaves the source untouched. If a comparison expires, reopen it. For an unreadable cloud copy, try the other copy.
 
 In Steamworks, enable the Remote Storage API and allow at least six files and 96 MiB per user for the six possible 16 MiB files, plus headroom for any other cloud content. Names follow `bunker_1_A.save` through `bunker_3_B.save`. Avoid additional Auto-Cloud rules for the local saves directory. Photos, settings, temporary files and recovery files stay local. The game does not change account settings. Local files are shared within the OS profile. Check the active account and slot before sending any data.
 

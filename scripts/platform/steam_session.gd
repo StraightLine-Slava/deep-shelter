@@ -118,12 +118,17 @@ func close() -> void:
 	_delay = 0.0
 	_presence = ""
 
-func cloud_available() -> bool:
-	if not _same_user() or not _api.call(&"loggedOn"):
+static func cloud_compatible(api: Object) -> bool:
+	if api == null:
 		return false
 	for method: StringName in [&"isCloudEnabledForAccount", &"isCloudEnabledForApp", &"fileExists", &"getFileSize", &"fileRead", &"fileWrite"]:
-		if not _api.has_method(method):
+		if not api.has_method(method):
 			return false
+	return true
+
+func cloud_available() -> bool:
+	if not _same_user() or not _api.call(&"loggedOn") or not cloud_compatible(_api):
+		return false
 	return _api.call(&"isCloudEnabledForAccount") and _api.call(&"isCloudEnabledForApp")
 
 ## An absent file is an empty bank. A failed read must never imply an empty bank.

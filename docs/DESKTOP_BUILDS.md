@@ -23,9 +23,9 @@ python3 tools/install_desktop_templates.py .tools/Godot_v4.7.2-stable_export_tem
 
 The installer checks [the pinned archive hash](../tools/dependencies.lock.json) and writes to the ignored `.tools/desktop` directory. The build accepts `linux`, `windows` or `all`. It writes archives, SHA-256 sidecars and logs to `.artifacts/build`. A failed run does not replace that target's previous successful archive. Check exit status and [build evidence](M7_REPORT.md) before using an archive.
 
-The build rejects engine errors and warnings, mounts each PCK in a clean directory, checks for runtime content, rejects unexpected top-level directories and writes third-party notices. It excludes uploads, editor plugins, test code, import examples, authoring data, documentation and development tools. Runtime validators remain included. The Linux check starts the actual executable with an isolated user profile. The Windows executable needs a separate launch test on Windows.
+The script creates a temporary editor profile, links the installed templates and seeds GUT from the bundled compatibility table to avoid an online version lookup. The build rejects engine errors and warnings, mounts each PCK in a clean directory, checks for runtime content, rejects unexpected top-level directories and writes third-party notices. It excludes uploads, editor plugins, test code, import examples, authoring data, documentation and development tools. Runtime validators remain included. The Linux check starts the actual executable with an isolated user profile. The Windows executable needs a separate launch test on Windows.
 
-## Local Linux smoke tests
+## Local desktop smoke tests
 
 From an extracted Linux archive, run these commands in a fresh disposable profile.
 
@@ -36,4 +36,11 @@ export XDG_DATA_HOME="$profile/data" XDG_CONFIG_HOME="$profile/config" XDG_CACHE
 ./DeepShelter.x86_64 --headless -- --verify-bunker
 ```
 
-Expect `FOUNDATION_READY` followed by `BUNKER_READY items=7752 shelves=80 slot=none held=1`. The second command enters the packaged bunker without selecting a save slot and invokes one pickup transaction. It waits for the model to appear under the player's hand and checks item conservation. This covers a failure that a menu-only check missed. It does not exercise a controller, render a frame on a hardware GPU or prove a full playthrough.
+On Windows, run the same flags in PowerShell with `.\DeepShelter.exe` from the extracted directory. Use a disposable OS profile. The smoke check prints `FOUNDATION_READY`. The bunker check must exit successfully and print both lines below.
+
+```text
+RECOVERY_OK format=DSZ2 backup=preserved held=1 conserved=7752
+BUNKER_READY items=7752 shelves=80 slot=none held=1
+```
+
+The bunker check performs a pickup, waits for the held model and audio, then loads a fresh room. It writes two compressed snapshots to a temporary directory, truncates the test primary, reads the backup and saves again. It verifies the item ID, total item count, play time and unchanged backup bytes. It does not select a player slot or contact Steam. The check runs headless. Controller, hardware rendering and full-session tests are separate.

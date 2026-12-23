@@ -57,7 +57,8 @@ func _ready() -> void:
 		return
 	if "--smoke-test" in OS.get_cmdline_user_args():
 		if OS.has_feature("steam"):
-			if not Engine.has_singleton("Steam") or not SteamSession.compatible(Engine.get_singleton("Steam")):
+			var api: Object = Engine.get_singleton("Steam") if Engine.has_singleton("Steam") else null
+			if not SteamSession.compatible(api) or not SteamSession.cloud_compatible(api):
 				printerr("Missing or incompatible GodotSteam extension")
 				get_tree().quit(1)
 				return
@@ -98,11 +99,19 @@ func _verify_bunker() -> void:
 		print("PICKUP accepted=%s held=%d visuals=%d conserved=%d" % [valid, room.model.inventory.size(), room.hand.get_child_count(), room.model.conserved_count()])
 		valid = valid and room.hand.get_child_count() == 1 and room.model.inventory.has(first)
 		valid = valid and room.model.conserved_count() == count
+	var sections: int = room.shelves.size()
+	var snapshot: Dictionary = BunkerSnapshot.capture(room) if valid else {}
+	room.queue_free()
+	await get_tree().process_frame
 	if valid:
-		print("BUNKER_READY items=%d shelves=%d slot=none held=1" % [count, room.shelves.size()])
+		var fresh: BunkerRoom = scene.instantiate() as BunkerRoom
+		get_tree().root.add_child(fresh)
+		valid = fresh.initialized and DesktopRecovery.verify(fresh, snapshot, count)
+		fresh.queue_free()
+	if valid:
+		print("BUNKER_READY items=%d shelves=%d slot=none held=1" % [count, sections])
 	else:
 		printerr("Bunker verification failed")
-	room.queue_free()
 	for frame: int in range(4):
 		await get_tree().process_frame
 	get_tree().quit(0 if valid else 1)
@@ -212,7 +221,7 @@ func _select_slot() -> void:
 				cloud.grab_focus()
 			)
 			_cloud_panel.play_requested.connect(func(source: SteamCloud) -> void:
-				if not _start_slot(source.slot, source):
+				if not _start_slot(source.destination, source):
 					_cloud_panel.failed()
 			)
 			_cloud_panel.open(session)

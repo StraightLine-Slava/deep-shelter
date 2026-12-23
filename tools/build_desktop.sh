@@ -12,14 +12,31 @@ case "${1:-all}" in
   all) targets=(Linux Windows) ;;
   *) echo "Usage: tools/build_desktop.sh [linux|windows|all]" >&2; exit 2 ;;
 esac
+templates="${XDG_DATA_HOME:-$HOME/.local/share}/godot/export_templates"
 if [[ -d "$root/.tools/desktop/godot/export_templates" ]]; then
-  export XDG_DATA_HOME="$root/.tools/desktop"
+  templates="$root/.tools/desktop/godot/export_templates"
 fi
 dest="$root/.artifacts/build"
 mkdir -p "$dest"
 stage="$(mktemp -d "$dest/tmp.XXXXXXXX")"
 trap 'rm -rf "$stage"' EXIT
-mkdir -p "$stage/empty"
+# The import activates GUT. Seed its pinned compatibility table in a
+# disposable editor profile so offline builds can pass the diagnostic checks.
+export XDG_DATA_HOME="$stage/editor" XDG_CONFIG_HOME="$stage/editor-config" XDG_CACHE_HOME="$stage/editor-cache"
+mkdir -p "$stage/empty" "$XDG_DATA_HOME/godot" "$XDG_CONFIG_HOME" "$XDG_CACHE_HOME"
+ln -s "$(realpath "$templates")" "$XDG_DATA_HOME/godot/export_templates"
+python3 - "$XDG_DATA_HOME/DeepShelter/gut_temp_directory/versions.json" <<'PYTHON'
+import json
+from pathlib import Path
+import sys
+import time
+
+versions = json.loads(Path("addons/gut/versions.json").read_text())
+versions["fetch_timestamp"] = time.time()
+destination = Path(sys.argv[1])
+destination.parent.mkdir(parents=True, exist_ok=True)
+destination.write_text(json.dumps(versions))
+PYTHON
 run_clean() {
   local log="$dest/$1.log"
   shift
@@ -46,6 +63,7 @@ for target in "${targets[@]}"; do
     grep '^FOUNDATION_READY' "$dest/Linux-start.log"
     run_clean Linux-bunker env XDG_DATA_HOME="$stage/profile" XDG_CONFIG_HOME="$stage/config" XDG_CACHE_HOME="$stage/cache" \
       timeout 120 "$out/DeepShelter.x86_64" --headless -- --verify-bunker
+    grep -x 'RECOVERY_OK format=DSZ2 backup=preserved held=1 conserved=7752' "$dest/Linux-bunker.log"
     grep -x 'BUNKER_READY items=7752 shelves=80 slot=none held=1' "$dest/Linux-bunker.log"
   fi
   archive="DeepShelter-$target-x86_64.zip"

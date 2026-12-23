@@ -1,5 +1,36 @@
 # M7 · Ship preparation in progress
 
+## Recovery into a free slot
+
+Open **Steam Cloud backups**, choose the slot containing your backup and select **Play from copy**. When there is an existing local save the confirmation screen now offers separate, unused slots. A primary that fails decoding, a recovery-only file, a test grant or a pending temporary file prevents in-place replacement. A valid cloud backup can still be opened elsewhere. A structurally readable primary also passes full game validation before an in-place restore proceeds. The [transfer guide](steam/README.md#steam-cloud-backups) describes both options.
+
+| Local files protected | Choose a free slot |
+| --- | --- |
+| ![Cloud comparison with protected local data](screens/m7/protected.png) | ![Open copy B in a separate slot](screens/m7/destination.png) |
+
+The [menu replay](verification/m7/recovery/rescue.log) preserved a four-byte primary in slot 2 byte for byte. It resumed copy B at 942 seconds and saved in slot 3 with all 7,752 items. Slot 1 stayed empty. The test client received no writes. The [new test](../tests/integration/test_steam_cloud.gd) also checks that a primary, backup, temporary file or staging file appearing after confirmation prevents the transfer. A changed Steam login or a lost connection blocks loading. These checks use an in-memory client. They cannot establish server synchronization.
+
+Reproduce after the ordinary checks on Linux. Use a new disposable profile for each invocation. The [graphics run](verification/m7/recovery/gl.log) at 1280 × 800 used the [Mesa workaround](M5_REPORT.md#graphics-host-limitation-and-workaround) and logged the existing unsupported V-Sync warning.
+
+```sh
+mkdir -p .artifacts/release-check
+cp docs/verification/m7/recovery/capture.gd.txt .artifacts/release-check/capture.gd
+cp docs/verification/m7/recovery/capture.tscn.txt .artifacts/release-check/capture.tscn
+XDG_DATA_HOME="$(mktemp -d "$PWD/.artifacts/release-check/profile.XXXXXX")" \
+  godot --path . --headless --fixed-fps 60 res://.artifacts/release-check/capture.tscn
+XDG_DATA_HOME="$(mktemp -d "$PWD/.artifacts/release-check/profile.XXXXXX")" \
+  godot --path . --rendering-method gl_compatibility --audio-driver Dummy --fixed-fps 60 res://.artifacts/release-check/capture.tscn
+```
+
+## Compressed backup check in desktop exports
+
+The [desktop check](DESKTOP_BUILDS.md#local-desktop-smoke-tests) now confirms that a compressed slot survives a damaged primary. It uses a fresh bunker and a private temporary directory, without selecting any player slot. The first [editor trial](verification/m7/recovery/initial.log) rejected the resaved inventory. A minimal reproduction showed that Godot array equality distinguishes integer IDs from the floating-point numbers returned by JSON parsing. The check now compares the exact inventory length and the individual numeric ID. The [repeat](verification/m7/recovery/roundtrip.log) passed. No disk format change was needed.
+
+* The regular and clean-import runs of `./tools/check.sh` passed [139 tests and 8,001 assertions](verification/m7/recovery/junit.xml) on Godot 4.7.2. The [content check](verification/m7/recovery/bunker_content.log) confirmed 7,680 placements. The [navigation](verification/m7/recovery/bunker_navigation.log) and [access](verification/m7/recovery/bunker_access.log) checks passed.
+* The first desktop build stopped on a [GUT update error](verification/m7/recovery/gut-update.log). The builder now uses an isolated editor profile and the same pinned GUT compatibility table as the ordinary project checks. Diagnostics still stop the build. After the fix, `./tools/build_desktop.sh` produced both [standard unsigned ZIPs](verification/m7/recovery/SHA256SUMS). [Linux pack](verification/m7/recovery/Linux-pack.log) and [Windows pack](verification/m7/recovery/Windows-pack.log) checks passed. Each archive held exactly one executable, the game pack and the two notices.
+* Extracted copies on [Linux](verification/m7/recovery/extracted-linux.log) and [Windows under Wine 10](verification/m7/recovery/wine-windows.log) passed the startup, pickup and compressed recovery checks. Wine logged the Bluetooth driver and window ghosting diagnostics again. The standard archives run independently of Steam and do not show the Cloud menu.
+* The [negative checks](verification/m7/recovery/failure-paths.log) ran the suite from a fresh import and correctly rejected both a deliberately failing assertion and an untyped variable.
+
 ## Manual Steam Cloud backups
 
 The [Steam build guide](steam/README.md#steam-cloud-backups) covers setup and transfer between devices. A configured Steam client can keep two named backups for each of three slots. The player chooses when to make or load a copy. A comparison is discarded on cancel. Local autosaves and ordinary builds remain independent of the service. Back has initial focus on confirmation screens.
