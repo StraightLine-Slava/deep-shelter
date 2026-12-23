@@ -6,6 +6,13 @@
     "linux_x86_64_executable_sha256": "8d106cbe6144c2dc7e881d61d2429c1a8a76e6b22ef48bd5e48dcf934953f71e",
     "export_templates_sha512": "ca4d71c4d7b81dfc15d1a98baa07534aa95b03fdda78a0075b06672e1648d2e5f40980c9adc28d23e1b92e732ee7bf3461997aa804af74ec2fcd7a93ccb84079"
   },
+  "godotsteam": {
+    "version": "4.24",
+    "source": "https://codeberg.org/godotsteam/godotsteam/releases/download/v4.24-gde/godotsteam-4.24-gdextension-plugin-4.4.zip",
+    "archive_sha256": "d4358888959a03f4df0c71aafbcdca8f34b8cb9d4522aa5c8454f0e9e3debbf7",
+    "scope": "optional Steam exports only",
+    "license": "GodotSteam MIT, Steamworks redistributables subject to Valve terms"
+  },
   "gut": {
     "version": "9.7.1",
     "source": "https://github.com/bitwes/Gut/archive/refs/tags/v9.7.1.tar.gz",

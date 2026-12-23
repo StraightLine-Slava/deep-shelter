@@ -47,6 +47,7 @@ func attach(room: BunkerRoom, selected: int) -> bool:
 	_status.offset_top = 54
 	_status.offset_bottom = 90
 	(room.get_node("%Return") as Button).text = "SAVE_RETURN"
+	SteamBridge.enter_bunker(room.progression)
 	if recovered:
 		_notify("SAVE_RECOVERED")
 	return true
@@ -109,5 +110,6 @@ func _notification(what: int) -> void:
 			_room.set_paused(true)
 
 func _exit_tree() -> void:
+	SteamBridge.leave_bunker(_room.progression)
 	get_tree().auto_accept_quit = _prior_quit
 	SaveManager.finish()

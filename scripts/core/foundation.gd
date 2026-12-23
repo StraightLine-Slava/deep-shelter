@@ -55,6 +55,12 @@ func _ready() -> void:
 		_verify_bunker.call_deferred()
 		return
 	if "--smoke-test" in OS.get_cmdline_user_args():
+		if OS.has_feature("steam"):
+			if not Engine.has_singleton("Steam") or not SteamSession.compatible(Engine.get_singleton("Steam")):
+				printerr("Missing or incompatible GodotSteam extension")
+				get_tree().quit(1)
+				return
+			print("STEAM_EXTENSION_READY")
 		if initialized:
 			print("FOUNDATION_READY")
 		else:

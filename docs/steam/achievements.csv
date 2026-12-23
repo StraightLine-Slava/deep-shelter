@@ -1,0 +1,21 @@
+api_name,id,english,russian,metric,threshold
+ACH_FIRST_ITEM,first_item,A place for everything,Всему своё место,placements,1
+ACH_HUNDRED,hundred,A hundred small steps,Сто маленьких шагов,placements,100
+ACH_THOUSAND,thousand,A thousand things,Тысяча вещей,placements,1000
+ACH_FIVE_THOUSAND,five_thousand,Shelter keeper,Хранитель убежища,placements,5000
+ACH_SECTION,section,One tidy corner,Уютный уголок,sections,1
+ACH_TEN_SECTIONS,ten_sections,Order spreads,Порядок растёт,sections,10
+ACH_FIFTY_SECTIONS,fifty_sections,Everything aligned,Всё по порядку,sections,50
+ACH_SHELF,shelf,Shelf life,Жизнь на полке,shelves,1
+ACH_ROBOTS,robots,No robot left alone,Ни один робот не одинок,collectibles,48
+ACH_ROOM,room,Welcome home,Добро пожаловать домой,rooms,1
+ACH_FIVE_ROOMS,five_rooms,Room by room,Комната за комнатой,rooms,5
+ACH_DISCOVERY,discovery,Curious hands,Любопытные руки,categories,3
+ACH_PURCHASE,purchase,A little help,Небольшая помощь,purchases,1
+ACH_TEN_PURCHASES,ten_purchases,Well equipped,Всё под рукой,purchases,10
+ACH_CANS,cans,Pantry stocked,Запасы готовы,food,500
+ACH_BOOKS,books,Library order,Порядок в библиотеке,books,100
+ACH_ARCHIVE,archive,The people who lived here,"Люди, которые здесь жили",lore,24
+ACH_CHUTE,chute,Pneumatic rhythm,Пневматический ритм,chute,50
+ACH_CART,cart,A useful journey,Полезная поездка,cart,50
+ACH_SCANNER,scanner,Found it,Нашлось,scanner,10

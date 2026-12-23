@@ -24,7 +24,7 @@ The project root is `/workspace`, with Git remote `https://github.com/StraightLi
 ```text
 res://
   project.godot
-  addons/                   # pinned GUT; GodotSteam in M7
+  addons/                   # pinned GUT, GodotSteam only in staged Steam exports
   assets/
     placeholder/            # generated geometry, labels and palette materials
     third_party/            # untouched purchased/imported source assets
@@ -41,6 +41,7 @@ res://
     core/                   # autoloads, bootstrap, persistence boundaries
     data/                   # typed Resource schemas and validation
     gameplay/               # interaction, carry, slots, piles, progression
+    platform/               # optional Steam client and callback ownership
     rendering/              # quality, restoration, batching, outlines
     tools/                  # @tool import, bake and validation tooling
   shaders/
@@ -66,6 +67,7 @@ Autoload registration order:
 | `GameState` | Session lifecycle and authoritative counters; domain transactions added with their milestones | M0 baseline; gameplay M1; economy M4 |
 | `SaveManager` | Own save-path/slot conventions and honest availability reporting | M0 lifecycle only; actual persistence M6 |
 | `AudioDirector` | Own Music, Ambience, SFX and UI buses, bus gains and routing | M0 baseline; interaction SFX M1; full audio/ducking M6 |
+| `SteamBridge` | Own the optional Steam client, poll callbacks and reconcile earned bunker achievements | M7 |
 
 A bootstrap scene explicitly initializes these services in dependency order, checks results and then enables the application. Avoid cross-autoload work in field initializers. Startup errors are reported with resource paths and actionable reasons; failed data validation prevents gameplay. Tests can inject catalogs and construct isolated state without depending on global singletons.
 
@@ -230,3 +232,10 @@ A purchased camera unlocks a temporary PhotoMode layer inside the paused Progres
 The player scene owns the hand beneath its camera. Rooms instantiate the player without adding a new child below an inherited camera during export. The five editor fixtures share that hierarchy. On room exit the audio director stops pooled feedback and clears the streams.
 
 The [build script](../tools/build_desktop.sh) creates separate unsigned Windows and Linux x86_64 archives from standard Godot templates. It audits each pack in a directory outside the source tree. The Linux executable accepts `-- --verify-bunker` through the normal entry scene, loads the production room without a save slot and checks pickup, model attachment and audio completion. Debug grants and stage previews are absent from the release menu.
+
+
+## Steam client lifecycle
+
+The [optional Steam build](steam/README.md) adds a custom feature and a private staging copy of the pinned GDExtension. The regular project contains no native Steam library or App ID. The Steam autoload stays disabled until an explicitly configured export initializes the client and verifies its app and user identity.
+
+After successful slot attachment, `BunkerSaves` lends the live progression state to `SteamBridge` until the scene exits. The bridge reads earned identifiers from the catalog every two seconds and on exit. It never mutates progression, the snapshot or the save thread. Only the native API boundary in `SteamSession` uses dynamic calls. The single outstanding achievement batch waits for the matching store callback. Failed or unanswered batches remain eligible for retry even when Steam's local cache already reflects the unlock. Account changes end this connection. No platform queue or account identifier is written to disk.
