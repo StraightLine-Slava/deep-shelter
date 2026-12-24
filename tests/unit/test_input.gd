@@ -73,3 +73,28 @@ func test_missing_action_is_reported_with_its_name() -> void:
 	var policy: InputPolicy = InputPolicy.new()
 	policy.required_actions = [&"missing_test_action"]
 	assert_string_contains("\n".join(InputDeviceTracker.validate_actions(policy)), "missing_test_action")
+
+func test_pad_handoff_ignores_releases_drift_and_keyboard_repeat() -> void:
+	var tracker: InputDeviceTracker = InputDeviceTracker.new(POLICY)
+	var button: InputEventJoypadButton = InputEventJoypadButton.new()
+	button.device = 5
+	button.pressed = true
+	assert_true(tracker.observe(button))
+	var stick: InputEventJoypadMotion = InputEventJoypadMotion.new()
+	stick.device = 2
+	stick.axis_value = POLICY.device_switch_threshold - 0.01
+	assert_false(tracker.observe(stick))
+	assert_eq(tracker.active_pad, 5)
+	stick.axis_value = -POLICY.device_switch_threshold
+	assert_false(tracker.observe(stick), "second pad uses the same prompts")
+	assert_eq(tracker.active_pad, 2)
+	button.pressed = false
+	assert_false(tracker.observe(button))
+	var key: InputEventKey = InputEventKey.new()
+	key.pressed = true
+	key.echo = true
+	assert_false(tracker.observe(key))
+	assert_false(tracker.remove_pad(5))
+	assert_true(tracker.remove_pad(2))
+	assert_false(tracker.remove_pad(2))
+	assert_false(tracker.gamepad)

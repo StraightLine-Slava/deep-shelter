@@ -1,0 +1,58 @@
+extends Node
+## Run from the editor build with a disposable profile. All device events are synthetic.
+func _ready() -> void:
+	process_mode = PROCESS_MODE_ALWAYS
+	_run.call_deferred()
+
+func _press(device: int, index: JoyButton) -> void:
+	for down: bool in [true, false]:
+		var button: InputEventJoypadButton = InputEventJoypadButton.new()
+		button.device = device
+		button.button_index = index
+		button.pressed = down
+		get_viewport().push_input(button)
+
+func _frame(label: String) -> void:
+	for frame: int in range(3):
+		await RenderingServer.frame_post_draw
+	var image: Image = get_viewport().get_texture().get_image()
+	assert(image.save_png("res://.artifacts/pad/" + label + ".png") == OK)
+	print("FRAME ", label, " ", image.get_size())
+
+func _run() -> void:
+	if DisplayServer.get_name() == "headless" or not ProjectSettings.globalize_path("user://").begins_with(ProjectSettings.globalize_path("res://.artifacts/pad/profile.")):
+		get_tree().quit(1)
+		return
+	get_tree().root.set_meta("automated_capture", true)
+	var room: BunkerRoom = (load("res://scenes/rooms/bunker.tscn") as PackedScene).instantiate() as BunkerRoom
+	add_child(room)
+	room.player.set_physics_process(false)
+	room.set_physics_process(false)
+	var prefs: UserPreferences = Settings.snapshot()
+	prefs.language = "ru"
+	prefs.quality = "low"
+	prefs.ui_scale = 1.2
+	assert(Settings.apply(prefs).is_empty())
+	for wing: BunkerRoomDef in room.bunker_definition.rooms:
+		if wing.room.id == &"pantry":
+			room.player.position = wing.origin + Vector3(0.6, 0, 2.3)
+			room.player.camera.look_at(wing.origin + Vector3(0, 0.3, 0.7))
+	room._update_room_context()
+	_press(4, JOY_BUTTON_DPAD_UP)
+	Input.joy_connection_changed.emit(2, false)
+	assert(room.player.gamepad and not get_tree().paused)
+	Input.joy_connection_changed.emit(4, false)
+	assert(get_tree().paused and not room.player.gamepad)
+	assert((room.get_node("%Resume") as Button).has_focus())
+	await _frame("pad-lost")
+	Input.joy_connection_changed.emit(6, true)
+	assert(get_tree().paused and not room.player.gamepad)
+	_press(6, JOY_BUTTON_A)
+	assert(room.player.gamepad and not get_tree().paused and room.player.controls_enabled)
+	await _frame("pad-resumed")
+	assert(room.prompt.text.contains("RT"))
+	print("PAD_RESUME_OK lost=4 replacement=6 conserved=", room.model.conserved_count())
+	room.queue_free()
+	for frame: int in range(3):
+		await get_tree().process_frame
+	get_tree().quit()

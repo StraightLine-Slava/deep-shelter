@@ -44,6 +44,8 @@ The project default remains Forward+ with Jolt. Compatibility on the Cloud softw
 | Pause/settings | Esc | Start |
 | Frame-time monitor | F3 | Back |
 
+If your active controller disconnects, the game pauses and keeps your items in hand. Select **Return to the room** with a replacement controller, keyboard or mouse. Reconnecting alone leaves the game paused. Release RT before picking up or placing more items. In photo mode, the camera stops where you left it and the controls reappear.
+
 Carry identical items, aim at the matching labeled section, and hold to place the stack. A ghost marks the next slot. Wrong-category placement preserves the item and flashes amber. The pantry stacks cans in a pyramid, supplies fill front-to-back, and books stand with a leaning end book. In the bunker you start in the airlock. Sort 7,680 supplies into 80 sections across nine rooms. Look for hooks and open crates as well as ordinary shelves. Walk through the vault at the far end of the lower corridor once all required sections are complete. Sweep pickup and mixed carrying become available after purchase. There is no timer or penalty.
 
 ### Saves and settings

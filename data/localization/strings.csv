@@ -60,6 +60,7 @@ GAME_PAD_PROMPT,LS Move · RS Look · RT Pick / place · B Drop · X Inspect · 
 GAME_SECTION_COMPLETE,Section complete!  +%d ★,Секция заполнена!  +%d ★
 GAME_ROOM_COMPLETE,Everything has a place. Room complete!,Всё на своих местах. Комната готова!
 GAME_PAUSED,TAKE YOUR TIME,НИКУДА НЕ СПЕШИТЕ
+GAME_PAD_LOST,CONTROLLER DISCONNECTED,ГЕЙМПАД ОТКЛЮЧЁН
 GAME_RESUME,Return to the room,Вернуться в комнату
 GAME_RETURN,Menu (room progress resets),Меню (сброс прогресса комнаты)
 GAME_FOV,Field of view · 70–110,Поле зрения · 70–110

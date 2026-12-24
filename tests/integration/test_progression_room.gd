@@ -354,3 +354,41 @@ func test_photo_hints_follow_device_and_reassigned_cancel_during_flight() -> voi
 		assert_null(room.photo, "B still returns from the panel to pause")
 	GameplayBindings.apply(original)
 	room.set_paused(false)
+
+func test_disconnect_preserves_clipboard_and_stops_camera_flight_without_closing() -> void:
+	var nav: InputEventJoypadButton = InputEventJoypadButton.new()
+	nav.device = 3
+	nav.button_index = JOY_BUTTON_DPAD_DOWN
+	nav.pressed = true
+	room.open_panel(&"clipboard")
+	room._input(nav)
+	assert_true(room.player.gamepad)
+	var focus: Control = get_viewport().gui_get_focus_owner()
+	Input.joy_connection_changed.emit(3, false)
+	assert_true(get_tree().paused)
+	assert_true(room.panel.visible)
+	assert_false(room.pause_menu.visible)
+	assert_same(get_viewport().gui_get_focus_owner(), focus)
+	assert_false(room.player.gamepad)
+	room.close_panel()
+	_unlock()
+	room.set_paused(true)
+	room.open_photo()
+	var mode: PhotoMode = room.photo
+	assert_not_null(mode)
+	if mode != null:
+		room._input(nav)
+		mode.set_flying(true)
+		var pose: Transform3D = mode.camera.global_transform
+		Input.joy_connection_changed.emit(2, false)
+		assert_true(mode.flying)
+		Input.joy_connection_changed.emit(3, false)
+		assert_false(mode.flying)
+		assert_true(mode.panel.visible)
+		assert_true((mode.controls.get_node("Fly") as Button).has_focus())
+		assert_eq(mode.camera.global_transform, pose)
+		assert_string_contains((mode.controls.get_node("Hint") as Label).text, GameplayBindings.caption(&"interact", false))
+		assert_true(get_tree().paused)
+		assert_same(room.photo, mode)
+		mode.close()
+	room.set_paused(false)

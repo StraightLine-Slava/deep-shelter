@@ -25,6 +25,7 @@ GameState="*res://scripts/core/game_state.gd"
 SaveManager="*res://scripts/core/save_manager.gd"
 AudioDirector="*res://scripts/core/audio_director.gd"
 SteamBridge="*res://scripts/platform/steam_bridge.gd"
+InputDevices="*res://scripts/core/input_devices.gd"
 
 [debug]
 

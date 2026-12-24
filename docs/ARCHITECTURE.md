@@ -68,8 +68,11 @@ Autoload registration order:
 | `SaveManager` | Own save-path/slot conventions and honest availability reporting | M0 lifecycle only; actual persistence M6 |
 | `AudioDirector` | Own Music, Ambience, SFX and UI buses, bus gains and routing | M0 baseline; interaction SFX M1; full audio/ducking M6 |
 | `SteamBridge` | Own the optional Steam client, poll callbacks and reconcile earned bunker achievements | M7 |
+| `InputDevices` | Keep the last input device across scenes and report loss of the active controller | M7 |
 
-A bootstrap scene explicitly initializes these services in dependency order, checks results and then enables the application. Avoid cross-autoload work in field initializers. Startup errors are reported with resource paths and actionable reasons; failed data validation prevents gameplay. Tests can inject catalogs and construct isolated state without depending on global singletons.
+`InputDevices` subscribes to Godot connection changes in `_ready`. The menu, room and binding overlay report input before consuming it. `InputDeviceTracker` uses the thresholds in `input_policy.tres` to filter drift. Switching pads updates the device ID without changing the displayed controls. A disconnect clears that ID before notifying the room. Live play pauses and blocks repeated interaction until release. Open menus retain focus and a flying photo camera returns to its panel. Losing the last connected pad also cancels a pending gamepad binding started with the mouse. Connection alone never selects a device or resumes play.
+
+A bootstrap scene initializes the gameplay services in dependency order, checks results and then enables the application. Avoid cross-autoload work in field initializers. Startup errors are reported with resource paths and actionable reasons; failed data validation prevents gameplay. Tests can inject catalogs and construct isolated state without depending on global singletons.
 
 M0 deliberately exposes no fake save/load or future upgrade methods. An unavailable save capability is explicit, not a method that returns success without writing. An empty gameplay catalog is valid during M0, and separate fixtures exercise valid and invalid catalog loading. M1 requires populated playable content.
 

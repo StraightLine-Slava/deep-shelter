@@ -139,7 +139,7 @@ The [visual follow-up](VISUAL_REVIEW.md) covers the requested lighting, surface 
 
 ## M7 — Ship preparation
 
-Work started after the M6 visual follow-up. Photo mode is playable. Unsigned Windows and Linux x86_64 test builds use the [desktop export workflow](DESKTOP_BUILDS.md). A startup test verifies the existing Deck default and manual quality override. Linux interruption tests cover 36 writer exits and a four-launch bunker restart check. The [Steam target](steam/README.md) adds optional achievements, Rich Presence and manual Steam Cloud backups. Live service validation, including cross-device sync and conflicts, remains open. See [current evidence](M7_REPORT.md).
+Work started after the M6 visual follow-up. Photo mode is playable. Unsigned Windows and Linux x86_64 test builds use the [desktop export workflow](DESKTOP_BUILDS.md). A startup test verifies the existing Deck default and manual quality override. Synthetic controller tests cover input prompts across scenes, disconnects and manual resume. Linux interruption tests cover 36 writer exits and a four-launch bunker restart check. The [Steam target](steam/README.md) adds optional achievements, Rich Presence and manual Steam Cloud backups. Live service validation, including cross-device sync and conflicts, remains open. See [current evidence](M7_REPORT.md).
 
 Integrate version-compatible GodotSteam achievements, cloud saves and rich presence. Add Deck preset detection/override, full photo mode, crash-safe save fault-injection checks, Windows/Linux export presets and build automation. Audit licenses, input glyphs, fonts, optional effects defaults and asset provenance.
 

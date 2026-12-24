@@ -25,7 +25,6 @@ var items: Dictionary[int, PileRecord]:
 var shelves: Dictionary[StringName, ShelfView] = {}
 var _target: Node3D
 var _ghost: MeshInstance3D
-var _tracker: InputDeviceTracker = InputDeviceTracker.new(FoundationBootstrap.INPUT_POLICY)
 var _next_action: float = 0.0
 var _feedback_left: float = 0.0
 var _sweep_id: StringName = &""
@@ -84,6 +83,9 @@ func _ready() -> void:
 	_preferences = Settings.snapshot()
 	_setup_pause()
 	EventBus.settings_changed.connect(_settings_changed)
+	EventBus.input_device_changed.connect(_device_changed)
+	InputDevices.active_pad_lost.connect(_pad_lost)
+	player.gamepad = InputDevices.gamepad
 	initialized = true
 	player.controls_enabled = true
 	if not get_tree().root.has_meta("automated_capture"):
@@ -109,14 +111,35 @@ func _menu_owns(event: InputEvent) -> bool:
 			return true
 	return false
 
+func _device_changed(pad: bool) -> void:
+	player.gamepad = pad
+	prompt.text = _control_prompt()
+	if pad:
+		(%Title as Label).text = "GAME_PAUSED"
+
+func _pad_lost() -> void:
+	if not initialized or not is_inside_tree():
+		return
+	# A held trigger must go neutral before another pickup or placement.
+	_repeat_blocked = true
+	_sweep_id = &""
+	_streak = 0
+	if get_tree().paused:
+		return
+	player.velocity.x = 0.0
+	player.velocity.z = 0.0
+	set_paused(true)
+	(%Title as Label).text = "GAME_PAD_LOST"
+
 func _input(event: InputEvent) -> void:
 	if not initialized or has_node("OptionsOverlay"):
 		return
+	InputDevices.observe(event)
+	_handle_input(event)
+
+func _handle_input(event: InputEvent) -> void:
 	if event.is_pressed() or (event is InputEventMouseMotion and not event.relative.is_zero_approx()) or (event is InputEventJoypadMotion and absf(event.axis_value) >= FoundationBootstrap.INPUT_POLICY.device_switch_threshold):
 		_wake_hud()
-	if _tracker.observe(event):
-		player.gamepad = _tracker.gamepad
-		_refresh_hud()
 	if pause_menu.visible and _menu_owns(event):
 		return
 	if event.is_action_pressed(&"pause") or (pause_menu.visible and event.is_action_pressed(&"ui_cancel")):
@@ -198,7 +221,7 @@ func _update_target(delta: float) -> void:
 		piles.set_hovered(-1)
 		_target = null
 		_ghost.hide()
-		target_text.text = tr("OPTIONS_INSPECT") % GameplayBindings.caption(&"inspect", _tracker.gamepad)
+		target_text.text = tr("OPTIONS_INSPECT") % GameplayBindings.caption(&"inspect", InputDevices.gamepad)
 		return
 	var from: Vector3 = player.camera.global_position
 	var to: Vector3 = from - player.camera.global_basis.z * tuning.reach
@@ -210,7 +233,7 @@ func _update_target(delta: float) -> void:
 			next = collider as Node3D
 		elif collider is Area3D and collider.get_parent() is ShelfView:
 			next = collider.get_parent() as ShelfView
-	if _tracker.gamepad and next == null and not player.inspecting:
+	if InputDevices.gamepad and next == null and not player.inspecting:
 		_assist(delta)
 
 	_target = next
@@ -416,7 +439,7 @@ func _control_prompt() -> String:
 	for action: StringName in [&"interact", &"drop", &"inspect", &"clipboard", &"scanner", &"flashlight", &"pause"]:
 		if action in [&"clipboard", &"scanner", &"flashlight"] and not self is ProgressionRoom:
 			continue
-		parts.append(GameplayBindings.caption(action, _tracker.gamepad) + " " + tr("BIND_" + String(action).to_upper()))
+		parts.append(GameplayBindings.caption(action, InputDevices.gamepad) + " " + tr("BIND_" + String(action).to_upper()))
 	return " · ".join(parts)
 
 func _puff(point: Vector3) -> void:
@@ -455,6 +478,7 @@ func _star() -> void:
 
 func set_paused(paused: bool) -> void:
 	_wake_hud()
+	(%Title as Label).text = "GAME_PAUSED"
 	pause_menu.visible = paused
 	player.controls_enabled = not paused
 	get_tree().paused = paused

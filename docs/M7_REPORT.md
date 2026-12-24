@@ -1,5 +1,31 @@
 # M7 · Ship preparation in progress
 
+## Controller loss and return
+
+The game remembers which controller you used in the menu. Unplugging that controller during play opens pause with **Return to the room** selected. The stack stays in hand. To continue, select the button with a controller, keyboard or mouse. Connecting a controller leaves the game paused. A held trigger must be released before another pickup or placement. Disconnecting an idle controller leaves play uninterrupted.
+
+| Active controller removed | Resumed with a different controller |
+| --- | --- |
+| ![Russian pause message and focused return button](screens/m7/pad-lost.png) | ![Pantry with restored RT and Start prompts](screens/m7/pad-resumed.png) |
+
+The [graphics run](verification/m7/pad/gl.log) used the full bunker, Russian text at 120%, Low and a 1280 × 800 viewport. The camera and room physics were fixed for matching shots. Device 2 disconnected first, then the active device 4. Device 6 connected and sent A through the viewport to resume. The run reported 7,752 items. These events were simulated. Mesa llvmpipe used software OpenGL with the [host workaround](M5_REPORT.md#graphics-host-limitation-and-workaround) and reported the existing unsupported V-Sync warning.
+
+* `./tools/check.sh` passed [144 tests and 8,131 assertions](verification/m7/pad/junit.xml) on Godot 4.7.2. [Device tracking](../tests/unit/test_input.gd) covers drift and handover. [Room and binding tests](../tests/integration/test_pad_recovery.gd) cover the menu transition, inventory, held RT and interrupted rebinding. [Progression tests](../tests/integration/test_progression_room.gd) cover clipboard focus and camera pose when flight stops.
+* The [content run](verification/m7/pad/bunker_content.log) placed 7,680 supplies across 80 sections. All 44 [navigation checkpoints](verification/m7/pad/bunker_navigation.log) and the [access check](verification/m7/pad/bunker_access.log) passed.
+* `./tools/build_desktop.sh` produced [unsigned standalone archives](verification/m7/pad/SHA256SUMS) after the [Linux](verification/m7/pad/Linux-pack.log) and [Windows](verification/m7/pad/Windows-pack.log) pack audits. On unpacked copies, the [desktop smoke and recovery checks](DESKTOP_BUILDS.md#local-desktop-smoke-tests) passed on [Linux](verification/m7/pad/extracted-linux.log) and [Windows under Wine 10](verification/m7/pad/wine-windows.log). Both recovered the held item and preserved the backup. Wine reported its Bluetooth driver failure and window ghosting stub. These checks ran headlessly.
+
+Reproduce the images after the project checks on a Linux graphics display with the pinned editor. The capture requires a disposable profile.
+
+```sh
+mkdir -p .artifacts/pad
+cp docs/verification/m7/pad/capture.gd.txt .artifacts/pad/capture.gd
+cp docs/verification/m7/pad/capture.tscn.txt .artifacts/pad/capture.tscn
+XDG_DATA_HOME="$(mktemp -d "$PWD/.artifacts/pad/profile.XXXXXX")" \
+  godot --path . --rendering-method gl_compatibility --audio-driver Dummy --fixed-fps 60 res://.artifacts/pad/capture.tscn
+```
+
+Physical disconnects, OS device enumeration and gameplay feel still require a controller and Steam Deck. GPU performance, fresh machines, native Windows, live Steam services and a warning-free 30-minute play session remain open.
+
 ## Recovery into a free slot
 
 Open **Steam Cloud backups**, choose the slot containing your backup and select **Play from copy**. When there is an existing local save the confirmation screen now offers separate, unused slots. A primary that fails decoding, a recovery-only file, a test grant or a pending temporary file prevents in-place replacement. A valid cloud backup can still be opened elsewhere. A structurally readable primary also passes full game validation before an in-place restore proceeds. The [transfer guide](steam/README.md#steam-cloud-backups) describes both options.
@@ -33,7 +59,7 @@ The [desktop check](DESKTOP_BUILDS.md#local-desktop-smoke-tests) now confirms th
 
 ### Offline Steam recovery checks
 
-The standalone archives above contain the game at `4a2a04b`. The optional [Steam builder](steam/README.md) now requires Linux recovery to pass before keeping a build. An initial import under concurrent load timed out after 600 seconds. Repeating `python3 tools/build_steam.py .tools/steam/godotsteam-4.24.zip` separately completed without changing the timeout. Both sets of native libraries matched the pinned ZIP byte for byte.
+The earlier [recovery archives](verification/m7/recovery/SHA256SUMS) contain the game at `4a2a04b`. The optional [Steam builder](steam/README.md) now requires Linux recovery to pass before keeping a build. An initial import under concurrent load timed out after 600 seconds. Repeating `python3 tools/build_steam.py .tools/steam/godotsteam-4.24.zip` separately completed without changing the timeout. Both sets of native libraries matched the pinned ZIP byte for byte.
 
 | GodotSteam 4.24 with App ID 0 | Pack | Extension and menu | Pickup and backup recovery |
 | --- | --- | --- | --- |

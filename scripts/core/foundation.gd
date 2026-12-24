@@ -4,7 +4,6 @@ extends Control
 var initialized: bool = false
 var pantry_button: Button
 var _cloud_panel: CloudSlots
-var _tracker: InputDeviceTracker = InputDeviceTracker.new(FoundationBootstrap.INPUT_POLICY)
 
 @onready var input_button: Button = %InputButton
 @onready var diagnostics: VBoxContainer = %Diagnostics
@@ -24,6 +23,7 @@ func _ready() -> void:
 	(%QuitButton as Button).pressed.connect(_quit)
 	(%PlayButton as Button).pressed.connect(_play)
 	if initialized:
+		EventBus.input_device_changed.connect(_refresh_labels.unbind(1))
 		($Exterior as ShelterEntrance)._changed()
 		_refresh_labels()
 	else:
@@ -134,10 +134,13 @@ func toggle_language() -> void:
 func _refresh_labels() -> void:
 	status_label.text = tr("UI_READY")
 	input_button.text = tr("UI_HIDE_INPUT" if diagnostics.visible else "UI_INPUT_CHECK")
-	device_label.text = tr("UI_DEVICE_GAMEPAD" if _tracker.gamepad else "UI_DEVICE_KEYBOARD")
-	prompt_label.text = tr("UI_PROMPT_GAMEPAD" if _tracker.gamepad else "UI_PROMPT_KEYBOARD") % GameplayBindings.caption(&"debug_overlay", _tracker.gamepad)
+	device_label.text = tr("UI_DEVICE_GAMEPAD" if InputDevices.gamepad else "UI_DEVICE_KEYBOARD")
+	prompt_label.text = tr("UI_PROMPT_GAMEPAD" if InputDevices.gamepad else "UI_PROMPT_KEYBOARD") % GameplayBindings.caption(&"debug_overlay", InputDevices.gamepad)
 
 func _input(event: InputEvent) -> void:
+	if not initialized or has_node("OptionsOverlay"):
+		return
+	InputDevices.observe(event)
 	if has_node("SlotPicker") and event.is_action_pressed(&"ui_cancel"):
 		if _cloud_panel != null:
 			_cloud_panel.cancel()
@@ -146,11 +149,6 @@ func _input(event: InputEvent) -> void:
 			pantry_button.grab_focus()
 		get_viewport().set_input_as_handled()
 		return
-	if not initialized or has_node("OptionsOverlay"):
-		return
-	if _tracker.observe(event):
-		EventBus.publish_input_device(_tracker.gamepad)
-		_refresh_labels()
 	if event.is_action_pressed(&"debug_overlay"):
 		monitor.visible = not monitor.visible
 		get_viewport().set_input_as_handled()

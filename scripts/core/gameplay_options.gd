@@ -28,6 +28,7 @@ static func add_launcher(parent: VBoxContainer, index: int, host: Node) -> Butto
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	InputDevices.pad_capture_interrupted.connect(_pad_lost)
 	layer = 50
 	_capture_timer = Timer.new()
 	_capture_timer.one_shot = true
@@ -175,7 +176,13 @@ func _reset() -> void:
 	_apply(candidate)
 	_refresh()
 
+func _pad_lost() -> void:
+	if _listening != null and _listening.get_meta("pad"):
+		_refresh()
+		_hint.text = "GAME_PAD_LOST"
+
 func _input(event: InputEvent) -> void:
+	InputDevices.observe(event)
 	if _listening == null:
 		if event.is_action_pressed(&"ui_cancel"):
 			get_viewport().set_input_as_handled()

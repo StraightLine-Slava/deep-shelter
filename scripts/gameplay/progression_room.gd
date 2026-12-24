@@ -92,7 +92,7 @@ func open_photo() -> void:
 	_ghost.hide()
 	piles.set_hovered(-1)
 	_show_scan_marks(false)
-	photo.open(player.camera, _preferences, _tracker.gamepad)
+	photo.open(player.camera, _preferences, InputDevices.gamepad)
 
 func _show_scan_marks(enabled: bool) -> void:
 	for id: int in _scanned_ids:
@@ -111,12 +111,19 @@ func _leave_photo() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	_photo_button.grab_focus()
 
-func _input(event: InputEvent) -> void:
+func _device_changed(pad: bool) -> void:
+	super._device_changed(pad)
 	if photo != null:
-		if _tracker.observe(event):
-			player.gamepad = _tracker.gamepad
-			photo.refresh_hint(_tracker.gamepad)
-			prompt.text = _control_prompt()
+		photo.refresh_hint(pad)
+
+func _pad_lost() -> void:
+	super._pad_lost()
+	# Leave composition and exposure intact. A pending shutter owns panel visibility.
+	if photo != null and photo.flying and not photo.busy:
+		photo.set_flying(false)
+
+func _handle_input(event: InputEvent) -> void:
+	if photo != null:
 		if not photo.flying and _menu_owns(event):
 			return
 		photo.handle(event)
@@ -137,7 +144,7 @@ func _input(event: InputEvent) -> void:
 			activate_scanner()
 		if event.is_action_pressed(&"flashlight") and props != null:
 			props.flashlight.visible = not props.flashlight.visible
-	super._input(event)
+	super._handle_input(event)
 
 func _physics_process(delta: float) -> void:
 	if panel != null and panel.visible:
@@ -168,7 +175,7 @@ func _update_target(delta: float) -> void:
 	if not hit.is_empty() and (hit.collider as Node).has_meta("progression_action"):
 		_utility_target = StringName((hit.collider as Node).get_meta("progression_action"))
 		_target = null
-		target_text.text = tr("USE_" + String(_utility_target).to_upper()).get_slice(" · ", 0) + " · " + GameplayBindings.caption(&"interact", _tracker.gamepad)
+		target_text.text = tr("USE_" + String(_utility_target).to_upper()).get_slice(" · ", 0) + " · " + GameplayBindings.caption(&"interact", InputDevices.gamepad)
 	elif _target == null and progression.level(&"label") > 0:
 		var to: Vector3 = from - player.camera.global_basis.z * progression.effect(&"label").amount
 		if piles.prepare_ray(from, to):
