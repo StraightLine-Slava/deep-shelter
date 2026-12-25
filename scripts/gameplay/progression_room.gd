@@ -14,6 +14,7 @@ var _hidden_guides: Array[MeshInstance3D] = []
 var _scanned_ids: Array[int] = []
 var _base_player: PlayerTuning
 var _utility_target: StringName = &""
+var _distant_item: ItemDef
 var chute_storage_id: StringName = &"chute"
 var _chute_elapsed: float = 0.0
 var _chute_flight: bool = false
@@ -165,8 +166,9 @@ func _physics_process(delta: float) -> void:
 		advance_chute()
 	_update_compass()
 
-func _update_target(delta: float) -> void:
-	super._update_target(delta)
+func _resolve_target(delta: float) -> void:
+	super._resolve_target(delta)
+	_distant_item = null
 	_utility_target = &""
 	if props == null or player.inspecting:
 		return
@@ -175,14 +177,22 @@ func _update_target(delta: float) -> void:
 	if not hit.is_empty() and (hit.collider as Node).has_meta("progression_action"):
 		_utility_target = StringName((hit.collider as Node).get_meta("progression_action"))
 		_target = null
-		target_text.text = tr("USE_" + String(_utility_target).to_upper()).get_slice(" · ", 0) + " · " + GameplayBindings.caption(&"interact", InputDevices.gamepad)
+		_ghost.hide()
 	elif _target == null and progression.level(&"label") > 0:
 		var to: Vector3 = from - player.camera.global_basis.z * progression.effect(&"label").amount
 		if piles.prepare_ray(from, to):
 			var distant: Dictionary = _ray(from, to)
 			var item: PileRecord = piles.record_for(distant.get("collider"))
 			if item != null:
-				target_text.text = "%s %s · %s" % [item.definition.category.symbol(), tr(item.definition.display_name_key), tr(item.definition.category.name_key)]
+				_distant_item = item.definition
+
+func _describe_target() -> void:
+	if not _utility_target.is_empty():
+		target_text.text = tr("USE_" + String(_utility_target).to_upper()).get_slice(" · ", 0) + " · " + GameplayBindings.caption(&"interact", InputDevices.gamepad)
+	elif _distant_item != null:
+		target_text.text = "%s %s · %s" % [_distant_item.category.symbol(), tr(_distant_item.display_name_key), tr(_distant_item.category.name_key)]
+	else:
+		super._describe_target()
 
 func interact() -> void:
 	if not _utility_target.is_empty():
@@ -454,16 +464,20 @@ func _refresh_hud() -> void:
 	super._refresh_hud()
 	if progression != null:
 		GameState.session.stars = progression.stars
+	if props != null:
+		props.cart_label.text = tr("CART_STATUS") % model.storage[&"cart"].ids.size()
+		props.chute_label.text = tr("CHUTE_STATUS") % model.storage[chute_storage_id].ids.size()
+		props.update_cargo(model, chute_storage_id)
+
+func _refresh_labels() -> void:
+	super._refresh_labels()
+	if progression != null:
 		counter.text = tr("GAME_COUNTER") % [model.placed_count, model.instances.size(), model.completed_sections, model.sections.size(), progression.stars]
 		var types: Dictionary[StringName, bool] = {}
 		for id: int in model.inventory:
 			types[model.instances[id]] = true
 		if types.size() > 1:
 			carry_text.text = tr("MIXED_STATUS") % [model.inventory.size(), model.carry_capacity, types.size()]
-	if props != null:
-		props.cart_label.text = tr("CART_STATUS") % model.storage[&"cart"].ids.size()
-		props.chute_label.text = tr("CHUTE_STATUS") % model.storage[chute_storage_id].ids.size()
-		props.update_cargo(model, chute_storage_id)
 
 func _configure_progression() -> bool:
 	progression = ProgressionState.new(progression_tuning.catalog)

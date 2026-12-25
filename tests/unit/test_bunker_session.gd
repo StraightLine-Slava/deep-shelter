@@ -94,3 +94,17 @@ func test_archive_does_not_consume_carried_required_items_and_storage_cannot_mis
 	assert_true(bunker.model.place_stored(&"chute", &"shelf_0", 0).succeeded())
 	assert_true(bunker.record_placement(&"shelf_0", 0))
 	assert_eq(bunker.model.conserved_count(), 6)
+
+func test_mixed_preview_selects_the_item_from_the_shelfs_room() -> void:
+	var bunker: BunkerSession = _fixture()
+	var model: BunkerOrganizingSession = bunker.model
+	model.mixed_carry = true
+	assert_true(model.pickup(0).succeeded())
+	assert_null(model.preview(&"shelf_1"))
+	assert_true(model.pickup(2).succeeded())
+	assert_not_null(model.preview(&"shelf_1"))
+	assert_eq(model.next_for_section(&"shelf_1"), 2)
+	assert_eq(model.inventory, [0, 2])
+	assert_eq(model.place_next(&"shelf_1").instance_id, 2)
+	assert_eq(model.inventory, [0])
+	assert_eq(model.conserved_count(), 6)

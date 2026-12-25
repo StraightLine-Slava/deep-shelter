@@ -33,16 +33,19 @@ func register_section(definition: ShelfSectionDef) -> bool:
 	sections[definition.id] = state
 	return true
 
+func pickup_error(instance_id: int) -> StringName:
+	if not world.has(instance_id):
+		return &"ITEM_UNAVAILABLE"
+	var item: ItemDef = definitions[instances[instance_id]]
+	if inventory.size() >= carry_capacity or carried_type_count(item.id) >= item.max_stack:
+		return &"HANDS_FULL"
+	if not mixed_carry and not inventory.is_empty() and instances[inventory[0]] != item.id:
+		return &"IDENTICAL_ONLY"
+	return &""
+
 func pickup(instance_id: int) -> InteractionResult:
 	var result: InteractionResult = InteractionResult.new()
-	if not world.has(instance_id):
-		result.error = &"ITEM_UNAVAILABLE"
-		return result
-	var item: ItemDef = definitions[instances[instance_id]]
-	if inventory.size() >= carry_capacity or _carried_type_count(item.id) >= item.max_stack:
-		result.error = &"HANDS_FULL"
-	elif not mixed_carry and not inventory.is_empty() and instances[inventory[0]] != item.id:
-		result.error = &"IDENTICAL_ONLY"
+	result.error = pickup_error(instance_id)
 	if not result.succeeded():
 		return result
 	world.erase(instance_id)
@@ -147,7 +150,7 @@ func retrieve_storage(id: StringName) -> int:
 		var item: ItemDef = definitions[instances[instance_id]]
 		if inventory.size() >= carry_capacity:
 			break
-		if _carried_type_count(item.id) >= item.max_stack:
+		if carried_type_count(item.id) >= item.max_stack:
 			continue
 		if not mixed_carry and not inventory.is_empty() and instances[inventory[0]] != item.id:
 			continue
@@ -168,7 +171,7 @@ func place_stored(id: StringName, section: StringName, instance_id: int) -> Inte
 		storage[id].ids.erase(instance_id)
 	return result
 
-func _carried_type_count(item_id: StringName) -> int:
+func carried_type_count(item_id: StringName) -> int:
 	var count: int = 0
 	for instance_id: int in inventory:
 		if instances[instance_id] == item_id:
@@ -180,6 +183,9 @@ func next_for_section(section_id: StringName) -> int:
 		return -1
 	if mixed_carry:
 		for id: int in inventory:
-			if sections[section_id].definition.accepts(definitions[instances[id]]):
+			if _matches_section(section_id, id):
 				return id
 	return inventory[0]
+
+func _matches_section(section_id: StringName, id: int) -> bool:
+	return sections[section_id].definition.accepts(definitions[instances[id]])

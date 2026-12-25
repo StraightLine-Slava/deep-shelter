@@ -48,6 +48,12 @@ If your active controller disconnects, the game pauses and keeps your items in h
 
 Carry identical items, aim at the matching labeled section, and hold to place the stack. A ghost marks the next slot. Wrong-category placement preserves the item and flashes amber. The pantry stacks cans in a pyramid, supplies fill front-to-back, and books stand with a leaning end book. In the bunker you start in the airlock. Sort 7,680 supplies into 80 sections across nine rooms. Look for hooks and open crates as well as ordinary shelves. Walk through the vault at the far end of the lower corridor once all required sections are complete. Sweep pickup and mixed carrying become available after purchase. There is no timer or penalty.
 
+### Reading the bunker HUD
+
+The upper left tracks supplies placed in the current room. The upper right tracks bunker totals and available stars. Look at a supply to see its icon and the button to pick it up. A green ring means the action is available. An amber ring comes with a reason, such as full hands or a shelf that cannot take what you are carrying.
+
+While carrying supplies, check the lower left for the first item's destination room and category. When carrying a mixed stack, aim at a shelf to see which item will go there next. The scanner shortcut appears after purchase and counts down until you can scan again. [See the example in the pantry](docs/M7_REPORT.md#sorting-in-the-bunker).
+
 ### Saves and settings
 
 **Start through the main menu to save progress.** Choose one of three slots. Empty slots start a new game and existing ones continue from disk. Automatic saves run every two minutes of play, when a room is completed, when returning to the menu and on graceful window close. A failed write leaves the game open. For recovery and file locations see the [M6 report](docs/M6_REPORT.md). Training and direct scene runs with F6 are separate unsaved sessions.

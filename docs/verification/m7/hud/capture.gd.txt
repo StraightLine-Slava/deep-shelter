@@ -1,0 +1,104 @@
+extends Node
+## Editor-only HUD replay. Disposable profile and synthetic pad events.
+var room: BunkerRoom
+var graphics: bool
+
+func _ready() -> void:
+	process_mode = PROCESS_MODE_ALWAYS
+	_run.call_deferred()
+
+func _frame(label: String) -> void:
+	for frame: int in range(4):
+		await get_tree().process_frame
+	if graphics:
+		await RenderingServer.frame_post_draw
+		var image: Image = get_viewport().get_texture().get_image()
+		assert(image.save_png("res://.artifacts/hud/" + label + ".png") == OK)
+	print("FRAME ", label, " ", room.target_text.text, " | ", room.overlay._detail.text, " | ", room.overlay._verb.text, " | ", room.overlay._room_count.text)
+	print("STARS ", room.counter.text, " ", room.counter.get_global_rect(), " KEY ", room.prompt.text, " ", room.prompt.get_theme_color("font_color"))
+	assert(room.counter.get_global_rect().end.x <= 1280)
+	assert(room.prompt.get_theme_color("font_color").get_luminance() < 0.15)
+
+func _aim(feet: Vector3, target: Vector3) -> void:
+	room.player.position = feet
+	room.piles.focus = feet
+	room.player.camera.look_at(target)
+	room._update_room_context()
+	room._update_target(0.0)
+
+func _run() -> void:
+	if not ProjectSettings.globalize_path("user://").begins_with(ProjectSettings.globalize_path("res://.artifacts/hud/profile.")):
+		get_tree().quit(1)
+		return
+	graphics = DisplayServer.get_name() != "headless"
+	get_tree().root.set_meta("automated_capture", true)
+	room = (load("res://scenes/rooms/bunker.tscn") as PackedScene).instantiate() as BunkerRoom
+	add_child(room)
+	room.player.set_physics_process(false)
+	room.set_physics_process(false)
+	var prefs: UserPreferences = Settings.snapshot()
+	prefs.language = "ru"
+	prefs.quality = "low"
+	prefs.ui_scale = 1.2
+	assert(Settings.apply(prefs).is_empty())
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	var pantry: Vector3 = room.bunker.room_defs[&"pantry"].origin
+	var feet: Vector3 = pantry + Vector3(0.6, 0, 2.3)
+	_aim(feet, pantry + Vector3(0, 0.3, 0.7))
+	for id: int in room.bunker.rooms[&"pantry"].instances:
+		var point: Vector3 = room.items[id].global_position
+		if point.distance_to(pantry + Vector3(0, 0.3, 0.8)) < 0.65:
+			_aim(feet, point)
+			await get_tree().physics_frame
+			await get_tree().physics_frame
+			room._update_target(0.0)
+			if room.piles.record_for(room._target) != null:
+				print("TAKE ", id)
+				break
+	await _frame("take-ru")
+	assert(room.piles.record_for(room._target) != null)
+	room.interact()
+	for tween: Tween in get_tree().get_processed_tweens():
+		tween.custom_step(1.0)
+	assert(room.model.inventory.size() == 1)
+	for id: int in room.bunker.rooms[&"pantry"].instances:
+		if not room.items.has(id) or room.model.instances[id] == room.model.instances[room.model.inventory[0]]:
+			continue
+		var point: Vector3 = room.items[id].global_position
+		if point.distance_to(pantry + Vector3(0, 0.3, 0.8)) < 0.7:
+			_aim(feet, point)
+			await get_tree().physics_frame
+			await get_tree().physics_frame
+			room._update_target(0.0)
+			if room.overlay._aim == BunkerHud.Aim.BLOCKED:
+				break
+	await _frame("blocked-ru")
+	assert(room.overlay._aim == BunkerHud.Aim.BLOCKED)
+	var button: InputEventJoypadButton = InputEventJoypadButton.new()
+	button.device = 4
+	button.button_index = JOY_BUTTON_DPAD_UP
+	button.pressed = true
+	room._input(button)
+	var shelf: ShelfView = room.shelves[&"pantry_b_food_00"]
+	_aim(pantry + Vector3(-1.95, 0, -4.6), shelf.target_point())
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	room._update_target(0.0)
+	await _frame("place-ru")
+	assert(room._target == shelf and room._ghost.visible and room.prompt.text == "RT")
+	room.interact()
+	assert(room.model.placed_count == 1)
+	for tween: Tween in get_tree().get_processed_tweens():
+		tween.custom_step(1.0)
+	prefs.language = "en"
+	prefs.ui_scale = 1.0
+	assert(Settings.apply(prefs).is_empty())
+	room._update_target(0.0)
+	await _frame("placed-en")
+	assert(room.model.conserved_count() == 7752)
+	print("HUD_OK placed=", room.model.placed_count, " conserved=", room.model.conserved_count())
+	room.queue_free()
+	for frame: int in range(3):
+		await get_tree().process_frame
+	get_tree().quit()

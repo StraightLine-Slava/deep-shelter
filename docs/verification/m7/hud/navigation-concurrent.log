@@ -1,0 +1,49 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+WALK spawn-aisle error=0.08000507950783
+WALK first-pile error=0.07485416531563
+WALK airlock-aisle error=0.06021850928664
+WALK airlock-exit error=0.07319030165672
+WALK upper-landing error=0.0894922465086
+WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
+     at: CreateJob (modules/jolt_physics/spaces/jolt_job_system.cpp:123)
+WALK stairs-down error=0.08519897609949
+WALK lower-west error=0.07500023394823
+WALK armory-junction error=0.08555030077696
+WALK armory-door error=0.08191791176796
+WALK armory-return error=0.07862291485071
+WALK pantry-junction error=0.07869569957256
+WALK pantry-door error=0.07574772834778
+WALK pantry-return error=0.0847479403019
+WALK lower-cross-west error=0.07813008874655
+WALK lower-cross-east error=0.07933306694031
+WALK cold-junction error=0.07414131611586
+WALK cold-door error=0.07928212732077
+WALK cold-return error=0.08097688853741
+WALK generator-junction error=0.07806198298931
+WALK generator-door error=0.07553689181805
+WALK generator-return error=0.08472362905741
+WALK vault-approach error=0.08482155203819
+WALK stair-foot error=0.07353542745113
+WALK stairs-up error=0.05349837616086
+WALK upper-east error=0.07619235664606
+WALK library-junction error=0.07047870010138
+WALK library-door error=0.07998386770487
+WALK library-return error=0.08010493218899
+WALK living-junction error=0.07759279757738
+WALK living-door error=0.07534866034985
+WALK living-return error=0.08477459847927
+WALK upper-cross-east error=0.07495748251677
+WALK upper-cross-west error=0.08513087779284
+WALK infirmary-junction error=0.07118361443281
+WALK infirmary-door error=0.08534478396177
+WALK infirmary-return error=0.0746101140976
+WALK workshop-junction error=0.07744564116001
+WALK workshop-door error=0.07530956715345
+WALK workshop-return error=0.08471785485744
+WALK airlock-junction error=0.0771646797657
+WALK airlock-spine error=0.07783487439156
+WALK airlock-door error=0.08322708308697
+WALK cart-stairs-up error=0.07648432999849
+WALK cart-stairs-down error=0.0774011015892
+BUNKER_NAVIGATION_OK checkpoints=44

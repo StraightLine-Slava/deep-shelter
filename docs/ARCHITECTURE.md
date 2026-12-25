@@ -224,6 +224,12 @@ The supply style table maps stable IDs to original geometry recipes and package 
 
 Each production room receives batched fittings, a procedural surface finish and localized practical lights at runtime. Restoration profiles supply their colors and energies. The structural lightmap remains the ambient base. PileContacts groups soft floor shadows by room for the original pile records. It derives the display transform from the saved pose and mesh bounds. Settling and save restoration share the same movement path. Removing a record also removes its contact. Loose rigid bodies and shelves use their existing drawing paths. See the [visual comparison](VISUAL_REVIEW.md).
 
+### Bunker interaction display
+
+`TrainingRoom._update_target` resolves the ray, shelf preview and optional long-range label before asking the room to describe the result. The production room attaches `BunkerHud` to the shared layout at runtime. It reuses the generated labels and icon so the scene generator and the earlier room fixtures stay independent of this presentation. The gameplay display follows the idle fade and hides during pause. Menus and save notices have their own visibility.
+
+The display reads the current session on refresh, including after a save replaces the model. Room totals exclude optional finds. Ordinary pickups share the read-only `pickup_error` check with the transaction. Optional finds go directly to the archive and never require free hands. For mixed loads, `next_for_section` checks both the accepted item category and the destination room. The shelf prompt uses the existing ghost and selects the same item as placement, without a second layout calculation.
+
 ## M6 and M7 session boundaries
 
 The three menu slots use validated snapshots of the production bunker. Worker writes, recovery, migration, settings and their limitations are detailed in [M6](M6_REPORT.md). The first startup derives the graphics default from the Steam Deck environment flag or Valve DMI identity. The settings file then overrides that default.

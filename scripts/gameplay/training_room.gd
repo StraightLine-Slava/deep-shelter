@@ -217,11 +217,14 @@ func _ray(from: Vector3, to: Vector3, mask: int = 11) -> Dictionary:
 	return get_world_3d().direct_space_state.intersect_ray(query)
 
 func _update_target(delta: float) -> void:
+	_resolve_target(delta)
+	_describe_target()
+
+func _resolve_target(delta: float) -> void:
 	if player.inspecting:
 		piles.set_hovered(-1)
 		_target = null
 		_ghost.hide()
-		target_text.text = tr("OPTIONS_INSPECT") % GameplayBindings.caption(&"inspect", InputDevices.gamepad)
 		return
 	var from: Vector3 = player.camera.global_position
 	var to: Vector3 = from - player.camera.global_basis.z * tuning.reach
@@ -240,11 +243,8 @@ func _update_target(delta: float) -> void:
 	_ghost.hide()
 	var item: PileRecord = piles.record_for(_target)
 	piles.set_hovered(item.instance_id if item != null else -1)
-	if item != null:
-		target_text.text = "%s %s · %s" % [item.definition.category.symbol(), tr(item.definition.display_name_key), tr(item.definition.category.name_key)]
-	elif _target is ShelfView:
+	if _target is ShelfView:
 		var shelf: ShelfView = _target as ShelfView
-		target_text.text = tr(shelf.definition.accepted_category.name_key)
 		var slot: SlotPlacement = model.preview(shelf.definition.id)
 		if slot != null:
 			if _ghost_item != slot.item_id:
@@ -254,6 +254,15 @@ func _update_target(delta: float) -> void:
 				_ghost_item = slot.item_id
 			_ghost.global_transform = shelf.global_transform * slot.transform
 			_ghost.show()
+
+func _describe_target() -> void:
+	var item: PileRecord = piles.record_for(_target)
+	if player.inspecting:
+		target_text.text = tr("OPTIONS_INSPECT") % GameplayBindings.caption(&"inspect", InputDevices.gamepad)
+	elif item != null:
+		target_text.text = "%s %s · %s" % [item.definition.category.symbol(), tr(item.definition.display_name_key), tr(item.definition.category.name_key)]
+	elif _target is ShelfView:
+		target_text.text = tr((_target as ShelfView).definition.accepted_category.name_key)
 	else:
 		target_text.text = _idle_hint()
 
@@ -427,12 +436,15 @@ func _message(key: String, amount: int = -1) -> void:
 	feedback.show()
 
 func _refresh_hud() -> void:
-	counter.text = tr("GAME_COUNTER") % [model.placed_count, model.instances.size(), model.completed_sections, model.sections.size(), model.completed_sections * tuning.section_star_reward]
-	carry_text.text = tr("GAME_EMPTY") if model.inventory.is_empty() else "%s × %d / %d" % [tr(model.definitions[model.instances[model.inventory[0]]].display_name_key), model.inventory.size(), model.carry_capacity]
+	_refresh_labels()
 	prompt.text = _control_prompt()
 	(%CarryIcon as TextureRect).texture = null if model.inventory.is_empty() else model.definitions[model.instances[model.inventory[0]]].icon
 	if model.placed_count == model.instances.size():
 		_message("GAME_ROOM_COMPLETE")
+
+func _refresh_labels() -> void:
+	counter.text = tr("GAME_COUNTER") % [model.placed_count, model.instances.size(), model.completed_sections, model.sections.size(), model.completed_sections * tuning.section_star_reward]
+	carry_text.text = tr("GAME_EMPTY") if model.inventory.is_empty() else "%s × %d / %d" % [tr(model.definitions[model.instances[model.inventory[0]]].display_name_key), model.inventory.size(), model.carry_capacity]
 
 func _control_prompt() -> String:
 	var parts: PackedStringArray = []
@@ -473,7 +485,7 @@ func _star() -> void:
 	hud.add_child(star)
 	star.position = hud.size * 0.5
 	var tween: Tween = star.create_tween()
-	tween.tween_property(star, "position", counter.position, tuning.feedback_seconds * 0.6).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tween.tween_property(star, "position", counter.global_position - hud.global_position, tuning.feedback_seconds * 0.6).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	tween.tween_callback(star.queue_free)
 
 func set_paused(paused: bool) -> void:
@@ -525,6 +537,12 @@ func _settings_changed() -> void:
 		_refresh_hud()
 
 func _apply_readability() -> void:
+	_style_hud()
+	for shelf: ShelfView in shelves.values():
+		shelf.high_contrast = _preferences.high_contrast
+		shelf.set_count(model.sections[shelf.definition.id].layout.occupied_cells)
+
+func _style_hud() -> void:
 	for label: Label in [target_text, prompt, carry_text, counter, feedback]:
 		var base: int = 13 if label == prompt else (18 if label == target_text else 16)
 		label.add_theme_font_size_override("font_size", roundi(float(base) * _preferences.ui_scale))
@@ -537,9 +555,6 @@ func _apply_readability() -> void:
 			label.add_theme_color_override("font_color", Color(1.0, 0.8, 0.43))
 	prompt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	prompt.offset_top = -62
-	for shelf: ShelfView in shelves.values():
-		shelf.high_contrast = _preferences.high_contrast
-		shelf.set_count(model.sections[shelf.definition.id].layout.occupied_cells)
 
 func _return_to_menu() -> void:
 	get_tree().paused = false

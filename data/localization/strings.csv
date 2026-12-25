@@ -54,6 +54,21 @@ ITEM_JOURNAL,JOURNAL,ДНЕВНИК
 ROOM_TRAINING,SORTING ROOM / 01,КОМНАТА ПОРЯДКА / 01
 GAME_COUNTER,%d / %d ITEMS   %d / %d SECTIONS   ★ %d,%d / %d ПРЕДМЕТОВ   %d / %d СЕКЦИЙ   ★ %d
 GAME_EMPTY,Hands free,Руки свободны
+HUD_TAKE,Pick up,Взять
+HUD_FIND,Collect,Забрать
+HUD_ROBOT,Tin robot collection,Коллекция роботов
+HUD_ARCHIVE,Shelter archive,Архив убежища
+HUD_PLACE,Place,Положить
+HUD_USE,Use,Открыть
+HUD_NEAR,Move closer,Подойдите ближе
+HUD_OTHER,Try another section,Нужна другая секция
+HUD_FULL,Hands full,Руки заняты
+HUD_COMPLETE,Section full,Секция заполнена
+HUD_SECONDS,%d s,%d с
+HUD_ITEMS,%d / %d items,%d / %d предм.
+HUD_SECTIONS,%d / %d sections,%d / %d секц.
+HUD_HINT,Aim at a loose item to pick it up,Наведите на предмет и подберите его
+HUD_DESTINATION,%s · %s,%s · %s
 GAME_AIM_HINT,Find an item. Give it a home.,Найдите предмет и его место на полке.
 GAME_KEY_PROMPT,WASD Move · LMB Pick / place (hold) · Q Drop · F Inspect · Shift Sprint · C Crouch · Space Jump · Esc Pause,WASD Ходьба · ЛКМ Взять / поставить · Q Бросить · F Осмотр · Shift Бег · C Присесть · Пробел Прыжок · Esc Пауза
 GAME_PAD_PROMPT,LS Move · RS Look · RT Pick / place · B Drop · X Inspect · L3 Sprint · R3 Crouch · A Jump · Start Pause,LS Ходьба · RS Обзор · RT Взять / поставить · B Бросить · X Осмотр · L3 Бег · R3 Присесть · A Прыжок · Start Пауза

@@ -4,6 +4,9 @@ extends OrganizingSession
 var item_rooms: Dictionary[int, StringName] = {}
 var section_rooms: Dictionary[StringName, StringName] = {}
 
+func _matches_section(section_id: StringName, id: int) -> bool:
+	return item_rooms.has(id) and item_rooms[id] == section_rooms.get(section_id, &"") and super._matches_section(section_id, id)
+
 func _place_id(source: Array[int], section_id: StringName) -> InteractionResult:
 	if source.is_empty() or not item_rooms.has(source[0]) or not section_rooms.has(section_id) or item_rooms[source[0]] != section_rooms[section_id]:
 		var rejected: InteractionResult = InteractionResult.new()

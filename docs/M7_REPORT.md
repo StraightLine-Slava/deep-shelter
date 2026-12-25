@@ -1,5 +1,37 @@
 # M7 · Ship preparation in progress
 
+## Sorting in the bunker
+
+Look at a supply to see the item, its category and the current pickup binding. The lower left shows what you are carrying and where the first item belongs. When a shelf can take something from a mixed stack, the prompt names the item that will actually go on that shelf. The upper left tracks the current room. The upper right tracks bunker totals and available stars. The scanner shortcut appears after purchase and shows the cooldown in seconds.
+
+| Pickup and placement in the pantry | Feedback |
+| --- | --- |
+| ![Garden peas and the left mouse button](screens/m7/hud-take-ru.png) | ![The stack contains peas, so the player cannot take jam yet](screens/m7/hud-blocked-ru.png) |
+| ![Shelf preview with the controller binding and destination](screens/m7/hud-place-ru.png) | ![One item in the section, room and bunker](screens/m7/hud-placed-en.png) |
+
+The first capture exposed a low-contrast pickup binding and a missing star count after pickup. Separate HUD formatting for the bunker fixed both. The [repeat](verification/m7/hud/gl.log) used the Low preset at 1280 × 800 with Russian text at the maximum menu setting of 120% and English text at 100%. The [headless replay](verification/m7/hud/replay.log) checked the same actions and stayed within the screen bounds for the star count. The script positions the camera, waits for physics to bind the pile colliders, aims at a real supply and uses the room's interaction path. A synthetic D-pad press switches the prompts. The driver was software OpenGL with the [Mesa workaround](M5_REPORT.md#graphics-host-limitation-and-workaround) and the existing unsupported V-Sync warning.
+
+* `./tools/check.sh` ran [148 tests and 8,304 assertions](verification/m7/hud/junit.xml) with Godot 4.7.2 and GUT 9.7.1. The new [HUD tests](../tests/integration/test_bunker_hud.gd) cover blocked pickup, full hands, optional finds, distant labels, mixed loads, remapping, high contrast, scanner cooldown and pause. A [two-room fixture](../tests/unit/test_bunker_session.gd) also checks that a matching category from the wrong room cannot hide a valid item later in the stack.
+* The [scripted production run](verification/m7/hud/playthrough.log) placed 7,680 supplies in 80 sections, reached daylight before optional finds and finished with all 48 robots, 24 records and 7,752 items accounted for. It invokes the room's pickup and placement methods directly, advances tweens and walks through the exit using movement input.
+* The first full check overlapped the desktop export. It stopped after the [navigation log](verification/m7/hud/navigation-concurrent.log) recorded a Jolt job limit warning between the upper landing and the lower floor. All 44 waypoints were reached. A [similar warning](M5_REPORT.md#graphics-host-limitation-and-workaround) occurred in M5. The cause remains unconfirmed. Repeating the entire suite separately passed without warnings, including the [content audit](verification/m7/hud/bunker_content.log), [44 waypoints](verification/m7/hud/bunker_navigation.log) and [access to every item, shelf and reader](verification/m7/hud/bunker_access.log).
+* `./tools/build_desktop.sh` produced the [unsigned archives](verification/m7/hud/SHA256SUMS) and audited both packs ([Linux](verification/m7/hud/Linux-pack.log), [Windows](verification/m7/hud/Windows-pack.log)). Extracted copies passed [startup, pickup and backup recovery](DESKTOP_BUILDS.md#local-desktop-smoke-tests) on [Linux](verification/m7/hud/extracted-linux.log) and [Windows under Wine 10](verification/m7/hud/wine-windows.log). Wine reported its Bluetooth driver failure and window ghosting stub. Both headless runs recovered the held item and preserved the backup.
+
+Reproduce on Linux after running the project checks. The last command requires a display.
+
+```sh
+mkdir -p .artifacts/hud
+cp docs/verification/m7/hud/capture.gd.txt .artifacts/hud/capture.gd
+cp docs/verification/m7/hud/capture.tscn.txt .artifacts/hud/capture.tscn
+XDG_DATA_HOME="$(mktemp -d "$PWD/.artifacts/hud/profile.XXXXXX")" \
+  godot --headless --path . --fixed-fps 60 res://tools/verify_bunker_playthrough.tscn
+XDG_DATA_HOME="$(mktemp -d "$PWD/.artifacts/hud/profile.XXXXXX")" \
+  godot --headless --path . --fixed-fps 60 res://.artifacts/hud/capture.tscn
+XDG_DATA_HOME="$(mktemp -d "$PWD/.artifacts/hud/profile.XXXXXX")" \
+  godot --path . --rendering-method gl_compatibility --audio-driver Dummy --fixed-fps 60 res://.artifacts/hud/capture.tscn
+```
+
+The controller and camera images below record earlier builds. Manual play, handheld legibility, native Windows and [other acceptance checks](#outstanding-acceptance) remain open.
+
 ## Controller loss and return
 
 The game remembers which controller you used in the menu. Unplugging that controller during play opens pause with **Return to the room** selected. The stack stays in hand. To continue, select the button with a controller, keyboard or mouse. Connecting a controller leaves the game paused. A held trigger must be released before another pickup or placement. Disconnecting an idle controller leaves play uninterrupted.

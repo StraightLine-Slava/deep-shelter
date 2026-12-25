@@ -3,6 +3,7 @@ extends ProgressionRoom
 
 @export var bunker_definition: BunkerDef
 var bunker: BunkerSession
+var overlay: BunkerHud
 var saves: BunkerSaves
 var atmospheres: Dictionary[StringName, RoomAtmosphere] = {}
 var current_room: StringName = &""
@@ -133,6 +134,10 @@ func _ready() -> void:
 	_ending.add_theme_color_override("font_outline_color", Color(0.05, 0.11, 0.1, 0.95))
 	$HUD.add_child(_ending)
 	_ending.hide()
+	overlay = BunkerHud.new()
+	hud.add_child(overlay)
+	hud.move_child(overlay, 0)
+	overlay.configure(self)
 	_update_room_context()
 	_refresh_hud()
 
@@ -243,6 +248,7 @@ func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
 	if not initialized or bunker == null or get_tree().paused:
 		return
+	overlay.clock()
 	if bunker.vault_unlocked() and not _vault_open:
 		_open_vault()
 	if _vault_open and not bunker.ended and player.global_position.z <= bunker_definition.daylight_position.z + 2.0 and player.global_position.y < bunker_definition.daylight_position.y + 1.0:
@@ -258,6 +264,8 @@ func set_paused(paused: bool) -> void:
 	if _ending != null and bunker.ended:
 		_show_morning(not paused and player.global_position.z <= bunker_definition.daylight_position.z + 2.0)
 	super.set_paused(paused)
+	if overlay != null:
+		overlay.visible = not paused
 
 func _update_room_context() -> void:
 	var next: StringName = &""
@@ -275,14 +283,27 @@ func _update_room_context() -> void:
 		environment = atmosphere.environment
 	(get_node("Kit/Environment") as WorldEnvironment).environment = environment
 	QualityController.apply(self, environment, QualityController.load_profile(_preferences.quality), _preferences)
-	(get_node("HUD/Layout/RoomTitle") as Label).text = tr("ROOM_" + String(next).to_upper()) if not next.is_empty() else tr("BUNKER_HUB")
+	overlay.location()
 	if _chutes.has(next):
 		_select_chute(next)
 
 func _idle_hint() -> String:
 	if _vault_open:
 		return tr("GAME_ROOM_COMPLETE" if bunker.ended else "VAULT_OPEN")
-	return super._idle_hint()
+	if model.inventory.is_empty() and progression.placements.is_empty():
+		return tr("HUD_HINT")
+	return ""
+
+func _device_changed(pad: bool) -> void:
+	super._device_changed(pad)
+	if overlay != null:
+		overlay.bindings()
+
+func _control_prompt() -> String:
+	return GameplayBindings.caption(&"interact", InputDevices.gamepad)
+
+func _describe_target() -> void:
+	overlay.describe(_idle_hint())
 
 func _update_target(delta: float) -> void:
 	super._update_target(delta)
@@ -394,10 +415,13 @@ func enter_daylight() -> bool:
 	_show_morning(true)
 	return true
 
-func _refresh_hud() -> void:
-	super._refresh_hud()
-	if bunker != null and progression != null:
-		counter.text = tr("GAME_COUNTER") % [progression.placements.size(), progression.total_items, model.completed_sections, model.sections.size(), progression.stars]
+func _style_hud() -> void:
+	if overlay != null:
+		overlay.readability()
+
+func _refresh_labels() -> void:
+	if overlay != null:
+		overlay.refresh()
 
 func _has_active_chute() -> bool:
 	for chute: Node3D in _chutes.values():

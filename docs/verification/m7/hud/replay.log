@@ -1,0 +1,12 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+TAKE 5649
+FRAME take-ru Садовый горошек | ■ ПРОДУКТЫ | Взять | 0 / 960
+STARS ★ 0 [P: (1194.0, 32.0), S: (48.0, 30.0)] KEY ЛКМ (0.0627, 0.1255, 0.1176, 0.9412)
+FRAME blocked-ru Ягодное варенье | Переносите предметы одного типа. |  | 0 / 960
+STARS ★ 1 [P: (1194.0, 32.0), S: (48.0, 30.0)] KEY ЛКМ (0.0627, 0.1255, 0.1176, 0.9412)
+FRAME place-ru ■ ПРОДУКТЫ   0 / 96 | Садовый горошек | Положить | 0 / 960
+STARS ★ 1 [P: (1194.0, 32.0), S: (48.0, 30.0)] KEY RT (0.0627, 0.1255, 0.1176, 0.9412)
+FRAME placed-en ■ PANTRY   1 / 96 | Pick up an item first. |  | 1 / 960
+STARS ★ 1 [P: (1202.0, 32.0), S: (40.0, 25.0)] KEY RT (0.0627, 0.1255, 0.1176, 0.9412)
+HUD_OK placed=1 conserved=7752
