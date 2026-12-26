@@ -4,6 +4,8 @@ M0–M6 systems and content are implemented. [M5_REPORT.md](M5_REPORT.md) record
 
 ## Hardware/manual validation still needed
 
+- Test both Windows launch paths on a clean Windows machine. Check [passage lighting and shelf labels](M7_REPORT.md#bunker-lighting) at gameplay distance on a physical GPU. Compare frame times on both floors with the added local lights.
+
 - Run Forward+ on a hardware GPU/Steam Deck and confirm zero graphics diagnostics. Cloud now supports software Vulkan via isolated Mesa llvmpipe. Its Compatibility render emits a driver V-Sync warning; Forward+ lightmap runs and editor bake shutdown diagnostics are recorded in `M3_REPORT.md`.
 - Verify a physical gamepad/Steam Deck, including reconnection, sticks, trigger and button prompts. Synthetic tests cover navigation, drift, RT, transfer between controllers, [disconnect and manual resume](M7_REPORT.md#controller-loss-and-return), photo flight and rebinding. Check the [sorting prompts](M7_REPORT.md#sorting-in-the-bunker) at maximum text size on the handheld, including user remaps. No physical controller was attached.
 - The full game's performance budgets remain later acceptance gates; the M1 room does not represent full-bunker scale.

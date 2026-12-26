@@ -106,9 +106,7 @@ func advance(delta: float) -> void:
 		var energy: float = lerpf(_from.light_energy[index], target.light_energy[index], amount)
 		_current.light_energy[index] = energy
 		lights[index].light_energy = energy
-		if index < bulbs.size():
-			var material: StandardMaterial3D = bulbs[index].material_override as StandardMaterial3D
-			material.emission_energy_multiplier = energy
+		sync_bulb(index)
 		if index == _relays and elapsed >= start and elapsed < profile.transition_seconds:
 			if DisplayServer.get_name() != "headless":
 				_relay.play()
@@ -142,6 +140,12 @@ func advance(delta: float) -> void:
 
 	_animate(delta)
 
+func sync_bulb(index: int) -> void:
+	if index < bulbs.size():
+		var material: StandardMaterial3D = bulbs[index].material_override as StandardMaterial3D
+		material.emission = lights[index].light_color
+		material.emission_energy_multiplier = lights[index].light_energy
+
 func _animate(delta: float) -> void:
 	_phase += delta
 	if stage < 2 and profile.flicker_light >= 0:
@@ -149,5 +153,6 @@ func _animate(delta: float) -> void:
 		if not reduced_motion:
 			flicker -= profile.flicker_amount * (0.5 + 0.5 * sin(_phase * 39.0) * sin(_phase * 13.0))
 		lights[profile.flicker_light].light_energy = _current.light_energy[profile.flicker_light] * flicker
+		sync_bulb(profile.flicker_light)
 	if fan != null:
 		fan.rotate_z(profile.fan_speed * _current.life * delta)

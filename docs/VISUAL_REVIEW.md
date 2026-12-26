@@ -1,5 +1,7 @@
 # Deep Shelter · Lighting and supplies
 
+The first six scenes in the slider show [M7 lighting](M7_REPORT.md#bunker-lighting). The other five show the earlier M6 comparisons below.
+
 [Open the comparison slider locally](screens/visual-review/index.html) or click either image below for the original 1280 × 800 capture. The same fixed cameras look at the same piles in both builds.
 
 | M6 baseline | Revised bunker |

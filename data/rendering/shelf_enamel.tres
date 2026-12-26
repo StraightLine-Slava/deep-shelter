@@ -1,0 +1,5 @@
+[gd_resource type="ShaderMaterial" format=3]
+[ext_resource type="Shader" path="res://shaders/shelf_enamel.gdshader" id="finish"]
+[resource]
+shader=ExtResource("finish")
+shader_parameter/lamp_power=0.87

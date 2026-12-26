@@ -28,7 +28,13 @@ p{color:#ccdad5;margin:12px 0}
 </style>
 <header><div><b>DEEP SHELTER / 1986</b><h1>Свет и предметы</h1></div><small>GODOT 4.7.2 · LOW · 1280 × 800</small></header>
 <nav aria-label="Ракурсы">
-<button data-scene="airlock" aria-pressed="true">Шлюз</button>
+<button data-scene="stairs" data-path="../m7/light/" aria-pressed="true">Лестница</button>
+<button data-scene="landing" data-path="../m7/light/">Верхний этаж</button>
+<button data-scene="passage" data-path="../m7/light/">Проход</button>
+<button data-scene="rack" data-path="../m7/light/">Стеллажи</button>
+<button data-scene="entrance" data-path="../m7/light/">Входной шлюз</button>
+<button data-scene="fog" data-path="../m7/light/">Туман · Vulkan</button>
+<button data-scene="airlock">Шлюз в M6</button>
 <button data-scene="workshop-detail">Мастерская</button>
 <button data-scene="pantry-detail">Продукты</button>
 <button data-scene="pantry">Кладовая</button>
@@ -43,6 +49,12 @@ p{color:#ccdad5;margin:12px 0}
 <p>Двигайте разделитель мышью, пальцем или стрелками. Клавиша Home покажет новый кадр целиком, End вернёт старый.</p>
 <script>
 const notes = {
+  'stairs':'Вид с нижнего этажа. На кромках ступеней и перилах появились световые метки. Над площадками горят парные лампы.',
+  'landing':'Тёплый свет отмечает верхнюю площадку. Вдоль стен идут медные трубы и ряды небольших светильников.',
+  'passage':'Табличка и подсветка над входом в кладовую видны из коридора.',
+  'rack':'Световые полосы под полками, рифлёные задние панели и новые таблички. В обоих кадрах включена последняя стадия освещения.',
+  'entrance':'Стеллажи и название комнаты на тёмной табличке у выхода. За дверью видна подсвеченная лестница.',
+  'fog':'Верхняя площадка на высоком качестве. В обоих кадрах уже установлены новые лампы. Справа исправлено рассеяние света в объёмном тумане.',
   'airlock':'Вход в бункер. Запасы и дальняя дверь видны уже при первом включении света.',
   'workshop-detail':'В мастерской у ключей, отвёрток и плоскогубцев разные силуэты. Под предметами на полу появились мягкие тени.',
   'pantry-detail':'Банки, коробки и бутылки отличаются формой, цветом крышек и рисунком этикеток.',
@@ -57,11 +69,12 @@ function select(button) {
   buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
   const pair = ['after','before'].map((stage, index) => {
     const image = new Image();
-    image.src = stage + '/' + scene + '.png';
+    image.src = (button.dataset.path || '') + stage + '/' + scene + '.png';
     image.alt = button.textContent + (index ? ' до изменений' : ' после изменений');
     if (index) image.className = 'old';
     return image;
   });
+  document.querySelector('small').textContent = 'GODOT 4.7.2 · ' + (scene === 'fog' ? 'HIGH · VULKAN' : 'LOW · OPENGL') + ' · 1280 × 800';
   frames.replaceChildren(...pair);
   document.querySelector('#note').textContent = notes[scene];
 }

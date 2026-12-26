@@ -1,6 +1,51 @@
 extends GutTest
 ## Scene adapter regression. Explicit upgrade fixtures do not prove purchase pacing.
 
+func test_service_lights_survive_low_quality_and_stay_on_their_floor() -> void:
+	var room: BunkerRoom = (load("res://scenes/rooms/bunker.tscn") as PackedScene).instantiate() as BunkerRoom
+	add_child_autofree(room)
+	assert_true(room.initialized)
+	var hub: Environment = room._hub_environment
+	assert_almost_eq(hub.volumetric_fog_density, hub.fog_density * 0.5, 0.00001)
+	assert_eq(hub.volumetric_fog_albedo, hub.fog_light_color)
+	var fixtures: ServiceLights = room.get_node("Kit").find_child("ServiceLights", true, false) as ServiceLights
+	assert_not_null(fixtures)
+	if fixtures == null:
+		return
+	QualityController.configure_batch(fixtures, QualityController.load_profile("low"))
+	assert_eq(fixtures.visibility_range_end, 0.0, "A near lamp must not vanish when the batch center is distant")
+	assert_gt(fixtures.multimesh.instance_count, 0)
+	var upper: MeshInstance3D = room.get_node("Kit/Hub/UpperFront") as MeshInstance3D
+	var lower: MeshInstance3D = room.get_node("Kit/Hub/LowerFloor") as MeshInstance3D
+	var flights: MeshInstance3D = room.get_node("Kit/Hub/StepMark0") as MeshInstance3D
+	assert_true((flights.material_override as StandardMaterial3D).emission_enabled)
+	var count: int = 0
+	for node: Node in fixtures.get_children():
+		var lamp: OmniLight3D = node as OmniLight3D
+		if lamp == null:
+			continue
+		count += 1
+		assert_eq(lamp.light_bake_mode, Light3D.BAKE_DISABLED)
+		assert_false(lamp.shadow_enabled)
+		assert_true(lamp.distance_fade_enabled)
+		assert_gt(lamp.light_energy, 0.0)
+		assert_gt(lamp.omni_range, 0.0)
+		assert_eq((lamp.light_cull_mask & upper.layers) != 0, lamp.position.y > 0.0)
+		assert_eq((lamp.light_cull_mask & lower.layers) != 0, lamp.position.y < 0.0)
+	assert_eq(count, 12 + room.bunker_definition.rooms.size())
+	var shelf: ShelfView = room.get_node("Shelves").get_child(0) as ShelfView
+	var depth: float = shelf.definition.grid_size.z * shelf.definition.cell_size.z
+	var liners: int = 0
+	for child: Node in shelf.get_children():
+		var panel: MeshInstance3D = child as MeshInstance3D
+		if panel != null and panel.position.z < -depth:
+			assert_eq(panel.material_override, preload("res://data/rendering/shelf_enamel.tres"))
+			assert_lt(panel.position.z + panel.get_aabb().end.z, -depth)
+			liners += 1
+	assert_eq(liners, 1)
+	for shape: CollisionShape3D in shelf._frame_body.get_children():
+		assert_gte(shape.position.z, -depth, "The backing must not add a collider")
+
 func test_room_chutes_optional_archive_and_readers_share_authoritative_state() -> void:
 	var room: BunkerRoom = (load("res://scenes/rooms/bunker.tscn") as PackedScene).instantiate() as BunkerRoom
 	add_child_autofree(room)
@@ -54,11 +99,16 @@ func test_room_chutes_optional_archive_and_readers_share_authoritative_state() -
 	room._lamp_choice = 1
 	room._apply_lamp_theme()
 	for room_id: StringName in room.atmospheres:
+		var bulb: StandardMaterial3D = room.atmospheres[room_id].bulbs[0].material_override as StandardMaterial3D
+		assert_eq(bulb.emission, room.atmospheres[room_id].lights[0].light_color)
 		assert_eq(room.atmospheres[room_id].lights[0].light_color, room.progression.upgrade_definition(&"lamps").levels[0].effect.color)
 	room._lamp_choice = 0
 	room._apply_lamp_theme()
 	for room_id: StringName in room.atmospheres:
 		assert_eq(room.atmospheres[room_id].lights[0].light_color, original[room_id])
+		var bulb: StandardMaterial3D = room.atmospheres[room_id].bulbs[0].material_override as StandardMaterial3D
+		assert_eq(bulb.emission, original[room_id])
+		assert_almost_eq(bulb.emission_energy_multiplier, room.atmospheres[room_id].lights[0].light_energy, 0.001)
 	room.progression.levels[&"chute"] = 1
 	room.apply_upgrades()
 	room.open_panel(&"terminal")

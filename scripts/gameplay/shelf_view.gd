@@ -17,10 +17,12 @@ var _hidden: Dictionary[int, bool] = {}
 var _motion: Dictionary[int, Tween] = {}
 var _plate_material: ShaderMaterial
 var _flash: Tween
+var _complete: bool = false
 var _frame_body: StaticBody3D
 
 var high_contrast: bool = false
 var wide_sign: bool = false
+var rack_finish: ShaderMaterial
 
 func _ready() -> void:
 	_frame_body = StaticBody3D.new()
@@ -36,6 +38,9 @@ func _ready() -> void:
 	for x: float in [-thickness * 0.5, volume.x + thickness * 0.5]:
 		_box(Vector3(thickness, support_height + volume.y, thickness), Vector3(x, (volume.y - support_height) * 0.5, 0))
 		_box(Vector3(thickness, support_height + volume.y, thickness), Vector3(x, (volume.y - support_height) * 0.5, -volume.z))
+	if rack_finish != null:
+		# The liner sits behind the last slot and has no pickup or movement collision.
+		_box(Vector3(volume.x, volume.y, .012), Vector3(volume.x * .5, volume.y * .5, -volume.z - .007), false)
 	if definition.interior_tiers:
 		for layer: int in range(1, definition.grid_size.y):
 			_box(Vector3(volume.x, thickness, volume.z), Vector3(volume.x * 0.5, float(layer) * definition.cell_size.y - thickness * 0.5, -volume.z * 0.5))
@@ -82,15 +87,22 @@ func target_point() -> Vector3:
 	return to_global(Vector3(volume.x * 0.5, volume.y * 0.5, 0.0))
 
 func set_count(count: int) -> void:
+	_complete = count == definition.capacity()
 	if _plate_material != null:
-		_plate_material.set_shader_parameter("complete", 1.0 if count == definition.capacity() else 0.0)
+		_plate_material.set_shader_parameter("complete", 1.0 if _complete else 0.0)
 	label.text = "%s %s\n%d / %d" % [definition.accepted_category.symbol(), tr(definition.accepted_category.name_key), count, definition.capacity()]
 	if wide_sign:
 		label.text = label.text.replace("\n", "   ")
 		var width: float = maxf(definition.plate_min_width, definition.grid_size.x * definition.cell_size.x)
 		var pixels: float = label.font.get_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, label.font_size).x
 		label.pixel_size = minf(definition.label_pixel_size * 1.85, (width - 0.12) / maxf(pixels, 1.0))
-	label.modulate = Color.WHITE if high_contrast else (definition.complete_color if count == definition.capacity() else definition.accepted_category.color)
+	label.modulate = _label_color()
+
+func _label_color() -> Color:
+	if high_contrast:
+		return Color.WHITE
+	var color: Color = definition.complete_color if _complete else definition.accepted_category.color
+	return color.lerp(Color(1.0, .96, .81), .43) if rack_finish != null else color
 
 func refresh(state: SectionState, model: OrganizingSession, hidden_instance: int = -1) -> void:
 	var grouped: Dictionary[StringName, Array] = {}
@@ -164,14 +176,14 @@ func reject() -> void:
 		_flash.kill()
 	label.modulate = Color(0.95, 0.65, 0.25)
 	_flash = create_tween()
-	_flash.tween_property(label, "modulate", definition.accepted_category.color, tuning.settle_seconds * 3.0)
+	_flash.tween_property(label, "modulate", _label_color(), tuning.settle_seconds * 3.0)
 
 func _box(size: Vector3, center: Vector3, solid: bool = true) -> MeshInstance3D:
 	var mesh: BoxMesh = BoxMesh.new()
 	mesh.size = size
 	var instance: MeshInstance3D = MeshInstance3D.new()
 	instance.mesh = mesh
-	instance.material_override = definition.frame_material
+	instance.material_override = rack_finish if rack_finish != null else definition.frame_material
 	instance.position = center
 	add_child(instance)
 	if solid:

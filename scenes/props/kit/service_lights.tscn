@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/rendering/service_lights.gd" id="script"]
+
+[node name="ServiceLights" type="MultiMeshInstance3D"]
+script = ExtResource("script")
+ceiling_energy = 5.8
+ceiling_range = 7.6
+entry_energy = 3.1
+entry_range = 5.0
+upper_color = Color(1, 0.82, 0.55, 1)
+lower_color = Color(0.55, 0.85, 1, 1)
+guide_color = Color(1, 0.64, 0.23, 1)
+fade_begin = 15.0
+fade_length = 7.0

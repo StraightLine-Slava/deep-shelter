@@ -31,6 +31,14 @@ func install(wing: Node3D, data: BunkerRoomDef) -> void:
 	var basis: Basis = Basis(Vector3.UP, axis * PI * 0.5)
 	var center: Vector3 = basis * Vector3(0, 0, -span + 0.17)
 	for side: float in [-1., 1.]:
+		# Frame the glazed bays beside the door, leaving the sightline open.
+		var bay: Vector3 = center + basis * Vector3(4.25 * side, 1.95, 0)
+		for edge: float in [-1., 1.]:
+			_box(bay + basis * Vector3(1.25 * edge,0,0), Vector3(.11,1.60,.16), DARK, basis)
+			_box(bay + basis * Vector3(.42 * edge,0,0), Vector3(.043,1.5,.068), STEEL, basis)
+			_box(bay + Vector3.UP * .75 * edge, Vector3(2.64,.115,.22), DARK, basis)
+		_box(bay + basis * Vector3(0,-.72,.116), Vector3(2.56,.028,.018), BRASS, basis)
+		_box(bay + Vector3.UP * .32, Vector3(2.5,.052,.08), STEEL, basis)
 		var jamb: Vector3 = center + basis * Vector3(1.62 * side, 1.36, 0)
 		_box(jamb, Vector3(0.2, 2.72, 0.15), DARK, basis)
 		for i: int in range(7):

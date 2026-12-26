@@ -28,6 +28,7 @@ func _enter_tree() -> void:
 			view.definition = data.room.sections[index]
 			view.tuning = tuning
 			view.wide_sign = true
+			view.rack_finish = preload("res://data/rendering/shelf_enamel.tres")
 			view.support_base_y = data.origin.y
 			view.transform = Transform3D(Basis.IDENTITY, data.origin) * data.shelf_poses[index]
 			$Shelves.add_child(view)
@@ -90,6 +91,9 @@ func _ready() -> void:
 	dressing.configure($Kit, bunker_definition, atmospheres)
 	_hub_environment.fog_density = 0.007
 	_hub_environment.fog_light_color = Color(0.36, 0.46, 0.43)
+	# Use the same density conversion as RoomAtmosphere for Forward+.
+	_hub_environment.volumetric_fog_density = _hub_environment.fog_density * 0.5
+	_hub_environment.volumetric_fog_albedo = _hub_environment.fog_light_color
 	_hub_environment.ambient_light_energy = 0.52
 	_hub_environment.tonemap_exposure = 1.35
 	_lore_audio = AudioStreamPlayer3D.new()
@@ -226,6 +230,7 @@ func _apply_lamp_theme() -> void:
 			_room_light_colors[room_id] = colors
 		for index: int in range(lights.size()):
 			lights[index].light_color = _room_light_colors[room_id][index] if _lamp_choice == 0 else progression.upgrade_definition(&"lamps").levels[_lamp_choice - 1].effect.color
+			atmospheres[room_id].sync_bulb(index)
 
 func _apply_radio() -> void:
 	if _receiver == null:

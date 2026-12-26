@@ -224,6 +224,12 @@ The supply style table maps stable IDs to original geometry recipes and package 
 
 Each production room receives batched fittings, a procedural surface finish and localized practical lights at runtime. Restoration profiles supply their colors and energies. The structural lightmap remains the ambient base. PileContacts groups soft floor shadows by room for the original pile records. It derives the display transform from the saved pose and mesh bounds. Settling and save restoration share the same movement path. Removing a record also removes its contact. Loose rigid bodies and shelves use their existing drawing paths. See the [visual comparison](VISUAL_REVIEW.md).
 
+### Passage and shelf lighting
+
+`BunkerDressing` installs [ServiceLights](../scenes/props/kit/service_lights.tscn) once on the production kit. It reads the original hub light positions, slab bounds, stairs and room origins. The scene supplies the colors, ranges, energies and fade distances. A single MultiMesh holds the fittings across both floors. Quality changes leave its visibility range alone because the batch center can be far from a visible fixture. The individual lights still fade by distance. Visual layers 2 and 3 separate the upper and lower concrete surfaces. Downward-facing ceiling panels under the landings receive the lower lights. Stairs on layer 1 receive both. Physics layers are unchanged.
+
+`BunkerRoom` opts its shelves into the shared enamel material before adding them to the tree. The rear liner has no collider. The shader draws the task strips, stamped edges and plate details in local coordinates. The earlier room fixtures retain their own frame materials. `RoomAtmosphere.sync_bulb` mirrors the actual light color and energy during restoration, flicker and lamp theme changes.
+
 ### Bunker interaction display
 
 `TrainingRoom._update_target` resolves the ray, shelf preview and optional long-range label before asking the room to describe the result. The production room attaches `BunkerHud` to the shared layout at runtime. It reuses the generated labels and icon so the scene generator and the earlier room fixtures stay independent of this presentation. The gameplay display follows the idle fade and hides during pause. Menus and save notices have their own visibility.

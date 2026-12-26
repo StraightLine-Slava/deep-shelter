@@ -54,6 +54,9 @@ static func apply(room: Node3D, environment: Environment, profile: QualityProfil
 	environment.sdfgi_enabled = forward and preferences.experimental_sdfgi
 
 static func configure_batch(batch: MultiMeshInstance3D, profile: QualityProfile) -> void:
+	# This batch spans both floors. Its center can be far away even under a lamp.
+	if batch is ServiceLights:
+		return
 	batch.visibility_range_end = profile.item_distance
 	batch.visibility_range_end_margin = 3.0
 	batch.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF if RenderingServer.get_current_rendering_method() == "forward_plus" else GeometryInstance3D.VISIBILITY_RANGE_FADE_DISABLED

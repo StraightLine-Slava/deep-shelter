@@ -2,11 +2,21 @@
 
 These unsigned x86_64 archives run without a Godot editor. Extract the whole ZIP to a writable folder. Keep the executable, its matching `DeepShelter.pck` and the notices together.
 
-- **Windows** — launch `DeepShelter.exe`.
+- **Windows** — right-click the ZIP and choose **Extract All**. Open the extracted directory and double-click `DeepShelter.exe`. [START-HERE.txt](../tools/windows/START-HERE.txt) in the archive includes Russian and English instructions.
 - **Linux** — launch `./DeepShelter.x86_64`. If the extraction tool dropped the executable bit, run `chmod +x DeepShelter.x86_64` first.
 - **Older graphics drivers** — append `--rendering-method gl_compatibility` when launching from a terminal. This mode omits depth blur and other Forward+ effects.
 
 Use the language switch in the entrance, enter the full bunker and choose an empty slot to start. Test builds share the normal DeepShelter user directory with the editor. Back up valuable saves before testing. The [play guide](../README.md#play) covers controls and slots. The release menu omits the test-star grant, restoration override and shader previews. The player camera upgrade still costs 10 stars in tier 3.
+
+## Windows startup help
+
+| Symptom | Next step |
+| --- | --- |
+| The game cannot load its data or the launcher asks for extraction | Extract the complete archive again into a new folder. Check that the matching `DeepShelter.pck` is beside the EXE. Opening a file inside the ZIP can leave the data behind. |
+| Vulkan error or persistent black window | Close the game. Open [DeepShelter-OpenGL.cmd](../tools/windows/DeepShelter-OpenGL.cmd) beside the EXE. It starts a 1024 × 640 window using Compatibility and the same save slots. Launch the regular EXE next time to retry Forward+. |
+| The game still closes at startup | Press Win+R, enter `%APPDATA%\DeepShelter\logs` and look for `godot.log`. Keep the exact error text, Windows version, graphics card model and which launch method failed. A failure before engine startup can leave no log. |
+
+A regular desktop archive requires neither Steam nor the Godot editor. The test builds are unsigned. Compare the download against the supplied SHA256SUMS using `Get-FileHash .\DeepShelter-Windows-x86_64.zip` in PowerShell.
 
 ## Rebuild on Linux
 

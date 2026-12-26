@@ -1,5 +1,64 @@
 # M7 · Ship preparation in progress
 
+## Bunker lighting
+
+Warm ceiling lamps mark the upper landing. Cool lights over the lower walkways leave the center clear for the stairs. Each step has amber markers, and light strips under the shelves pick out the front edges. Room signs now have dark backplates. Choosing a lamp theme changes both the visible bulbs and the light they cast.
+
+| Before · `ce2ee73` | After |
+| --- | --- |
+| ![Stairwell with dark steps and gaps above the walls](screens/m7/light/before/stairs.png) | ![Cool lower landing, warm staircase and edge lights](screens/m7/light/after/stairs.png) |
+| ![Old upper landing](screens/m7/light/before/landing.png) | ![Upper landing with suspended fittings and walkway markings](screens/m7/light/after/landing.png) |
+| ![Original pantry entrance](screens/m7/light/before/passage.png) | ![Pantry sign with a lit passage](screens/m7/light/after/passage.png) |
+| ![Original shelf undersides](screens/m7/light/before/rack.png) | ![Enamel shelves with task strips and ribbed panels](screens/m7/light/after/rack.png) |
+| ![Original view towards the airlock door](screens/m7/light/before/entrance.png) | ![Airlock with window frame, sign and shelf markers](screens/m7/light/after/entrance.png) |
+
+The [local comparison slider](screens/visual-review/index.html) starts with these five pairs. The [before](verification/m7/light/before.log) and [after](verification/m7/light/after.log) runs used the same positions, Russian text, 1280 × 800, Compatibility, Low and reduced motion. The camera script disables the HUD and player movement. In the shelf view it forces stage 3 without moving any supplies. OpenGL reported the existing V-Sync warning on this software driver. Small lettering at the far end of a room still needs a closer view at Low.
+
+One early capture showed light pools without the housings on Low. The item draw distance was hiding the whole group of fixtures when its center was far from the camera. The fixtures now remain visible while each light fades separately. Separate lighting layers keep the lower lamps from shining through the upper floor. The [runtime tests](../tests/unit/test_bunker_runtime.gd) cover these settings, shelf backing clearance and theme changes.
+
+### Forward+ haze at High
+
+The [first Vulkan frame](verification/m7/light/vk-haze.log) exposed a separate problem. The hub set conventional fog but left volumetric fog at the engine default. This washed out the railings and the far doors at High. I stopped that run after capturing the landing. The hub now uses the same volumetric conversion as the rooms, with density 0.0035 and the hub fog color. Both images below include the new fittings. The sixth view in the slider compares them.
+
+| Initial High pass | Corrected High pass |
+| --- | --- |
+| ![Fog obscures the far doors](screens/m7/light/before/fog.png) | ![Visible handrails, lamps and doors](screens/m7/light/after/fog.png) |
+
+The [repeat](verification/m7/light/vk.log) captured the same view with software Vulkan and completed. Godot again reported seven leaked texture RIDs at shutdown. The cause is unresolved. These captures do not measure frame rates on physical hardware.
+
+### Automated checks
+
+* `./tools/check.sh` passed [149 tests with 8,499 assertions](verification/m7/light/junit.xml), the [content audit](verification/m7/light/bunker_content.log), [44 navigation checkpoints](verification/m7/light/bunker_navigation.log) and [access to all 7,752 items, 80 sections and three devices](verification/m7/light/bunker_access.log). Godot 4.7.2 and GUT 9.7.1 ran in a disposable profile.
+* Before the fog correction, the [scripted playthrough](verification/m7/light/playthrough.log) placed 7,680 supplies through the production pickup and placement methods, walked through the open vault and reached the ending before optional finds. It also accounted for all 48 robots and 24 records. Reproduce with a fresh Linux profile and `godot --headless --path . --fixed-fps 60 res://tools/verify_bunker_playthrough.tscn`.
+
+### Reproduce the views
+
+Run `./tools/check.sh` on Linux with the pinned Godot editor. Use a graphics display and a fresh profile for each pass. To compare against `ce2ee73`, copy the same two capture files into that checkout after import. The Cloud host used the [Mesa workaround](M5_REPORT.md#graphics-host-limitation-and-workaround) with two software worker threads. The Vulkan run used `GALLIVM_PERF=nopt`.
+
+```sh
+mkdir -p .artifacts/light
+cp docs/verification/m7/light/capture.gd.txt .artifacts/light/capture.gd
+cp docs/verification/m7/light/capture.tscn.txt .artifacts/light/capture.tscn
+for renderer in gl_compatibility forward_plus
+do
+  XDG_DATA_HOME="$(mktemp -d "$PWD/.artifacts/light/profile.XXXXXX")" \
+    godot --path . --rendering-method "$renderer" --audio-driver Dummy --fixed-fps 60 \
+      res://.artifacts/light/capture.tscn -- --output="res://.artifacts/light/$renderer"
+done
+```
+
+## Windows startup
+
+The [Windows build](DESKTOP_BUILDS.md#windows-startup-help) includes [English and Russian instructions](../tools/windows/START-HERE.txt) and a windowed OpenGL launcher. Extract all six files together. Start with `DeepShelter.exe`. If the driver fails to open Vulkan, close the game and run `DeepShelter-OpenGL.cmd`.
+
+| Direct EXE · 1280 × 800 | OpenGL launcher · 1024 × 640 |
+| --- | --- |
+| ![Windows menu on software Vulkan](screens/m7/light/windows-direct.png) | ![Windows menu on software OpenGL](screens/m7/light/windows-menu.png) |
+
+* `./tools/build_desktop.sh` produced [unsigned desktop archives](verification/m7/light/SHA256SUMS). The pack audits passed for [Windows](verification/m7/light/Windows-pack.log) and [Linux](verification/m7/light/Linux-pack.log). Both ZIPs passed an integrity check and were extracted into a path containing spaces. The two Windows text files matched their sources after decoding the line endings and UTF-8 signature. With the EXE or PCK missing, the launcher printed the extraction hint and returned exit code 1.
+* The extracted [Windows EXE under Wine 10](verification/m7/light/wine-windows.log) and [Linux executable](verification/m7/light/extracted-linux.log) passed [startup, pickup and backup recovery](DESKTOP_BUILDS.md#local-desktop-smoke-tests). Both recovered one held item, preserved the backup and accounted for 7,752 items. Wine reported the Bluetooth driver failure and a window ghosting stub.
+* In separate Wine runs, `DeepShelter.exe` with no flags and `cmd /c DeepShelter-OpenGL.cmd` both displayed the menu in an isolated X display. The [direct](verification/m7/light/launcher-default.log) and [OpenGL](verification/m7/light/launcher-opengl.log) logs show WASAPI failing to open an audio device and falling back to dummy audio. Wine could not report the SDR white level. An [earlier capture](verification/m7/light/early-display-close.log) lost the Vulkan presentation surface when the script stopped the X display with the game still open. On repeat, both windows received a normal close request before stopping the display. Both closed and their launch commands returned success. The presentation error did not recur. Native Windows launch, audio, hardware performance and the [remaining acceptance checks](#outstanding-acceptance) are still open.
+
 ## Sorting in the bunker
 
 Look at a supply to see the item, its category and the current pickup binding. The lower left shows what you are carrying and where the first item belongs. When a shelf can take something from a mixed stack, the prompt names the item that will actually go on that shelf. The upper left tracks the current room. The upper right tracks bunker totals and available stars. The scanner shortcut appears after purchase and shows the cooldown in seconds.

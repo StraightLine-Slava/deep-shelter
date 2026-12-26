@@ -65,6 +65,10 @@ for target in "${targets[@]}"; do
       timeout 120 "$out/DeepShelter.x86_64" --headless -- --verify-bunker
     grep -x 'RECOVERY_OK format=DSZ2 backup=preserved held=1 conserved=7752' "$dest/Linux-bunker.log"
     grep -x 'BUNKER_READY items=7752 shelves=80 slot=none held=1' "$dest/Linux-bunker.log"
+  else
+    # Use CRLF for cmd.exe and a UTF-8 signature for older Windows text viewers.
+    sed 's/$/\r/' tools/windows/DeepShelter-OpenGL.cmd > "$out/DeepShelter-OpenGL.cmd"
+    { printf '\xef\xbb\xbf'; sed 's/$/\r/' tools/windows/START-HERE.txt; } > "$out/START-HERE.txt"
   fi
   archive="DeepShelter-$target-x86_64.zip"
   (cd "$out" && zip -1 -q -r "$stage/$archive" .)

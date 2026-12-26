@@ -6,9 +6,15 @@ A cozy first-person organizing game in a 1986 bunker. **M5 full-bunker content i
 
 [Lighting and supply comparison](docs/VISUAL_REVIEW.md) · [Offline comparison slider](docs/screens/visual-review/index.html) · [Save slots and controls](docs/M6_REPORT.md)
 
-![Workbench lighting in the bunker pantry](docs/screens/visual-review/after/pantry.png)
+[![Illuminated steps and lower landing](docs/screens/m7/light/after/stairs.png)](docs/M7_REPORT.md#bunker-lighting)
+
+[Before and after lighting changes](docs/M7_REPORT.md#bunker-lighting)
 
 ## Play
+
+**Windows x64** — extract the entire ZIP, then open `DeepShelter.exe`. If the graphics driver cannot start Vulkan, close the game and run `DeepShelter-OpenGL.cmd` in the same directory. The [bilingual guide](tools/windows/START-HERE.txt) ships in the ZIP.
+
+**Запуск на Windows** — щёлкните по ZIP правой кнопкой и выберите «Извлечь всё». Откройте `DeepShelter.exe`. Нажмите **English / Русский** и выберите **Войти в бункер — все комнаты**. Для первого запуска выберите пустой слот. Если экран остаётся чёрным, закройте игру и запустите `DeepShelter-OpenGL.cmd` из той же папки.
 
 **Testing a downloaded ZIP?** [Windows and Linux startup, packaging and troubleshooting](docs/DESKTOP_BUILDS.md). Extract the executable and its matching PCK together. See [M7 progress](docs/M7_REPORT.md) for current desktop checks and limitations.
 

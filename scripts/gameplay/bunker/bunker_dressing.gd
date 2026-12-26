@@ -16,10 +16,13 @@ func configure(kit: Node3D, definition: BunkerDef, atmospheres: Dictionary[Strin
 		BunkerFittings.new().install(wing, data)
 		# Keep room names above the entry instead of behind the supplies.
 		var title: Label3D = wing.get_node("Name") as Label3D
-		title.pixel_size = 0.006
+		title.pixel_size = 0.007
+		title.modulate = Color(1, 0.91, 0.68)
 		if not is_zero_approx(data.origin.x):
 			title.position = Vector3(-signf(data.origin.x) * 7.82, 3.24, 0)
 			title.rotation.y = signf(data.origin.x) * PI * 0.5
+		var plaque: MeshInstance3D = _box(data.origin + title.position - title.basis.z * .045, Vector3(3.5,.55,.07), paint)
+		plaque.basis = title.basis
 		for index: int in range(atmosphere.lights.size()):
 			var fixture: MeshInstance3D = wing.get_node("Fixture%d" % index) as MeshInstance3D
 			var bulb: StandardMaterial3D = StandardMaterial3D.new()
@@ -39,12 +42,9 @@ func configure(kit: Node3D, definition: BunkerDef, atmospheres: Dictionary[Strin
 		for end: float in [-1.0, 1.0]:
 			_box(header + Vector3(0, -1.72, end * 1.48), Vector3(0.15, 2.78, 0.07), amber)
 		_box(header + Vector3(0, -0.35, 0), Vector3(0.15, 0.055, 3.2), amber)
-	for child: Node in kit.get_node("Hub").get_children():
-		if child is OmniLight3D:
-			var point: Vector3 = (child as OmniLight3D).position
-			_box(point, Vector3(2.8, 0.08, 0.18), amber)
-			for side: float in [-1.0, 1.0]:
-				_box(point + Vector3(side * 1.2, 0.25, 0), Vector3(0.05, 0.5, 0.06), paint)
+	var lights: ServiceLights = preload("res://scenes/props/kit/service_lights.tscn").instantiate() as ServiceLights
+	add_child(lights)
+	lights.install(kit.get_node("Hub") as Node3D, definition)
 	for name_id: String in ["CRT", "TapePlayer", "LogReader"]:
 		var device: Node3D = kit.get_node(name_id) as Node3D
 		var base: Vector3 = device.position - Vector3.UP * 0.34
