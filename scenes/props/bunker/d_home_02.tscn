@@ -1,0 +1,297 @@
+[gd_scene format=3]
+[ext_resource type="Texture2D" path="res://assets/placeholder/bunker/labels/d_home_02.png" id="label"]
+[sub_resource type="StandardMaterial3D" id="bodymat"]
+albedo_color=Color(0.149,0.5569,0.5647,1)
+roughness=0.72
+[sub_resource type="StandardMaterial3D" id="metal"]
+albedo_color=Color(0.48,0.52,0.46,1)
+metallic=0.55
+roughness=0.5
+[sub_resource type="StandardMaterial3D" id="paper"]
+albedo_texture=ExtResource("label")
+roughness=0.9
+[sub_resource type="StandardMaterial3D" id="trim"]
+albedo_color=Color(0.9451,0.8863,0.7137,1)
+roughness=0.51
+[sub_resource type="StandardMaterial3D" id="rubber"]
+albedo_color=Color(0.2196,0.251,0.2863,1)
+roughness=0.51
+[sub_resource type="StandardMaterial3D" id="brass"]
+albedo_color=Color(0.949,0.5961,0.2157,1)
+roughness=0.51
+[sub_resource type="StandardMaterial3D" id="redmark"]
+albedo_color=Color(0.83,0.18,0.12,1)
+roughness=0.45
+[sub_resource type="BoxMesh" id="p1"]
+size=Vector3(0.17639999999999997,0.0828,0.11699999999999999)
+[sub_resource type="BoxMesh" id="p2"]
+size=Vector3(0.1848,0.0144,0.12419999999999999)
+[sub_resource type="BoxMesh" id="p3"]
+size=Vector3(0.1659,0.01044,0.081)
+[sub_resource type="CylinderMesh" id="p4"]
+top_radius=0.03915
+bottom_radius=0.03915
+height=0.0117
+radial_segments=12
+rings=0
+[sub_resource type="CylinderMesh" id="p5"]
+top_radius=0.03528
+bottom_radius=0.03528
+height=0.00648
+radial_segments=12
+rings=0
+[sub_resource type="BoxMesh" id="p6"]
+size=Vector3(0.009029999999999998,0.009,0.00198)
+[sub_resource type="BoxMesh" id="p7"]
+size=Vector3(0.009029999999999998,0.009,0.00198)
+[sub_resource type="BoxMesh" id="p8"]
+size=Vector3(0.009029999999999998,0.009,0.00198)
+[sub_resource type="BoxMesh" id="p9"]
+size=Vector3(0.009029999999999998,0.009,0.00198)
+[sub_resource type="BoxMesh" id="p10"]
+size=Vector3(0.009029999999999998,0.009,0.00198)
+[sub_resource type="BoxMesh" id="p11"]
+size=Vector3(0.009029999999999998,0.009,0.00198)
+[sub_resource type="BoxMesh" id="p12"]
+size=Vector3(0.009029999999999998,0.009,0.00198)
+[sub_resource type="BoxMesh" id="p13"]
+size=Vector3(0.009029999999999998,0.009,0.00198)
+[sub_resource type="BoxMesh" id="p14"]
+size=Vector3(0.009029999999999998,0.009,0.00198)
+[sub_resource type="BoxMesh" id="p15"]
+size=Vector3(0.009029999999999998,0.009,0.00198)
+[sub_resource type="CylinderMesh" id="p16"]
+top_radius=0.01746
+bottom_radius=0.01746
+height=0.0063
+radial_segments=12
+rings=0
+[sub_resource type="CylinderMesh" id="p17"]
+top_radius=0.0126
+bottom_radius=0.0126
+height=0.0028799999999999997
+radial_segments=12
+rings=0
+[sub_resource type="BoxMesh" id="p18"]
+size=Vector3(0.01869,0.00486,0.005399999999999999)
+[sub_resource type="CylinderMesh" id="p19"]
+top_radius=0.02376
+bottom_radius=0.02376
+height=0.04212
+radial_segments=12
+rings=0
+[sub_resource type="CylinderMesh" id="p20"]
+top_radius=0.0252
+bottom_radius=0.0252
+height=0.00846
+radial_segments=12
+rings=0
+[sub_resource type="BoxMesh" id="p21"]
+size=Vector3(0.04389,0.02124,0.03816)
+[sub_resource type="BoxMesh" id="p22"]
+size=Vector3(0.030029999999999998,0.01818,0.03312)
+[sub_resource type="CylinderMesh" id="p23"]
+top_radius=0.02376
+bottom_radius=0.02376
+height=0.04212
+radial_segments=12
+rings=0
+[sub_resource type="CylinderMesh" id="p24"]
+top_radius=0.0252
+bottom_radius=0.0252
+height=0.00846
+radial_segments=12
+rings=0
+[sub_resource type="BoxMesh" id="p25"]
+size=Vector3(0.04389,0.02124,0.03816)
+[sub_resource type="BoxMesh" id="p26"]
+size=Vector3(0.030029999999999998,0.01818,0.03312)
+[sub_resource type="BoxMesh" id="p27"]
+size=Vector3(0.08589,0.01962,0.03186)
+[sub_resource type="BoxMesh" id="p28"]
+size=Vector3(0.00966,0.05526,0.00972)
+[sub_resource type="BoxMesh" id="p29"]
+size=Vector3(0.02268,0.00864,0.00972)
+[sub_resource type="BoxMesh" id="p30"]
+size=Vector3(0.01596,0.00972,0.01116)
+[node name="d_home_02" type="Node3D"]
+[node name="Part1" type="MeshInstance3D" parent="."]
+gi_mode=2
+position=Vector3(0.0,-0.04139999999999999,0.0)
+rotation=Vector3(0,0,0)
+mesh=SubResource("p1")
+material_override=SubResource("bodymat")
+[node name="Part2" type="MeshInstance3D" parent="."]
+gi_mode=2
+position=Vector3(0.0,-0.0819,0.0)
+rotation=Vector3(0,0,0)
+mesh=SubResource("p2")
+material_override=SubResource("rubber")
+[node name="Part3" type="MeshInstance3D" parent="."]
+gi_mode=2
+position=Vector3(0.0,0.0028800000000000023,-0.0126)
+rotation=Vector3(0,0,0)
+mesh=SubResource("p3")
+material_override=SubResource("bodymat")
+[node name="Part4" type="MeshInstance3D" parent="."]
+gi_mode=2
+position=Vector3(0.0,-0.04139999999999999,0.061200000000000004)
+rotation=Vector3(1.5707963267948966,0,0)
+mesh=SubResource("p4")
+material_override=SubResource("metal")
+[node name="Part5" type="MeshInstance3D" parent="."]
+gi_mode=2
+position=Vector3(0.0,-0.04139999999999999,0.0684)
+rotation=Vector3(1.5707963267948966,0,0)
+mesh=SubResource("p5")
+material_override=SubResource("trim")
+[node name="Part6" type="MeshInstance3D" parent="."]
+gi_mode=2
+position=Vector3(0.023642493523315176,-0.027809999999999994,0.07236000000000001)
+rotation=Vector3(0,0,0.5235987755982988)
+mesh=SubResource("p6")
+material_override=SubResource("rubber")
+[node name="Part7" type="MeshInstance3D" parent="."]
+gi_mode=2
+position=Vector3(0.013650000000000002,-0.01786142952513896,0.07236000000000001)
+rotation=Vector3(0,0,1.0471975511965976)
+mesh=SubResource("p7")
+material_override=SubResource("rubber")
+[node name="Part8" type="MeshInstance3D" parent="."]
+gi_mode=2
+position=Vector3(1.6716428808361373e-18,-0.014219999999999991,0.07236000000000001)
+rotation=Vector3(0,0,1.5707963267948966)
+mesh=SubResource("p8")
+material_override=SubResource("rubber")
+[node name="Part9" type="MeshInstance3D" parent="."]
+gi_mode=2
+position=Vector3(-0.013649999999999994,-0.01786142952513895,0.07236000000000001)
+rotation=Vector3(0,0,2.0943951023931953)
+mesh=SubResource("p9")
+material_override=SubResource("rubber")
+[node name="Part10" type="MeshInstance3D" parent="."]
+gi_mode=2
+position=Vector3(-0.023642493523315176,-0.027809999999999994,0.07236000000000001)
+rotation=Vector3(0,0,2.6179938779914944)
+mesh=SubResource("p10")
+material_override=SubResource("rubber")
+[node name="Part11" type="MeshInstance3D" parent="."]
+gi_mode=2
+position=Vector3(-0.0273,-0.04139999999999999,0.07236000000000001)
+rotation=Vector3(0,0,3.141592653589793)
+mesh=SubResource("p11")
+material_override=SubResource("rubber")
+[node name="Part12" type="MeshInstance3D" parent="."]
+gi_mode=2
+position=Vector3(-0.02364249352331518,-0.05498999999999999,0.07236000000000001)
+rotation=Vector3(0,0,3.665191429188092)
+mesh=SubResource("p12")
+material_override=SubResource("rubber")
+[node name="Part13" type="MeshInstance3D" parent="."]
+gi_mode=2
+position=Vector3(-0.013650000000000011,-0.06493857047486103,0.07236000000000001)
+rotation=Vector3(0,0,4.1887902047863905)
+mesh=SubResource("p13")
+material_override=SubResource("rubber")
+[node name="Part14" type="MeshInstance3D" parent="."]
+gi_mode=2
+position=Vector3(-5.014928642508411e-18,-0.06858,0.07236000000000001)
+rotation=Vector3(0,0,4.71238898038469)
+mesh=SubResource("p14")
+material_override=SubResource("rubber")
+[node name="Part15" type="MeshInstance3D" parent="."]
+gi_mode=2
+position=Vector3(0.013650000000000002,-0.06493857047486103,0.07236000000000001)
+rotation=Vector3(0,0,5.235987755982989)
+mesh=SubResource("p15")
+material_override=SubResource("rubber")
+[node name="Part16" type="MeshInstance3D" parent="."]
+gi_mode=2
+position=Vector3(0.0,-0.04139999999999999,0.07343999999999999)
+rotation=Vector3(1.5707963267948966,0,0)
+mesh=SubResource("p16")
+material_override=SubResource("rubber")
+[node name="Part17" type="MeshInstance3D" parent="."]
+gi_mode=2
+position=Vector3(0.0,-0.04139999999999999,0.0774)
+rotation=Vector3(1.5707963267948966,0,0)
+mesh=SubResource("p17")
+material_override=SubResource("trim")
+[node name="Part18" type="MeshInstance3D" parent="."]
+gi_mode=2
+position=Vector3(0.031709999999999995,-0.05742,0.07469999999999999)
+rotation=Vector3(0,0,-0.42)
+mesh=SubResource("p18")
+material_override=SubResource("brass")
+[node name="Part19" type="MeshInstance3D" parent="."]
+gi_mode=2
+position=Vector3(-0.06677999999999999,0.030240000000000006,-0.00828)
+rotation=Vector3(0,0,0)
+mesh=SubResource("p19")
+material_override=SubResource("rubber")
+[node name="Part20" type="MeshInstance3D" parent="."]
+gi_mode=2
+position=Vector3(-0.06677999999999999,0.013679999999999993,-0.00828)
+rotation=Vector3(0,0,0)
+mesh=SubResource("p20")
+material_override=SubResource("metal")
+[node name="Part21" type="MeshInstance3D" parent="."]
+gi_mode=2
+position=Vector3(-0.06699,0.051660000000000005,-0.00828)
+rotation=Vector3(0,0,0)
+mesh=SubResource("p21")
+material_override=SubResource("rubber")
+[node name="Part22" type="MeshInstance3D" parent="."]
+gi_mode=2
+position=Vector3(-0.04494,0.05741999999999999,-0.00828)
+rotation=Vector3(0,0,0.39)
+mesh=SubResource("p22")
+material_override=SubResource("rubber")
+[node name="Part23" type="MeshInstance3D" parent="."]
+gi_mode=2
+position=Vector3(0.06677999999999999,0.030240000000000006,-0.00828)
+rotation=Vector3(0,0,0)
+mesh=SubResource("p23")
+material_override=SubResource("rubber")
+[node name="Part24" type="MeshInstance3D" parent="."]
+gi_mode=2
+position=Vector3(0.06677999999999999,0.013679999999999993,-0.00828)
+rotation=Vector3(0,0,0)
+mesh=SubResource("p24")
+material_override=SubResource("metal")
+[node name="Part25" type="MeshInstance3D" parent="."]
+gi_mode=2
+position=Vector3(0.06699,0.051660000000000005,-0.00828)
+rotation=Vector3(0,0,0)
+mesh=SubResource("p25")
+material_override=SubResource("rubber")
+[node name="Part26" type="MeshInstance3D" parent="."]
+gi_mode=2
+position=Vector3(0.04494,0.05741999999999999,-0.00828)
+rotation=Vector3(0,0,-0.39)
+mesh=SubResource("p26")
+material_override=SubResource("rubber")
+[node name="Part27" type="MeshInstance3D" parent="."]
+gi_mode=2
+position=Vector3(0.0,0.062459999999999995,-0.00828)
+rotation=Vector3(0,0,0)
+mesh=SubResource("p27")
+material_override=SubResource("rubber")
+[node name="Part28" type="MeshInstance3D" parent="."]
+gi_mode=2
+position=Vector3(-0.09555,0.008100000000000007,-0.0117)
+rotation=Vector3(0,0,0)
+mesh=SubResource("p28")
+material_override=SubResource("rubber")
+[node name="Part29" type="MeshInstance3D" parent="."]
+gi_mode=2
+position=Vector3(-0.08882999999999999,0.03509999999999999,-0.0117)
+rotation=Vector3(0,0,0)
+mesh=SubResource("p29")
+material_override=SubResource("rubber")
+[node name="Part30" type="MeshInstance3D" parent="."]
+gi_mode=2
+position=Vector3(-0.09093,-0.016919999999999994,-0.0117)
+rotation=Vector3(0,0,0)
+mesh=SubResource("p30")
+material_override=SubResource("metal")

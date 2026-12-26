@@ -41,7 +41,7 @@ func restore(room: BunkerRoom, data: Dictionary) -> bool:
 func validate(room: BunkerRoom, data: Dictionary) -> bool:
 	if not room.initialized or room.piles.records.size() != room.model.instances.size():
 		return false
-	if data.get("version") != SaveFile.VERSION or data.get("content") != SaveFile.CONTENT:
+	if data.get("version") != SaveFile.VERSION or data.get("content") != room.content_id():
 		return false
 	for key: String in ["removed", "moved", "loose", "sections", "storage", "upgrades", "utilities", "stages"]:
 		if not data.get(key) is Dictionary:
@@ -71,7 +71,7 @@ func validate(room: BunkerRoom, data: Dictionary) -> bool:
 		if not model.register_section(section):
 			return false
 	session = BunkerSession.new()
-	if not session.configure(model, room.bunker_definition.rooms, room.bunker_definition.progression_catalog).is_empty():
+	if not session.configure(model, room.bunker_definition.rooms, room.bunker_definition.progression_catalog, room.bunker_definition.destinations).is_empty():
 		return false
 	progress = session.progression
 	if not _piles(room, data) or not _sections(data) or not _economy(room, data) or not _containers(room, data):

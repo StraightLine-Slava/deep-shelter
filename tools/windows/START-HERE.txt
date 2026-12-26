@@ -7,9 +7,12 @@ DEEP SHELTER   /   Windows x64
    Оставьте DeepShelter.pck рядом с игрой. Устанавливать Godot и Steam не нужно.
 3. Для русского языка нажмите English / Русский в главном меню.
 4. Выберите «Войти в бункер — все комнаты», затем пустой слот «Новая игра».
-   Тренировочная комната не сохраняет прогресс.
+   Оставьте галочку «Припасы перемешаны», чтобы искать вещи по всему бункеру.
+   Старые слоты сохраняют прежнюю раскладку. Тренировка не сохраняет прогресс.
 5. Ходите клавишами WASD, осматривайтесь мышью. Наведите прицел на вещь
    и нажмите левую кнопку мыши. Найдите подходящую полку и нажмите ещё раз.
+   Несите вместе вещи одной категории. В подсказке указан этаж, а при осмотре
+   (F по умолчанию) — нужная комната. Ещё раз нажмите F, чтобы вернуться.
    Чтобы сохранить игру, нажмите Esc и выберите «Сохранить и выйти в меню».
 
 Если при старте появляется ошибка Vulkan или чёрный экран, закройте игру
@@ -23,7 +26,10 @@ Getting started
 1. Right-click the ZIP, choose Extract All and open the extracted folder.
 2. Double-click DeepShelter.exe. Keep DeepShelter.pck beside it.
    This build runs without Godot or Steam installed.
-3. Select Enter the bunker — full content, then choose a new slot.
+3. Select Enter the bunker — full content, then choose an empty slot.
+   Leave Scattered supplies on to sort items across rooms. Existing saves keep
+   their layout. Carry items of one category together. Inspect (F by default)
+   reveals the destination room. Press F again to return.
    The training room does not save progress.
 4. Walk with WASD and look with the mouse. Aim at a supply, left-click to pick
    it up and left-click the matching shelf to place it.

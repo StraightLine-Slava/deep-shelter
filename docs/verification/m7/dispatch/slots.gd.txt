@@ -1,0 +1,36 @@
+extends Node
+## Run only with an empty, isolated XDG_DATA_HOME.
+func _ready() -> void:
+	_run.call_deferred()
+
+func _run() -> void:
+	get_tree().current_scene = null
+	get_tree().root.set_meta("automated_capture", true)
+	assert(get_tree().change_scene_to_file("res://scenes/main/foundation.tscn") == OK)
+	await get_tree().scene_changed
+	for pass_id: int in 4:
+		var shell: FoundationShell = get_tree().current_scene as FoundationShell
+		assert(shell != null and shell.initialized)
+		var slot: int = 1 + (pass_id >> 1)
+		var resume: bool = pass_id % 2 != 0
+		var expanded: bool = slot == 1
+		assert(SaveFile.exists(SaveManager.slot_path(slot)) == resume)
+		shell.pantry_button.pressed.emit()
+		var buttons: Array[Node] = shell.get_node("SlotPicker").find_children("*", "Button", true, false)
+		var check: CheckBox = buttons[3] as CheckBox
+		assert(check.button_pressed)
+		check.button_pressed = expanded != resume
+		(buttons[slot - 1] as Button).pressed.emit()
+		await get_tree().scene_changed
+		var room: BunkerRoom = get_tree().current_scene as BunkerRoom
+		assert(room.initialized and room.saves != null)
+		assert(room.model.instances.size() == (8904 if expanded else 7752))
+		assert(room.model.inventory.size() == int(resume))
+		if not resume:
+			var first: int = room.bunker.model.item_rooms.keys()[0]
+			assert(room._pickup_record(room.piles.records[first]))
+		print("SLOT_OK slot=", slot, " resume=", resume, " content=", room.content_id(), " held=", room.model.inventory.size())
+		room._return_to_menu()
+		await get_tree().scene_changed
+	print("DISPATCH_MENU_OK")
+	get_tree().quit()

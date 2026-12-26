@@ -1,0 +1,37 @@
+id,category,model,enamel,shape,sound,en,ru
+d_field_01,b_survival,binoculars,olive,wide,0,Field binoculars,Полевой бинокль
+d_field_02,b_survival,lantern,red,tall,0,Paraffin lamp,Керосиновая лампа
+d_field_03,b_survival,camera,black,wide,0,Trail camera,Походный фотоаппарат
+d_field_04,b_survival,flask,pine,tall,0,Hiking flask,Походная фляга
+d_bench_01,b_tools,drill,teal,wide,0,Hand drill,Ручная дрель
+d_bench_02,b_tools,vice,blue,large,0,Bench vice,Настольные тиски
+d_bench_03,b_tools,toolbox,rust,large,0,Tool chest,Ящик с инструментами
+d_bench_04,b_tools,clamp,yellow,tall,0,G-clamp,Струбцина
+d_radio_01,b_books,radio,mint,wide,0,Shortwave radio,КВ-приёмник
+d_radio_02,b_books,recorder,marine,wide,0,Tape deck,Магнитофон
+d_radio_03,b_books,book,plum,book,3,Radio handbook,Справочник радиста
+d_radio_04,b_books,typewriter,steel,large,0,Typewriter,Пишущая машинка
+d_clinic_01,b_medicine,medcase,ivory,wide,4,First aid case,Чемоданчик врача
+d_clinic_02,b_medicine,inhaler,ice,tall,4,Inhaler,Ингалятор
+d_clinic_03,b_medicine,pills,teal,book,4,Tablet blister,Блистер таблеток
+d_clinic_04,b_medicine,syrup,amber,narrow,1,Iodine solution,Раствор йода
+d_home_01,b_household,clock,red,wide,0,Alarm clock,Будильник
+d_home_02,b_household,phone,teal,wide,4,Rotary phone,Дисковый телефон
+d_home_03,b_household,kettle,ivory,wide,0,Enamel kettle,Эмалированный чайник
+d_home_04,b_household,iron,marine,large,0,Travel iron,Дорожный утюг
+d_larder_01,b_food,loaf,sand,wide,2,Rye bread,Ржаной хлеб
+d_larder_02,b_food,jar,rust,tall,1,Plum preserve,Сливовое варенье
+d_larder_03,b_food,tin,blue,wide,0,Sardines,Сардины
+d_larder_04,b_food,pouch,olive,book,3,Dried mushrooms,Сушёные грибы
+d_cellar_01,b_drinks,thermos,red,tall,0,Tea thermos,Термос с чаем
+d_cellar_02,b_drinks,carton,ice,wide,2,Kefir,Кефир
+d_cellar_03,b_drinks,bottle,plum,narrow,1,Blackcurrant juice,Смородиновый сок
+d_cellar_04,b_drinks,crate,wood,large,1,Soda crate,Ящик газировки
+d_gear_01,b_protection,helmet,yellow,large,4,Hard hat,Строительная каска
+d_gear_02,b_protection,mask,pine,wide,4,Filter mask,Полумаска
+d_gear_03,b_protection,boots,rust,tall,4,Rubber boots,Резиновые сапоги
+d_gear_04,b_protection,shield,marine,book,0,Welding shield,Щиток сварщика
+d_plant_01,b_energy,motor,blue,large,0,Spare motor,Запасной мотор
+d_plant_02,b_energy,coil,copper,tall,0,Induction coil,Катушка индуктивности
+d_plant_03,b_energy,breaker,red,wide,0,Circuit breaker,Автомат защиты
+d_plant_04,b_energy,canister,amber,wide,0,Fuel can,Канистра топлива

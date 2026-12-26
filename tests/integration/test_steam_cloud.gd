@@ -206,8 +206,11 @@ func test_cloud_menu_defaults_to_back_and_cancel_returns_to_local_slots() -> voi
 	add_child_autofree(shell)
 	shell.pantry_button.pressed.emit()
 	var buttons: Array[Node] = shell.get_node("SlotPicker").find_children("*", "Button", true, false)
-	assert_eq(buttons.size(), 5)
-	var launcher: Button = buttons[3] as Button
+	assert_eq(buttons.size(), 6)
+	var layout: CheckBox = buttons[3] as CheckBox
+	assert_true(layout.button_pressed)
+	var launcher: Button = buttons[4] as Button
+	assert_eq(launcher.text, "CLOUD_MENU")
 	launcher.pressed.emit()
 	var panel: CloudSlots = shell._cloud_panel
 	assert_true(panel._buttons[0].has_focus())
@@ -267,3 +270,19 @@ func test_open_cloud_in_free_slot_preserves_protected_source_and_rechecks_destin
 	assert_eq(SaveFile.read(second).play_ms, 321000.0)
 	assert_eq(FileAccess.get_file_as_bytes(first), fragment)
 	assert_eq(client.writes, 0)
+
+func test_select_layout_from_recovery_or_cloud_and_keep_other_layout_safe() -> void:
+	assert_eq(SaveFile.write(first, sample, true), OK)
+	sample.content = SaveFile.DISPATCH
+	assert_eq(SaveFile.write(second, sample, true), OK)
+	assert_eq(SaveFile.slot_content(second), SaveFile.DISPATCH)
+	assert_false(SaveFile.incompatible(second))
+	assert_true(handheld.inspect())
+	assert_true(handheld.upload(0))
+	assert_true(desktop.inspect())
+	assert_false(desktop.select_copy(0))
+	assert_true(desktop.select_empty(0, 1, first + ".unused"))
+	assert_eq(desktop.selected_content(), SaveFile.DISPATCH)
+	assert_eq(DirAccess.rename_absolute(second, second + ".bak"), OK)
+	assert_eq(SaveFile.slot_content(second), SaveFile.DISPATCH)
+	assert_eq(SaveFile.slot_content(first), SaveFile.CONTENT)

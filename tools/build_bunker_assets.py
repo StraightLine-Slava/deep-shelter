@@ -1,11 +1,24 @@
 #!/usr/bin/env python3
 """Generate M5 visual/content Resources from authored JSON. Does not overwrite M1–M4."""
-import csv, json, math, struct, wave
+import csv, json, math, struct, sys, wave
 from pathlib import Path
 import supply_models
 from PIL import Image, ImageDraw, ImageFont
 ROOT=Path(__file__).resolve().parents[1]
 DATA=json.loads((ROOT/'data/authoring/m5.json').read_text())
+dispatch = '--dispatch' in sys.argv
+render_dir = 'dispatch' if dispatch else 'bunker'
+catalog_name = 'dispatch_catalog' if dispatch else 'bunker_catalog'
+if dispatch:
+    sizes = {'wide':[.21,.18,.18], 'large':[.26,.18,.2], 'tall':[.14,.24,.14],
+             'book':[.18,.25,.1], 'narrow':[.12,.23,.14]}
+    with (ROOT/'data/authoring/dispatch.csv').open() as source:
+        supplies = list(csv.DictReader(source))
+    supply_models.STYLES = {row['id']:row for row in supplies}
+    DATA['items'] = [dict(row, kind=row['model'], size=sizes[row['shape']],
+                          sound=int(row['sound']), subcategory='dispatch') for row in supplies]
+    for key in ('robots','lore','achievements','rooms','ui'):
+        DATA[key] = []
 def write(path, text):
     p=ROOT/path;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(text)
 def vec(v):return 'Vector3('+','.join(map(str,v))+')'
@@ -96,13 +109,13 @@ for item in items:
     props=[f'id=&"{ident}"',f'display_name_key=&"{key}"','category=ExtResource("cat")',f'subcategory=&"{item["subcategory"]}"','scene=ExtResource("visual")','icon=ExtResource("icon")','collision_shape=SubResource("shape")','slot_footprint='+vec([x,y,z+.03]),'max_stack=20',f'material_sound={item["sound"]}','weight_feel=0.3']
     if item.get('collectible'):props+=['is_collectible=true',f'collection_index={item["index"]}']
     if item.get('lore'):refs.insert(0,ext('Resource',f'data/lore/{item["lore"]}.tres','lore'));props+=['lore=ExtResource("lore")']
-    if (ROOT/f'data/render/bunker/{ident}.res').exists():refs.insert(0,ext('Resource',f'data/render/bunker/{ident}.res','render'));props+=['render_data=ExtResource("render")']
+    if (ROOT/f'data/render/{render_dir}/{ident}.res').exists():refs.insert(0,ext('Resource',f'data/render/{render_dir}/{ident}.res','render'));props+=['render_data=ExtResource("render")']
     write(f'data/items/bunker/{ident}.tres',resource('ItemDef','item_def',props,refs))
 refs=[ext('Script','scripts/data/category_def.gd','category'),ext('Script','scripts/data/item_def.gd','item')]
 for c in DATA['categories']:refs.append(ext('Resource',f'data/categories/bunker/{c["id"]}.tres',c['id']))
 for item in items:refs.append(ext('Resource',f'data/items/bunker/{item["id"]}.tres',item['id']))
 props=['categories=Array[ExtResource("category")](['+','.join('ExtResource("'+c['id']+'")' for c in DATA['categories'])+'])','items=Array[ExtResource("item")](['+','.join('ExtResource("'+i['id']+'")' for i in items)+'])']
-write('data/bunker_catalog.tres',resource('ContentCatalog','content_catalog',props,refs))
+write(f'data/{catalog_name}.tres',resource('ContentCatalog','content_catalog',props,refs))
 for achievement in DATA['achievements']:translations['ACH_'+achievement['id'].upper()]=[achievement['en'],achievement['ru']]
 for room in DATA['rooms']:translations['ROOM_'+room['id'].upper()]=[room['en'],room['ru']]
 translations.update(DATA.get('ui',{}))

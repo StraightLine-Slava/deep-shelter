@@ -561,7 +561,7 @@ PHOTO_NATURAL,Natural,Без фильтра
 PHOTO_AMBER,Amber film,Янтарная плёнка
 PHOTO_COOL,Cold steel,Холодная сталь
 PHOTO_MONO,Black and white,Чёрно-белый
-PHOTO_HINT,"Use movement and look controls to fly. Up / down: %s / %s. Shoot: %s. Show panel: %s.","Двигайтесь и осматривайтесь как обычно. Вверх / вниз — %s / %s. Снимок — %s. Вернуть панель — %s."
+PHOTO_HINT,Use movement and look controls to fly. Up / down: %s / %s. Shoot: %s. Show panel: %s.,Двигайтесь и осматривайтесь как обычно. Вверх / вниз — %s / %s. Снимок — %s. Вернуть панель — %s.
 PHOTO_SAVED,Saved in photos/ · %s,Снимок в photos/ · %s
 PHOTO_FAILED,Could not save photo,Не удалось сохранить снимок
 CLOUD_MENU,Steam Cloud backups,Резервные копии Steam Cloud
@@ -582,3 +582,47 @@ CLOUD_PROTECTED,Protected · local recovery needed,Защищено · треб�
 CLOUD_RESUME_SLOT,Use %s in slot %d,Продолжить с копии %s в слоте %d
 CLOUD_NEW_SLOT,Use %s in empty slot %d,Открыть копию %s в пустом слоте %d
 CLOUD_NO_SPACE,No free slots. Recover a local save first.,Свободных слотов нет. Сначала восстановите локальное сохранение.
+ITEM_D_FIELD_01,Field binoculars,Полевой бинокль
+ITEM_D_FIELD_02,Paraffin lamp,Керосиновая лампа
+ITEM_D_FIELD_03,Trail camera,Походный фотоаппарат
+ITEM_D_FIELD_04,Hiking flask,Походная фляга
+ITEM_D_BENCH_01,Hand drill,Ручная дрель
+ITEM_D_BENCH_02,Bench vice,Настольные тиски
+ITEM_D_BENCH_03,Tool chest,Ящик с инструментами
+ITEM_D_BENCH_04,G-clamp,Струбцина
+ITEM_D_RADIO_01,Shortwave radio,КВ-приёмник
+ITEM_D_RADIO_02,Tape deck,Магнитофон
+ITEM_D_RADIO_03,Radio handbook,Справочник радиста
+ITEM_D_RADIO_04,Typewriter,Пишущая машинка
+ITEM_D_CLINIC_01,First aid case,Чемоданчик врача
+ITEM_D_CLINIC_02,Inhaler,Ингалятор
+ITEM_D_CLINIC_03,Tablet blister,Блистер таблеток
+ITEM_D_CLINIC_04,Iodine solution,Раствор йода
+ITEM_D_HOME_01,Alarm clock,Будильник
+ITEM_D_HOME_02,Rotary phone,Дисковый телефон
+ITEM_D_HOME_03,Enamel kettle,Эмалированный чайник
+ITEM_D_HOME_04,Travel iron,Дорожный утюг
+ITEM_D_LARDER_01,Rye bread,Ржаной хлеб
+ITEM_D_LARDER_02,Plum preserve,Сливовое варенье
+ITEM_D_LARDER_03,Sardines,Сардины
+ITEM_D_LARDER_04,Dried mushrooms,Сушёные грибы
+ITEM_D_CELLAR_01,Tea thermos,Термос с чаем
+ITEM_D_CELLAR_02,Kefir,Кефир
+ITEM_D_CELLAR_03,Blackcurrant juice,Смородиновый сок
+ITEM_D_CELLAR_04,Soda crate,Ящик газировки
+ITEM_D_GEAR_01,Hard hat,Строительная каска
+ITEM_D_GEAR_02,Filter mask,Полумаска
+ITEM_D_GEAR_03,Rubber boots,Резиновые сапоги
+ITEM_D_GEAR_04,Welding shield,Щиток сварщика
+ITEM_D_PLANT_01,Spare motor,Запасной мотор
+ITEM_D_PLANT_02,Induction coil,Катушка индуктивности
+ITEM_D_PLANT_03,Circuit breaker,Автомат защиты
+ITEM_D_PLANT_04,Fuel can,Канистра топлива
+DISPATCH_NEW,Scattered supplies · all nine rooms,Припасы перемешаны · все девять комнат
+DISPATCH_EXPLAIN,New games only. Use Inspect to reveal the destination.,Только для новых игр. Осмотрите вещь для подсказки.
+DISPATCH_HINT,Sort by category. Inspect a held item for its destination.,Сортируйте по категориям. Осмотрите вещь для подсказки.
+DISPATCH_FLOOR_UP,Upper floor,Верхний этаж
+DISPATCH_FLOOR_DOWN,Lower floor,Нижний этаж
+DISPATCH_SAME,Carry supplies of one category,Берите вещи одной категории
+DISPATCH_HERE,Matching room,Нужная комната
+DISPATCH_SLOT,Slot %d   ·   Scattered supplies,Слот %d   ·   Припасы перемешаны

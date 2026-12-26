@@ -5,6 +5,8 @@ extends Resource
 @export var catalog: ContentCatalog
 @export var progression_catalog: ProgressionCatalog
 @export var rooms: Array[BunkerRoomDef] = []
+## Empty for classic layouts where supplies belong to their spawn rooms.
+@export var destinations: Dictionary[StringName, StringName] = {}
 @export var required_items: int = 7680
 @export var collectible_count: int = 48
 @export var lore_count: int = 24

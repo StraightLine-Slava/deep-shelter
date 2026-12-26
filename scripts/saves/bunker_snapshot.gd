@@ -54,7 +54,7 @@ static func capture(room: BunkerRoom) -> Dictionary:
 	for key: StringName in [&"cart", &"scanner", &"chute"]:
 		utilities[String(key)] = progress.stats.get(key, 0)
 	return {
-		"version":SaveFile.VERSION, "content":SaveFile.CONTENT,
+		"version":SaveFile.VERSION, "content":room.content_id(),
 		"play_ms":roundi(GameState.session.playtime_seconds * 1000.0),
 		"removed":removed, "moved":moved, "loose":loose, "sections":sections,
 		"inventory":model.inventory.duplicate(), "storage":storage, "archive":model.storage[&"archive"].ids.duplicate(),

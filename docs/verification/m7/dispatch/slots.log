@@ -1,0 +1,7 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+SLOT_OK slot=1 resume=false content=bunker-dispatch-1 held=1
+SLOT_OK slot=1 resume=true content=bunker-dispatch-1 held=1
+SLOT_OK slot=2 resume=false content=bunker-1 held=1
+SLOT_OK slot=2 resume=true content=bunker-1 held=1
+DISPATCH_MENU_OK

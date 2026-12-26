@@ -218,6 +218,14 @@ Author nine work rooms around upper/lower hubs, an accessible stair connection a
 
 First-party editor tooling lives in `addons/item_workshop/`; import/validation/icon logic is shared with CLI verification. New source assets are normalized into wrappers without rewriting the source. Imported materials explicitly use the supported non-atlas path until a catalog bake. `tools/check.sh` now includes full-bunker validation, required-only transaction completion, startup, navigation with a carried item and permanent-obstruction checks from valid player stances. Each shelf uses one compound frame body. A separate area receives placement rays. An additional production-adapter playthrough exercises every required placement and the physical ending. See `M5_REPORT.md` for methodological limits and unresolved manual/hardware gates.
 
+## M7 scattered supplies
+
+The production menu selects the content revision before entering the bunker. Empty slots default to scattered supplies. Local recovery checks primary, backup and temporary files in load order. An existing slot's content takes precedence over the new-game checkbox. The v2 envelope covers either classic `bunker-1` or `bunker-dispatch-1`. The v1 migration still targets classic. A different cloud layout can open in an unused slot. The restore validator checks content identity before staging a session.
+
+The [dispatch manifest](../data/authoring/dispatch.json) controls nine extra loads, the rack geometry and the shuffle seed. The [model table](../data/authoring/dispatch.csv) supplies shape, finish, sound and translations. [The compiler](../tools/build_dispatch.gd) copies the 40 original piles, bakes nine more in Jolt, then permutes supply ID and type together within equal collision envelopes. All current supplies have the same mass. Robots and records retain their original poses. The game loads the compiled resource directly. A changed pile order, seed or instance identity needs a new content revision or explicit migration because saves reference pile-local mask bits.
+
+A spawn room owns the pile transform, pickup bounds and floor contacts. The destination room owns the supply's progress, available shelves, restoration and rewards. `BunkerSession` builds all room views before assigning IDs to them. A nonempty `BunkerDef.destinations` maps each category to one room. The workshop accepts both tools and electronics. The validator checks that every delivery category has matching capacity. The direct scene and verification tools use classic by default. Pass `-- --dispatch` for the expanded map. Training, pantry and stress fixtures remain independent.
+
 ## Production bunker visuals after M6
 
 The supply style table maps stable IDs to original geometry recipes and package artwork. Scene meshes, the shared atlas and studio icons use the same generator. Gameplay continues to use the original ItemDefs and pickup boxes. The [art guide](ART_GUIDE.md) describes the rebuild path.

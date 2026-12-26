@@ -1,0 +1,97 @@
+[gd_scene format=3]
+[ext_resource type="Texture2D" path="res://assets/placeholder/bunker/labels/d_plant_03.png" id="label"]
+[sub_resource type="StandardMaterial3D" id="bodymat"]
+albedo_color=Color(0.8471,0.2745,0.2196,1)
+roughness=0.72
+[sub_resource type="StandardMaterial3D" id="metal"]
+albedo_color=Color(0.48,0.52,0.46,1)
+metallic=0.55
+roughness=0.5
+[sub_resource type="StandardMaterial3D" id="paper"]
+albedo_texture=ExtResource("label")
+roughness=0.9
+[sub_resource type="StandardMaterial3D" id="trim"]
+albedo_color=Color(0.9451,0.8863,0.7137,1)
+roughness=0.51
+[sub_resource type="StandardMaterial3D" id="rubber"]
+albedo_color=Color(0.2196,0.251,0.2863,1)
+roughness=0.51
+[sub_resource type="StandardMaterial3D" id="brass"]
+albedo_color=Color(0.949,0.5961,0.2157,1)
+roughness=0.51
+[sub_resource type="StandardMaterial3D" id="redmark"]
+albedo_color=Color(0.83,0.18,0.12,1)
+roughness=0.45
+[sub_resource type="BoxMesh" id="p1"]
+size=Vector3(0.1407,0.16488,0.11141999999999999)
+[sub_resource type="BoxMesh" id="p2"]
+size=Vector3(0.10983,0.09396,0.01368)
+[sub_resource type="BoxMesh" id="p3"]
+size=Vector3(0.09996,0.03438,0.025559999999999996)
+[sub_resource type="CylinderMesh" id="p4"]
+top_radius=0.01206
+bottom_radius=0.01206
+height=0.0061200000000000004
+radial_segments=12
+rings=0
+[sub_resource type="CylinderMesh" id="p5"]
+top_radius=0.01377
+bottom_radius=0.01377
+height=0.013139999999999999
+radial_segments=12
+rings=0
+[sub_resource type="CylinderMesh" id="p6"]
+top_radius=0.01206
+bottom_radius=0.01206
+height=0.0061200000000000004
+radial_segments=12
+rings=0
+[sub_resource type="CylinderMesh" id="p7"]
+top_radius=0.01377
+bottom_radius=0.01377
+height=0.013139999999999999
+radial_segments=12
+rings=0
+[node name="d_plant_03" type="Node3D"]
+[node name="Part1" type="MeshInstance3D" parent="."]
+gi_mode=2
+position=Vector3(0.0,-0.007559999999999996,0.0)
+rotation=Vector3(0,0,0)
+mesh=SubResource("p1")
+material_override=SubResource("trim")
+[node name="Part2" type="MeshInstance3D" parent="."]
+gi_mode=2
+position=Vector3(0.0,0.005220000000000004,0.0576)
+rotation=Vector3(0,0,0)
+mesh=SubResource("p2")
+material_override=SubResource("rubber")
+[node name="Part3" type="MeshInstance3D" parent="."]
+gi_mode=2
+position=Vector3(0.0,0.02232,0.07397999999999999)
+rotation=Vector3(0,0,0)
+mesh=SubResource("p3")
+material_override=SubResource("bodymat")
+[node name="Part4" type="MeshInstance3D" parent="."]
+gi_mode=2
+position=Vector3(-0.03948,-0.06768,0.0576)
+rotation=Vector3(1.5707963267948966,0,0)
+mesh=SubResource("p4")
+material_override=SubResource("metal")
+[node name="Part5" type="MeshInstance3D" parent="."]
+gi_mode=2
+position=Vector3(-0.03948,0.08279999999999998,0.0)
+rotation=Vector3(0,0,0)
+mesh=SubResource("p5")
+material_override=SubResource("brass")
+[node name="Part6" type="MeshInstance3D" parent="."]
+gi_mode=2
+position=Vector3(0.03948,-0.06768,0.0576)
+rotation=Vector3(1.5707963267948966,0,0)
+mesh=SubResource("p6")
+material_override=SubResource("metal")
+[node name="Part7" type="MeshInstance3D" parent="."]
+gi_mode=2
+position=Vector3(0.03948,0.08279999999999998,0.0)
+rotation=Vector3(0,0,0)
+mesh=SubResource("p7")
+material_override=SubResource("brass")

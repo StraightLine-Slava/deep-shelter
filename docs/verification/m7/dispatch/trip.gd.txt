@@ -1,0 +1,56 @@
+extends "res://tools/verify_bunker_navigation.gd"
+## Physics walk from the airlock to the new lower tier in the pantry.
+func _run() -> void:
+	room = (load("res://scenes/rooms/bunker.tscn") as PackedScene).instantiate() as BunkerRoom
+	root.add_child(room)
+	assert(room.initialized and room.content_id() == SaveFile.DISPATCH)
+	room.player.controls_enabled = true
+	for frame: int in 4:
+		await get_tree().physics_frame
+	await _walk(Vector3(2.15, 0, 24), "spawn-aisle")
+	await _walk(Vector3(2.15, 0, 20.5), "first-pile")
+	for record: PileRecord in room.piles.records.values():
+		if room.bunker.model.item_rooms.get(record.instance_id) != &"pantry":
+			continue
+		if room.player.camera.global_position.distance_to(record.global_position) > room.tuning.reach:
+			continue
+		room.player.camera.look_at(record.global_position)
+		await get_tree().physics_frame
+		room._update_target(0.0)
+		var hit: PileRecord = room.piles.record_for(room._target)
+		if hit == null or room.bunker.model.item_rooms.get(hit.instance_id) != &"pantry":
+			continue
+		room.interact()
+		assert(room.model.inventory.has(hit.instance_id))
+		print("RAY_PICKUP ", hit.instance_id, " ", hit.definition.id, " in ", room.current_room, " hint=", room.overlay._destination.text)
+		room.player.camera.rotation = Vector3.ZERO
+		break
+	assert(room.model.inventory.size() == 1)
+	await _walk(Vector3(2.15, 0, 16.25), "airlock-aisle")
+	await _walk(Vector3(0, 0, 16.25), "airlock-exit")
+	await _walk(Vector3(0, 0, 11), "upper-landing")
+	await _walk(Vector3(0, -5, -14), "stairs-down")
+	await _walk(Vector3(-3.8, -5, -14), "lower-west")
+	await _walk(Vector3(-3.8, -5, 0), "pantry-junction")
+	await _walk(Vector3(-12.5, -5, 0), "pantry-door")
+	await _walk(Vector3(-15.6, -5, 2.9), "pantry-table")
+	await _walk(Vector3(-15.6, -5, 5.94), "pantry-aisle")
+	await _walk(Vector3(-16.8, -5, 5.94), "new-rack")
+	assert(not failed)
+	var shelf: ShelfView = room.shelves[&"dispatch_pantry_0"]
+	room.player.camera.look_at(shelf.target_point())
+	await get_tree().physics_frame
+	room._update_target(0.0)
+	print("REACHED ", room.current_room, " hint=", room.overlay._destination.text, " target=", room._target)
+	assert(room.overlay._destination.text.contains(tr("DISPATCH_HERE")))
+	assert(room._target == shelf)
+	room.interact()
+	assert(room.model.inventory.is_empty())
+	assert(room.bunker.rooms[&"pantry"].placed_count == 1)
+	assert(room.bunker.rooms[&"airlock"].placed_count == 0)
+	assert(room.model.conserved_count() == 8904)
+	print("CROSS_FLOOR_DELIVERY_OK pantry=1 airlock=0 conserved=8904")
+	room.queue_free()
+	for frame: int in 4:
+		await get_tree().process_frame
+	get_tree().quit()

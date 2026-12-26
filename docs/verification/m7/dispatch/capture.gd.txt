@@ -1,0 +1,86 @@
+extends Node
+## Scripted viewpoints; captures are not a manual playthrough or target-GPU benchmark.
+var room: BunkerRoom
+var output: String = "res://.artifacts/dispatch/views"
+
+var root: Window
+
+func _ready() -> void:
+	root = get_tree().root
+	_run.call_deferred()
+
+func _run() -> void:
+	if DisplayServer.get_name() == "headless":
+		printerr("Bunker capture requires a graphics display")
+		get_tree().quit(1)
+		return
+	for argument: String in OS.get_cmdline_user_args():
+		if argument.begins_with("--output="):
+			output = argument.trim_prefix("--output=")
+	root.size = Vector2i(1280, 800)
+	if "--no-occlusion" in OS.get_cmdline_user_args():
+		root.use_occlusion_culling = false
+	print("CAPTURE_INIT occlusion=", root.use_occlusion_culling)
+	root.set_meta("automated_capture", true)
+	DirAccess.make_dir_recursive_absolute(output)
+	room = (load("res://scenes/rooms/bunker.tscn") as PackedScene).instantiate() as BunkerRoom
+	print("CAPTURE_LOADED")
+	root.add_child(room)
+	print("CAPTURE_READY")
+	if not room.initialized:
+		get_tree().quit(1)
+		return
+	room.player.controls_enabled = false
+	room.player.set_physics_process(false)
+	room.set_physics_process(false)
+	var preferences: UserPreferences = UserPreferences.new()
+	var forward: bool = RenderingServer.get_current_rendering_method() == "forward_plus"
+	preferences.quality = "high" if forward else "low"
+	preferences.language = "ru"
+	preferences.motion_reduction = true
+	root.get_node("Settings").call("apply", preferences)
+	room.hud.hide()
+	var pantry: Vector3 = room.bunker.room_defs[&"pantry"].origin
+	var entry: Vector3 = room.bunker.room_defs[&"airlock"].origin
+	if not forward:
+		await _capture("workshop", Vector3(-1.0, 0, 0.85), Vector3(-7, 1.93, 0))
+	await _capture("mix", entry + Vector3(0.72, 0, 6.37), entry + Vector3(0.02, 0.19, 4.6))
+	if not forward:
+		await _capture("rack", pantry + Vector3(-2.95, 0, 3.72), pantry + Vector3(0.23, 1.48, 7.48))
+	room.hud.show()
+	for id: int in room.bunker.room_defs[&"airlock"].instance_definitions():
+		if room.model.instances[id] == &"d_home_02":
+			assert(room._pickup_record(room.piles.records[id]))
+			break
+	for tween: Tween in get_tree().get_processed_tweens():
+		tween.custom_step(2.0)
+	room._describe_target()
+	if not forward:
+		await _capture("carry", entry + Vector3(2.4, 0, 6.3), entry + Vector3(0, 0.58, 1.67))
+	var inspect: InputEventAction = InputEventAction.new()
+	inspect.action = &"inspect"
+	inspect.pressed = true
+	room._handle_input(inspect)
+	room._inspect_rotation = Vector3(0.38, -0.44, -0.04)
+	room.hand.rotation = room._inspect_rotation
+	room.hand.position = room.tuning.inspect_offset
+	room._describe_target()
+	await _capture("inspect", entry + Vector3(2.4, 0, 6.3), entry + Vector3(0, 0.58, 1.67))
+	print("BUNKER_CAPTURE_OK renderer=", RenderingServer.get_current_rendering_method())
+	room.queue_free()
+	for frame: int in range(5):
+		await get_tree().process_frame
+	get_tree().quit()
+
+func _capture(label: String, position: Vector3, target: Vector3) -> void:
+	room.player.position = position
+	room.player.camera.look_at(target)
+	room._update_room_context()
+	for frame: int in range(3):
+		await get_tree().process_frame
+	await RenderingServer.frame_post_draw
+	var saved: Error = root.get_texture().get_image().save_png(output.path_join(label + ".png"))
+	if saved != OK:
+		printerr("Capture save failed: ", label)
+		get_tree().quit(1)
+	print("CAPTURE ", label, " draws=", int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)))

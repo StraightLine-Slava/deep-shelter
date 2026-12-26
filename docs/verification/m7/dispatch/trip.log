@@ -1,0 +1,17 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+WALK spawn-aisle error=0.08000507950783
+WALK first-pile error=0.07485416531563
+RAY_PICKUP 5209 b_food_05 in airlock hint=Lower floor · ■ PANTRY
+WALK airlock-aisle error=0.06021850928664
+WALK airlock-exit error=0.07319030165672
+WALK upper-landing error=0.0894922465086
+WALK stairs-down error=0.08519897609949
+WALK lower-west error=0.07500023394823
+WALK pantry-junction error=0.07010670006275
+WALK pantry-door error=0.08022554218769
+WALK pantry-table error=0.04572909325361
+WALK pantry-aisle error=0.06257756799459
+WALK new-rack error=0.35764613747597
+REACHED pantry hint=Matching room · ■ PANTRY target=dispatch_pantry_0:<Node3D#483133496616>
+CROSS_FLOOR_DELIVERY_OK pantry=1 airlock=0 conserved=8904

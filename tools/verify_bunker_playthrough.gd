@@ -115,7 +115,7 @@ func _run() -> void:
 		tween.custom_step(5.0)
 	await get_tree().process_frame
 	await get_tree().process_frame
-	if room.model.conserved_count() != 7752 or room.model.completed_sections != 80 or not room.piles.records.is_empty() or room._displayed.size() != 48:
+	if room.model.conserved_count() != room.model.instances.size() or room.model.completed_sections != room.model.sections.size() or not room.piles.records.is_empty() or room._displayed.size() != 48:
 		_fail("Final ownership/render conservation")
 		return
 	var report: Dictionary = {"placed":room.model.placed_count,"sections":room.model.completed_sections,"conserved":room.model.conserved_count(),"robots":room._displayed.size(),"lore":room.progression.lore.size(),"ended_without_optional":true,"elapsed_ms":Time.get_ticks_msec()-started,"method":"scripted production adapters; final physical walk; not manual gameplay"}

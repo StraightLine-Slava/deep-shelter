@@ -1,0 +1,22 @@
+{
+  "seed": 19861012,
+  "copies_per_type": 32,
+  "first_id": 7752,
+  "stay_fraction": 0.18,
+  "pile_area": [2.7, 4, 2.7],
+  "rack_grid": [8, 4, 2],
+  "cell_size": [0.34, 0.32, 0.30],
+  "rack_base": [1.36, 0.15, 7.25],
+  "upper_offset": 1.85,
+  "loads": [
+    ["airlock", "b_survival", 0, 4.88],
+    ["generator", "b_tools", 4.3, -3.4],
+    ["library", "b_books", -3.9, 4.85],
+    ["infirmary", "b_medicine", 0, 4.85],
+    ["living", "b_household", 4.15, 0.95],
+    ["pantry", "b_food", 0, 4.85],
+    ["cold", "b_drinks", -3.65, 4.8],
+    ["armory", "b_protection", 0, 4.8],
+    ["generator", "b_energy", 0, 0.9]
+  ]
+}

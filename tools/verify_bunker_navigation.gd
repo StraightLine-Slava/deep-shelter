@@ -66,7 +66,7 @@ func _run() -> void:
 	await _walk(Vector3(-3.8, 0, 11), "airlock-junction")
 	await _walk(Vector3(0, 0, 11), "airlock-spine")
 	await _walk(Vector3(0, 0, 15), "airlock-door")
-	_check(room.model.inventory.size() == 1 and room.model.conserved_count() == 7752, "hands retained supply during route")
+	_check(room.model.inventory.size() == 1 and room.model.conserved_count() == room.model.instances.size(), "hands retained supply during route")
 	await _cart_stairs()
 	Input.action_release("move_forward")
 	DirAccess.make_dir_recursive_absolute("res://.artifacts/m5")

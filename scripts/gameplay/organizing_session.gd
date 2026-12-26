@@ -8,6 +8,7 @@ var inventory: Array[int] = []
 var storage: Dictionary[StringName, ItemStorage] = {}
 var sections: Dictionary[StringName, SectionState] = {}
 var carry_capacity: int
+var category_carry: bool = false
 var mixed_carry: bool = false
 var placed_count: int = 0
 var completed_sections: int = 0
@@ -33,14 +34,20 @@ func register_section(definition: ShelfSectionDef) -> bool:
 	sections[definition.id] = state
 	return true
 
+func _can_stack(item: ItemDef) -> bool:
+	if inventory.is_empty() or mixed_carry:
+		return true
+	var first: ItemDef = definitions[instances[inventory[0]]]
+	return first.id == item.id or (category_carry and first.category.id == item.category.id)
+
 func pickup_error(instance_id: int) -> StringName:
 	if not world.has(instance_id):
 		return &"ITEM_UNAVAILABLE"
 	var item: ItemDef = definitions[instances[instance_id]]
 	if inventory.size() >= carry_capacity or carried_type_count(item.id) >= item.max_stack:
 		return &"HANDS_FULL"
-	if not mixed_carry and not inventory.is_empty() and instances[inventory[0]] != item.id:
-		return &"IDENTICAL_ONLY"
+	if not _can_stack(item):
+		return &"DISPATCH_SAME" if category_carry else &"IDENTICAL_ONLY"
 	return &""
 
 func pickup(instance_id: int) -> InteractionResult:
@@ -152,7 +159,7 @@ func retrieve_storage(id: StringName) -> int:
 			break
 		if carried_type_count(item.id) >= item.max_stack:
 			continue
-		if not mixed_carry and not inventory.is_empty() and instances[inventory[0]] != item.id:
+		if not _can_stack(item):
 			continue
 		container.ids.erase(instance_id)
 		inventory.append(instance_id)
@@ -181,7 +188,7 @@ func carried_type_count(item_id: StringName) -> int:
 func next_for_section(section_id: StringName) -> int:
 	if inventory.is_empty() or not sections.has(section_id):
 		return -1
-	if mixed_carry:
+	if mixed_carry or category_carry:
 		for id: int in inventory:
 			if _matches_section(section_id, id):
 				return id

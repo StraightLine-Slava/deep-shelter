@@ -4,7 +4,7 @@ func _initialize() -> void:
 	_run.call_deferred()
 
 func _run() -> void:
-	var definition: BunkerDef = load("res://data/bunker/world.tres") as BunkerDef
+	var definition: BunkerDef = load("res://data/bunker/dispatch.res" if "--dispatch" in OS.get_cmdline_user_args() else "res://data/bunker/world.tres") as BunkerDef
 	var issues: PackedStringArray = BunkerValidator.validate(definition)
 	if not issues.is_empty():
 		printerr("\n".join(issues))
@@ -24,11 +24,32 @@ func _run() -> void:
 					quit(1)
 					return
 		var bunker: BunkerSession = BunkerSession.new()
-		issues = bunker.configure(model, definition.rooms, definition.progression_catalog)
+		issues = bunker.configure(model, definition.rooms, definition.progression_catalog, definition.destinations)
 		if not issues.is_empty():
 			printerr("\n".join(issues))
 			quit(1)
 			return
+		if not definition.destinations.is_empty():
+			var foreign: int = 0
+			var across: int = 0
+			var sources: Dictionary = {}
+			for room: BunkerRoomDef in definition.rooms:
+				var targets: Dictionary = {}
+				for id: int in room.instance_definitions():
+					if not model.item_rooms.has(id):
+						continue
+					var target: StringName = model.item_rooms[id]
+					targets[target] = true
+					foreign += int(target != room.room.id)
+					across += int(room.floor_index != bunker.room_defs[target].floor_index)
+				sources[room.room.id] = targets.size()
+				if targets.size() != definition.rooms.size():
+					printerr("Missing room in mixed supplies at ", room.room.id)
+					quit(1)
+					return
+			counts["destinations_by_spawn"] = sources
+			counts["other_room"] = foreign
+			counts["other_floor"] = across
 		for id: int in model.item_rooms:
 			if not model.pickup(id).succeeded() or not bunker.record_pickup(id):
 				printerr("Failed pickup ", id)

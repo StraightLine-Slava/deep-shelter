@@ -191,17 +191,30 @@ func _select_slot() -> void:
 	var title: Label = Label.new()
 	title.text = "SAVE_SELECT"
 	stack.add_child(title)
+	var scattered: CheckBox = CheckBox.new()
+	scattered.text = "DISPATCH_NEW"
+	scattered.button_pressed = true
 	var buttons: Array[Button] = []
 	for slot: int in range(1, SaveManager.SLOT_COUNT + 1):
 		var button: Button = Button.new()
 		var used: bool = SaveFile.exists(SaveManager.slot_path(slot))
-		button.text = tr("SAVE_CONTINUE" if used else "SAVE_NEW") % slot
+		var caption: String = "SAVE_CONTINUE" if used else "SAVE_NEW"
+		if used and SaveFile.slot_content(SaveManager.slot_path(slot)) == SaveFile.DISPATCH:
+			caption = "DISPATCH_SLOT"
+		button.text = tr(caption) % slot
 		stack.add_child(button)
 		buttons.append(button)
 		button.pressed.connect(func() -> void:
-			if not _start_slot(slot):
+			if not _start_slot(slot, null, scattered.button_pressed):
 				title.text = tr("SAVE_ERROR") % slot
 		)
+	stack.add_child(scattered)
+	buttons.append(scattered)
+	var help: Label = Label.new()
+	help.text = "DISPATCH_EXPLAIN"
+	help.add_theme_font_size_override("font_size", 16)
+	help.modulate = Color("a6dfca")
+	stack.add_child(help)
 	var session: SteamSession = SteamBridge.cloud_session()
 	if session != null:
 		var cloud: Button = Button.new()
@@ -246,11 +259,12 @@ func _select_slot() -> void:
 		button.focus_neighbor_right = NodePath(".")
 	buttons.front().grab_focus()
 
-func _start_slot(slot: int, cloud: SteamCloud = null) -> bool:
-	if not SaveManager.select(slot, cloud):
+func _start_slot(slot: int, cloud: SteamCloud = null, dispatch: bool = false) -> bool:
+	if not SaveManager.select(slot, cloud, dispatch):
 		return false
 	if get_tree().change_scene_to_file("res://scenes/rooms/bunker.tscn") == OK:
 		return true
 	SaveManager.pending_slot = 0
 	SaveManager.pending_cloud = null
+	SaveManager.pending_dispatch = false
 	return false

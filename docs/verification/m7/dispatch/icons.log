@@ -1,0 +1,42 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+ICON_OK d_field_01
+ICON_OK d_field_02
+ICON_OK d_field_03
+ICON_OK d_field_04
+ICON_OK d_bench_01
+ICON_OK d_bench_02
+ICON_OK d_bench_03
+ICON_OK d_bench_04
+ICON_OK d_radio_01
+ICON_OK d_radio_02
+ICON_OK d_radio_03
+ICON_OK d_radio_04
+ICON_OK d_clinic_01
+ICON_OK d_clinic_02
+ICON_OK d_clinic_03
+ICON_OK d_clinic_04
+ICON_OK d_home_01
+ICON_OK d_home_02
+ICON_OK d_home_03
+ICON_OK d_home_04
+ICON_OK d_larder_01
+ICON_OK d_larder_02
+ICON_OK d_larder_03
+ICON_OK d_larder_04
+ICON_OK d_cellar_01
+ICON_OK d_cellar_02
+ICON_OK d_cellar_03
+ICON_OK d_cellar_04
+ICON_OK d_gear_01
+ICON_OK d_gear_02
+ICON_OK d_gear_03
+ICON_OK d_gear_04
+ICON_OK d_plant_01
+ICON_OK d_plant_02
+ICON_OK d_plant_03
+ICON_OK d_plant_04
+BUNKER_ICONS_OK count=36

@@ -34,11 +34,16 @@ func configure(kit: Node3D, definition: BunkerDef, atmospheres: Dictionary[Strin
 		atmosphere.advance(0.0)
 		var side: float = signf(data.origin.x)
 		if side == 0:
+			if not definition.destinations.is_empty():
+				_delivery_sign(data.origin + Vector3(0, 3.15, -data.size.z * 0.5 - 0.1), PI, data, definition, paint)
 			continue
 		# The face points into the central aisle so the room is named before entry.
 		var header: Vector3 = Vector3(side * 5.93, data.origin.y + 3.13, data.origin.z)
-		_box(header, Vector3(0.12, 0.66, 3.2), paint)
-		_sign(header - Vector3.RIGHT * side * 0.08, -side * PI * 0.5, String(data.room.name_key))
+		if definition.destinations.is_empty():
+			_box(header, Vector3(0.12, 0.66, 3.2), paint)
+			_sign(header - Vector3.RIGHT * side * 0.08, -side * PI * 0.5, String(data.room.name_key))
+		else:
+			_delivery_sign(header, -side * PI * 0.5, data, definition, paint)
 		for end: float in [-1.0, 1.0]:
 			_box(header + Vector3(0, -1.72, end * 1.48), Vector3(0.15, 2.78, 0.07), amber)
 		_box(header + Vector3(0, -0.35, 0), Vector3(0.15, 0.055, 3.2), amber)
@@ -114,6 +119,47 @@ func _sign(point: Vector3, yaw: float, key: String) -> void:
 	label.position = point
 	label.rotation.y = yaw
 	add_child(label)
+
+# The same models appear on the doorway and in the pickup prompt. Use translated
+# category names too, including both tool and electronics racks in the workshop.
+func _delivery_sign(center: Vector3, yaw: float, data: BunkerRoomDef, definition: BunkerDef, paint: Material) -> void:
+	var face: Basis = Basis(Vector3.UP, yaw)
+	# Bring the panel past the conduit and steel door posts.
+	var front: Vector3 = center + face.z * 0.36
+	var categories: Array[CategoryDef] = []
+	for section: ShelfSectionDef in data.room.sections:
+		if not categories.has(section.accepted_category):
+			categories.append(section.accepted_category)
+	var board: MeshInstance3D = _box(center + face.z * 0.15, Vector3(4.56, 0.66, 0.38), paint)
+	board.basis = face
+	_sign(front + Vector3.UP * 0.11, yaw, String(data.room.name_key))
+	for i: int in categories.size():
+		var offset: float = (float(i) - (categories.size() - 1) * 0.5) * 1.44
+		var tag: Label3D = Label3D.new()
+		tag.font = FONT
+		tag.font_size = 34
+		tag.pixel_size = 0.0046
+		tag.text = categories[i].name_key
+		tag.modulate = categories[i].color.lightened(0.48)
+		tag.position = front + face * Vector3(offset, -0.17, 0)
+		tag.basis = face
+		add_child(tag)
+	var index: int = 0
+	for item: ItemDef in definition.catalog.items:
+		if item.subcategory != &"dispatch" or item.category not in categories:
+			continue
+		var x: float = -1.92 if index == 0 else 1.92
+		var tile: MeshInstance3D = _box(front + face.x * x, Vector3(0.58, 0.56, 0.03), _paint(item.category.color.lightened(0.35)))
+		tile.basis = face
+		var sample: Sprite3D = Sprite3D.new()
+		sample.texture = item.icon
+		sample.pixel_size = 0.63 / item.icon.get_width()
+		sample.position = tile.position + face.z * 0.025
+		sample.basis = face
+		add_child(sample)
+		index += 1
+		if index == 2:
+			break
 
 func _surface_finish(wing: Node3D, data: BunkerRoomDef) -> void:
 	var finish: ShaderMaterial = ShaderMaterial.new()

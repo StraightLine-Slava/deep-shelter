@@ -17,7 +17,13 @@ var _receiver: AudioStreamPlayer3D
 var _ending: Label
 var _room_light_colors: Dictionary[StringName, PackedColorArray] = {}
 
+func content_id() -> String:
+	return SaveFile.CONTENT if bunker_definition.destinations.is_empty() else SaveFile.DISPATCH
+
 func _enter_tree() -> void:
+	var dispatch: bool = SaveManager.pending_dispatch if SaveManager.pending_slot != 0 else "--dispatch" in OS.get_cmdline_user_args()
+	if dispatch:
+		bunker_definition = load("res://data/bunker/dispatch.res") as BunkerDef
 	definition = RoomDef.new()
 	definition.id = &"bunker"
 	definition.restoration = load("res://data/restoration/bunker.tres") as RestorationProfile
@@ -69,7 +75,7 @@ func _create_model() -> OrganizingSession:
 
 func _configure_progression() -> bool:
 	bunker = BunkerSession.new()
-	var issues: PackedStringArray = bunker.configure(model as BunkerOrganizingSession, bunker_definition.rooms, bunker_definition.progression_catalog)
+	var issues: PackedStringArray = bunker.configure(model as BunkerOrganizingSession, bunker_definition.rooms, bunker_definition.progression_catalog, bunker_definition.destinations)
 	if not issues.is_empty():
 		push_error("\n".join(issues))
 		return false
@@ -150,6 +156,7 @@ func _ready() -> void:
 		var cloud: SteamCloud = SaveManager.pending_cloud
 		SaveManager.pending_slot = 0
 		SaveManager.pending_cloud = null
+		SaveManager.pending_dispatch = false
 		saves = BunkerSaves.new()
 		if not saves.attach(self, slot, cloud):
 			saves.free()
@@ -288,7 +295,7 @@ func _update_room_context() -> void:
 		environment = atmosphere.environment
 	(get_node("Kit/Environment") as WorldEnvironment).environment = environment
 	QualityController.apply(self, environment, QualityController.load_profile(_preferences.quality), _preferences)
-	overlay.location()
+	overlay.refresh()
 	if _chutes.has(next):
 		_select_chute(next)
 
@@ -296,7 +303,7 @@ func _idle_hint() -> String:
 	if _vault_open:
 		return tr("GAME_ROOM_COMPLETE" if bunker.ended else "VAULT_OPEN")
 	if model.inventory.is_empty() and progression.placements.is_empty():
-		return tr("HUD_HINT")
+		return tr("DISPATCH_HINT" if model.category_carry else "HUD_HINT")
 	return ""
 
 func _device_changed(pad: bool) -> void:

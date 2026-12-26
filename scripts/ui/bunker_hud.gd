@@ -250,7 +250,14 @@ func refresh() -> void:
 		if same < count:
 			title += " ×%d  +%d" % [same, count - same]
 		_room.carry_text.text = title
-		_destination.text = tr("HUD_DESTINATION") % [_room_name(model.item_rooms[id]), _category(item.category)]
+		var target: StringName = model.item_rooms[id]
+		var hint: String = _room_name(target)
+		if model.category_carry:
+			var upper: bool = _room.bunker.room_defs[target].floor_index == 0
+			hint = tr("DISPATCH_FLOOR_UP" if upper else "DISPATCH_FLOOR_DOWN")
+			if _room.current_room == target:
+				hint = tr("DISPATCH_HERE")
+		_destination.text = tr("HUD_DESTINATION") % [hint, _category(item.category)]
 		_capacity.text = "%d / %d" % [count, model.carry_capacity]
 	for action: StringName in [&"drop", &"inspect"]:
 		_buttons[action].visible = _stack.visible
@@ -277,7 +284,12 @@ func _category(category: CategoryDef) -> String:
 func describe(hint: String) -> void:
 	var record: PileRecord = _room.piles.record_for(_room._target)
 	if _room.player.inspecting:
-		_show(Aim.INSPECT, tr("OPTIONS_INSPECT") % GameplayBindings.caption(&"inspect", InputDevices.gamepad))
+		var detail: String = ""
+		var model: BunkerOrganizingSession = _room.bunker.model
+		if model.category_carry and not model.inventory.is_empty():
+			var id: int = model.inventory[0]
+			detail = tr("HUD_DESTINATION") % [_room_name(model.item_rooms[id]), _category(model.definitions[model.instances[id]].category)]
+		_show(Aim.INSPECT, tr("OPTIONS_INSPECT") % GameplayBindings.caption(&"inspect", InputDevices.gamepad), detail)
 	elif not _room._utility_target.is_empty():
 		_show(Aim.READY, tr("USE_" + String(_room._utility_target).to_upper()).get_slice(" · ", 0), "", "HUD_USE")
 	elif record != null:
@@ -319,6 +331,10 @@ func _show(aim: Aim, title: String, detail: String = "", action: String = "", ic
 		return
 	if _aim != aim:
 		_aim = aim
+		# Keep the rotated model clear of the inspection instructions.
+		var center: CenterContainer = _focus.get_parent() as CenterContainer
+		center.offset_top = 177 if aim == Aim.INSPECT else 100
+		center.offset_bottom = center.offset_top + 95
 		queue_redraw()
 	_focus.visible = not title.is_empty()
 	_room.target_text.text = title

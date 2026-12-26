@@ -1,5 +1,84 @@
 # M7 · Ship preparation in progress
 
+## Scattered supplies
+
+A new slot starts with supplies for all nine destinations in every room. The layout stays the same across new games and reloads. The original layout is available by clearing the checkbox before starting a new slot. Existing saves keep their own layout.
+
+| In the bunker | Classic | Scattered supplies |
+| --- | ---: | ---: |
+| Supply designs | 128 | 164 |
+| Required supplies | 7,680 | 8,832 |
+| Optional robots and records | 48 + 24 | 48 + 24 |
+| Baked piles | 40 | 49 |
+| Shelf sections | 80 | 98 |
+| Required supplies outside the destination | 0 | 5,301 |
+| Of those, on the opposite floor | 0 | 2,858 |
+
+You can start a trip with different items of one category. A later upgrade lets you mix categories. The carry panel shows the first item's category and destination floor, then confirms the correct room. Inspect with **F** or **X** on the controller to reveal its name. Door signs show example objects and category names. The new [illustrated inventory](screens/m7/dispatch/index.html) groups all 36 additions by destination.
+
+| Airlock | Workshop entrance |
+| --- | --- |
+| ![Loose supplies for both floors](screens/m7/dispatch/mix.png) | ![Workshop with tool and electronics signs](screens/m7/dispatch/workshop.png) |
+| **Extra pantry rack** | **Rotary phone inspection** |
+| ![Two shelf sections with 64 slots each](screens/m7/dispatch/rack.png) | ![The inspection panel reveals the living quarters](screens/m7/dispatch/inspect.png) |
+
+| Forward+ High · mixed pile | Forward+ High · held model |
+| --- | --- |
+| ![Airlock and loose supplies with volumetric fog](screens/m7/dispatch/forward.png) | ![Examining the phone under the airlock lamps](screens/m7/dispatch/forward-inspect.png) |
+
+The [Forward+ run](verification/m7/dispatch/vk.log) completed both views at 1280 × 800. The existing shutdown warning for seven texture RIDs recurred. Compatibility reported that the display driver could not change V-Sync. The four [Compatibility captures](verification/m7/dispatch/gl.log) used the Low profile at 1280 × 800 with Russian labels. A short-range, shadowless fill light softens dark faces on near supplies and held models. The door panels sit in front of the conduits. Inspection text sits below the hand model. The Windows ZIP includes the updated [bilingual instructions](../tools/windows/START-HERE.txt).
+
+### Verification of the new layout
+
+* The [content audit](verification/m7/dispatch/content.log) found nine destinations at every source. It filled 98 sections with 8,832 supplies, awarded 339 stars and accounted for 8,904 instances. The [scripted production run](verification/m7/dispatch/playthrough.log) exercised pickup, placement and the final walk to daylight before collecting the optional finds. It invoked the adapters directly for bulk placements.
+* A [separate trip](verification/m7/dispatch/trip.log) picked up sliced peaches with a ray in the airlock, walked down the stairs and around the pantry table, then targeted the new rack. The delivery added one to pantry progress and zero to airlock progress. The [navigation run](verification/m7/dispatch/navigation.log) covered 44 checkpoints including the cart. The [reachability audit](verification/m7/dispatch/access.log) checked 8,904 items, 98 sections and three readers against permanent obstructions. It treats movable clutter as cleared in turn.
+* A [reverse-order domain run](verification/m7/dispatch/fullsave.log) finished all deliveries, obtained the 72 optional finds and reopened its 25,818-byte compressed snapshot in a fresh scene. All 98 sections were complete and the ending, 339 stars and all 8,904 instances survived.
+* The [menu replay](verification/m7/dispatch/slots.log) created one slot of each layout. Each retained the held supply and original content when resumed with the opposite checkbox setting. The [test suite](verification/m7/dispatch/junit.xml) passed 153 tests and 9,070 assertions including cross-room placement, both snapshot encodings, load protection and model bounds. Classic [content](verification/m7/dispatch/bunker_content.log), [navigation](verification/m7/dispatch/bunker_navigation.log) and [access](verification/m7/dispatch/bunker_access.log) also passed.
+* A [fresh import](verification/m7/dispatch/clean-summary.log) repeated all 153 tests and the classic fixture checks. The [failure-path check](verification/m7/dispatch/failure-paths.log) rejected both an intentional assertion failure and an untyped declaration in the isolated copy.
+* The [unsigned desktop packages](verification/m7/dispatch/SHA256SUMS) passed the [Linux](verification/m7/dispatch/Linux-pack.log) and [Windows](verification/m7/dispatch/Windows-pack.log) pack audits. From fresh extractions, [Linux](verification/m7/dispatch/extracted-linux.log) and [Windows under Wine](verification/m7/dispatch/wine-windows.log) ran headless menu startup and the expanded bunker. Both picked up a supply, recovered a compressed save with the backup preserved and retained all 8,904 items.
+
+The cloud display used the [Mesa workaround](M5_REPORT.md#graphics-host-limitation-and-workaround) and disabled optimizations via GALLIVM_PERF=nopt for the Vulkan run. Wine reported its Bluetooth service and window ghosting diagnostics. The scripted tests do not measure manual sorting time, enjoyment or travel balance. The graphics runs used Mesa software rendering. Hardware GPU, native Windows, physical controller, Deck performance and the prior release gates below remain open. M7 remains in progress.
+
+### Reproduce the scattered layout checks
+
+Start from the committed assets with the pinned engine. Use the same arguments after the executable name to check an extracted package with the last command.
+
+```sh
+./tools/check.sh
+godot --headless --path . --script tools/validate_bunker.gd -- --dispatch --playthrough
+for check in navigation access playthrough; do
+  godot --headless --path . --fixed-fps 60 "res://tools/verify_bunker_${check}.tscn" -- --dispatch
+done
+godot --headless --path . -- --verify-bunker --dispatch
+```
+
+The [capture](verification/m7/dispatch/capture.gd.txt), [menu](verification/m7/dispatch/slots.gd.txt), [full save](verification/m7/dispatch/fullsave.gd.txt) and [walk](verification/m7/dispatch/trip.gd.txt) scripts are stored with their scene files as plain text. Replay them on Linux with an isolated profile. The menu replay writes two disposable saves.
+
+```sh
+mkdir -p .artifacts/dispatch
+for source in docs/verification/m7/dispatch/*.{gd,tscn}.txt; do
+  cp "$source" ".artifacts/dispatch/$(basename "$source" .txt)"
+done
+export XDG_DATA_HOME="$(mktemp -d)"
+godot --headless --path . res://.artifacts/dispatch/slots.tscn
+godot --headless --path . --fixed-fps 60 res://.artifacts/dispatch/trip.tscn -- --dispatch
+godot --headless --path . --fixed-fps 60 res://.artifacts/dispatch/fullsave.tscn -- --dispatch
+godot --path . --rendering-method gl_compatibility --audio-driver Dummy --fixed-fps 60 res://.artifacts/dispatch/capture.tscn -- --dispatch
+godot --path . --rendering-method forward_plus --audio-driver Dummy --fixed-fps 60 res://.artifacts/dispatch/capture.tscn -- --dispatch --output=res://.artifacts/dispatch/vk
+```
+
+Run ./tools/check_failure_paths.sh to repeat the clean import and the two negative checks. The [architecture notes](ARCHITECTURE.md#m7-scattered-supplies) describe the data model and save compatibility. Asset authors can rebuild the [models and atlas](verification/m7/dispatch/icons.log) and [compile the layout](verification/m7/dispatch/bake.log) with the following sequence. Treat the committed baked poses as the save baseline. Check for identity or mask changes before shipping a rebake.
+
+```sh
+python3 tools/build_bunker_assets.py --dispatch
+godot --headless --editor --import --path .
+godot --headless --path . --script tools/bake_item_render_data.gd -- --catalog=res://data/dispatch_catalog.tres --output=res://data/render/dispatch
+godot --path . --rendering-method gl_compatibility --audio-driver Dummy --fixed-fps 60 --script tools/bake_bunker_icons.gd -- --dispatch
+python3 tools/build_bunker_assets.py --dispatch
+godot --headless --editor --import --path .
+godot --headless --path . --fixed-fps 60 --script tools/build_dispatch.gd
+```
+
 ## Bunker lighting
 
 Warm ceiling lamps mark the upper landing. Cool lights over the lower walkways leave the center clear for the stairs. Each step has amber markers, and light strips under the shelves pick out the front edges. Room signs now have dark backplates. Choosing a lamp theme changes both the visible bulbs and the light they cast.

@@ -13,6 +13,8 @@ static func validate(definition: BunkerDef) -> PackedStringArray:
 		issues.append_array(definition.progression_catalog.validate())
 	var ids: Dictionary[int, bool] = {}
 	var section_ids: Dictionary[StringName, bool] = {}
+	var supplies: Dictionary[StringName, int] = {}
+	var slots: Dictionary[StringName, int] = {}
 	var required: int = 0
 	var robots: Dictionary[int, bool] = {}
 	var lore: Dictionary[StringName, bool] = {}
@@ -33,6 +35,11 @@ static func validate(definition: BunkerDef) -> PackedStringArray:
 			if section_ids.has(section.id):
 				issues.append("Section identity is not global: " + section.id)
 			section_ids[section.id] = true
+			if not definition.destinations.is_empty() and section.accepted_category != null:
+				var category: StringName = section.accepted_category.id
+				if definition.destinations.get(category, &"") != room.room.id:
+					issues.append("Shelf does not match delivery room: " + section.id)
+				slots[category] = slots.get(category, 0) + section.capacity()
 		var items: Dictionary[int, ItemDef] = room.instance_definitions()
 		for id: int in items:
 			if ids.has(id):
@@ -51,6 +58,9 @@ static func validate(definition: BunkerDef) -> PackedStringArray:
 				lore[item.lore.id] = true
 			else:
 				required += 1
+				if not definition.destinations.is_empty() and item.category != null:
+					var category: StringName = item.category.id
+					supplies[category] = supplies.get(category, 0) + 1
 		var interior: AABB = AABB(Vector3(-room.size.x * 0.5, 0, -room.size.z * 0.5), room.size).grow(0.02)
 		var occupied: Dictionary[StringName, AABB] = {}
 		for index: int in range(room.room.sections.size()):
@@ -73,6 +83,8 @@ static func validate(definition: BunkerDef) -> PackedStringArray:
 					issues.append("Pile escapes room bounds: " + pile.data.pile_id)
 	if required != definition.required_items or robots.size() != definition.collectible_count or lore.size() != definition.lore_count:
 		issues.append("Content totals differ from required/optional manifest: %d / %d / %d" % [required, robots.size(), lore.size()])
+	if supplies != slots or slots.size() != definition.destinations.size():
+		issues.append("Delivery routes, supply counts and shelf capacity must agree per category")
 	if floors.size() != 2:
 		issues.append("Bunker must cover both floors")
 	issues.sort()

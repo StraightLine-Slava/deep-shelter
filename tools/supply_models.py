@@ -4,7 +4,7 @@ Positions below use fractions of the authored pickup envelope. The vertical
 coordinate starts at its bottom. No shape changes the Jolt body or storage grid.
 """
 import csv
-from math import pi
+from math import cos, pi, sin
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
@@ -76,6 +76,9 @@ def build(item, visual_type):
         rgb = ','.join(str(round(c/255, 4)) for c in tint(name))
         v.resources += [f'[sub_resource type="StandardMaterial3D" id="{material}"]',
                         f'albedo_color=Color({rgb},1)', 'roughness=0.51']
+    if item['id'].startswith('d_'):
+        v.resources += ['[sub_resource type="StandardMaterial3D" id="redmark"]',
+                        'albedo_color=Color(0.83,0.18,0.12,1)', 'roughness=0.45']
     w, h, d = item['size']
     diameter = min(w, d)
     body, edge, dark, cream, gold = 'bodymat', 'metal', 'rubber', 'trim', 'brass'
@@ -101,7 +104,227 @@ def build(item, visual_type):
                     f'scale=Vector3({radius+.0006},{height*h},{radius+.0006})',
                     'gi_mode=2', 'mesh=ExtResource("wrap")', 'material_override=SubResource("paper")']
 
-    if kind in ('can', 'tin', 'jar', 'cell', 'roll', 'filter', 'tape', 'reel'):
+    if kind == 'binoculars':
+        box(0,.48,0,.56,.18,.2,edge)
+        for x in (-.236,.236):
+            cyl(.4,.49,.8,body,x,taper=.72)
+            cyl(.09,.51,.18,dark,x)
+            cyl(.88,.32,.19,dark,x)
+            cyl(.98,.25,.03,edge,x)
+        cyl(.63,.13,.16,gold)
+    elif kind == 'lantern':
+        cyl(.105,.89,.21)
+        cyl(.45,.62,.49,cream)
+        cyl(.73,.88,.13,body,taper=.49)
+        cyl(.84,.32,.12,dark)
+        for x in (-.41,.41):
+            box(x,.53,0,.047,.86,.075,edge)
+        box(0,.96,0,.86,.055,.09,dark)
+    elif kind == 'camera':
+        box(0,.4,0,.94,.78,.45)
+        for y in (.085,.72):
+            box(0,y,0,.95,.11,.46,edge)
+        box(-.14,.86,0,.42,.18,.28,edge)
+        cyl(.83,.15,.1,gold,.31)
+        disc(-.08,.41,.27,.58,.16,dark)
+        disc(-.08,.41,.37,.49,.11,edge)
+        disc(-.08,.41,.44,.38,.05,dark)
+        disc(-.12,.46,.47,.14,.02,cream)
+    elif kind == 'drill':
+        box(-.19,.32,0,.25,.57,.31)
+        box(-.2,.09,0,.36,.18,.39,dark)
+        box(-.06,.42,0,.12,.13,.19,gold)
+        box(-.09,.67,0,.72,.38,.4)
+        box(.31,.67,0,.18,.26,.25,dark)
+        box(.43,.67,0,.14,.065,.067,edge)
+        for x in (-.37,-.30,-.23):
+            box(x,.68,.21,.034,.19,.03,dark)
+    elif kind == 'vice':
+        cyl(.105,.73,.21,dark)
+        box(0,.38,0,.75,.43,.53)
+        for x in (-.26,.26):
+            box(x,.69,0,.19,.43,.5)
+            box(x,.92,0,.22,.13,.58,edge)
+        box(.4,.37,0,.14,.14,.13,gold)
+        box(.45,.4,0,.05,.63,.06,edge)
+    elif kind in ('toolbox','medcase','canister'):
+        box(0,.38,0,.92,.75,.63)
+        box(0,.64,0,.94,.058,.65,dark)
+        for x in (-.21,.21):
+            box(x,.82,0,.063,.19,.1,dark)
+        box(0,.925,0,.49,.09,.117,dark)
+        if kind == 'medcase':
+            box(0,.36,.33,.43,.13,.04,'redmark')
+            box(0,.36,.335,.11,.46,.04,'redmark')
+        elif kind == 'toolbox':
+            for x in (-.31,.31):
+                box(x,.6,.34,.097,.25,.064,gold)
+            box(0,.29,.33,.36,.11,.046,edge)
+        else:
+            cyl(.81,.22,.12,dark,-.33)
+            for angle in (-.72,.72):
+                box(0,.34,.33,.6,.055,.05,gold,angle)
+    elif kind == 'clamp':
+        box(-.26,.48,0,.17,.91,.19)
+        for y in (.19,.90):
+            box(-.01,y,0,.64,.14,.24)
+        cyl(.36,.11,.71,edge,.22)
+        cyl(.72,.27,.07,dark,.22)
+        box(.22,.046,0,.48,.065,.07,edge)
+    elif kind in ('radio','recorder'):
+        box(0,.35,0,.97,.7,.45)
+        for x in (-.38,.38):
+            box(x,.79,0,.048,.36,.085,edge)
+        box(0,.96,0,.8,.072,.11,dark)
+        if kind == 'radio':
+            for n in range(5):
+                box(-.18,.14+.096*n,.24,.46,.046,.025,dark)
+            box(.245,.515,.24,.31,.123,.046,cream)
+            disc(.24,.24,.28,.22,.12,gold)
+        else:
+            box(0,.405,.24,.81,.41,.046,dark)
+            for x in (-.205,.205):
+                disc(x,.404,.278,.29,.046,cream)
+                disc(x,.404,.31,.12,.027,edge)
+            for x in range(5):
+                box((x-2)*.128,.10,.27,.11,.08,.06,gold if x == 0 else cream)
+    elif kind == 'typewriter':
+        box(0,.115,0,.96,.22,.89)
+        box(0,.35,-.21,.94,.38,.43)
+        box(0,.63,-.21,.96,.19,.18,dark)
+        box(0,.8,-.27,.67,.38,.03,cream)
+        for i in range(3):
+            box(0,.24+i*.032,.345-i*.13,.83,.07,.085,dark)
+            for j in (-.24,0,.24):
+                box(j,.28+i*.032,.345-i*.13,.177,.039,.07,cream)
+    elif kind == 'inhaler':
+        cyl(.59,.48,.82,edge,-.09)
+        box(-.09,.36,0,.58,.72,.58)
+        box(.25,.16,0,.44,.31,.5,dark)
+        box(.398,.18,0,.18,.34,.53,cream)
+        box(-.09,.54,.31,.4,.13,.043,cream)
+    elif kind == 'pills':
+        box(0,.48,0,.75,.96,.073,edge)
+        for x in (-.173,.173):
+            for y in (.17,.39,.61,.83):
+                disc(x,y,.09,.219,.146,cream if y < .7 else body)
+    elif kind == 'clock':
+        disc(0,.45,0,.79,.41,body)
+        disc(0,.45,.216,.69,.055,cream)
+        box(.057,.528,.253,.035,.22,.024,dark,-.61)
+        box(-.075,.468,.255,.18,.037,.024,dark,-.25)
+        for s in (-1,1):
+            box(s*.19,.089,0,.066,.14,.09,edge,-.22*s)
+            box(s*.23,.865,0,.3,.13,.25,body,-.4*s)
+        disc(0,.45,.272,.073,.026,gold)
+    elif kind == 'phone':
+        box(0,.27,0,.84,.46,.65)
+        box(0,.045,0,.88,.08,.69,dark)
+        box(0,.516,-.07,.79,.058,.45)
+        disc(0,.27,.34,.435,.065,edge)
+        disc(0,.27,.38,.392,.036,cream)
+        for i in range(10):
+            angle = (i+1) * pi/6
+            box(.13*cos(angle), .27+.151*sin(angle), .402, .043, .05, .011, dark, angle)
+        disc(0,.27,.408,.194,.035,dark)
+        disc(0,.27,.43,.14,.016,cream)
+        box(.151,.181,.415,.089,.027,.03,gold,-.42)
+        for side in (-1,1):
+            cyl(.668,.264,.234,dark,side*.318,-.046)
+            cyl(.576,.28,.047,edge,side*.318,-.046)
+            box(side*.319,.787,-.046,.209,.118,.212,dark)
+            box(side*.214,.819,-.046,.143,.101,.184,dark,side*-.39)
+        box(0,.847,-.046,.409,.109,.177,dark)
+        box(-.455,.545,-.065,.046,.307,.054,dark)
+        box(-.423,.695,-.065,.108,.048,.054,dark)
+        box(-.433,.406,-.065,.076,.054,.062,edge)
+    elif kind == 'kettle':
+        cyl(.30,.794,.6)
+        cyl(.62,.77,.073,edge)
+        cyl(.699,.18,.107,dark)
+        for side in (-1,1):
+            box(side*.335,.69,0,.043,.52,.08,edge)
+        box(0,.944,0,.716,.107,.105,dark)
+        box(.355,.478,.16,.15,.36,.162,edge,-.41)
+        cyl(.11,.812,.071,'redmark')
+    elif kind == 'iron':
+        box(0,.095,0,.97,.175,.57,edge)
+        box(-.04,.271,0,.85,.26,.55)
+        for x in (-.32,.21):
+            box(x,.55,0,.09,.36,.17,dark)
+        box(-.06,.74,0,.64,.136,.2,dark)
+        cyl(.467,.22,.124,cream)
+    elif kind == 'loaf':
+        box(0,.25,0,.95,.5,.71)
+        box(0,.565,0,.87,.146,.6,'brass')
+        for x in (-.29,-.1,.1,.29):
+            box(x,.653,0,.065,.031,.52,cream)
+        box(.145,.31,0,.19,.62,.73,cream)
+    elif kind == 'thermos':
+        cyl(.36,.81,.72)
+        cyl(.072,.84,.14,edge)
+        cyl(.754,.85,.095,edge)
+        cyl(.892,.806,.18,dark)
+        box(.403,.49,0,.126,.41,.18,dark)
+        sleeve(.43,.356,diameter*.405)
+    elif kind == 'crate':
+        for x in (-.284,0,.284):
+            cyl(.59,.283,.63,'trim',x)
+            cyl(.91,.24,.1,'redmark',x)
+        for y in (.116,.38):
+            box(0,y,0,.96,.212,.664)
+        for x in (-.424,.424):
+            box(x,.275,0,.11,.55,.692,gold)
+        badge(.254,.55,.28,d*.332)
+    elif kind == 'helmet':
+        cyl(.16,.97,.144)
+        cyl(.42,.89,.42,body,taper=.83)
+        cyl(.71,.745,.18,body,taper=.72)
+        box(0,.792,0,.093,.117,.525)
+        cyl(.06,.73,.119,dark)
+    elif kind == 'mask':
+        box(0,.521,0,.76,.68,.42)
+        for side in (-1,1):
+            disc(side*.17,.644,.234,.323,.07,dark)
+            disc(side*.17,.644,.278,.238,.032,edge)
+        disc(0,.248,.274,.467,.228,dark)
+        disc(0,.248,.393,.346,.034,gold)
+    elif kind == 'boots':
+        for x in (-.23,.23):
+            box(x,.066,.045,.417,.132,.864,dark)
+            box(x,.203,.045,.405,.216,.834)
+            box(x,.528,-.14,.405,.745,.455)
+            box(x,.926,-.14,.431,.061,.478,gold)
+            box(x,.961,-.14,.323,.017,.351,dark)
+    elif kind == 'shield':
+        box(0,.51,0,.839,.956,.36)
+        box(0,.612,.21,.752,.331,.073,edge)
+        box(0,.612,.26,.649,.22,.066,dark)
+        for x in (-.436,.436):
+            box(x,.57,-.12,.097,.774,.64)
+    elif kind == 'motor':
+        box(0,.082,0,.88,.147,.66,dark)
+        disc(0,.535,0,.84,.62,body)
+        disc(0,.535,.335,.656,.072,edge)
+        disc(0,.535,.418,.238,.142,gold)
+        for x in (-.25,-.13,0,.13,.25):
+            box(x,.836,0,.031,.201,.6,dark)
+    elif kind == 'coil':
+        cyl(.41,.74,.82)
+        for n in range(6):
+            cyl(.14+.12*n,.798,.031,dark)
+        for y in (.045,.877):
+            cyl(y,.967,.09,edge)
+        for x in (-.2,.2):
+            cyl(.946,.113,.106,gold,x)
+    elif kind == 'breaker':
+        box(0,.458,0,.67,.916,.619,cream)
+        box(0,.529,.32,.523,.522,.076,dark)
+        box(0,.624,.411,.476,.191,.142)
+        for x in (-.188,.188):
+            disc(x,.124,.32,.134,.034,edge)
+            cyl(.96,.153,.073,gold,x)
+    elif kind in ('can', 'tin', 'jar', 'cell', 'roll', 'filter', 'tape', 'reel'):
         top = dict(tin=.63, jar=.88, tape=.54, filter=.7).get(kind, .97)
         radius = dict(cell=.79, roll=.86).get(kind, .96)
         rim = cream if kind == 'roll' else edge

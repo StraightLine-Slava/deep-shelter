@@ -8,7 +8,7 @@ var room_defs: Dictionary[StringName, BunkerRoomDef] = {}
 var optional_ids: Dictionary[int, bool] = {}
 var ended: bool = false
 
-func configure(global_model: BunkerOrganizingSession, definitions: Array[BunkerRoomDef], catalog: ProgressionCatalog) -> PackedStringArray:
+func configure(global_model: BunkerOrganizingSession, definitions: Array[BunkerRoomDef], catalog: ProgressionCatalog, destinations: Dictionary[StringName, StringName] = {}) -> PackedStringArray:
 	if model != null or global_model == null or catalog == null or not catalog.validate().is_empty():
 		return ["Invalid or already configured bunker session"]
 	var next_progression: ProgressionState = ProgressionState.new(catalog)
@@ -33,21 +33,29 @@ func configure(global_model: BunkerOrganizingSession, definitions: Array[BunkerR
 			if item.is_collectible or item.lore != null:
 				optional[id] = true
 			else:
-				item_rooms[id] = definition.room.id
-				view.instances[id] = item.id
+				item_rooms[id] = definition.room.id if destinations.is_empty() else destinations.get(item.category.id, &"")
 		for section: ShelfSectionDef in definition.room.sections:
 			if section_rooms.has(section.id) or not global_model.sections.has(section.id):
 				return ["Missing/duplicate global section identity"]
 			section_rooms[section.id] = definition.room.id
 			view.sections[section.id] = global_model.sections[section.id]
-		if not next_progression.register_room(definition.room.id, view, definition.shelf_groups):
-			return ["Invalid room reward grouping"]
 		next_rooms[definition.room.id] = view
 		next_defs[definition.room.id] = definition
 	if seen.size() != global_model.instances.size() or section_rooms.size() != global_model.sections.size():
 		return ["Every global item and section must belong to exactly one room"]
+	# A room's progress counts its deliveries, independently of the spawn piles.
+	for id: int in item_rooms:
+		var target: StringName = item_rooms[id]
+		if not next_rooms.has(target):
+			return ["Missing delivery room for item %d" % id]
+		next_rooms[target].instances[id] = global_model.instances[id]
+	for definition: BunkerRoomDef in definitions:
+		var target: StringName = definition.room.id
+		if not next_progression.register_room(target, next_rooms[target], definition.shelf_groups):
+			return ["Invalid room reward grouping"]
 	if not global_model.register_storage(&"archive", maxi(1, optional.size())):
 		return ["Archive identity already reserved"]
+	global_model.category_carry = not destinations.is_empty()
 	global_model.item_rooms = item_rooms
 	global_model.section_rooms = section_rooms
 	model = global_model

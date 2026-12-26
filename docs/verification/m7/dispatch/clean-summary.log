@@ -1,0 +1,19 @@
+First-party script validation: 0 invalid
+Godot version:  4.7.2
+GUT version:  9.7.1
+Scripts              32
+Tests               153
+Passing Tests       153
+Asserts            9070
+Time              98.705s
+Validated JUnit report: 153 executed test cases
+FOUNDATION_READY
+ROOM_READY items=30 sections=3
+ROOM_READY items=10000 sections=3
+ROOM_READY items=30 sections=3
+ROOM_READY items=60 sections=6
+ROOM_READY items=7752 sections=80
+BUNKER_CONTENT_OK {"conserved":7752,"earned_stars":291,"lore":24,"placed":7680,"required":7680,"robots":48,"rooms":9,"sections":80,"types":200}
+BUNKER_NAVIGATION_OK checkpoints=44
+BUNKER_ACCESS_OK items=7752 shelves=80 devices=3
+All checks passed. Reports: /workspace/.artifacts/failure-paths/clean

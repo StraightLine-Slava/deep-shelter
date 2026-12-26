@@ -105,8 +105,14 @@ static func unused(path: String) -> bool:
 			return false
 	return true
 
+func can_replace_local(bank: int) -> bool:
+	return not local_blocked and can_play(bank) and (local.is_empty() or snapshot(local).content == snapshot(copies[bank]).content)
+
+func selected_content() -> String:
+	return String(snapshot(copies[_selected]).content) if can_play(_selected) else ""
+
 func select_copy(bank: int) -> bool:
-	_selected = bank if not local_blocked and can_play(bank) else -1
+	_selected = bank if can_replace_local(bank) else -1
 	destination = slot
 	_destination_path = _path
 	return _selected >= 0

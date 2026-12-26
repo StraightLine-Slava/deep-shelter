@@ -1,0 +1,47 @@
+extends Node
+## Domain transactions in reverse spawn order, then restore into a fresh scene.
+func _ready() -> void:
+	_run.call_deferred()
+
+func _fresh() -> BunkerRoom:
+	var game: BunkerRoom = (load("res://scenes/rooms/bunker.tscn") as PackedScene).instantiate() as BunkerRoom
+	add_child(game)
+	assert(game.initialized and game.content_id() == SaveFile.DISPATCH)
+	game.set_physics_process(false)
+	game.player.set_physics_process(false)
+	return game
+
+func _run() -> void:
+	var room: BunkerRoom = _fresh()
+	var ids: Array[int] = room.bunker.model.item_rooms.keys()
+	ids.reverse()
+	for id: int in ids:
+		assert(room.model.pickup(id).succeeded() and room.bunker.record_pickup(id))
+		room.piles.remove_baked(id)
+		var target: StringName = room.bunker.model.item_rooms[id]
+		for section: StringName in room.bunker.rooms[target].sections:
+			if room.model.place_next(section).succeeded():
+				assert(room.bunker.record_placement(section, id))
+				break
+		assert(room.model.inventory.is_empty())
+	for id: int in room.bunker.optional_ids:
+		assert(room.bunker.discover_optional(id))
+		room.piles.remove_baked(id)
+	assert(room.bunker.enter_daylight())
+	var data: PackedByteArray = SaveFile.encode(BunkerSnapshot.capture(room), true)
+	var stars: int = room.progression.stars
+	print("REVERSE_COMPLETE placed=", room.model.placed_count, " stars=", stars, " save_bytes=", data.size())
+	room.queue_free()
+	await get_tree().process_frame
+	await get_tree().process_frame
+	room = _fresh()
+	assert(BunkerRestore.new().restore(room, SaveFile.decode(data)))
+	assert(room.model.completed_sections == 98 and room.model.placed_count == 8832)
+	assert(room.model.conserved_count() == 8904 and room.piles.records.is_empty())
+	assert(room.bunker.ended and room.progression.stars == stars)
+	assert(room.progression.collectibles.size() == 48 and room.progression.lore.size() == 24)
+	print("FULL_RESTORE_OK sections=98 placed=8832 total=8904 vault_open=true robots=48 records=24")
+	room.queue_free()
+	for frame: int in 4:
+		await get_tree().process_frame
+	get_tree().quit()

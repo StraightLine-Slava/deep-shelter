@@ -1,0 +1,12 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+BAKED dispatch_b_survival count=128 frames=206
+BAKED dispatch_b_tools count=128 frames=228
+BAKED dispatch_b_books count=128 frames=188
+BAKED dispatch_b_medicine count=128 frames=165
+BAKED dispatch_b_household count=128 frames=233
+BAKED dispatch_b_food count=128 frames=149
+BAKED dispatch_b_drinks count=128 frames=214
+BAKED dispatch_b_protection count=128 frames=248
+BAKED dispatch_b_energy count=128 frames=198
+DISPATCH_BUILD OK total=8904

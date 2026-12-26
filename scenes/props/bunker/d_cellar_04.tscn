@@ -1,0 +1,137 @@
+[gd_scene format=3]
+[ext_resource type="Texture2D" path="res://assets/placeholder/bunker/labels/d_cellar_04.png" id="label"]
+[sub_resource type="StandardMaterial3D" id="bodymat"]
+albedo_color=Color(0.5922,0.3412,0.2157,1)
+roughness=0.72
+[sub_resource type="StandardMaterial3D" id="metal"]
+albedo_color=Color(0.48,0.52,0.46,1)
+metallic=0.55
+roughness=0.5
+[sub_resource type="StandardMaterial3D" id="paper"]
+albedo_texture=ExtResource("label")
+roughness=0.9
+[sub_resource type="StandardMaterial3D" id="trim"]
+albedo_color=Color(0.9451,0.8863,0.7137,1)
+roughness=0.51
+[sub_resource type="StandardMaterial3D" id="rubber"]
+albedo_color=Color(0.2196,0.251,0.2863,1)
+roughness=0.51
+[sub_resource type="StandardMaterial3D" id="brass"]
+albedo_color=Color(0.949,0.5961,0.2157,1)
+roughness=0.51
+[sub_resource type="StandardMaterial3D" id="redmark"]
+albedo_color=Color(0.83,0.18,0.12,1)
+roughness=0.45
+[sub_resource type="CylinderMesh" id="p1"]
+top_radius=0.0283
+bottom_radius=0.0283
+height=0.1134
+radial_segments=12
+rings=0
+[sub_resource type="CylinderMesh" id="p2"]
+top_radius=0.024
+bottom_radius=0.024
+height=0.018
+radial_segments=12
+rings=0
+[sub_resource type="CylinderMesh" id="p3"]
+top_radius=0.0283
+bottom_radius=0.0283
+height=0.1134
+radial_segments=12
+rings=0
+[sub_resource type="CylinderMesh" id="p4"]
+top_radius=0.024
+bottom_radius=0.024
+height=0.018
+radial_segments=12
+rings=0
+[sub_resource type="CylinderMesh" id="p5"]
+top_radius=0.0283
+bottom_radius=0.0283
+height=0.1134
+radial_segments=12
+rings=0
+[sub_resource type="CylinderMesh" id="p6"]
+top_radius=0.024
+bottom_radius=0.024
+height=0.018
+radial_segments=12
+rings=0
+[sub_resource type="BoxMesh" id="p7"]
+size=Vector3(0.2496,0.03816,0.1328)
+[sub_resource type="BoxMesh" id="p8"]
+size=Vector3(0.2496,0.03816,0.1328)
+[sub_resource type="BoxMesh" id="p9"]
+size=Vector3(0.0286,0.099,0.1384)
+[sub_resource type="BoxMesh" id="p10"]
+size=Vector3(0.0286,0.099,0.1384)
+[sub_resource type="QuadMesh" id="p11"]
+size=Vector2(0.14300000000000002,0.0504)
+[node name="d_cellar_04" type="Node3D"]
+[node name="Part1" type="MeshInstance3D" parent="."]
+gi_mode=2
+position=Vector3(-0.07384,0.016199999999999992,0.0)
+rotation=Vector3(0,0,0)
+mesh=SubResource("p1")
+material_override=SubResource("trim")
+[node name="Part2" type="MeshInstance3D" parent="."]
+gi_mode=2
+position=Vector3(-0.07384,0.0738,0.0)
+rotation=Vector3(0,0,0)
+mesh=SubResource("p2")
+material_override=SubResource("redmark")
+[node name="Part3" type="MeshInstance3D" parent="."]
+gi_mode=2
+position=Vector3(0.0,0.016199999999999992,0.0)
+rotation=Vector3(0,0,0)
+mesh=SubResource("p3")
+material_override=SubResource("trim")
+[node name="Part4" type="MeshInstance3D" parent="."]
+gi_mode=2
+position=Vector3(0.0,0.0738,0.0)
+rotation=Vector3(0,0,0)
+mesh=SubResource("p4")
+material_override=SubResource("redmark")
+[node name="Part5" type="MeshInstance3D" parent="."]
+gi_mode=2
+position=Vector3(0.07384,0.016199999999999992,0.0)
+rotation=Vector3(0,0,0)
+mesh=SubResource("p5")
+material_override=SubResource("trim")
+[node name="Part6" type="MeshInstance3D" parent="."]
+gi_mode=2
+position=Vector3(0.07384,0.0738,0.0)
+rotation=Vector3(0,0,0)
+mesh=SubResource("p6")
+material_override=SubResource("redmark")
+[node name="Part7" type="MeshInstance3D" parent="."]
+gi_mode=2
+position=Vector3(0.0,-0.06912,0.0)
+rotation=Vector3(0,0,0)
+mesh=SubResource("p7")
+material_override=SubResource("bodymat")
+[node name="Part8" type="MeshInstance3D" parent="."]
+gi_mode=2
+position=Vector3(0.0,-0.021599999999999998,0.0)
+rotation=Vector3(0,0,0)
+mesh=SubResource("p8")
+material_override=SubResource("bodymat")
+[node name="Part9" type="MeshInstance3D" parent="."]
+gi_mode=2
+position=Vector3(-0.11024,-0.040499999999999994,0.0)
+rotation=Vector3(0,0,0)
+mesh=SubResource("p9")
+material_override=SubResource("brass")
+[node name="Part10" type="MeshInstance3D" parent="."]
+gi_mode=2
+position=Vector3(0.11024,-0.040499999999999994,0.0)
+rotation=Vector3(0,0,0)
+mesh=SubResource("p10")
+material_override=SubResource("brass")
+[node name="Part11" type="MeshInstance3D" parent="."]
+gi_mode=2
+position=Vector3(0.0,-0.04428,0.0672)
+rotation=Vector3(0,0,0)
+mesh=SubResource("p11")
+material_override=SubResource("paper")

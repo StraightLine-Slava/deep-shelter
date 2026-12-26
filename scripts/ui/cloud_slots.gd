@@ -103,7 +103,7 @@ func _confirm(index: int, uploading: bool) -> void:
 		_label(tr("CLOUD_WRITE_NOTICE") % bank)
 		_button(tr("CLOUD_UPLOAD") % bank, _upload.bind(index))
 	else:
-		if not _cloud.local_blocked:
+		if _cloud.can_replace_local(index):
 			if not _cloud.local.is_empty():
 				_label(tr("CLOUD_PLAY_NOTICE") % _cloud.slot)
 			_button(tr("CLOUD_RESUME_SLOT") % [bank, _cloud.slot], _play.bind(index, _cloud.slot))
