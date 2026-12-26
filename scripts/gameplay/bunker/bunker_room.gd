@@ -18,12 +18,22 @@ var _ending: Label
 var _room_light_colors: Dictionary[StringName, PackedColorArray] = {}
 
 func content_id() -> String:
+	if bunker_definition.halls != null:
+		return SaveFile.HALLS
 	return SaveFile.CONTENT if bunker_definition.destinations.is_empty() else SaveFile.DISPATCH
 
 func _enter_tree() -> void:
-	var dispatch: bool = SaveManager.pending_dispatch if SaveManager.pending_slot != 0 else "--dispatch" in OS.get_cmdline_user_args()
-	if dispatch:
+	var content: String = SaveManager.pending_content
+	if SaveManager.pending_slot == 0:
+		var args: PackedStringArray = OS.get_cmdline_user_args()
+		content = SaveFile.HALLS if "--halls" in args else SaveFile.DISPATCH if "--dispatch" in args else ""
+	if content == SaveFile.HALLS:
+		bunker_definition = load("res://data/bunker/open.res") as BunkerDef
+	elif content == SaveFile.DISPATCH:
 		bunker_definition = load("res://data/bunker/dispatch.res") as BunkerDef
+	if bunker_definition.halls != null:
+		progression_tuning = progression_tuning.duplicate(false) as ProgressionTuning
+		OpenHallBuilder.prepare($Kit, bunker_definition, progression_tuning)
 	definition = RoomDef.new()
 	definition.id = &"bunker"
 	definition.restoration = load("res://data/restoration/bunker.tres") as RestorationProfile
@@ -66,6 +76,8 @@ func _bind_atmosphere() -> void:
 			_startup_issues.append("Missing room ambience for " + String(data.room.id))
 		room_atmosphere.profile.fog_size = Vector3(data.size.x - 0.5, data.size.y - 0.2, data.size.z - 0.5)
 		room_atmosphere.profile.fog_position = Vector3(0, data.size.y * 0.5, 0)
+		if bunker_definition.halls != null:
+			room_atmosphere.profile.fog_size = Vector3(10, 4, 12)
 		room_atmosphere.environment = _hub_environment.duplicate(true) as Environment
 		atmospheres[data.room.id] = room_atmosphere
 	atmosphere = atmospheres[bunker_definition.entry_room]
@@ -88,6 +100,8 @@ func _ready() -> void:
 	if not initialized:
 		return
 	player.position = bunker_definition.start_position
+	if bunker_definition.halls != null:
+		player.rotation.y = PI
 	piles.contacts = PileContacts.new()
 	piles.add_child(piles.contacts)
 	for wing: BunkerRoomDef in bunker_definition.rooms:
@@ -144,6 +158,9 @@ func _ready() -> void:
 	_ending.add_theme_color_override("font_outline_color", Color(0.05, 0.11, 0.1, 0.95))
 	$HUD.add_child(_ending)
 	_ending.hide()
+	if bunker_definition.halls != null:
+		for zone: BunkerRoomDef in bunker_definition.rooms:
+			panel.banks[zone.room.id] = zone
 	overlay = BunkerHud.new()
 	hud.add_child(overlay)
 	hud.move_child(overlay, 0)
@@ -156,7 +173,7 @@ func _ready() -> void:
 		var cloud: SteamCloud = SaveManager.pending_cloud
 		SaveManager.pending_slot = 0
 		SaveManager.pending_cloud = null
-		SaveManager.pending_dispatch = false
+		SaveManager.pending_content = ""
 		saves = BunkerSaves.new()
 		if not saves.attach(self, slot, cloud):
 			saves.free()
@@ -281,11 +298,22 @@ func set_paused(paused: bool) -> void:
 
 func _update_room_context() -> void:
 	var next: StringName = &""
+	if bunker_definition.halls != null:
+		var zone: BunkerRoomDef = bunker_definition.halls.nearest(bunker_definition.rooms, player.global_position)
+		if zone != null and player.position.z > -30.0:
+			next = zone.room.id
+	else:
+		next = _enclosed_room()
+	_change_context(next)
+
+func _enclosed_room() -> StringName:
 	for data: BunkerRoomDef in bunker_definition.rooms:
 		var point: Vector3 = player.global_position - data.origin
 		if absf(point.x) < data.size.x * 0.5 and absf(point.z) < data.size.z * 0.5 and point.y >= -0.2 and point.y < data.size.y:
-			next = data.room.id
-			break
+			return data.room.id
+	return &""
+
+func _change_context(next: StringName) -> void:
 	if next == current_room:
 		return
 	current_room = next
@@ -303,6 +331,8 @@ func _idle_hint() -> String:
 	if _vault_open:
 		return tr("GAME_ROOM_COMPLETE" if bunker.ended else "VAULT_OPEN")
 	if model.inventory.is_empty() and progression.placements.is_empty():
+		if bunker_definition.halls != null:
+			return tr("HALLS_HINT")
 		return tr("DISPATCH_HINT" if model.category_carry else "HUD_HINT")
 	return ""
 
@@ -324,6 +354,49 @@ func _update_target(delta: float) -> void:
 		var hit: Dictionary = _ray(from, from - player.camera.global_basis.z * tuning.reach)
 		if not hit.is_empty() and (hit.collider as Node).has_meta("chute_room"):
 			_select_chute(StringName((hit.collider as Node).get_meta("chute_room")))
+
+func _update_compass() -> void:
+	if bunker_definition.halls == null:
+		super._update_compass()
+		return
+	_arrow.hide()
+	var nearest: ShelfView
+	var destination: StringName
+	if not model.inventory.is_empty():
+		var id: int = model.inventory[0]
+		destination = bunker.model.item_rooms[id]
+		var item: ItemDef = model.definitions[model.instances[id]]
+		var best: float = INF
+		for section: StringName in bunker.rooms[destination].sections:
+			var shelf: ShelfView = shelves[section]
+			if model.sections[section].complete or not shelf.definition.accepts(item):
+				continue
+			var distance: float = player.global_position.distance_squared_to(shelf.target_point())
+			if distance < best:
+				nearest = shelf
+				best = distance
+	var glow: StringName = nearest.definition.id if nearest != null and progression.level(&"compass") > 0 else &""
+	if glow != _compass_id:
+		set_compass_preview(not glow.is_empty())
+		for mesh: MeshInstance3D in _compass:
+			mesh.visible = mesh.get_parent() == nearest
+		_compass_id = glow
+	if nearest == null or player.inspecting:
+		return
+	var upper: bool = bunker.room_defs[destination].floor_index == 0
+	var start: Vector3 = player.global_position
+	var goal: Vector3 = nearest.target_point()
+	var point: Vector3 = bunker_definition.halls.waypoint(start, goal, upper)
+	var title: String = tr(nearest.definition.accepted_category.name_key)
+	if point != goal:
+		title = tr("HALLS_UP" if upper else "HALLS_DOWN") if point.x == 0.0 else tr("HALLS_AROUND")
+	var delta: Vector3 = point - start
+	var local: Vector3 = player.global_basis.inverse() * delta
+	var angle: float = atan2(local.x, -local.z)
+	var arrows: PackedStringArray = ["↑", "↗", "→", "↘", "↓", "↙", "←", "↖"]
+	var arrow: String = arrows[posmod(roundi(angle * 4.0 / PI), 8)]
+	_arrow.text = tr("HALLS_GUIDE") % [arrow, title, ceili(Vector2(delta.x, delta.z).length())]
+	_arrow.show()
 
 func _select_chute(room_id: StringName) -> void:
 	if not _chutes.has(room_id):

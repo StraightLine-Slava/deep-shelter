@@ -207,8 +207,9 @@ func test_cloud_menu_defaults_to_back_and_cancel_returns_to_local_slots() -> voi
 	shell.pantry_button.pressed.emit()
 	var buttons: Array[Node] = shell.get_node("SlotPicker").find_children("*", "Button", true, false)
 	assert_eq(buttons.size(), 6)
-	var layout: CheckBox = buttons[3] as CheckBox
-	assert_true(layout.button_pressed)
+	var layout: OptionButton = buttons[3] as OptionButton
+	assert_eq(layout.item_count, 3)
+	assert_eq(layout.selected, 0)
 	var launcher: Button = buttons[4] as Button
 	assert_eq(launcher.text, "CLOUD_MENU")
 	launcher.pressed.emit()

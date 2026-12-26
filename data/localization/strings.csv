@@ -4,8 +4,8 @@ UI_MILESTONE,SECTOR 86   /   NIGHT SHIFT,СЕКТОР 86   /   НОЧНАЯ СМ
 UI_KICKER,AN ORDERLY BEGINNING,НАЧАЛО ПОРЯДКА
 UI_TAGLINE,A place for everything.,Всему найдётся место.
 UI_DESCRIPTION,"A quiet shelter. A fresh start.
-Restore nine rooms at your own pace.","Тихое убежище. Новое начало.
-Приведите в порядок девять комнат."
+Tidy both floors at your own pace.","Тихое убежище. Новое начало.
+Наведите порядок на двух этажах."
 UI_INPUT_CHECK,Check controls,Проверить управление
 UI_HIDE_INPUT,Close input check,Закрыть проверку
 UI_LANGUAGE,English / Русский,English / Русский
@@ -147,7 +147,7 @@ UP_LAMPS_DESC,Change the practical light palette.,Измените палитр�
 UP_POSTER,Decor Poster,Декоративный плакат
 UP_POSTER_DESC,Hang a new shelter poster.,Повесьте новый плакат в убежище.
 UP_CAT,Shelter Cat,Кот убежища
-UP_CAT_DESC,A quiet companion follows you through the room.,Спокойный спутник следует за вами по комнате.
+UP_CAT_DESC,A quiet companion follows you.,Спокойный спутник ходит за вами по пятам.
 UP_FLASHLIGHT,Flashlight Tint,Цвет фонарика
 UP_FLASHLIGHT_DESC,A warm amber flashlight beam.,Тёплый янтарный луч фонарика.
 UP_PHOTO,Photo Mode Access,Доступ к фоторежиму
@@ -185,7 +185,7 @@ CART_STATUS,CART · %d ITEMS,ТЕЛЕЖКА · %d ПРЕДМЕТОВ
 CHUTE_STATUS,CHUTE · %d WAITING,ШЛЮЗ · ОЖИДАЕТ: %d
 STORE_HANDS,Deposit carried items,Положить предметы из рук
 RETRIEVE_ITEMS,Take items into hands,Взять предметы в руки
-CART_PUSH,Start pushing · close to return,Толкать тележку · вернуться в комнату
+CART_PUSH,Start pushing · close to return,Толкать тележку · вернуться к игре
 CART_STOP,Stop pushing,Оставить тележку
 CHUTE_KNOWLEDGE,Routes only categories with a previously completed section. Unknown or full destinations stay queued and can be retrieved.,Отправляет только категории с уже завершённой секцией. Неизвестные категории и предметы без места остаются внутри — их можно забрать.
 BUILD_CHUTE,Build sorting chute at the entrance,Установить сортировочный шлюз у входа
@@ -492,12 +492,12 @@ Thank you for keeping the shelter.
 The morning is yours.","Всё снова на своих местах.
 Спасибо, что позаботились об убежище.
 Это утро — ваше."
-ROBOT_FOUND,Tin robot found — placed in the living-room cabinet.,Робот найден — он занял место в витрине жилой комнаты.
-LORE_FOUND,A memory found. Read it in the clipboard; tapes and logs also have players in the library.,Найдена запись. Читайте её в планшете; кассеты и журналы можно открыть в библиотеке.
+ROBOT_FOUND,Tin robot found — placed in the upstairs cabinet.,Робот найден — он занял место в витрине наверху.
+LORE_FOUND,A memory found. Open your clipboard to read it. Tape and log players are upstairs.,Найдена запись. Прочтите её в планшете. Проигрыватель и терминал наверху.
 USE_TAPES,Use cassette player · LMB / RT,Кассетный проигрыватель · ЛКМ / RT
 USE_LOGS,Read terminal archive · LMB / RT,Архив терминала · ЛКМ / RT
 PLAY_RECORDING,Play tape / read transcript,Слушать кассету / читать текст
-PLAY_BUNKER,Enter the bunker — full content,Войти в бункер — все комнаты
+PLAY_BUNKER,Enter the bunker,Войти в бункер
 ITEM_IMPORT_CASE,Imported metal case,Импортированный металлический ящик
 SAVE_SELECT,CHOOSE A SAVE SLOT,ВЫБЕРИТЕ СЛОТ СОХРАНЕНИЯ
 SAVE_CONTINUE,Slot %d   ·   Continue,Слот %d   ·   Продолжить
@@ -626,3 +626,16 @@ DISPATCH_FLOOR_DOWN,Lower floor,Нижний этаж
 DISPATCH_SAME,Carry supplies of one category,Берите вещи одной категории
 DISPATCH_HERE,Matching room,Нужная комната
 DISPATCH_SLOT,Slot %d   ·   Scattered supplies,Слот %d   ·   Припасы перемешаны
+HALLS_NEW,Open floors · central staircase,Два открытых этажа · общая лестница
+HALLS_SLOT,Slot %d   ·   Open floors,Слот %d   ·   Два открытых этажа
+CLASSIC_NEW,Rooms · local supplies,Комнаты · вещи рядом с полками
+HALLS_EXPLAIN,Layout for empty slots only,Планировка только для новых игр
+HALLS_HINT,Carry supplies to the shelves along the walls,Относите вещи на стеллажи у стен
+HALLS_ZONE,%dF · %s,%d эт. · %s
+HALLS_UP,UP TO FLOOR 2,НАВЕРХ · ЭТАЖ 2
+HALLS_DOWN,DOWN TO FLOOR 1,ВНИЗ · ЭТАЖ 1
+HALLS_AROUND,Go around the rail,Обойдите перила
+HALLS_TERMINAL,UPGRADES,УЛУЧШЕНИЯ
+HALLS_GUIDE,%s  %s  ·  %d m,%s  %s  ·  %d м
+HALLS_BANKS,SHELVES BY FLOOR,СТЕЛЛАЖИ ПО ЭТАЖАМ
+HALLS_BENCH,TOOLS + ELECTRONICS,ИНСТРУМЕНТЫ + ТЕХНИКА

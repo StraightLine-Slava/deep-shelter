@@ -7,6 +7,7 @@ signal closed
 var state: ProgressionState
 var mode: StringName = &"terminal"
 var chute_built: bool = false
+var banks: Dictionary[StringName, BunkerRoomDef] = {}
 var room_chutes: Dictionary[StringName, bool] = {}
 var pushing: bool = false
 var cart_count: int = 0
@@ -94,7 +95,7 @@ func _terminal() -> void:
 		if room_chutes.is_empty() and not chute_built:
 			_button(tr("BUILD_CHUTE"), func() -> void: command_requested.emit(&"build_chute"))
 		for room_id: StringName in room_chutes:
-			_button(tr("BUILD_CHUTE") + " · " + tr("ROOM_" + String(room_id).to_upper()), func() -> void: command_requested.emit(StringName("build_room_chute:" + room_id)), room_chutes[room_id])
+			_button(tr("BUILD_CHUTE") + " · " + _zone_name(room_id), func() -> void: command_requested.emit(StringName("build_room_chute:" + room_id)), room_chutes[room_id])
 	for id: StringName in [&"radio", &"lamps", &"poster", &"cat", &"flashlight"]:
 		if state.level(id) > 0:
 			_button(tr("TOGGLE_" + String(id).to_upper()), func() -> void: command_requested.emit(id))
@@ -102,10 +103,10 @@ func _terminal() -> void:
 		_text(tr("PHOTO_ENTITLEMENT"))
 
 func _clipboard() -> void:
-	_text(tr("CLIPBOARD_ROOMS"))
+	_text(tr("CLIPBOARD_ROOMS" if banks.is_empty() else "HALLS_BANKS"))
 	for id: StringName in state.rooms:
 		var model: OrganizingSession = state.rooms[id]
-		_text("%s · %d / %d" % [tr("ROOM_" + String(id).to_upper()), model.placed_count, model.instances.size()])
+		_text("%s · %d / %d" % [_zone_name(id), model.placed_count, model.instances.size()])
 	_text(tr("CLIPBOARD_CATEGORIES"))
 	var seen: Dictionary[StringName, bool] = {}
 	for model: OrganizingSession in state.rooms.values():
@@ -149,3 +150,8 @@ func _button(value: String, action: Callable, disabled: bool = false) -> void:
 	button.pressed.connect(AudioDirector.play_ui)
 	button.pressed.connect(action)
 	_rows.add_child(button)
+
+func _zone_name(id: StringName) -> String:
+	if banks.has(id):
+		return tr("HALLS_ZONE") % [2 - banks[id].floor_index, tr(OpenHallPlan.bank_key(banks[id]))]
+	return tr("ROOM_" + String(id).to_upper())

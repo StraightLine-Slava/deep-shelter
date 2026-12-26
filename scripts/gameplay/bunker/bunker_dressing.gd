@@ -12,6 +12,9 @@ func configure(kit: Node3D, definition: BunkerDef, atmospheres: Dictionary[Strin
 		var id: StringName = data.room.id
 		var atmosphere: RoomAtmosphere = atmospheres[id]
 		var wing: Node3D = kit.get_node("Rooms/%s" % id) as Node3D
+		if definition.halls != null:
+			OpenHallBuilder.dress(self, data, atmosphere, definition.halls)
+			continue
 		_surface_finish(wing, data)
 		BunkerFittings.new().install(wing, data)
 		# Keep room names above the entry instead of behind the supplies.
@@ -59,6 +62,9 @@ func configure(kit: Node3D, definition: BunkerDef, atmospheres: Dictionary[Strin
 		_box(device.position + Vector3(0.24, -0.22, 0.2), Vector3(0.09, 0.03, 0.02), amber)
 	# The single shared radio sits on top of the living quarters terminal.
 	var receiver: Vector3 = atmospheres[definition.living_room]._radio.global_position
+	if definition.halls != null:
+		receiver = definition.halls.terminal + Vector3.UP * .51
+		atmospheres[definition.living_room]._radio.global_position = receiver
 	_box(receiver, Vector3(0.49, 0.28, 0.21), paint)
 	for row: int in range(5):
 		_box(receiver + Vector3(-0.091, -0.07 + row * 0.035, 0.11), Vector3(0.22, 0.012, 0.015), amber)

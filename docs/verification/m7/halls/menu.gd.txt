@@ -1,0 +1,29 @@
+extends Node
+func _ready() -> void:
+	_run.call_deferred()
+
+func _run() -> void:
+	var root: Window = get_tree().root
+	root.size = Vector2i(1280, 800)
+	root.set_meta("automated_capture", true)
+	var shell: FoundationShell = (load("res://scenes/main/foundation.tscn") as PackedScene).instantiate() as FoundationShell
+	root.add_child(shell)
+	assert(shell.initialized)
+	if Settings.snapshot().language != "ru":
+		(shell.get_node("%LanguageButton") as Button).pressed.emit()
+	assert(tr("PLAY_BUNKER") == "Войти в бункер")
+	await _photo(root, "entrance")
+	shell.pantry_button.pressed.emit()
+	var layout: OptionButton = shell.get_node("SlotPicker").find_children("*", "OptionButton", true, false)[0] as OptionButton
+	assert(layout.selected == 0 and layout.item_count == 3 and layout.text == tr("HALLS_NEW"))
+	await _photo(root, "layout")
+	print("HALL_MENU_RU_OK ", layout.text)
+	shell.queue_free()
+	await get_tree().process_frame
+	get_tree().quit()
+
+func _photo(root: Window, title: String) -> void:
+	for frame: int in 3:
+		await get_tree().process_frame
+	await RenderingServer.frame_post_draw
+	assert(root.get_texture().get_image().save_png("res://.artifacts/halls/views/" + title + ".png") == OK)

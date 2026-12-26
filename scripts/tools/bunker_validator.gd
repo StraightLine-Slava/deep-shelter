@@ -74,7 +74,7 @@ static func validate(definition: BunkerDef) -> PackedStringArray:
 					issues.append("Overlapping shelf volumes: %s / %s" % [other, section.id])
 			occupied[section.id] = bounds
 		for pile: PilePlacement in room.room.piles:
-			if not pile.data.all_sleeping or pile.data.simulated_frames < 1:
+			if definition.halls == null and (not pile.data.all_sleeping or pile.data.simulated_frames < 1):
 				issues.append("Pile lacks completed physics bake: " + pile.data.pile_id)
 			for index: int in range(pile.data.ids.size()):
 				var item: ItemDef = pile.data.items[pile.data.types[index]]

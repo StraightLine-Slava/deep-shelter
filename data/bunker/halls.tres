@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="OpenHallPlan" format=3]
+[ext_resource type="Script" path="res://scripts/data/open_hall_plan.gd" id="plan"]
+
+[resource]
+script = ExtResource("plan")
+banks = Dictionary[StringName, Vector3]({
+&"airlock": Vector3(0, 14.55, 180),
+&"workshop": Vector3(-20.55, -7, 90),
+&"library": Vector3(-10, -28.55, 0),
+&"living": Vector3(20.55, -18, -90),
+&"infirmary": Vector3(20.55, 4, -90),
+&"pantry": Vector3(-20.55, 4, 90),
+&"cold": Vector3(20.55, 4, -90),
+&"armory": Vector3(-20.55, -17, 90),
+&"generator": Vector3(20.55, -17, -90)
+})
+seed_value = 19861104
+field = Rect2(3.1,-27,14.7,40)
+patches = Vector2i(3,7)
+cells = Vector2i(11,12)
+per_patch = 106
+terminal = Vector3(0,1.22,-28.6)
+cart = Vector3(2.2,0,-27)
+cabinet = Vector3(7,0,-29.2)
+readers = Vector3(2,1.1,-28.6)
+start = Vector3(0,-4.95,-19)

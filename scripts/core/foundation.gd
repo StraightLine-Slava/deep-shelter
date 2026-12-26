@@ -191,27 +191,32 @@ func _select_slot() -> void:
 	var title: Label = Label.new()
 	title.text = "SAVE_SELECT"
 	stack.add_child(title)
-	var scattered: CheckBox = CheckBox.new()
-	scattered.text = "DISPATCH_NEW"
-	scattered.button_pressed = true
+	var layout: OptionButton = OptionButton.new()
+	var choices: Array[String] = [SaveFile.HALLS, SaveFile.DISPATCH, SaveFile.CONTENT]
+	for key: String in ["HALLS_NEW", "DISPATCH_NEW", "CLASSIC_NEW"]:
+		layout.add_item(tr(key))
 	var buttons: Array[Button] = []
 	for slot: int in range(1, SaveManager.SLOT_COUNT + 1):
 		var button: Button = Button.new()
 		var used: bool = SaveFile.exists(SaveManager.slot_path(slot))
 		var caption: String = "SAVE_CONTINUE" if used else "SAVE_NEW"
-		if used and SaveFile.slot_content(SaveManager.slot_path(slot)) == SaveFile.DISPATCH:
-			caption = "DISPATCH_SLOT"
+		if used:
+			match SaveFile.slot_content(SaveManager.slot_path(slot)):
+				SaveFile.DISPATCH:
+					caption = "DISPATCH_SLOT"
+				SaveFile.HALLS:
+					caption = "HALLS_SLOT"
 		button.text = tr(caption) % slot
 		stack.add_child(button)
 		buttons.append(button)
 		button.pressed.connect(func() -> void:
-			if not _start_slot(slot, null, scattered.button_pressed):
+			if not _start_slot(slot, null, choices[layout.selected]):
 				title.text = tr("SAVE_ERROR") % slot
 		)
-	stack.add_child(scattered)
-	buttons.append(scattered)
+	stack.add_child(layout)
+	buttons.append(layout)
 	var help: Label = Label.new()
-	help.text = "DISPATCH_EXPLAIN"
+	help.text = "HALLS_EXPLAIN"
 	help.add_theme_font_size_override("font_size", 16)
 	help.modulate = Color("a6dfca")
 	stack.add_child(help)
@@ -259,12 +264,12 @@ func _select_slot() -> void:
 		button.focus_neighbor_right = NodePath(".")
 	buttons.front().grab_focus()
 
-func _start_slot(slot: int, cloud: SteamCloud = null, dispatch: bool = false) -> bool:
-	if not SaveManager.select(slot, cloud, dispatch):
+func _start_slot(slot: int, cloud: SteamCloud = null, new_content: String = SaveFile.HALLS) -> bool:
+	if not SaveManager.select(slot, cloud, new_content):
 		return false
 	if get_tree().change_scene_to_file("res://scenes/rooms/bunker.tscn") == OK:
 		return true
 	SaveManager.pending_slot = 0
 	SaveManager.pending_cloud = null
-	SaveManager.pending_dispatch = false
+	SaveManager.pending_content = ""
 	return false

@@ -1,0 +1,18 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+WALK lower-field error=0.18536734580994
+RAY_PICKUP 268 b_survival_06 guide=↘  UP TO FLOOR 2  ·  7 m
+WALK stair-foot error=0.06935665011406
+WALK stairs-up error=0.09472471475601
+WALK airlock error=0.0747319534421
+RAY_DELIVERY airlock_b_survival_04 total=1
+WALK upper-field error=0.13073655962944
+RAY_PICKUP 4942 b_food_12 guide=←  DOWN TO FLOOR 1  ·  5 m
+WALK upper-landing error=0.08899542689323
+WALK stairs-down error=0.09892567247152
+WALK lower-aisle error=0.17402620613575
+WALK pantry error=0.02830036729574
+RAY_DELIVERY pantry_b_food_04 total=2
+WALK cart-stairs-up error=0.0777584835887
+WALK cart-stairs-down error=0.07718799263239
+HALL_WALK_OK checkpoints=11

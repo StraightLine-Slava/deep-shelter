@@ -55,7 +55,7 @@ func install(hub: Node3D, definition: BunkerDef) -> void:
 		elif key.begins_with("Guard"):
 			if surface.position.y > 0.8:
 				_guard(surface)
-		elif not key.begins_with("Rail"):
+		elif definition.halls == null and not key.begins_with("Rail"):
 			surface.layers = LOWER if surface.position.y < -0.5 else UPPER
 			surface.material_override = lower if surface.layers == LOWER else upper
 			if key.begins_with("Wall") or key.begins_with("CorridorWall") or key == "LowerFrontWall":
@@ -77,8 +77,9 @@ func install(hub: Node3D, definition: BunkerDef) -> void:
 		else:
 			_fixture(point + Vector3.UP * 0.85, lower_color)
 	_stair(steps)
-	for data: BunkerRoomDef in definition.rooms:
-		_entry(data)
+	if definition.halls == null:
+		for data: BunkerRoomDef in definition.rooms:
+			_entry(data)
 	_batch()
 
 func _finish(y: float) -> ShaderMaterial:

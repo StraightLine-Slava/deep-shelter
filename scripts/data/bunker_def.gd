@@ -3,6 +3,7 @@ class_name BunkerDef
 extends Resource
 
 @export var catalog: ContentCatalog
+@export var halls: OpenHallPlan
 @export var progression_catalog: ProgressionCatalog
 @export var rooms: Array[BunkerRoomDef] = []
 ## Empty for classic layouts where supplies belong to their spawn rooms.

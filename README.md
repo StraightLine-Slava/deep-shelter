@@ -1,10 +1,10 @@
 # Deep Shelter
 
-A cozy first-person organizing game in a 1986 bunker. Nine rooms share two floors, a cart and a daylight ending. **Scattered supplies** starts a new game with 8,832 supplies of 164 kinds, 48 collectible robots and 24 optional records. Each room contains items for all nine destinations. A fixed layout keeps the piles consistent across saves.
+A cozy first-person organizing game in a 1986 bunker. In **Open floors**, start downstairs facing a central staircase. Search both halls for 8,832 supplies of 164 kinds, 48 collectible robots and 24 optional records. Carry your finds to the labeled racks along the walls.
 
-[![Mixed supplies in the entrance airlock](docs/screens/m7/dispatch/forward.png)](docs/M7_REPORT.md#scattered-supplies)
+[![Central staircase between the two open floors](docs/screens/m7/halls/stairs.png)](docs/M7_REPORT.md#open-floors)
 
-[36 new models and their destinations](docs/screens/m7/dispatch/index.html) · [Room signs, shelf and inspection views](docs/M7_REPORT.md#scattered-supplies) · [Classic bunker](docs/M5_REPORT.md) · [M5 gallery with optional ending spoilers](docs/screens/m5/index.html)
+[Two floors and the delivery guide](docs/M7_REPORT.md#open-floors) · [36 new models and their destinations](docs/screens/m7/dispatch/index.html) · [Room signs, shelf and inspection views](docs/M7_REPORT.md#scattered-supplies) · [Classic bunker](docs/M5_REPORT.md) · [M5 gallery with optional ending spoilers](docs/screens/m5/index.html)
 
 ![Deep Shelter entrance at night](docs/screens/m6/entrance-en.png)
 
@@ -18,15 +18,15 @@ A cozy first-person organizing game in a 1986 bunker. Nine rooms share two floor
 
 **Windows x64** — extract the entire ZIP, then open `DeepShelter.exe`. If the graphics driver cannot start Vulkan, close the game and run `DeepShelter-OpenGL.cmd` in the same directory. The [bilingual guide](tools/windows/START-HERE.txt) ships in the ZIP.
 
-**Запуск на Windows** — щёлкните по ZIP правой кнопкой и выберите «Извлечь всё». Откройте `DeepShelter.exe`. Нажмите **English / Русский** и выберите **Войти в бункер — все комнаты**. Для первого запуска выберите пустой слот. Если экран остаётся чёрным, закройте игру и запустите `DeepShelter-OpenGL.cmd` из той же папки.
+**Запуск на Windows** — щёлкните по ZIP правой кнопкой и выберите «Извлечь всё». Откройте `DeepShelter.exe`. Нажмите **English / Русский** и выберите **Войти в бункер**. Для первого запуска выберите пустой слот. Если экран остаётся чёрным, закройте игру и запустите `DeepShelter-OpenGL.cmd` из той же папки.
 
-**Новая игра с перемешанными вещами.** Оставьте галочку «Припасы перемешаны» и выберите пустой слот. В каждой комнате есть вещи для всех девяти комнат. Собирайте за один рейс разные предметы одной категории. Подсказка слева внизу показывает этаж. Нажмите **F** или **X** на геймпаде, чтобы рассмотреть вещь и узнать точную комнату. Старые сохранения открываются с прежней раскладкой.
+**Два открытых этажа.** В меню слотов оставьте «Два открытых этажа · общая лестница» и выберите пустой слот. На каждом этаже по 4 452 вещи. Возьмите предмет левой кнопкой мыши. Стрелка слева вверху подскажет путь к лестнице и нужной полке у стены. Нажмите **F** для осмотра или **Tab** для списка стеллажей. Терминал улучшений находится наверху у дальней стены за перилами. Старые сохранения открываются с прежней планировкой.
 
 **Testing a downloaded ZIP?** [Windows and Linux startup, packaging and troubleshooting](docs/DESKTOP_BUILDS.md). Extract the executable and its matching PCK together. See [M7 progress](docs/M7_REPORT.md) for current desktop checks and limitations.
 
 The regular game runs without Steam. See [optional Steam builds](docs/steam/README.md) for achievements, Rich Presence and service test requirements. In a configured Steam build, use **Choose a save slot → Steam Cloud backups** to compare and transfer saves manually. [Two-device instructions](docs/steam/README.md#steam-cloud-backups).
 
-Use **Godot 4.7.2 stable**, standard edition. Open `project.godot`, press **F5**, then select **Enter the bunker — full content** and pick a save slot. Choose **English / Русский** before entering to change language.
+Use **Godot 4.7.2 stable**, standard edition. Open `project.godot`, press **F5**, then select **Enter the bunker** and pick a save slot. Choose **English / Русский** before entering to change language.
 
 ```sh
 godot --editor --path /workspace
@@ -58,11 +58,11 @@ The project default remains Forward+ with Jolt. Compatibility on the Cloud softw
 
 If your active controller disconnects, the game pauses and keeps your items in hand. Select **Return to the room** with a replacement controller, keyboard or mouse. Reconnecting alone leaves the game paused. Release RT before picking up or placing more items. In photo mode, the camera stops where you left it and the controls reappear.
 
-Leave **Scattered supplies** checked for a new cross-room game. Carry different supplies from one category together, aim at the matching labeled section, and hold to place the stack. A ghost marks the next slot. Wrong-category placement preserves the item and flashes amber. The pantry stacks cans in a pyramid, supplies fill front-to-back, and books stand with a leaning end book. In the bunker you start in the airlock. Sort 8,832 supplies into 98 sections across nine rooms. Clear the checkbox for a new classic game with 7,680 supplies and 80 sections. Classic starts with identical stacks. Existing slots always use their saved layout. Look for hooks and open crates as well as ordinary shelves. Walk through the vault at the far end of the lower corridor once all required sections are complete. Sweep pickup and mixed carrying become available after purchase. There is no timer or penalty.
+Choose an empty slot to start **Open floors**. Carry different supplies from one category together, aim at the matching labeled section, and hold to place the stack. A ghost marks the next slot. Wrong-category placement preserves the item and flashes amber. The pantry stacks cans in a pyramid, supplies fill front-to-back, and books stand with a leaning end book. Sort 8,832 supplies into 98 sections. For nine rooms, choose Scattered supplies or the classic local layout (7,680 supplies in 80 sections) before selecting an empty slot. Classic starts with identical stacks. Existing slots always use their saved layout. Look for hooks and open crates as well as ordinary shelves. Walk through the vault at the far end of the lower floor once all required sections are complete. Sweep pickup and mixed carrying become available after purchase. There is no timer or penalty.
 
 ### Reading the bunker HUD
 
-The upper left tracks supplies placed in the current room. The upper right tracks bunker totals and available stars. Look at a supply to see its icon and the button to pick it up. A green ring means the action is available. An amber ring comes with a reason, such as full hands or a shelf that cannot take what you are carrying.
+The upper left tracks supplies placed in the current floor or room. In Open floors, follow the arrow to the next turn, the stairs or a matching shelf. The distance is to that waypoint. Press **F / X** for the destination floor and shelf label. The upper right tracks bunker totals and available stars. Look at a supply to see its icon and the button to pick it up. A green ring means the action is available. An amber ring comes with a reason, such as full hands or a shelf that cannot take what you are carrying.
 
 In Scattered supplies, the lower left shows the category and destination floor for the first item in hand. It confirms when you reach the right room. Inspect the item (**F / X**) for the room name. The classic HUD shows that name immediately. When carrying a mixed stack, aim at a shelf to see which item will go there next. The scanner shortcut appears after purchase and counts down until you can scan again. [See the example in the pantry](docs/M7_REPORT.md#sorting-in-the-bunker).
 
@@ -76,9 +76,9 @@ Pause also exposes FOV, separate mouse and gamepad sensitivity, invert Y, head b
 
 ## Bunker progression
 
-On the upper floor, visit the living quarters and use the CRT with LMB/RT. Category discoveries, completed sections, shelves and rooms earn stars. Upgrade tiers open at 25% and 60%. The scripted required-only run earns 339 stars with scattered supplies, or 291 in classic. All 23 upgrade levels together cost 274.
+Use the CRT with LMB/RT. Look for the Upgrades sign upstairs beyond the rail, or visit the living quarters in the room layouts. Category discoveries, completed sections, shelves and rooms earn stars. Upgrade tiers open at 25% and 60%. The scripted required-only run earns 339 stars with scattered supplies, or 291 in classic. All 23 upgrade levels together cost 274.
 
-Open the clipboard with **Tab / Y** to review rooms, categories, collectibles, lore and achievements. The 48 tin robots appear in the living-room cabinet. The 24 records include notes, cassettes and terminal logs. Visit the library/radio room for the tape player and log reader. All finds are optional, including after the vault opens.
+Open the clipboard with **Tab / Y** to review rooms, categories, collectibles, lore and achievements. The 48 tin robots appear in the upstairs display cabinet. The 24 records include notes, cassettes and terminal logs. The tape player and log reader are next to the upstairs terminal in Open floors and in the library in room layouts. All finds are optional, including after the vault opens.
 
 After purchasing the cart, interact with it to deposit/retrieve held items and start/stop pushing. After purchasing the chute, choose a room at the terminal and deposit items in the tray at that entrance. It routes only categories whose section you have already completed, retaining unknown/full-category items for later retrieval. Radio/lamp themes, poster, cat and flashlight choices are in the terminal after purchase. Radio follows the restored room’s audio stage. The tier 3 camera upgrade unlocks **Photo mode** in the pause menu.
 

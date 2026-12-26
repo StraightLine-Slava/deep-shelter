@@ -1,0 +1,65 @@
+extends "res://tools/verify_bunker_navigation.gd"
+
+func _run() -> void:
+	room = (load("res://scenes/rooms/bunker.tscn") as PackedScene).instantiate() as BunkerRoom
+	root.add_child(room)
+	assert(room.initialized and room.content_id() == SaveFile.HALLS)
+	room.player.controls_enabled = true
+	for frame: int in 4:
+		await get_tree().physics_frame
+	await _walk(Vector3(3.9,-5,-19), "lower-field")
+	await _take(&"airlock")
+	await _walk(Vector3(0,-5,-14), "stair-foot")
+	await _walk(Vector3(0,0,10), "stairs-up")
+	await _deliver(&"airlock", Vector3(0,0,12.8))
+	await _walk(Vector3(4.25,0,10), "upper-field")
+	await _take(&"pantry")
+	await _walk(Vector3(0,0,10), "upper-landing")
+	await _walk(Vector3(0,-5,-14), "stairs-down")
+	await _walk(Vector3(-4,-5,-14), "lower-aisle")
+	await _deliver(&"pantry", Vector3(-18.95,-5,4))
+	assert(room.model.conserved_count() == 8904 and room.model.placed_count == 2)
+	await _cart_stairs()
+	print("HALL_WALK_", "FAIL" if failed else "OK", " checkpoints=", checkpoints.size())
+	room.queue_free()
+	for frame: int in 4:
+		await get_tree().process_frame
+	get_tree().quit(int(failed))
+
+func _take(zone: StringName) -> void:
+	for record: PileRecord in room.piles.records.values():
+		if room.bunker.model.item_rooms.get(record.instance_id) != zone:
+			continue
+		if room.player.camera.global_position.distance_to(record.global_position) > room.tuning.reach:
+			continue
+		room.player.camera.look_at(record.global_position)
+		await get_tree().physics_frame
+		room._update_target(0.0)
+		var hit: PileRecord = room.piles.record_for(room._target)
+		if hit == null or room.bunker.model.item_rooms.get(hit.instance_id) != zone:
+			continue
+		room.interact()
+		room.player.camera.rotation = Vector3.ZERO
+		room._update_compass()
+		assert(room.model.inventory.has(hit.instance_id) and room._arrow.visible)
+		print("RAY_PICKUP ", hit.instance_id, " ", hit.definition.id, " guide=", room._arrow.text)
+		return
+	_check(false, "no visible supply for " + zone)
+
+func _deliver(zone: StringName, feet: Vector3) -> void:
+	await _walk(feet, String(zone))
+	for key: StringName in room.bunker.rooms[zone].sections:
+		var shelf: ShelfView = room.shelves[key]
+		if room.player.camera.global_position.distance_to(shelf.target_point()) > room.tuning.reach:
+			continue
+		room.player.camera.look_at(shelf.target_point())
+		await get_tree().physics_frame
+		room._update_target(0.0)
+		if room._target != shelf:
+			continue
+		room.interact()
+		room.player.camera.rotation = Vector3.ZERO
+		assert(room.model.inventory.is_empty() and room.bunker.rooms[zone].placed_count == 1)
+		print("RAY_DELIVERY ", key, " total=", room.model.placed_count)
+		return
+	_check(false, "could not deliver to " + zone)

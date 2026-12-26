@@ -255,7 +255,7 @@ func refresh() -> void:
 		if model.category_carry:
 			var upper: bool = _room.bunker.room_defs[target].floor_index == 0
 			hint = tr("DISPATCH_FLOOR_UP" if upper else "DISPATCH_FLOOR_DOWN")
-			if _room.current_room == target:
+			if _room.bunker_definition.halls == null and _room.current_room == target:
 				hint = tr("DISPATCH_HERE")
 		_destination.text = tr("HUD_DESTINATION") % [hint, _category(item.category)]
 		_capacity.text = "%d / %d" % [count, model.carry_capacity]
@@ -270,6 +270,21 @@ func _room_name(id: StringName) -> String:
 func location() -> void:
 	var id: StringName = _room.current_room
 	_location.text = _room_name(id)
+	if _room.bunker_definition.halls != null and not id.is_empty():
+		var level: int = _room.bunker.room_defs[id].floor_index
+		_location.text = tr("DISPATCH_FLOOR_UP" if level == 0 else "DISPATCH_FLOOR_DOWN")
+		var placed: int = 0
+		var total: int = 0
+		for zone: StringName in _room.bunker.room_defs:
+			if _room.bunker.room_defs[zone].floor_index == level:
+				placed += _room.bunker.rooms[zone].placed_count
+				total += _room.bunker.rooms[zone].instances.size()
+		_bar.show()
+		_room_count.show()
+		_room_count.text = "%d / %d" % [placed, total]
+		_bar.max_value = total
+		_bar.value = placed
+		return
 	var view: OrganizingSession = _room.bunker.rooms.get(id)
 	_bar.visible = view != null
 	_room_count.visible = view != null
@@ -288,7 +303,11 @@ func describe(hint: String) -> void:
 		var model: BunkerOrganizingSession = _room.bunker.model
 		if model.category_carry and not model.inventory.is_empty():
 			var id: int = model.inventory[0]
-			detail = tr("HUD_DESTINATION") % [_room_name(model.item_rooms[id]), _category(model.definitions[model.instances[id]].category)]
+			var target: StringName = model.item_rooms[id]
+			var destination: String = _room_name(target)
+			if _room.bunker_definition.halls != null:
+				destination = tr("HALLS_ZONE") % [2 - _room.bunker.room_defs[target].floor_index, tr(OpenHallPlan.bank_key(_room.bunker.room_defs[target]))]
+			detail = tr("HUD_DESTINATION") % [destination, _category(model.definitions[model.instances[id]].category)]
 		_show(Aim.INSPECT, tr("OPTIONS_INSPECT") % GameplayBindings.caption(&"inspect", InputDevices.gamepad), detail)
 	elif not _room._utility_target.is_empty():
 		_show(Aim.READY, tr("USE_" + String(_room._utility_target).to_upper()).get_slice(" · ", 0), "", "HUD_USE")

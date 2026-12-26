@@ -8,6 +8,7 @@ const SEPARATOR: String = '","snapshot":\n'
 const VERSION: int = 2
 const CONTENT: String = "bunker-1"
 const DISPATCH: String = "bunker-dispatch-1"
+const HALLS: String = "bunker-halls-1"
 const LOAD_ORDER: Array[String] = ["", ".bak", ".tmp"]
 
 static func _digest(bytes: PackedByteArray) -> PackedByteArray:
@@ -55,7 +56,7 @@ static func decode(bytes: PackedByteArray, inspect_version: bool = false) -> Dic
 		if body.is_empty() or _digest(body).hex_encode().to_ascii_buffer() != bytes.slice(HEADER.length(), offset):
 			return {}
 		var parsed: Dictionary = _parse(body.get_string_from_utf8())
-		if inspect_version or (parsed.get("version") == VERSION and parsed.get("content") in [CONTENT, DISPATCH]):
+		if inspect_version or (parsed.get("version") == VERSION and parsed.get("content") in [CONTENT, DISPATCH, HALLS]):
 			return parsed
 		return {}
 	# The v1 fixture used whole seconds and one combined container table.
@@ -97,7 +98,7 @@ static func incompatible(path: String) -> bool:
 		return false
 	if header.version == 1:
 		return header.get("content") != CONTENT
-	return header.version != VERSION or header.get("content") not in [CONTENT, DISPATCH]
+	return header.version != VERSION or header.get("content") not in [CONTENT, DISPATCH, HALLS]
 
 static func slot_content(path: String) -> String:
 	for suffix: String in LOAD_ORDER:
@@ -133,7 +134,7 @@ static func exists(path: String) -> bool:
 	return true
 
 static func write(path: String, snapshot: Dictionary, compressed: bool, preserve_backup: bool = false) -> Error:
-	if path.is_empty() or snapshot.get("version") != VERSION or snapshot.get("content") not in [CONTENT, DISPATCH]:
+	if path.is_empty() or snapshot.get("version") != VERSION or snapshot.get("content") not in [CONTENT, DISPATCH, HALLS]:
 		return ERR_INVALID_DATA
 	var primary: bool = FileAccess.file_exists(path)
 	var temp: String = path + ".tmp"

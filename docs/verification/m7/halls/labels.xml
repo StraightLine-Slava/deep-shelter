@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="GutTests" failures="0" tests="4" >
+  <testsuite name="tests/unit/test_bindings.gd" tests="4" failures="0" skipped="0" time="0.053878" >
+      <testcase name="test_defaults_cover_distinct_actions_and_axes" assertions="99" status="pass" classname="tests/unit/test_bindings.gd" time="0.003621" >
+      </testcase>
+      <testcase name="test_conflicts_swap_per_device_and_survive_settings_reload" assertions="16" status="pass" classname="tests/unit/test_bindings.gd" time="0.00516" >
+      </testcase>
+      <testcase name="test_invalid_bindings_and_stick_noise_cannot_replace_a_control" assertions="9" status="pass" classname="tests/unit/test_bindings.gd" time="0.001826" >
+      </testcase>
+      <testcase name="test_ui_fonts_cover_both_languages_and_input_captions" assertions="30" status="pass" classname="tests/unit/test_bindings.gd" time="0.043271" >
+      </testcase>
+  </testsuite>
+</testsuites>

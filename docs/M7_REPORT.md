@@ -1,8 +1,56 @@
 # M7 · Ship preparation in progress
 
+## Open floors
+
+Choose an empty slot for the new default. Both 44 × 46 m halls have open sightlines to the central staircase. Each floor has 42 patches of 106 scattered objects, with the center aisle and the approaches to the wall racks left free. The lower floor uses blue markings and the upper one uses gold. Start downstairs. The upgrade terminal, readers and cabinet are upstairs along the wall beyond the rail. The vault is downstairs.
+
+[![Following a telephone to the upstairs racks](screens/m7/halls/guide.png)](screens/m7/halls/guide.png)
+
+[Russian slot menu](screens/m7/halls/layout.png) · [Start facing the stairs](screens/m7/halls/stairs.png) · [Upper landing](screens/m7/halls/floor.png) · [Household goods](screens/m7/halls/delivery.png)
+
+| Floor | Loose objects at start, including optional finds | Ordinary supplies to carry to the other floor | Spaces on shelves |
+| --- | ---: | ---: | ---: |
+| 1 · lower | 4,452 | 2,704 | 3,392 |
+| 2 · upper | 4,452 | 1,682 | 5,440 |
+
+The counter tracks deliveries to this floor. The number of objects on the ground starts out equal on both floors. The shelves have different capacities because each category has its own destination. In total 4,386 of the 8,832 supplies need a trip between floors. Pick up a supply for a direction and distance to the next turn, the stairs or a compatible rack. Inspect with F to see the destination. Tab lists racks by floor.
+
+### Open floor verification
+
+* The [suite](verification/m7/halls/junit.xml) passed 155 tests. After editing the menu and item messages we reran the [binding and localization tests](verification/m7/halls/labels.xml) against both imported translations. Distribution and routing tests check per-cell clearance, floor contact, equal counts, deliveries in both directions and paths around the rail. [The access probe](verification/m7/halls/access.log) checks 8,904 objects, 98 shelf sections and three devices. [The stair run](verification/m7/halls/walk.log) uses movement and ray interactions for one delivery in each direction, then drives the cart up and down.
+* [The menu replay](verification/m7/halls/slots.log) starts all three layouts and resumes each with another option selected. [The scripted run](verification/m7/halls/playthrough.log) fills 98 sections and reaches daylight before collecting optional finds. [The reverse-order run](verification/m7/halls/fullsave.log) checks a compressed endgame save in a fresh scene, including all robots, records and stars. These runs automate placement.
+* [Graphics captures](verification/m7/halls/gl.log) use the Russian HUD at 1280 × 800, Low, OpenGL Compatibility on Linux Mesa llvmpipe. The software driver warns that VSync control is unavailable. The in-game views precede a routing tie fix at rail corners. The [menu check](verification/m7/halls/menu.log) uses the final Russian text. They show the scene and interface only. No physical GPU timing, native Windows, Steam, Deck or controller sign-off. Previous M7 limitations remain open.
+* [Unsigned archives](verification/m7/halls/SHA256SUMS) were extracted and checked for startup, pickup and save recovery under [Linux](verification/m7/halls/extracted-linux.log) and [Wine](verification/m7/halls/wine-windows.log). These checks were headless. Wine reports its Bluetooth and window ghosting limitations.
+
+### Reproduce the open floor checks
+
+Run from the project root in Bash with the [pinned Godot](../.godot-version). Use a fresh profile for the replay scenes. The menu test creates three disposable slots. The last two commands require a graphics display.
+
+```sh
+./tools/check.sh
+./tools/build_desktop.sh
+export XDG_DATA_HOME="$(mktemp -d)"
+for check in access playthrough; do
+  godot --headless --path . --fixed-fps 60 "res://tools/verify_bunker_${check}.tscn" -- --halls
+done
+godot --headless --path . -- --verify-bunker --halls
+mkdir -p .artifacts/halls
+for source in docs/verification/m7/halls/*.{gd,tscn}.txt; do
+  cp "$source" ".artifacts/halls/$(basename "$source" .txt)"
+done
+godot --headless --path . res://.artifacts/halls/slots.tscn
+for scene in walk fullsave; do
+  godot --headless --path . --fixed-fps 60 "res://.artifacts/halls/${scene}.tscn" -- --halls
+done
+godot --path . --rendering-method gl_compatibility --audio-driver Dummy --fixed-fps 60 res://.artifacts/halls/menu.tscn
+godot --path . --rendering-method gl_compatibility --audio-driver Dummy --fixed-fps 60 res://.artifacts/halls/capture.tscn -- --halls
+```
+
+Use the shipped resource for testing. For content authoring, `godot --headless --path . --script tools/build_halls.gd` rebuilds it from the dispatch catalog and [floor plan](../data/bunker/halls.tres). Preserve save identity as described in the [architecture notes](ARCHITECTURE.md#m7-open-floors).
+
 ## Scattered supplies
 
-A new slot starts with supplies for all nine destinations in every room. The layout stays the same across new games and reloads. The original layout is available by clearing the checkbox before starting a new slot. Existing saves keep their own layout.
+Choose Scattered supplies before starting a new slot to keep the nine separate rooms with mixed supplies. The layout stays the same across new games and reloads. The local supplies option starts the original game. Existing saves keep their own layout. The following results describe the earlier two-layout build.
 
 | In the bunker | Classic | Scattered supplies |
 | --- | ---: | ---: |
